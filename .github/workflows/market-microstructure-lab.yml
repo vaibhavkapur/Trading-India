@@ -1,0 +1,28 @@
+name: Market microstructure lab
+on:
+  push:
+    paths:
+      - "market-microstructure-lab/**"
+      - ".github/workflows/market-microstructure-lab.yml"
+  pull_request:
+    paths:
+      - "market-microstructure-lab/**"
+      - ".github/workflows/market-microstructure-lab.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: market-microstructure-lab
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Provision pinned verification tools
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --only-binary=:all: -r requirements-dev.txt
+      - name: Verify offline with synthetic data
+        run: sudo unshare --net -- sudo -u "$(id -un)" -- make ci

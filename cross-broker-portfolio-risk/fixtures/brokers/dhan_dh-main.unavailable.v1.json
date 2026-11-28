@@ -1,0 +1,16 @@
+{
+  "schema_version": "cbpr.broker_snapshot.v1",
+  "snapshot_id": "dhan-dh-main-20261127T0930Z-unavailable",
+  "broker": "dhan",
+  "account_alias": "dh-main",
+  "mode": "fixture",
+  "source": "fixture:multi-broker-mcp-gateway",
+  "as_of": "2026-11-27T09:29:30Z",
+  "ingested_at": "2026-11-27T09:29:32Z",
+  "status": "UNAVAILABLE",
+  "error_code": "SOURCE_UNAVAILABLE",
+  "scope": [],
+  "partial": true,
+  "holdings": [],
+  "positions": []
+}

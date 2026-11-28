@@ -1,0 +1,45 @@
+# Exact pinned dependencies validated offline (Python 3.9.6, macOS arm64).
+# Generated via pip freeze --exclude-editable; make setup installs from it.
+annotated-doc==0.0.5
+annotated-types==0.7.0
+anyio==4.12.1
+bandit==1.8.6
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.1.8
+detect-secrets==1.5.0
+exceptiongroup==1.3.2
+fastapi==0.128.8
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.20
+iniconfig==2.1.0
+librt==0.16.0
+markdown-it-py==3.0.0
+mdurl==0.1.2
+mypy==1.19.1
+mypy_extensions==1.1.0
+narwhals==2.21.0
+numpy==2.0.2
+packaging==26.3
+pathspec==1.1.1
+plotly==6.9.0
+pluggy==1.6.0
+pydantic==2.13.5
+pydantic_core==2.46.5
+Pygments==2.21.0
+pytest==8.4.2
+PyYAML==6.0.3
+requests==2.32.5
+rich==15.0.0
+ruff==0.17.6
+scipy==1.13.1
+starlette==0.49.3
+stevedore==5.5.0
+tomli==2.5.0
+typing-inspection==0.4.2
+typing_extensions==4.16.0
+urllib3==2.6.3
+uvicorn==0.39.0
+volatility-surface-engine @ git+https://github.com/vaibhavkapur/Trading-Derivatives.git@dac17f72fd2a6f8a6cc7e79eac04f8f4e782ef23#subdirectory=volatility-surface-engine

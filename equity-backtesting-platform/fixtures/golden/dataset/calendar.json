@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "calendar_id": "FIXTURE-GOLDEN",
+  "version": "golden-2024-01-v1",
+  "exchange": "NSE cash equity (fixture)",
+  "source": "golden-fixture; hand-written, not an exchange holiday list",
+  "timezone": "Asia/Kolkata",
+  "valid_from": "2024-01-01",
+  "valid_to": "2024-01-31",
+  "open_time": "09:15",
+  "close_time": "15:30",
+  "holidays": [
+    {"date": "2024-01-26", "name": "Republic Day"}
+  ],
+  "special_sessions": []
+}

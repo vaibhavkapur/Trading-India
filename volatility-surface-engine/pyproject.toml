@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=58.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "indian-volatility-surface-engine"
+version = "0.1.0"
+description = "Transparent implied-volatility surface engine for Indian index options with arbitrage diagnostics, sparse-data uncertainty, FastAPI service, and Plotly visualization."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=2.0,<3",
+    "scipy>=1.13,<1.14",
+    "pydantic>=2.7,<3",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "plotly>=5.24,<7",
+    # Reused MIT-licensed core Black-76 IV inversion, SVI/SABR calibration, and
+    # static arbitrage verification engine from Trading-Derivatives, pinned to
+    # an inspected commit. See docs/assumptions.md.
+    "volatility-surface-engine @ git+https://github.com/vaibhavkapur/Trading-Derivatives.git@dac17f72fd2a6f8a6cc7e79eac04f8f4e782ef23#subdirectory=volatility-surface-engine",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+    "httpx>=0.27,<1",
+    "ruff>=0.8,<1",
+    "mypy>=1.10,<2",
+    "bandit>=1.7,<2",
+    "detect-secrets>=1.5,<2",
+]
+
+[project.scripts]
+india-vse = "india_vol_surface.services.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "SIM", "UP"]
+# E501 handled by ruff format; UP006/007/035/045 kept for Python 3.9 + Pydantic runtime compatibility.
+ignore = ["E501", "UP006", "UP007", "UP035", "UP045"]
+
+[tool.ruff.lint.per-file-ignores]
+# FastAPI Query()/Header() defaults are standard framework idiom.
+"src/india_vol_surface/services/api.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.9"
+files = ["src", "scripts"]
+plugins = ["pydantic.mypy"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["volatility_surface_engine.*", "scipy.*", "plotly.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests"]
+skips = ["B101"]

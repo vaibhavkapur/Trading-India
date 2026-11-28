@@ -1,0 +1,62 @@
+{
+  "schema_version": "run_config/v1",
+  "run_id": "faults",
+  "mode": "fixture",
+  "seed": 20261127,
+  "brokers": [
+    "dhan",
+    "groww",
+    "upstox",
+    "zerodha"
+  ],
+  "instrument_id": "SYN-NSE-EQ-0001",
+  "instrument_master_file": "../contracts/instrument-master.json",
+  "auth_sessions_file": "../contracts/auth-sessions.json",
+  "stagger": "100ms",
+  "auth_halt_after": 3,
+  "max_budget_utilization": 0.5,
+  "clock": {
+    "required_max_offset": "50ms"
+  },
+  "fixture": {
+    "transport": "simulated",
+    "scenario_file": "../scenarios/faults.json",
+    "start_at": "2026-11-27T04:45:00Z"
+  },
+  "plans": [
+    {
+      "schema_version": "probe_plan/v1",
+      "id": "rest-full",
+      "endpoint": "quote_full",
+      "rate": {
+        "max_requests": 1,
+        "per": "5s"
+      },
+      "window": {
+        "duration": "10m0s",
+        "warmup": "20s"
+      },
+      "timeout": "2s",
+      "connection": "reuse"
+    },
+    {
+      "schema_version": "probe_plan/v1",
+      "id": "ws-ticks",
+      "endpoint": "ws_ticks",
+      "rate": {
+        "max_requests": 1,
+        "per": "1s"
+      },
+      "window": {
+        "duration": "10m0s",
+        "warmup": "20s"
+      },
+      "timeout": "5s",
+      "stream": {
+        "stale_after": "3s",
+        "backoff_initial": "500ms",
+        "backoff_max": "8s"
+      }
+    }
+  ]
+}

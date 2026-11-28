@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NIFTY · Options Intelligence</title>
+    <style>
+      /* APP_CSS */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <span class="brand"
+          ><i aria-hidden="true">oi</i> Options Intelligence</span
+        ><span class="mode"><b></b>Synthetic replay</span>
+      </div>
+    </header>
+    <main>
+      <div class="titlebar">
+        <div>
+          <p class="eyebrow">NSE / INDEX DERIVATIVES</p>
+          <h1>NIFTY option chain</h1>
+          <p id="asof" class="muted"></p>
+        </div>
+        <label class="expiry"
+          >Contract expiry<select id="expiry"></select
+        ></label>
+      </div>
+      <section
+        class="stats"
+        aria-label="Selected expiry metrics"
+        id="stats"
+      ></section>
+      <div class="panels">
+        <section class="panel">
+          <div class="panelhead">
+            <h2>Open interest by strike</h2>
+            <div class="legend">
+              <span class="calls"></span>Calls <span class="puts"></span>Puts
+            </div>
+          </div>
+          <div id="oi"></div>
+        </section>
+        <section class="panel">
+          <div class="panelhead">
+            <h2>ATM term structure</h2>
+            <small>Model IV</small>
+          </div>
+          <div id="term"></div>
+          <p class="note">
+            Mean call and put IV at the strike nearest each expiry’s forward.
+          </p>
+        </section>
+      </div>
+      <section class="panel chain">
+        <div class="panelhead">
+          <h2>Contracts</h2>
+          <div class="switch" aria-label="Chain view">
+            <button data-tab="market" aria-pressed="true">Market</button
+            ><button data-tab="greeks" aria-pressed="false">Greeks</button
+            ><button data-tab="quality" aria-pressed="false">Quality</button>
+          </div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead id="columns"></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <div class="panels detail">
+        <section class="panel">
+          <div class="panelhead">
+            <h2>Expiry payoff</h2>
+            <small>Long · one lot</small>
+          </div>
+          <p id="position"></p>
+          <div id="payoff"></div>
+        </section>
+        <section class="panel">
+          <div class="panelhead"><h2>Contract detail</h2></div>
+          <dl id="detail"></dl>
+        </section>
+      </div>
+      <section class="panel">
+        <details id="alerts">
+          <summary id="alert-title">Quality alerts</summary>
+          <ul id="alert-list"></ul>
+        </details>
+      </section>
+      <footer>
+        Options Intelligence <span>Fixture data · INR · Asia/Kolkata</span>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      PAYLOAD_JSON
+    </script>
+    <script>
+      /* APP_JS */
+    </script>
+  </body>
+</html>

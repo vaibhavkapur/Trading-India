@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:m="urn:market-intelligence:fixture:v1" version="2.0">
+  <channel m:source="statistics" m:version="1">
+    <title>Synthetic statistics office</title>
+    <link>fixture://statistics/index</link>
+    <description>Synthetic release calendar and economic releases.</description>
+    <m:check at="2026-11-26T16:50:00+05:30" status="ok" />
+    <m:check at="2026-11-27T16:50:00+05:30" status="ok" />
+    <item>
+      <guid isPermaLink="false">statistics-release-calendar</guid>
+      <link>fixture://statistics/release-calendar</link>
+      <title>Price index release</title>
+      <description>The statistics office scheduled its next price index release for 27 November.</description>
+      <pubDate>Thu, 26 Nov 2026 14:00:00 +0530</pubDate>
+      <m:eventTime>2026-11-26T14:00:00+05:30</m:eventTime>
+      <m:kind>fact</m:kind>
+      <m:observedAt>2026-11-26T14:00:00+05:30</m:observedAt>
+      <m:ingestedAt>2026-11-26T14:00:02+05:30</m:ingestedAt>
+      <m:scheduledFor>2026-11-27T10:00:00+05:30</m:scheduledFor>
+      <category>macro</category>
+    </item>
+    <item>
+      <guid isPermaLink="false">statistics-price-index</guid>
+      <link>fixture://statistics/price-index</link>
+      <title>Price index release outcome</title>
+      <description>The fixture price index rose 2.30 percent year on year.</description>
+      <pubDate>Fri, 27 Nov 2026 10:00:00 +0530</pubDate>
+      <m:eventTime>2026-11-27T10:00:00+05:30</m:eventTime>
+      <m:kind>fact</m:kind>
+      <m:observedAt>2026-11-27T10:00:00+05:30</m:observedAt>
+      <m:ingestedAt>2026-11-27T10:00:02+05:30</m:ingestedAt>
+      <category>macro</category>
+    </item>
+  </channel>
+</rss>

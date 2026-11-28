@@ -1,0 +1,370 @@
+{
+  "uid": "brokerbench",
+  "title": "Broker API benchmark",
+  "tags": [
+    "brokerbench"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "Asia/Kolkata",
+  "templating": {
+    "list": [
+      {
+        "name": "broker",
+        "label": "Broker",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "brokerbench-prometheus"
+        },
+        "query": {
+          "query": "label_values(brokerbench_requests_total, broker)",
+          "refId": "broker"
+        },
+        "definition": "label_values(brokerbench_requests_total, broker)",
+        "includeAll": true,
+        "multi": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "refresh": 2
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Run",
+      "description": "The run being scraped. Fixture runs measure the mock, not a broker.",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "brokerbench-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "brokerbench_run_info",
+          "legendFormat": "",
+          "format": "table",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 2,
+      "title": "Requests per second by outcome",
+      "description": "Every request sent, warm-up included. rate_limited and auth_error are separate series.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "brokerbench-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "sum by (broker, status) (rate(brokerbench_requests_total{broker=~\"$broker\"}[1m]))",
+          "legendFormat": "{{broker}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 3,
+      "title": "Round-trip time (bucket estimate)",
+      "description": "Estimated from coarse histogram buckets for live viewing. Reported percentiles come from the stored summary, not from this panel.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "brokerbench-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "histogram_quantile(0.5, sum by (le, broker, plan) (rate(brokerbench_request_duration_seconds_bucket{broker=~\"$broker\"}[1m])))",
+          "legendFormat": "p50 {{broker}} {{plan}}"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, broker, plan) (rate(brokerbench_request_duration_seconds_bucket{broker=~\"$broker\"}[1m])))",
+          "legendFormat": "p95 {{broker}} {{plan}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 4,
+      "title": "Quote age (bucket estimate)",
+      "description": "Receive time minus source timestamp, by timestamp kind. Kinds are not comparable with each other.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "brokerbench-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "histogram_quantile(0.5, sum by (le, broker, kind) (rate(brokerbench_quote_age_seconds_bucket{broker=~\"$broker\"}[1m])))",
+          "legendFormat": "p50 {{broker}} {{kind}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 5,
+      "title": "Responses without a usable source timestamp",
+      "description": "Counted, never given a substitute age.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "brokerbench-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "sum by (broker, plan) (increase(brokerbench_source_timestamp_missing_total{broker=~\"$broker\"}[1m]))",
+          "legendFormat": "{{broker}} {{plan}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 6,
+      "title": "Slots not sent",
+      "description": "Scheduled slots skipped because of overrun, backoff, halt or cancellation.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "brokerbench-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "sum by (broker, reason) (increase(brokerbench_slots_skipped_total{broker=~\"$broker\"}[1m]))",
+          "legendFormat": "{{broker}} {{reason}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "title": "Ticks per second",
+      "description": "Stream ticks received, by whether they carried a source timestamp.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "brokerbench-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "sum by (broker, source_ts) (rate(brokerbench_stream_ticks_total{broker=~\"$broker\"}[1m]))",
+          "legendFormat": "{{broker}} {{source_ts}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "cps"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 8,
+      "title": "Tick age (bucket estimate)",
+      "description": "Receive time minus source timestamp of ticks that carried one.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "brokerbench-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, broker) (rate(brokerbench_tick_age_seconds_bucket{broker=~\"$broker\"}[1m])))",
+          "legendFormat": "p95 {{broker}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 9,
+      "title": "Stream connections and outages",
+      "description": "Connection attempts by outcome and outages by cause.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "brokerbench-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 28,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "sum by (broker, status) (increase(brokerbench_stream_connects_total{broker=~\"$broker\"}[1m]))",
+          "legendFormat": "connect {{broker}} {{status}}"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "brokerbench-prometheus"
+          },
+          "expr": "sum by (broker, cause) (increase(brokerbench_stream_outages_total{broker=~\"$broker\"}[1m]))",
+          "legendFormat": "outage {{broker}} {{cause}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {}
+    }
+  ]
+}

@@ -1,0 +1,586 @@
+{
+  "schema_version": "validation_report/v1",
+  "tool": {
+    "name": "brokerbench",
+    "version": "0.1.0",
+    "go_version": "go1.27.4",
+    "goos": "darwin",
+    "goarch": "arm64",
+    "num_cpu": 10
+  },
+  "docs_checked_on": "2026-11-28",
+  "live_broker_tests": {
+    "status": "not_performed",
+    "reason": "No request was sent to any broker. Every check ran against the synthetic mock. Live behaviour of all four brokers is unverified."
+  },
+  "checks": [
+    {
+      "id": "delay-100ms-detected",
+      "requirement": "A synthetic 100 ms delay is detected within tolerance.",
+      "environment": "simulated",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "injected",
+          "value": "100ms added to every groww REST response; tolerance 1ms"
+        },
+        {
+          "key": "rest-full/dhan rtt p50",
+          "value": "baseline 29.9 ms, candidate 29.9 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-full/dhan rtt p95",
+          "value": "baseline 34.7 ms, candidate 34.7 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-full/dhan rtt p99",
+          "value": "baseline 151 ms, candidate 151 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-full/groww rtt p50",
+          "value": "baseline 40.0 ms, candidate 140 ms, delta 100 ms (n=520 and 520), verdict increase"
+        },
+        {
+          "key": "rest-full/groww rtt p95",
+          "value": "baseline 44.7 ms, candidate 145 ms, delta 100 ms (n=520 and 520), verdict increase"
+        },
+        {
+          "key": "rest-full/groww rtt p99",
+          "value": "baseline 157 ms, candidate 257 ms, delta 100 ms (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-full/upstox rtt p50",
+          "value": "baseline 50.1 ms, candidate 50.1 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-full/upstox rtt p95",
+          "value": "baseline 54.7 ms, candidate 54.7 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-full/upstox rtt p99",
+          "value": "baseline 169 ms, candidate 169 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-full/zerodha rtt p50",
+          "value": "baseline 60.0 ms, candidate 60.0 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-full/zerodha rtt p95",
+          "value": "baseline 64.7 ms, candidate 64.7 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-full/zerodha rtt p99",
+          "value": "baseline 179 ms, candidate 179 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-ltp/dhan rtt p50",
+          "value": "baseline 42.8 ms, candidate 42.8 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-ltp/dhan rtt p95",
+          "value": "baseline 47.7 ms, candidate 47.7 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-ltp/dhan rtt p99",
+          "value": "baseline 163 ms, candidate 163 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-ltp/groww rtt p50",
+          "value": "baseline 53.3 ms, candidate 153 ms, delta 100 ms (n=520 and 520), verdict increase"
+        },
+        {
+          "key": "rest-ltp/groww rtt p95",
+          "value": "baseline 57.7 ms, candidate 158 ms, delta 100 ms (n=520 and 520), verdict increase"
+        },
+        {
+          "key": "rest-ltp/groww rtt p99",
+          "value": "baseline 172 ms, candidate 272 ms, delta 100 ms (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-ltp/upstox rtt p50",
+          "value": "baseline 62.8 ms, candidate 62.8 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-ltp/upstox rtt p95",
+          "value": "baseline 67.7 ms, candidate 67.7 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-ltp/upstox rtt p99",
+          "value": "baseline 181 ms, candidate 181 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-ltp/zerodha rtt p50",
+          "value": "baseline 73.2 ms, candidate 73.2 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-ltp/zerodha rtt p95",
+          "value": "baseline 77.7 ms, candidate 77.7 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        },
+        {
+          "key": "rest-ltp/zerodha rtt p99",
+          "value": "baseline 194 ms, candidate 194 ms, delta 0 ns (n=520 and 520), verdict no_significant_change"
+        }
+      ]
+    },
+    {
+      "id": "throttle-within-budget",
+      "requirement": "Throttling never exceeds the configured limits.",
+      "environment": "simulated",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "run baseline",
+          "value": "4240 REST requests granted by the client and 4240 received by the mocks, 4 stream connection attempts, 0 budget violations"
+        },
+        {
+          "key": "run delay-100ms",
+          "value": "4240 REST requests granted by the client and 4240 received by the mocks, 4 stream connection attempts, 0 budget violations"
+        },
+        {
+          "key": "run faults",
+          "value": "427 REST requests granted by the client and 427 received by the mocks, 4 stream connection attempts, 0 budget violations"
+        },
+        {
+          "key": "run missing-timestamps",
+          "value": "496 REST requests granted by the client and 496 received by the mocks, 4 stream connection attempts, 0 budget violations"
+        },
+        {
+          "key": "run ws-reconnect",
+          "value": "496 REST requests granted by the client and 496 received by the mocks, 25 stream connection attempts, 0 budget violations"
+        },
+        {
+          "key": "baseline dhan/quote",
+          "value": "documented 1 per 1s, enforced 1 per 2s, peak 1 in the enforced window"
+        },
+        {
+          "key": "baseline dhan/stream_connect",
+          "value": "documented 1 per 1s, enforced 1 per 2s, peak 1 in the enforced window"
+        },
+        {
+          "key": "baseline groww/live_data",
+          "value": "documented 10 per 1s, enforced 10 per 2s, peak 1 in the enforced window"
+        },
+        {
+          "key": "baseline groww/live_data",
+          "value": "documented 300 per 1m0s, enforced 300 per 2m0s, peak 49 in the enforced window"
+        },
+        {
+          "key": "baseline groww/stream_connect",
+          "value": "documented 1 per 1s, enforced 1 per 2s, peak 1 in the enforced window"
+        },
+        {
+          "key": "baseline upstox/market_quote_full",
+          "value": "documented 50 per 1s, enforced 50 per 2s, peak 1 in the enforced window"
+        },
+        {
+          "key": "baseline upstox/market_quote_full",
+          "value": "documented 500 per 1m0s, enforced 500 per 2m0s, peak 25 in the enforced window"
+        },
+        {
+          "key": "baseline upstox/market_quote_full",
+          "value": "documented 2000 per 30m0s, enforced 2000 per 1h0m0s, peak 530 in the enforced window"
+        },
+        {
+          "key": "baseline upstox/market_quote_ltp",
+          "value": "documented 50 per 1s, enforced 50 per 2s, peak 1 in the enforced window"
+        },
+        {
+          "key": "baseline upstox/market_quote_ltp",
+          "value": "documented 500 per 1m0s, enforced 500 per 2m0s, peak 25 in the enforced window"
+        },
+        {
+          "key": "baseline upstox/market_quote_ltp",
+          "value": "documented 2000 per 30m0s, enforced 2000 per 1h0m0s, peak 530 in the enforced window"
+        },
+        {
+          "key": "baseline upstox/stream_connect",
+          "value": "documented 1 per 1s, enforced 1 per 2s, peak 1 in the enforced window"
+        },
+        {
+          "key": "baseline zerodha/quote",
+          "value": "documented 1 per 1s, enforced 1 per 2s, peak 1 in the enforced window"
+        },
+        {
+          "key": "baseline zerodha/stream_connect",
+          "value": "documented 1 per 1s, enforced 1 per 2s, peak 1 in the enforced window"
+        },
+        {
+          "key": "plan at 1 request per second per broker",
+          "value": "rejected with RATE_BUDGET_EXCEEDED"
+        }
+      ]
+    },
+    {
+      "id": "missing-timestamp-not-fabricated",
+      "requirement": "A missing source timestamp is not fabricated.",
+      "environment": "simulated",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "rest-full/dhan",
+          "value": "scripted: all missing; present 0, missing 120, invalid 0; quote_age n=0, p50 n/a (unknown); rtt n=120"
+        },
+        {
+          "key": "ws-ticks/dhan",
+          "value": "1200 ticks, 0 without a source timestamp; tick_age n=1200, p50 15.0 ms"
+        },
+        {
+          "key": "rest-full/groww",
+          "value": "scripted: every fourth missing; present 90, missing 30, invalid 0; quote_age n=90, p50 290 ms; rtt n=120"
+        },
+        {
+          "key": "ws-ticks/groww",
+          "value": "1200 ticks, 0 without a source timestamp; tick_age n=1200, p50 20.1 ms"
+        },
+        {
+          "key": "rest-full/upstox",
+          "value": "scripted: invalid for two minutes; present 96, missing 0, invalid 24; quote_age n=96, p50 301 ms; rtt n=120"
+        },
+        {
+          "key": "ws-ticks/upstox",
+          "value": "1200 ticks, 1200 without a source timestamp; tick_age n=0, p50 n/a (unknown)"
+        },
+        {
+          "key": "rest-full/zerodha",
+          "value": "scripted: all present; present 120, missing 0, invalid 0; quote_age n=120, p50 1.16 s; rtt n=120"
+        },
+        {
+          "key": "ws-ticks/zerodha",
+          "value": "1200 ticks, 0 without a source timestamp; tick_age n=1200, p50 30.0 ms"
+        }
+      ]
+    },
+    {
+      "id": "rate-limit-and-auth-classified-separately",
+      "requirement": "HTTP 429 and authentication errors are classified separately.",
+      "environment": "simulated",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "upstox (HTTP 429 scripted)",
+          "value": "statuses map[ok:110 rate_limited:2]; 8 slots skipped during backoff; not halted"
+        },
+        {
+          "key": "groww (HTTP 401 scripted)",
+          "value": "statuses map[auth_error:3 ok:56]; halted: halted after 3 consecutive auth_error responses; 61 slots not sent after the halt"
+        },
+        {
+          "key": "dhan (HTTP 500 scripted)",
+          "value": "statuses map[ok:114 server_error:6]"
+        },
+        {
+          "key": "zerodha (hang and malformed bodies scripted)",
+          "value": "statuses map[malformed_response:3 ok:116 timeout:1]; 0 slots skipped as overrun"
+        }
+      ]
+    },
+    {
+      "id": "equivalent-endpoints-and-sample-sizes",
+      "requirement": "The report compares equivalent endpoints and records sample sizes.",
+      "environment": "simulated",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "rest-full/dhan",
+          "value": "POST /v2/marketfeed/quote; n=520 of 520 slots; p50 29.9 ms, p95 34.7 ms, p99 151 ms; error rate 0/520"
+        },
+        {
+          "key": "rest-full/groww",
+          "value": "GET /v1/live-data/quote; n=520 of 520 slots; p50 40.0 ms, p95 44.7 ms, p99 157 ms; error rate 0/520"
+        },
+        {
+          "key": "rest-full/upstox",
+          "value": "GET /v2/market-quote/quotes; n=520 of 520 slots; p50 50.1 ms, p95 54.7 ms, p99 169 ms; error rate 0/520"
+        },
+        {
+          "key": "rest-full/zerodha",
+          "value": "GET /quote; n=520 of 520 slots; p50 60.0 ms, p95 64.7 ms, p99 179 ms; error rate 0/520"
+        },
+        {
+          "key": "rest-full comparisons",
+          "value": "6 paired rtt comparisons on 520 pairs each; quote age compared for 0 pairs and refused for 6 (different kind or resolution of source timestamp)"
+        },
+        {
+          "key": "rest-ltp/dhan",
+          "value": "POST /v2/marketfeed/ltp; n=520 of 520 slots; p50 42.8 ms, p95 47.7 ms, p99 163 ms; error rate 0/520"
+        },
+        {
+          "key": "rest-ltp/groww",
+          "value": "GET /v1/live-data/ltp; n=520 of 520 slots; p50 53.3 ms, p95 57.7 ms, p99 172 ms; error rate 0/520"
+        },
+        {
+          "key": "rest-ltp/upstox",
+          "value": "GET /v2/market-quote/ltp; n=520 of 520 slots; p50 62.8 ms, p95 67.7 ms, p99 181 ms; error rate 0/520"
+        },
+        {
+          "key": "rest-ltp/zerodha",
+          "value": "GET /quote/ltp; n=520 of 520 slots; p50 73.2 ms, p95 77.7 ms, p99 194 ms; error rate 0/520"
+        },
+        {
+          "key": "rest-ltp comparisons",
+          "value": "6 paired rtt comparisons on 520 pairs each; quote age compared for 0 pairs and refused for 6 (different kind or resolution of source timestamp)"
+        }
+      ]
+    },
+    {
+      "id": "stream-recovery-measured",
+      "requirement": "Controlled websocket reconnects and failure recovery are measured.",
+      "environment": "simulated",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "dhan outage 1",
+          "value": "closed, 1 reconnect attempt(s), recovered in 513 ms, blackout 998 ms"
+        },
+        {
+          "key": "dhan outage 2",
+          "value": "closed, 1 reconnect attempt(s), recovered in 517 ms, blackout 1.00 s"
+        },
+        {
+          "key": "groww outage 1",
+          "value": "stalled, 6 reconnect attempt(s), recovered in 17.5 s, blackout 20.5 s"
+        },
+        {
+          "key": "upstox outage 1",
+          "value": "closed, 4 reconnect attempt(s), recovered in 6.53 s, blackout 7.00 s"
+        },
+        {
+          "key": "zerodha outage 1",
+          "value": "closed, 9 reconnect attempts, recovery unknown (window ended first)"
+        },
+        {
+          "key": "reconnects dhan",
+          "value": "3 connection attempts, never more than 1 per 1s"
+        },
+        {
+          "key": "reconnects groww",
+          "value": "7 connection attempts, never more than 1 per 1s"
+        },
+        {
+          "key": "reconnects upstox",
+          "value": "5 connection attempts, never more than 1 per 1s"
+        },
+        {
+          "key": "reconnects zerodha",
+          "value": "10 connection attempts, never more than 1 per 1s"
+        }
+      ]
+    },
+    {
+      "id": "rerun-is-byte-identical",
+      "requirement": "A simulated run is deterministic: a rerun yields identical bytes.",
+      "environment": "simulated",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "summary.json",
+          "value": "123155 bytes, sha256 1c0a168fdb64e7110a00c181f5ccdcd51a1bfe19d962d0389231fa5ac48f4330, identical across two runs"
+        },
+        {
+          "key": "metrics.prom",
+          "value": "28333 bytes, sha256 ed8182ccae1cef9f651b981dccc8d2067128d62584e69dd37d3631d58cbea213, identical across two runs"
+        }
+      ]
+    },
+    {
+      "id": "stored-summary-is-redacted",
+      "requirement": "Stored summaries contain no credential, header or response body.",
+      "environment": "simulated",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "summary.json",
+          "value": "83622 bytes; no credential value, request header or response field found (12 markers)"
+        },
+        {
+          "key": "report.md",
+          "value": "18052 bytes; no credential value, request header or response field found (12 markers)"
+        },
+        {
+          "key": "metrics.prom",
+          "value": "21191 bytes; no credential value, request header or response field found (12 markers)"
+        },
+        {
+          "key": "storing a file that contains a forbidden value",
+          "value": "rejected with INTERNAL"
+        },
+        {
+          "key": "storing over an existing run",
+          "value": "rejected with RUN_EXISTS"
+        }
+      ]
+    },
+    {
+      "id": "invalid-inputs-rejected",
+      "requirement": "Invalid, stale, missing and unsupported inputs are rejected with stable error codes.",
+      "environment": "static",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "unknown configuration schema version",
+          "value": "rejected with UNSUPPORTED_SCHEMA_VERSION"
+        },
+        {
+          "key": "unknown plan schema version",
+          "value": "rejected with UNSUPPORTED_SCHEMA_VERSION"
+        },
+        {
+          "key": "malformed run identifier",
+          "value": "rejected with INVALID_INPUT"
+        },
+        {
+          "key": "unknown broker",
+          "value": "rejected with INVALID_INPUT"
+        },
+        {
+          "key": "zero-length window",
+          "value": "rejected with INVALID_INPUT"
+        },
+        {
+          "key": "stagger wider than the slot",
+          "value": "rejected with INVALID_INPUT"
+        },
+        {
+          "key": "instrument record that expired before the run",
+          "value": "rejected with STALE_INPUT"
+        },
+        {
+          "key": "auth session that expires before the run ends",
+          "value": "rejected with STALE_INPUT"
+        },
+        {
+          "key": "instrument without identifiers for a broker",
+          "value": "rejected with MISSING_CAPABILITY"
+        },
+        {
+          "key": "scenario file that cannot be read",
+          "value": "rejected with SOURCE_UNAVAILABLE"
+        },
+        {
+          "key": "auth session without the market-data scope",
+          "value": "rejected with PERMISSION_DENIED"
+        },
+        {
+          "key": "auth session source that cannot be read",
+          "value": "rejected with SOURCE_UNAVAILABLE"
+        },
+        {
+          "key": "paper mode",
+          "value": "rejected with UNSUPPORTED_CAPABILITY"
+        },
+        {
+          "key": "unmodified baseline",
+          "value": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "live-access-fails-closed",
+      "requirement": "Live access and writes are refused unless every gate is open.",
+      "environment": "static",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "live configuration while TRADING_MODE is unset",
+          "value": "rejected with PERMISSION_DENIED"
+        },
+        {
+          "key": "fixture configuration while TRADING_MODE=live_read_only",
+          "value": "rejected with PERMISSION_DENIED"
+        },
+        {
+          "key": "live run against an unverified broker (dhan)",
+          "value": "rejected with UNVERIFIED_CAPABILITY"
+        },
+        {
+          "key": "live websocket plan",
+          "value": "rejected with UNSUPPORTED_CAPABILITY"
+        },
+        {
+          "key": "live plan larger than its request cap",
+          "value": "rejected with RATE_BUDGET_EXCEEDED"
+        },
+        {
+          "key": "live environment without the consent statement",
+          "value": "rejected with PERMISSION_DENIED"
+        },
+        {
+          "key": "live environment with consent but no credentials",
+          "value": "rejected with PERMISSION_DENIED"
+        },
+        {
+          "key": "POST https://api.kite.trade/orders/regular",
+          "value": "rejected with WRITE_BLOCKED"
+        },
+        {
+          "key": "DELETE https://api.kite.trade/orders/regular/1",
+          "value": "rejected with WRITE_BLOCKED"
+        },
+        {
+          "key": "POST https://api.kite.trade/quote",
+          "value": "rejected with WRITE_BLOCKED"
+        },
+        {
+          "key": "GET https://api.kite.trade/user/margins",
+          "value": "rejected with WRITE_BLOCKED"
+        },
+        {
+          "key": "GET https://example.invalid/quote",
+          "value": "rejected with HOST_NOT_ALLOWED"
+        },
+        {
+          "key": "GET http://api.kite.trade/quote",
+          "value": "rejected with HOST_NOT_ALLOWED"
+        },
+        {
+          "key": "requests that reached the transport",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "loopback-delay-100ms-within-tolerance",
+      "requirement": "Over real TLS sockets on 127.0.0.1 a 100 ms delay is detected within tolerance and connection phases are measured.",
+      "environment": "loopback",
+      "status": "pass",
+      "evidence": [
+        {
+          "key": "injected",
+          "value": "100ms added to every groww REST response; tolerance 25ms; real TLS sockets on 127.0.0.1"
+        },
+        {
+          "key": "rest-full/groww rtt p50",
+          "value": "baseline 41.0 ms, candidate 141 ms, delta 100 ms (n=20 and 20), verdict increase"
+        },
+        {
+          "key": "rest-full/upstox rtt p50",
+          "value": "baseline 50.2 ms, candidate 50.0 ms, delta -164 µs (n=20 and 20), verdict no_significant_change"
+        },
+        {
+          "key": "run loopback-baseline",
+          "value": "96 REST requests granted by the client and 96 received by the mocks, 2 stream connection attempts, 0 budget violations"
+        },
+        {
+          "key": "run loopback-delay-100ms",
+          "value": "96 REST requests granted by the client and 96 received by the mocks, 2 stream connection attempts, 0 budget violations"
+        },
+        {
+          "key": "phases groww",
+          "value": "reused connection: ttfb p50 141 ms of rtt p50 141 ms, connect and tls n/a; fresh connections (n=20): connect p50 231 µs, tls p50 2.90 ms, rtt p50 145 ms; dns n/a (IP literal)"
+        },
+        {
+          "key": "stream groww",
+          "value": "20 ticks over a real websocket, tick age p50 20.9 ms"
+        },
+        {
+          "key": "phases upstox",
+          "value": "reused connection: ttfb p50 50.0 ms of rtt p50 50.0 ms, connect and tls n/a; fresh connections (n=20): connect p50 216 µs, tls p50 2.92 ms, rtt p50 51.2 ms; dns n/a (IP literal)"
+        },
+        {
+          "key": "stream upstox",
+          "value": "20 ticks over a real websocket, tick age p50 25.3 ms"
+        }
+      ]
+    }
+  ]
+}

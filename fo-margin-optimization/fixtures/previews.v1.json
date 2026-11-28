@@ -1,0 +1,9 @@
+{
+  "schema_version":"1.0","snapshot_id":"demo-gateway-v1","mode":"fixture","source":"synthetic-gateway",
+  "effective_date":"2026-11-23","observed_at":"2026-11-23T04:30:00Z","ingested_at":"2026-11-23T04:30:01Z",
+  "market_snapshot_id":"nifty-demo-v1","account_mode":"flat","available_paise":9000000,
+  "baskets":[
+    {"legs":[{"instrument_id":"C25000","side":"SELL","quantity":50}],"initial_paise":6700000,"required_paise":6700000,"components":{"stress_loss_paise":6250000,"short_addon_paise":450000,"long_premium_paise":0}},
+    {"legs":[{"instrument_id":"C25000","side":"SELL","quantity":50},{"instrument_id":"C25200","side":"BUY","quantity":50}],"initial_paise":6900000,"required_paise":1600000,"components":{"stress_loss_paise":1000000,"short_addon_paise":375000,"long_premium_paise":225000}}
+  ]
+}

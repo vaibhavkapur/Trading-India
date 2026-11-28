@@ -1,0 +1,20 @@
+[project]
+name = "indian-options-backtest"
+version = "1.0.0"
+requires-python = ">=3.9"
+description = "Point-in-time multi-leg options research with synthetic NSE fixtures"
+dependencies = ["duckdb==1.4.5"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+extend-exclude = ["build"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# SQL identifiers here are derived solely from the module's literal table names and dataclass fields.
+"src/options_backtest/store.py" = ["S608"]
+# Integration tests launch only the current interpreter with fixed module and argument arrays.
+"tests/test_integration.py" = ["S603"]

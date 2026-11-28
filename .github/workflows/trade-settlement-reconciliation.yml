@@ -1,0 +1,28 @@
+name: trade-settlement-reconciliation
+
+on:
+  push:
+    paths:
+      - 'trade-settlement-reconciliation/**'
+      - '.github/workflows/trade-settlement-reconciliation.yml'
+  pull_request:
+    paths:
+      - 'trade-settlement-reconciliation/**'
+      - '.github/workflows/trade-settlement-reconciliation.yml'
+
+jobs:
+  offline-ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: trade-settlement-reconciliation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+      - name: Run offline CI (lint, unit/contract, race integration/scenarios, security, report)
+        env:
+          GOPROXY: 'off'
+          TRADING_MODE: 'fixture'
+        run: make ci

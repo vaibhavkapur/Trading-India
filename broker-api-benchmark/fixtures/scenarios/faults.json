@@ -1,0 +1,124 @@
+{
+  "schema_version": "fault_script/v1",
+  "id": "faults",
+  "description": "Rate limiting (upstox), an expired credential (groww), intermittent server errors (dhan) and a hang plus malformed bodies (zerodha).",
+  "brokers": {
+    "dhan": {
+      "rest": {
+        "latency": {
+          "base": "30ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms",
+        "faults": [
+          {
+            "kind": "server_error",
+            "from": "0s",
+            "every": 20
+          }
+        ]
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "15ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "groww": {
+      "rest": {
+        "latency": {
+          "base": "40ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms",
+        "faults": [
+          {
+            "kind": "auth_error",
+            "from": "5m0s"
+          }
+        ]
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "20ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "upstox": {
+      "rest": {
+        "latency": {
+          "base": "50ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms",
+        "faults": [
+          {
+            "kind": "rate_limited",
+            "from": "2m0s",
+            "to": "2m30s",
+            "retry_after": "20s"
+          }
+        ]
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "25ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "zerodha": {
+      "rest": {
+        "latency": {
+          "base": "60ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms",
+        "faults": [
+          {
+            "kind": "hang",
+            "from": "4m0s",
+            "to": "4m4s"
+          },
+          {
+            "kind": "malformed_body",
+            "from": "6m0s",
+            "to": "6m12s"
+          }
+        ]
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "30ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    }
+  }
+}

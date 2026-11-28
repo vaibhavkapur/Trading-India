@@ -1,0 +1,12 @@
+{
+  "checked": "2026-11-28",
+  "series": "go1.27",
+  "notes": "Offline advisory snapshot pinned to local Go 1.27 toolchain with zero third-party module dependencies.",
+  "fixes": [
+    {
+      "id": "GO-2026-STDLIB-BASELINE",
+      "fixed": "go1.27.0",
+      "summary": "Minimum Go 1.27.0 standard library baseline."
+    }
+  ]
+}

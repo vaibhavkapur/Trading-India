@@ -1,0 +1,52 @@
+{
+  "as_of_days": [
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "assumptions": [
+    "Generated UTF-8 passages and local RSS; no network or entitlements.",
+    "24-hour windows ending at 17:00 Asia/Kolkata; synthetic fixture clock.",
+    "Grounding measures exact quotation and label agreement, not external truth."
+  ],
+  "benchmark": {
+    "architecture": "arm64",
+    "events": 9,
+    "max_ms": 4.809,
+    "median_ms": 2.021,
+    "python": "3.9.6",
+    "registered_sources": 6,
+    "samples": 25,
+    "seed": "fixed-v1, no RNG",
+    "sqlite": "3.51.0",
+    "system": "Darwin",
+    "workload": "first edition, fresh in-memory SQLite, timing from transaction through digest insertion"
+  },
+  "broker_tests": "unverified",
+  "checks": {
+    "announced_calendar": true,
+    "fixture_scores_match_oracle": true,
+    "idempotent_daily_key": true,
+    "missing_feed": true,
+    "syndication": true,
+    "watchlist": true
+  },
+  "counts": {
+    "claims": 6,
+    "duplicates_collapsed": 1,
+    "omitted_stories": 0,
+    "sources_expected": 6,
+    "sources_healthy": 5
+  },
+  "evaluation": {
+    "as_of_valid_headlines": 8,
+    "correct_fixture_editions": 2,
+    "grounded_headlines": 8,
+    "headline_count": 8,
+    "median_hours_to_edition": 6.374,
+    "unique_story_ids": 8
+  },
+  "mode": "fixture",
+  "result": "pass",
+  "schema_version": 1,
+  "snapshot_id": "dd01dddaec65781b2b401824401a16457d05dd183b48c9c537ed7ea02464365d"
+}

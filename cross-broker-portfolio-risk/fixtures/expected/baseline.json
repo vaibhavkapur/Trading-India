@@ -1,0 +1,95 @@
+{
+  "description": "Expected results for the 'baseline' scenario. Linear figures are hand arithmetic on the fixture inputs (worked through in examples/README.md). Option figures come from the independent reference in tests/support/reference.py, not from the engine. tests/scenarios/test_expected_results.py checks the engine against this file exactly and re-derives the option figures from the reference.",
+  "scenario_id": "baseline",
+  "completeness": "COMPLETE",
+  "position_notionals": {
+    "zerodha:zr-main/HOLDING/NSE:EQ:SYNBANK": "300000.00",
+    "zerodha:zr-main/PLEDGED_COLLATERAL/NSE:EQ:SYNBANK": "150000.00",
+    "zerodha:zr-main/HOLDING/NSE:EQ:SYNENRG": "360000.00",
+    "zerodha:zr-main/FUTURE/NSE:FUT:SYN50:2026-12-29": "2410000.00",
+    "zerodha:zr-main/OPTION/NSE:OPT:SYN50:2026-12-29:24500:CE": "-1200000.00",
+    "upstox:ux-main/HOLDING/BSE:EQ:SYNBANK": "74950.00",
+    "upstox:ux-main/HOLDING/NSE:EQ:SYNTECH": "256000.00",
+    "upstox:ux-main/FUTURE/NSE:FUT:SYN50:2026-12-29": "-2410000.00",
+    "upstox:ux-main/FUTURE/NSE:FUT:SYN50:2027-01-28": "1211000.00",
+    "dhan:dh-main/HOLDING/NSE:EQ:SYNPHAR": "240000.00",
+    "dhan:dh-main/OPTION/NSE:OPT:SYN50:2026-12-29:23500:PE": "2400000.00",
+    "dhan:dh-main/FUTURE/NSE:FUT:SYNBANK:2026-12-29": "-603200.00"
+  },
+  "exposure": {
+    "gross_notional": "11615150.00",
+    "net_notional": "3188750.00",
+    "gross_notional_after_contract_netting": "6795150.00",
+    "gross_delta_exposure": "9038936.00",
+    "net_delta_exposure": "964964.00",
+    "netted_delta_by_underlying": "1121464.00",
+    "pledged_collateral_value": "150000.00",
+    "valuation_uncertainty_known": "1080.00",
+    "positions_with_unknown_uncertainty": 1
+  },
+  "net_delta_by_underlying": {
+    "EQ:INE0SYNBK011": "-78250.00",
+    "EQ:INE0SYNEN011": "360000.00",
+    "EQ:INE0SYNPH011": "240000.00",
+    "EQ:INE0SYNTC011": "256000.00",
+    "IDX:SYN50": "187214.00"
+  },
+  "share_by_sector": {
+    "ENERGY": "0.321009",
+    "FINANCIALS": "0.069775",
+    "INDEX": "0.166937",
+    "IT": "0.228273",
+    "PHARMA": "0.214006"
+  },
+  "options": {
+    "time_to_expiry_years": "0.08772831",
+    "zerodha:zr-main/OPTION/NSE:OPT:SYN50:2026-12-29:24500:CE": {
+      "implied_vol": "0.126751",
+      "delta": "0.352505",
+      "delta_exposure": "-423006.00"
+    },
+    "dhan:dh-main/OPTION/NSE:OPT:SYN50:2026-12-29:23500:PE": {
+      "implied_vol": "0.138340",
+      "delta": "-0.250325",
+      "delta_exposure": "-600780.00"
+    }
+  },
+  "stress": {
+    "SCN-EQ-DOWN-10": {
+      "linear_pnl": "-198875.00",
+      "option_pnl": "176419.14",
+      "total_pnl": "-22455.86",
+      "option_pnl_by_position": {
+        "zerodha:zr-main/OPTION/NSE:OPT:SYN50:2026-12-29:24500:CE": "10278.58",
+        "dhan:dh-main/OPTION/NSE:OPT:SYN50:2026-12-29:23500:PE": "166140.56"
+      }
+    },
+    "SCN-EQ-UP-10": {
+      "linear_pnl": "198875.00",
+      "option_pnl": "-106530.47",
+      "total_pnl": "92344.53",
+      "option_pnl_by_position": {
+        "zerodha:zr-main/OPTION/NSE:OPT:SYN50:2026-12-29:24500:CE": "-91535.84",
+        "dhan:dh-main/OPTION/NSE:OPT:SYN50:2026-12-29:23500:PE": "-14994.63"
+      }
+    },
+    "SCN-FIN-DOWN-15": {
+      "linear_pnl": "11737.50",
+      "option_pnl": "0.00",
+      "total_pnl": "11737.50",
+      "option_pnl_by_position": {
+        "zerodha:zr-main/OPTION/NSE:OPT:SYN50:2026-12-29:24500:CE": "0.00",
+        "dhan:dh-main/OPTION/NSE:OPT:SYN50:2026-12-29:23500:PE": "0.00"
+      }
+    }
+  },
+  "limit_breaches": [
+    {
+      "limit_id": "max_underlying_share",
+      "scope": "underlying:EQ:INE0SYNEN011",
+      "observed": "0.321009",
+      "threshold": "0.30"
+    }
+  ],
+  "warning_codes": []
+}

@@ -1,0 +1,22 @@
+# Environments
+.venv/
+.venv-*/
+.env
+.env.*
+!.env.example
+
+# Generated: datasets, run directories, reports
+data/
+runs/
+reports/
+
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store

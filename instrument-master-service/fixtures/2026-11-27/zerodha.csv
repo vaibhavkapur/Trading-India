@@ -1,0 +1,5 @@
+instrument_token,tradingsymbol,name,expiry,strike,tick_size,lot_size,instrument_type,segment,exchange
+41,LOTUSFIX,LOTUSFIX,,0,0.05,1,EQ,NSE,NSE
+42,LOTUSFIX,LOTUSFIX,,0,0.05,1,EQ,BSE,BSE
+43,CEDARNEW,CEDARNEW,,0,0.01,1,EQ,NSE,NSE
+77,NEWFIX,NEWFIX,,0,0.05,1,EQ,NSE,NSE

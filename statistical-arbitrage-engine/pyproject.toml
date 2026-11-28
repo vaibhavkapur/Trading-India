@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nifty-statistical-arbitrage-engine"
+version = "0.1.0"
+description = "Walk-forward statistical arbitrage research engine for Indian equity universes (offline synthetic fixtures, simulation only)."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.26,<3",
+    "statsmodels>=0.14,<1",
+    "polars>=1.20,<2",
+    "duckdb>=1.1,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+stat-arb = "stat_arb.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "unit: unit tests for domain invariants and boundaries",
+    "contract: contract tests for schemas and adapter capabilities",
+    "integration: end-to-end walk-forward pipeline tests",
+    "scenario: project-specific verification scenarios",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "tests", "examples", "scripts"]
+extend-exclude = [".venv*", "build", "reports", "fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = [
+    "E501",  # code formatting line length is enforced by ruff format; keep error/doc strings readable
+    "S311",  # seeded pseudo-random generators are intentional for synthetic fixtures/bootstrap
+    "UP006", # preserve Python 3.9 runtime typing compatibility
+    "UP007",
+    "UP035",
+    "UP045",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"scripts/**" = ["S603"]
+"examples/**" = ["S603"]
+
+[tool.mypy]
+python_version = "3.9"
+mypy_path = "src"
+packages = ["stat_arb"]
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["duckdb.*", "polars.*", "statsmodels.*"]
+ignore_missing_imports = true

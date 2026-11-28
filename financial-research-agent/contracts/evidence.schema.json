@@ -1,0 +1,141 @@
+{
+  "$defs": {
+    "TableLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "caption": {
+          "title": "Caption",
+          "type": "string"
+        },
+        "column_index": {
+          "title": "Column Index",
+          "type": "integer"
+        },
+        "column_label": {
+          "title": "Column Label",
+          "type": "string"
+        },
+        "row_index": {
+          "title": "Row Index",
+          "type": "integer"
+        },
+        "row_label": {
+          "title": "Row Label",
+          "type": "string"
+        },
+        "table_index": {
+          "title": "Table Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "table_index",
+        "row_index",
+        "column_index",
+        "row_label",
+        "column_label",
+        "caption"
+      ],
+      "title": "TableLocator",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A verifiable span of a document's canonical text plus its provenance.",
+  "properties": {
+    "document_id": {
+      "title": "Document Id",
+      "type": "string"
+    },
+    "end": {
+      "minimum": 0,
+      "title": "End",
+      "type": "integer"
+    },
+    "evidence_id": {
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Hash",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "table_cell",
+        "passage"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "locator": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TableLocator"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "published_at": {
+      "format": "date-time",
+      "title": "Published At",
+      "type": "string"
+    },
+    "quote": {
+      "minLength": 1,
+      "title": "Quote",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_url": {
+      "title": "Source Url",
+      "type": "string"
+    },
+    "start": {
+      "minimum": 0,
+      "title": "Start",
+      "type": "integer"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "version_id": {
+      "title": "Version Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "kind",
+    "version_id",
+    "document_id",
+    "revision",
+    "source_id",
+    "source_url",
+    "title",
+    "published_at",
+    "hash",
+    "start",
+    "end",
+    "quote"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

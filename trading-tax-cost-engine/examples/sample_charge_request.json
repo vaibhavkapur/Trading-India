@@ -1,0 +1,21 @@
+{
+  "trades": [
+    {
+      "trade_id": "trd-example-01",
+      "order_id": "ord-example-01",
+      "account_ref": "ACCT_SYN_01",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "EQ_DELIVERY",
+      "product": "CNC",
+      "side": "SELL",
+      "instrument_id": "im1:NSE:CASH:EQ:isin-INE0SYNLT001",
+      "symbol": "LOTUSFIX",
+      "quantity": "100",
+      "price": "1000.00",
+      "trade_date_ist": "2025-07-15",
+      "executed_at_utc": "2025-07-15T05:15:00Z"
+    }
+  ],
+  "strict": true
+}

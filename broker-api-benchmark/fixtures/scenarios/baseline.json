@@ -1,0 +1,91 @@
+{
+  "schema_version": "fault_script/v1",
+  "id": "baseline",
+  "description": "No faults. Scripted latencies are assigned to the brokers in alphabetical order, 10 ms apart; they describe the mock and nothing else.",
+  "brokers": {
+    "dhan": {
+      "rest": {
+        "latency": {
+          "base": "30ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "15ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "groww": {
+      "rest": {
+        "latency": {
+          "base": "40ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "20ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "upstox": {
+      "rest": {
+        "latency": {
+          "base": "50ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "25ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "zerodha": {
+      "rest": {
+        "latency": {
+          "base": "60ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "30ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    }
+  }
+}

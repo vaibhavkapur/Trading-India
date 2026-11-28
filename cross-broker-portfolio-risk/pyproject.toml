@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cross-broker-portfolio-risk"
+version = "0.1.0"
+description = "Consolidated own-account exposure, concentration, derivatives risk and hypothetical stress losses across Indian brokers (fixture-mode MVP)."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=2.0,<3",
+    "polars>=1.20,<2",
+    "pydantic>=2.7,<3",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    # Shared option pricing (Black-Scholes-Merton) reused from the existing
+    # Trading-Risk stress-testing-platform, pinned to an inspected commit.
+    # See docs/assumptions.md, "Reuse of existing engines".
+    "stress-testing-platform @ git+https://github.com/vaibhavkapur/Trading-Risk.git@3d3be7c08cf5ebf4b233ab7a63f2da53b5f7850d#subdirectory=stress-testing-platform",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+    "httpx>=0.27,<1",
+    "ruff>=0.8,<1",
+    "mypy>=1.10,<2",
+    "bandit>=1.7,<2",
+    "detect-secrets>=1.5,<2",
+]
+
+[project.scripts]
+cross-broker-risk = "cross_broker_risk.services.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "SIM", "UP"]
+# Optional[...] is kept deliberately: Pydantic evaluates annotations at runtime
+# and `X | None` is not valid on Python 3.9.
+ignore = ["UP007", "UP045"]
+
+[tool.mypy]
+python_version = "3.9"
+files = ["src"]
+plugins = ["pydantic.mypy"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["stress_testing_platform.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.bandit]
+exclude_dirs = [".venv", ".venv-audit", "tests"]
+# B101: the asserts in src only narrow Optional types for mypy on invariants
+# that an earlier branch has already established; no behaviour depends on them.
+skips = ["B101"]

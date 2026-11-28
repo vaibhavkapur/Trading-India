@@ -1,0 +1,13 @@
+name: Offline fixture verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Provision locked wheels
+        run: make wheels
+      - name: Install and verify with networking disabled
+        run: sudo unshare --net -- sudo -u "$(id -un)" make setup-offline ci

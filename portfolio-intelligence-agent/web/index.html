@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Portfolio Intelligence Agent — Read-Only Local Explorer</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc;
+      --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #0b1220; }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #1e293b; border: 1px solid var(--border); }
+    .badge.ok { border-color: var(--ok); color: var(--ok); }
+    .badge.warn { border-color: var(--warn); color: var(--warn); }
+    .badge.err { border-color: var(--err); color: var(--err); }
+    .controls { display: flex; gap: 10px; align-items: center; }
+    select, input, button { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 0.85rem; }
+    button { background: #0284c7; border-color: #0284c7; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    main { max-width: 1260px; margin: 0 auto; padding: 20px; display: grid; gap: 18px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+    h2 { margin: 0 0 12px 0; font-size: 1rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .claim { padding: 10px 12px; border-left: 3px solid var(--accent); background: #162033; border-radius: 4px; margin-bottom: 8px; font-size: 0.88rem; }
+    .gap { padding: 10px 12px; border-left: 3px solid var(--warn); background: #261e14; border-radius: 4px; margin-bottom: 8px; font-size: 0.86rem; }
+    .gap.CRITICAL { border-left-color: var(--err); background: #2b1518; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--muted); }
+    footer { text-align: center; padding: 16px; color: var(--muted); font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Indian Portfolio Intelligence Agent</h1>
+      <span class="mono">Read-only consolidated analytics &amp; evidence-bound explanation (offline synthetic fixtures)</span>
+    </div>
+    <div class="controls">
+      <label for="scenarioSelect" class="mono">Scenario:</label>
+      <select id="scenarioSelect"></select>
+      <button id="refreshBtn">Analyze</button>
+      <span id="coverageBadge" class="badge">Loading…</span>
+    </div>
+  </header>
+  <main>
+    <section class="kpis" id="kpiGrid"></section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Evidence-Bound Explanation</h2>
+        <div id="explanationBox"></div>
+      </div>
+      <div class="card">
+        <h2>Explicit Data Gaps &amp; Risk Signals</h2>
+        <div id="gapsBox"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Consolidated Equity Holdings (ISIN-Merged with Account/Venue Lineage)</h2>
+      <div style="overflow-x:auto;"><table id="holdingsTable"></table></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Cross-Account Holdings Overlap</h2>
+        <div style="overflow-x:auto;"><table id="overlapTable"></table></div>
+      </div>
+      <div class="card">
+        <h2>Open Derivatives Positions (Separate from Equity &amp; Cash)</h2>
+        <div style="overflow-x:auto;"><table id="derivTable"></table></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Hypothetical Equity Shock Simulator (Read-Only What-If)</h2>
+      <div class="controls" style="margin-bottom:12px;">
+        <label class="mono">Uniform Equity Shock (%):</label>
+        <input id="shockPct" type="number" step="1" value="-10" style="width:90px;" />
+        <button id="shockBtn">Run Shock</button>
+      </div>
+      <div id="shockOut" class="mono">Run a shock to see deterministic INR impact on valued equity holdings.</div>
+    </section>
+  </main>
+  <footer id="disclaimerFooter"></footer>
+
+  <script>
+    const fmtInr = (v) => v === null || v === undefined ? "UNKNOWN" : `₹ ${Number(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const el = (id) => document.getElementById(id);
+
+    async function loadScenarios() {
+      const res = await fetch("/api/v1/scenarios");
+      const data = await res.json();
+      const sel = el("scenarioSelect");
+      sel.innerHTML = "";
+      for (const sc of data.scenarios) {
+        const opt = document.createElement("option");
+        opt.value = sc;
+        opt.textContent = sc;
+        if (sc === data.default) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      await loadReport(sel.value);
+    }
+
+    async function loadReport(scenario) {
+      const res = await fetch(`/api/v1/portfolio/analyze?scenario=${encodeURIComponent(scenario)}`);
+      const rep = await res.json();
+      const exp = rep.exposure;
+      const expl = rep.explanation;
+
+      const badge = el("coverageBadge");
+      badge.textContent = `${exp.coverage_status} (${exp.available_accounts}/${exp.expected_accounts})`;
+      badge.className = "badge " + (exp.coverage_status === "COMPLETE" ? "ok" : "warn");
+
+      const kpis = [
+        ["Total Equity Holdings", fmtInr(exp.total_equity_holdings_inr)],
+        ["Free Equity", fmtInr(exp.total_free_equity_inr)],
+        ["Pledged Equity", fmtInr(exp.total_pledged_equity_inr)],
+        ["Available Cash", fmtInr(exp.total_available_cash_inr)],
+        ["Open F&O Gross Notional", fmtInr(exp.total_derivatives_gross_notional_inr)],
+        ["Known-Cost Unrealized P&L", fmtInr(exp.pnl_summary.known_unrealized_pnl_inr)],
+      ];
+      el("kpiGrid").innerHTML = kpis.map(([k, v]) =>
+        `<div class="card"><div class="kpi-label">${k}</div><div class="kpi-val">${v}</div></div>`
+      ).join("");
+
+      el("explanationBox").innerHTML =
+        `<p><strong>${expl.headline}</strong></p>` +
+        expl.claims.map((c) =>
+          `<div class="claim"><strong>${c.claim_id}</strong> (${c.category}): ${c.statement}<div class="mono">Evidence: ${c.evidence_fact_ids.join(", ")}</div></div>`
+        ).join("");
+
+      const gapsHtml = exp.data_gaps.length
+        ? exp.data_gaps.map((g) => `<div class="gap ${g.severity}"><strong>${g.code}</strong> [${g.scope}] — ${g.description}<div class="mono">${g.impact}</div></div>`).join("")
+        : `<div class="mono">No data gaps detected.</div>`;
+      el("gapsBox").innerHTML = gapsHtml;
+
+      el("holdingsTable").innerHTML = `
+        <thead><tr><th>ISIN</th><th>Symbol</th><th>Sector</th><th class="num">Free</th><th class="num">Pledged</th><th class="num">Value</th><th class="num">Cost Basis</th><th class="num">Unrealized P&L</th><th>Accounts</th></tr></thead>
+        <tbody>${exp.holdings.map((h) => `
+          <tr>
+            <td class="mono">${h.isin}</td>
+            <td><strong>${h.primary_symbol}</strong></td>
+            <td>${h.sector}</td>
+            <td class="num">${h.free_quantity}</td>
+            <td class="num">${h.pledged_quantity}</td>
+            <td class="num">${fmtInr(h.valuation.market_value_inr)}</td>
+            <td class="num">${fmtInr(h.total_cost_basis_inr)}</td>
+            <td class="num">${fmtInr(h.unrealized_pnl_inr)}</td>
+            <td class="mono">${h.accounts.join(", ")}</td>
+          </tr>`).join("")}
+        </tbody>`;
+
+      el("overlapTable").innerHTML = exp.holdings_overlap.length ? `
+        <thead><tr><th>Symbol</th><th>ISIN</th><th>Accounts</th><th class="num">Total Qty</th><th class="num">Value</th></tr></thead>
+        <tbody>${exp.holdings_overlap.map((o) => `
+          <tr><td><strong>${o.primary_symbol}</strong></td><td class="mono">${o.isin}</td><td class="mono">${o.accounts.join(", ")}</td><td class="num">${o.total_quantity}</td><td class="num">${fmtInr(o.total_market_value_inr)}</td></tr>`).join("")}
+        </tbody>` : `<tbody><tr><td class="mono">No overlapping holdings across accounts.</td></tr></tbody>`;
+
+      el("derivTable").innerHTML = exp.derivative_positions.length ? `
+        <thead><tr><th>Account</th><th>Instrument</th><th>Type</th><th class="num">Signed Units</th><th class="num">Gross Notional</th></tr></thead>
+        <tbody>${exp.derivative_positions.map((p) => `
+          <tr><td class="mono">${p.account_key}</td><td class="mono">${p.instrument_id}</td><td>${p.instrument_type}</td><td class="num">${p.signed_units}</td><td class="num">${fmtInr(p.gross_notional_inr)}</td></tr>`).join("")}
+        </tbody>` : `<tbody><tr><td class="mono">No open derivatives positions.</td></tr></tbody>`;
+
+      el("disclaimerFooter").textContent = expl.disclaimer;
+    }
+
+    el("refreshBtn").addEventListener("click", () => loadReport(el("scenarioSelect").value));
+    el("scenarioSelect").addEventListener("change", () => loadReport(el("scenarioSelect").value));
+    el("shockBtn").addEventListener("click", async () => {
+      const pct = el("shockPct").value;
+      const scenario = el("scenarioSelect").value;
+      const res = await fetch(`/api/v1/portfolio/shock?scenario=${encodeURIComponent(scenario)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: `Equity ${pct}% Shock`, default_equity_shock_pct: pct }),
+      });
+      const data = await res.json();
+      el("shockOut").innerHTML = `Base Equity: <strong>${fmtInr(data.base_equity_value_inr)}</strong> → Shocked Equity: <strong>${fmtInr(data.shocked_equity_value_inr)}</strong> | Impact: <strong>${fmtInr(data.total_equity_impact_inr)} (${data.total_equity_impact_pct}%)</strong>`;
+    });
+
+    loadScenarios();
+  </script>
+</body>
+</html>

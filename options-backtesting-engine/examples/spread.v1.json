@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "capital": 2000000,
+  "max_quote_age_seconds": 60,
+  "report_at": "2025-03-11T04:30:00Z",
+  "settlement": {
+    "index": "cash",
+    "stock": "physical"
+  },
+  "rules": [
+    {
+      "effective_at": "2025-01-01T00:00:00Z",
+      "per_fill": 50,
+      "per_unit": 1,
+      "short_margin_per_unit": 30000
+    }
+  ],
+  "min_training_coverage_percent": 50,
+  "strategies": [
+    {
+      "id": "spread",
+      "walk_forward_candidate": true,
+      "policy": "atomic",
+      "exit": "expiry",
+      "adverse_ticks": 0,
+      "depth_percent": 100
+    },
+    {
+      "id": "early",
+      "walk_forward_candidate": true,
+      "policy": "atomic",
+      "exit": "early",
+      "adverse_ticks": 0,
+      "depth_percent": 100
+    },
+    {
+      "id": "stress",
+      "walk_forward_candidate": false,
+      "policy": "partial",
+      "exit": "expiry",
+      "adverse_ticks": 2,
+      "depth_percent": 50
+    }
+  ],
+  "intents": [
+    {
+      "id": "week-1",
+      "decision_at": "2025-02-04T04:30:00Z",
+      "exit_at": "2025-02-04T06:30:00Z",
+      "expiry": "2025-02-06T10:00:00Z",
+      "legs": [
+        {
+          "contract_id": "W1-lower",
+          "side": "buy",
+          "lots": 1
+        },
+        {
+          "contract_id": "W1-upper",
+          "side": "sell",
+          "lots": 1
+        }
+      ]
+    },
+    {
+      "id": "week-2",
+      "decision_at": "2025-02-11T04:30:00Z",
+      "exit_at": "2025-02-11T06:30:00Z",
+      "expiry": "2025-02-13T10:00:00Z",
+      "legs": [
+        {
+          "contract_id": "W2-lower",
+          "side": "buy",
+          "lots": 1
+        },
+        {
+          "contract_id": "W2-upper",
+          "side": "sell",
+          "lots": 1
+        }
+      ]
+    },
+    {
+      "id": "week-3",
+      "decision_at": "2025-02-18T04:30:00Z",
+      "exit_at": "2025-02-18T06:30:00Z",
+      "expiry": "2025-02-20T10:00:00Z",
+      "legs": [
+        {
+          "underlying": "NIFTY-SYN",
+          "right": "CE",
+          "strike": 2300000,
+          "side": "buy",
+          "lots": 1
+        },
+        {
+          "underlying": "NIFTY-SYN",
+          "right": "CE",
+          "strike": 2310000,
+          "side": "sell",
+          "lots": 1
+        }
+      ]
+    },
+    {
+      "id": "week-4",
+      "decision_at": "2025-02-25T04:30:00Z",
+      "exit_at": "2025-02-25T06:30:00Z",
+      "expiry": "2025-02-27T10:00:00Z",
+      "legs": [
+        {
+          "underlying": "NIFTY-SYN",
+          "right": "CE",
+          "strike": 2300000,
+          "side": "buy",
+          "lots": 1
+        },
+        {
+          "underlying": "NIFTY-SYN",
+          "right": "CE",
+          "strike": 2310000,
+          "side": "sell",
+          "lots": 1
+        }
+      ]
+    },
+    {
+      "id": "week-5",
+      "decision_at": "2025-03-04T04:30:00Z",
+      "exit_at": "2025-03-04T06:30:00Z",
+      "expiry": "2025-03-06T10:00:00Z",
+      "legs": [
+        {
+          "underlying": "NIFTY-SYN",
+          "right": "CE",
+          "strike": 2300000,
+          "side": "buy",
+          "lots": 1
+        },
+        {
+          "underlying": "NIFTY-SYN",
+          "right": "CE",
+          "strike": 2310000,
+          "side": "sell",
+          "lots": 1
+        }
+      ]
+    }
+  ]
+}

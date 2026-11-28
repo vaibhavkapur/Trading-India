@@ -1,0 +1,8 @@
+{
+  "schema_version": "bag.broker_account_ref/v1",
+  "id": "acct_6d1f12073d0025c47d35",
+  "broker": "upstox",
+  "mode": "fixture",
+  "label": "main",
+  "created_at": "2026-11-30T04:00:00Z"
+}

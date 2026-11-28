@@ -1,0 +1,608 @@
+{
+  "schema_version": "bag.validation_report/v1",
+  "project": "broker-authentication-gateway",
+  "generated_at": "2026-11-28T10:03:14Z",
+  "overall": "pass",
+  "overall_reason": "All required scenarios, tests, checks that were installed, and demo steps passed offline. Skipped checks are listed; nothing was verified against a live broker. The optional PostgreSQL store's tests also passed against a local PostgreSQL server.",
+  "broker_docs_checked_on": "2026-11-28",
+  "required_scenarios": [
+    {
+      "requirement": "Invalid OAuth state rejected",
+      "test": "TestScenario_InvalidOAuthStateRejected",
+      "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/gateway",
+      "status": "pass",
+      "subtests": 10,
+      "subtests_failed": 0,
+      "evidence": "Automated assertion against the offline synthetic fixture broker. Not verified against a live broker."
+    },
+    {
+      "requirement": "Expired token blocks calls",
+      "test": "TestScenario_ExpiredTokenBlocksCalls",
+      "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/gateway",
+      "status": "pass",
+      "subtests": 7,
+      "subtests_failed": 0,
+      "evidence": "Automated assertion against the offline synthetic fixture broker. Not verified against a live broker."
+    },
+    {
+      "requirement": "Tokens never appear in logs or Git",
+      "test": "TestScenario_TokensNeverAppearInLogsOrStorage",
+      "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/gateway",
+      "status": "pass",
+      "subtests": 0,
+      "subtests_failed": 0,
+      "evidence": "Automated assertion against the offline synthetic fixture broker. Not verified against a live broker."
+    },
+    {
+      "requirement": "Tokens never appear in logs or Git (repository half)",
+      "test": "TestScenario_RepositoryHoldsNoSecrets",
+      "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/secretscan",
+      "status": "pass",
+      "subtests": 0,
+      "subtests_failed": 0,
+      "evidence": "Automated secret scan of every file in the project directory."
+    },
+    {
+      "requirement": "Sandbox token cannot authenticate live requests",
+      "test": "TestScenario_SandboxTokenCannotAuthenticateLive",
+      "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/gateway",
+      "status": "pass",
+      "subtests": 11,
+      "subtests_failed": 0,
+      "evidence": "Automated assertion against the offline synthetic fixture broker. Not verified against a live broker."
+    },
+    {
+      "requirement": "Revocation disables dependent access",
+      "test": "TestScenario_RevocationDisablesDependentAccess",
+      "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/gateway",
+      "status": "pass",
+      "subtests": 10,
+      "subtests_failed": 0,
+      "evidence": "Automated assertion against the offline synthetic fixture broker. Not verified against a live broker."
+    }
+  ],
+  "tests": {
+    "provided": true,
+    "command": "go test -race -count=1 -json ./...",
+    "passed": 427,
+    "failed": 0,
+    "skipped": 0,
+    "packages": [
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/cmd/authgateway",
+        "status": "no test files",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/cmd/secretscan",
+        "status": "no test files",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/contract",
+        "status": "pass",
+        "passed": 80,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/examples/adapter",
+        "status": "pass",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/fixtures",
+        "status": "no test files",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/gateway",
+        "status": "pass",
+        "passed": 83,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/broker",
+        "status": "pass",
+        "passed": 90,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/cli",
+        "status": "pass",
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/config",
+        "status": "pass",
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/demo",
+        "status": "pass",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/detrand",
+        "status": "no test files",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/fixturebroker",
+        "status": "no test files",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/httpapi",
+        "status": "pass",
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/redact",
+        "status": "pass",
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/report",
+        "status": "pass",
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/secretscan",
+        "status": "pass",
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/service",
+        "status": "no test files",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/store",
+        "status": "pass",
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/store/storetest",
+        "status": "no test files",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/vault",
+        "status": "pass",
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "skipped_tests": [],
+    "failed_tests": []
+  },
+  "lint_and_scans": [
+    {
+      "check": "gofmt",
+      "status": "pass",
+      "detail": "all Go files formatted"
+    },
+    {
+      "check": "go-vet",
+      "status": "pass",
+      "detail": "go vet ./... (core module)"
+    },
+    {
+      "check": "go-vet-postgres",
+      "status": "pass",
+      "detail": "go vet ./... (postgres module)"
+    },
+    {
+      "check": "staticcheck",
+      "status": "skipped",
+      "detail": "not installed; this check did not run"
+    },
+    {
+      "check": "golangci-lint",
+      "status": "skipped",
+      "detail": "not installed; this check did not run"
+    },
+    {
+      "check": "core-dependencies",
+      "status": "pass",
+      "detail": "the core module requires no third-party modules (standard library only)"
+    },
+    {
+      "check": "go-mod-verify",
+      "status": "pass",
+      "detail": "go mod verify (core module)"
+    },
+    {
+      "check": "govulncheck",
+      "status": "skipped",
+      "detail": "not installed; this check did not run. The core module has no third-party dependencies; the postgres module's (pgx) are unscanned"
+    },
+    {
+      "check": "secretscan",
+      "status": "pass",
+      "detail": "project secret scan: no credential-shaped strings or runtime secret files, .gitignore covers runtime data"
+    },
+    {
+      "check": "gitleaks",
+      "status": "skipped",
+      "detail": "not installed; this check did not run"
+    },
+    {
+      "check": "env-file",
+      "status": "pass",
+      "detail": "no .env file in the project directory"
+    },
+    {
+      "check": "generated-files",
+      "status": "pass",
+      "detail": "docs/broker-matrix.md and .env.example match their generators"
+    }
+  ],
+  "performance": {
+    "provided": true,
+    "command": "go test -run '^$' -bench . -benchmem -benchtime 200x ./gateway/ ./internal/vault/",
+    "workload": "One fixture-mode gateway with one account, one active token and one handle, on the file store and the encrypted file vault, against the in-memory synthetic broker. AccessDecision is one permitted decision (handle lookup, consumer and mode match, token status and expiry, host allowlist, endpoint classification, scope check, vault decryption of the credential); nothing is sent. AccessDenied is a request outside the handle's scopes, refused before decryption and audited. ConsumerRoundTrip adds request signing and the in-memory broker's response. LoginRoundTrip is a whole redirect login (start, consent, callback, token exchange, fsynced vault and metadata writes); each iteration adds one superseded token record to the state file. VaultGet opens and VaultPut seals one 39-byte payload with AES-256-GCM in a vault holding 8 records; Put includes the atomic, fsynced rewrite of the vault file.",
+    "seed": "Fixture data seed bag-fixture-seed-20261128; fixed fixture clock starting 2026-11-30T04:00:00Z.",
+    "baseline": "None. This is the first measurement; there is no earlier version to compare against and no target was set in plan.md.",
+    "units": "ns_per_op is wall-clock nanoseconds per operation; bytes_per_op and allocs_per_op are heap bytes and allocations per operation, as reported by `go test -bench -benchmem`.",
+    "environment": {
+      "go_version": "go1.27.1",
+      "goos": "darwin",
+      "goarch": "arm64",
+      "cpu": "Apple M5",
+      "num_cpu": 10
+    },
+    "caveat": "Single short run on a developer machine with an in-memory broker. The numbers show the gateway's own overhead only; real broker latency is network-bound and far larger. Do not read them as throughput claims.",
+    "results": [
+      {
+        "name": "BenchmarkAccessDecision",
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/gateway",
+        "iterations": 200,
+        "ns_per_op": 8914,
+        "bytes_per_op": 21586,
+        "allocs_per_op": 48
+      },
+      {
+        "name": "BenchmarkAccessDenied",
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/gateway",
+        "iterations": 200,
+        "ns_per_op": 7534,
+        "bytes_per_op": 21525,
+        "allocs_per_op": 52
+      },
+      {
+        "name": "BenchmarkConsumerRoundTrip",
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/gateway",
+        "iterations": 200,
+        "ns_per_op": 27919,
+        "bytes_per_op": 50642,
+        "allocs_per_op": 161
+      },
+      {
+        "name": "BenchmarkLoginRoundTrip",
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/gateway",
+        "iterations": 200,
+        "ns_per_op": 27026265,
+        "bytes_per_op": 2395718,
+        "allocs_per_op": 1641
+      },
+      {
+        "name": "BenchmarkVaultGet",
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/vault",
+        "iterations": 200,
+        "ns_per_op": 518.1,
+        "bytes_per_op": 160,
+        "allocs_per_op": 4
+      },
+      {
+        "name": "BenchmarkVaultPut",
+        "package": "github.com/vaibhavkapur/trading-india/broker-authentication-gateway/internal/vault",
+        "iterations": 200,
+        "ns_per_op": 4030244,
+        "bytes_per_op": 6071,
+        "allocs_per_op": 32
+      }
+    ]
+  },
+  "postgres_store": {
+    "status": "verified",
+    "command": "AUTHGW_TEST_EMBEDDED_POSTGRES=1 go test -count=1 -json ./... (in postgres/)",
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "detail": "The store conformance suite, restart, concurrent migration, mode separation and an end-to-end gateway run passed against a real local PostgreSQL server. No hosted or production database was used."
+  },
+  "demo": {
+    "schema_version": "bag.demo_report/v1",
+    "mode": "fixture",
+    "synthetic": true,
+    "clock_start": "2026-11-30T04:00:00Z",
+    "passed": true,
+    "steps": [
+      {
+        "n": 1,
+        "title": "User-driven zerodha authorization",
+        "kind": "normal",
+        "expected": "active, expires 2026-12-01 06:00 IST (documented_policy)",
+        "observed": "active, expires 2026-12-01 06:00 IST (documented_policy)",
+        "pass": true,
+        "why": "Kite Connect tokens end at 06:00 IST the next day; state travels in redirect_params because Kite has no state parameter."
+      },
+      {
+        "n": 2,
+        "title": "User-driven upstox authorization",
+        "kind": "normal",
+        "expected": "active, expires 2026-12-01 03:30 IST (documented_policy)",
+        "observed": "active, expires 2026-12-01 03:30 IST (documented_policy)",
+        "pass": true,
+        "why": "Upstox tokens end at 03:30 IST the next day whenever they are issued; the response states no expiry, so the documented rule is applied."
+      },
+      {
+        "n": 3,
+        "title": "User-driven groww authorization",
+        "kind": "normal",
+        "expected": "active, expires 2026-12-01 06:00 IST (broker_response)",
+        "observed": "active, expires 2026-12-01 06:00 IST (broker_response)",
+        "pass": true,
+        "why": "Groww has no redirect flow: the user approves the key on Groww, then the gateway requests a token. Tokens end at 06:00 IST."
+      },
+      {
+        "n": 4,
+        "title": "User-driven dhan authorization",
+        "kind": "normal",
+        "expected": "active, expires 2026-12-01 09:30 IST (broker_response)",
+        "observed": "active, expires 2026-12-01 09:30 IST (broker_response)",
+        "pass": true,
+        "why": "Dhan tokens last 24 hours and the response states the expiry. Dhan returns nothing of ours, so the callback is bound by the browser cookie alone."
+      },
+      {
+        "n": 5,
+        "title": "Adapter reads the Upstox profile through a scoped handle; it never sees the token",
+        "kind": "normal",
+        "expected": "forwarded, broker answered HTTP 200",
+        "observed": "forwarded, broker answered HTTP 200",
+        "pass": true
+      },
+      {
+        "n": 6,
+        "title": "Read-only capability check and static-IP evidence for Dhan",
+        "kind": "normal",
+        "expected": "source=fixture partial=false segment.DERIVATIVE=supported data.api=not_entitled static_ip=yes via broker_api_read (203.0.x.x)",
+        "observed": "source=fixture partial=false segment.DERIVATIVE=supported data.api=not_entitled static_ip=yes via broker_api_read (203.0.x.x)",
+        "pass": true,
+        "why": "The fixture account has derivatives enabled and no data plan. The static IP is read with GET /v2/ip/getIP and stored masked; 203.0.113.10 is a documentation address."
+      },
+      {
+        "n": 7,
+        "title": "Static-IP evidence for Zerodha is recorded as a user attestation",
+        "kind": "normal",
+        "expected": "static_ip=yes via user_attestation (198.51.x.x), requirement=required_for_order_apis",
+        "observed": "static_ip=yes via user_attestation (198.51.x.x), requirement=required_for_order_apis",
+        "pass": true,
+        "why": "Kite has no API to read the IP whitelist, so the gateway records what the user says they configured and labels it as unverified."
+      },
+      {
+        "n": 8,
+        "title": "Callback with a forged OAuth state",
+        "kind": "failure",
+        "expected": "INVALID_STATE, token endpoint calls: 0",
+        "observed": "INVALID_STATE, token endpoint calls: 0",
+        "pass": true,
+        "why": "The state does not match any login this gateway started, so the code is never exchanged."
+      },
+      {
+        "n": 9,
+        "title": "Genuine callback URL replayed from a different browser",
+        "kind": "failure",
+        "expected": "NONCE_MISMATCH",
+        "observed": "NONCE_MISMATCH",
+        "pass": true,
+        "why": "The state is right but the browser cookie set when the login started is missing."
+      },
+      {
+        "n": 10,
+        "title": "Same callback used twice",
+        "kind": "failure",
+        "expected": "ok then SESSION_REPLAYED",
+        "observed": "ok then SESSION_REPLAYED",
+        "pass": true,
+        "why": "A login session is single use."
+      },
+      {
+        "n": 11,
+        "title": "Read-only handle tries to place an order",
+        "kind": "failure",
+        "expected": "refused by gateway: SCOPE_DENIED",
+        "observed": "refused by gateway: SCOPE_DENIED",
+        "pass": true,
+        "why": "The handle holds profile.read and portfolio.read only."
+      },
+      {
+        "n": 12,
+        "title": "Handle with every scope tries to change Dhan's static IP",
+        "kind": "failure",
+        "expected": "refused by gateway: WRITE_BLOCKED, setIP calls reaching the broker: 0",
+        "observed": "refused by gateway: WRITE_BLOCKED, setIP calls reaching the broker: 0",
+        "pass": true,
+        "why": "Static-IP settings are never changed by the gateway, whatever scopes a handle holds."
+      },
+      {
+        "n": 13,
+        "title": "Consumer running in live_read_only mode presents a fixture handle",
+        "kind": "failure",
+        "expected": "refused by gateway: MODE_MISMATCH",
+        "observed": "refused by gateway: MODE_MISMATCH",
+        "pass": true
+      },
+      {
+        "n": 14,
+        "title": "Fixture handle aimed at the real Upstox host",
+        "kind": "failure",
+        "expected": "refused by gateway: HOST_NOT_ALLOWED",
+        "observed": "refused by gateway: HOST_NOT_ALLOWED",
+        "pass": true,
+        "why": "Offline modes have no dialing transport; the request is refused before any connection is attempted."
+      },
+      {
+        "n": 15,
+        "title": "Opening live_read_only mode without the consent phrase",
+        "kind": "failure",
+        "expected": "CONFIG_INVALID",
+        "observed": "CONFIG_INVALID",
+        "pass": true
+      },
+      {
+        "n": 16,
+        "title": "Call after the Upstox token's 03:30 IST expiry",
+        "kind": "failure",
+        "expected": "refused by gateway: AUTH_EXPIRED, profile calls reaching the broker: 0",
+        "observed": "refused by gateway: AUTH_EXPIRED, profile calls reaching the broker: 0",
+        "pass": true,
+        "why": "The clock was advanced to 03:35 IST. The expired secret is purged from the vault at the same moment."
+      },
+      {
+        "n": 17,
+        "title": "Stored capability snapshots requested 18 hours after they were taken",
+        "kind": "failure",
+        "expected": "dhan: was ok, now STALE_INPUT, refresh ok; upstox: STALE_INPUT",
+        "observed": "dhan: was ok, now STALE_INPUT, refresh ok; upstox: STALE_INPUT",
+        "pass": true,
+        "why": "Snapshots go stale after 12 hours, and at once when the authorization they were taken under ends. Dhan's token runs until 09:30 IST so a refresh works; Upstox needs reauthorization first. Stale or missing capability data is an error, never an empty or zero answer."
+      },
+      {
+        "n": 18,
+        "title": "User reauthorizes Upstox the next morning; the existing handle works again",
+        "kind": "normal",
+        "expected": "generation 2 -\u003e 3; same handle: forwarded, broker answered HTTP 200",
+        "observed": "generation 2 -\u003e 3; same handle: forwarded, broker answered HTTP 200",
+        "pass": true,
+        "why": "Generation 2 was the login completed in the replay step. Expiry suspends handles; it does not revoke them. No OTP or password was entered by the gateway at any point."
+      },
+      {
+        "n": 19,
+        "title": "Zerodha access revoked; dependent handle is refused",
+        "kind": "failure",
+        "expected": "handles_revoked=1 secret_purged=true broker_revocation=confirmed; handle: refused by gateway: AUTH_REVOKED",
+        "observed": "handles_revoked=1 secret_purged=true broker_revocation=confirmed; handle: refused by gateway: AUTH_REVOKED",
+        "pass": true
+      },
+      {
+        "n": 20,
+        "title": "Dhan access revoked although Dhan has no revocation endpoint",
+        "kind": "failure",
+        "expected": "handles_revoked=1 secret_purged=true broker_revocation=unsupported; handle: refused by gateway: AUTH_REVOKED",
+        "observed": "handles_revoked=1 secret_purged=true broker_revocation=unsupported; handle: refused by gateway: AUTH_REVOKED",
+        "pass": true,
+        "why": "Local access ends at once. The result says plainly that the token may stay valid at the broker until it lapses."
+      },
+      {
+        "n": 21,
+        "title": "Health reports per-account authorization state",
+        "kind": "normal",
+        "expected": "status=ok authorized=1 reauthorization_required=1 revoked=2",
+        "observed": "status=ok authorized=1 reauthorization_required=1 revoked=2",
+        "pass": true,
+        "why": "Upstox was reauthorized, Groww's token ended at 06:00 IST, Zerodha and Dhan were revoked. Needing reauthorization is a normal daily state, so the gateway itself still reports ok."
+      },
+      {
+        "n": 22,
+        "title": "No token, code, state, nonce or app secret appears in logs or stored files",
+        "kind": "normal",
+        "expected": "findings=0",
+        "observed": "findings=0",
+        "pass": true,
+        "why": "43 distinct secrets searched for in 5 files and 9392 bytes of debug logs."
+      }
+    ],
+    "leak_check": {
+      "secrets_checked": 43,
+      "files_scanned": 5,
+      "log_bytes_scanned": 9392,
+      "findings": 0
+    },
+    "audit_events": 39,
+    "audit_by_action": {
+      "access.deny": 7,
+      "account.register": 4,
+      "account.revoke": 2,
+      "capability.refresh": 3,
+      "handle.grant": 3,
+      "login.callback": 3,
+      "login.start": 7,
+      "static_ip.attest": 1,
+      "token.expire": 1,
+      "token.install": 8
+    },
+    "notes": [
+      "Everything here ran offline against the built-in synthetic fixture broker. No real broker, account, credential or market data was involved.",
+      "The fixture broker follows each broker's documented wire format as read on the docs-check date. None of it has been verified against a live broker.",
+      "The clock is simulated and starts at 09:30 IST on a synthetic trading day, so expiry times are reproducible."
+    ]
+  },
+  "assumptions": [
+    "Broker authorization flows, token lifetimes, sandbox scope and static-IP rules are as documented by each broker on 2026-11-28. Brokers change these; recheck before relying on them.",
+    "Indian brokers do not issue fine-grained OAuth scopes. The scopes here are defined and enforced by the gateway by classifying each outbound request; they are not broker-side permissions.",
+    "Where a broker's response states no expiry, the documented daily cut-off is used. A timestamp with no zone is read as IST. Every source can only shorten a token's trusted life.",
+    "Dhan redirects with only its own tokenId and no caller state, so a Dhan callback is bound by the gateway's browser cookie alone.",
+    "The gateway is single-user and listens on loopback. It is not designed to be exposed to a network or shared between users.",
+    "Anyone who can read both the vault file and its key can read the stored tokens. The key file's protection is the operating system's file permissions.",
+    "An imported token is taken on the user's word: nothing is sent to the broker at import. The first time the broker rejects it the gateway expires it. Run a capability refresh after importing to find out at once.",
+    "The stack and contracts follow plan.md's recommendations, which the plan itself labels as recommendations rather than confirmed requirements."
+  ],
+  "unverified": [
+    "No flow has been run against a live broker or a real account. Every result here comes from the offline synthetic fixture broker, which was written from the brokers' public documentation.",
+    "Dhan: the documentation site could not be rendered when checked, so the consent flow was confirmed from the official DhanHQ-py client source. The field names of the /v2/profile and /v2/ip/getIP responses are unverified.",
+    "Upstox and Groww: whether a static IP is required for order APIs was not confirmed from their documentation and is reported as unknown.",
+    "Groww: documentation is inconsistent about MCX support; no MCX capability is asserted.",
+    "Rate limits: in sandbox and live_read_only the gateway caps each broker at 3 requests per second (burst 5) across its own calls and consumers' calls. That is a conservative overall ceiling, not a model of each broker's per-endpoint limits, which were not all verified; a consumer must still respect those. The limiter is unit-tested but has never paced real broker traffic.",
+    "Dependency vulnerability scanning (govulncheck) and third-party linters run only if installed; the report's checks section shows which ran. The core module has no third-party dependencies; the optional postgres module depends on pgx, which is not scanned unless govulncheck is installed.",
+    "Sandbox and live_read_only modes: their host allowlists, mode separation and write blocking are tested against a stub transport. Neither mode has ever opened a real connection to a broker.",
+    "Platforms: the suite, demo and report were run on one machine (the environment recorded under performance). The GitHub Actions workflow for this project has not been executed.",
+    "The PostgreSQL store is verified only when its opt-in tests are run; see the PostgreSQL section of this report for whether they were in this run. Those tests use an embedded PostgreSQL 16; no other version and no managed service was tried.",
+    "Browser behaviour: the redirect login was driven by tests and by curl with a cookie jar, not by a real browser against a real broker. The login cookie relies on SameSite=Lax cookies being sent on the broker's top-level redirect back to the loopback address."
+  ],
+  "scope_limits": [
+    "No production trading. There is no live execution mode; live_read_only can never hold, grant or forward a write.",
+    "No funds transfers, withdrawals or payouts. No such endpoint is classified, so any such request is denied.",
+    "No automation of password, PIN, OTP or TOTP entry. Brokers' TOTP-based token endpoints are documented and deliberately not implemented.",
+    "No change to broker settings. Static-IP configuration is read or attested, never written.",
+    "No real holdings, account identifiers, contract notes or licensed market data in the repository; fixtures are synthetic.",
+    "Public CI and the demo are offline. Any check against a real broker is opt-in, separate from CI, and not part of this report."
+  ]
+}

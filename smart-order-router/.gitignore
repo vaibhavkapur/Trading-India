@@ -1,0 +1,6 @@
+.cache/
+out/
+.env
+*.test
+coverage.out
+__pycache__/

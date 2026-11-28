@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "2026-11-26": {
+    "ev-rbi-liquidity": ["fact", "macro"],
+    "ev-issuer-results": ["fact", "earnings"],
+    "ev-nse-payout": ["fact", "corporate-actions"],
+    "ev-desk-sector-view": ["opinion", "sector"],
+    "ev-desk-plant-rumor": ["unverified", "sector"],
+    "ev-statistics-release-calendar": ["fact", "macro"]
+  },
+  "2026-11-27": {
+    "ev-desk-late-arrival": ["fact", "sector"],
+    "ev-statistics-price-index": ["fact", "macro"]
+  }
+}

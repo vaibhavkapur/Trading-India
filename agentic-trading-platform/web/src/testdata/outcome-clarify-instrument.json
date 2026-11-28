@@ -1,0 +1,48 @@
+{
+  "clarification": {
+    "code": "INSTRUMENT_AMBIGUOUS",
+    "field": "instrument",
+    "options": [
+      {
+        "label": "BSE:MERUBANK - Meru Bank Ltd (CM, lot 1)",
+        "value": "BSE:MERUBANK"
+      },
+      {
+        "label": "NSE:MERUBANK - Meru Bank Ltd (CM, lot 1)",
+        "value": "NSE:MERUBANK"
+      }
+    ],
+    "question": "That symbol is listed in more than one place. Which one do you mean?"
+  },
+  "correlation_id": "cor-00000000000000000000000000000001",
+  "intent": {
+    "account_id": "PAPER-0001",
+    "correlation_id": "cor-00000000000000000000000000000001",
+    "draft": {
+      "action": "BUY",
+      "amount_paise": null,
+      "exchange": null,
+      "limit_price_paise": null,
+      "product": null,
+      "quantity": 10,
+      "rationale": "one phrase in the request is an exact symbol",
+      "symbol_query": "MERUBANK"
+    },
+    "intent_id": "int-00000000000000000000000000000002",
+    "planner": "rule-based-v1",
+    "principal_id": "demo-user",
+    "received_at": "2026-11-27T05:00:00.000Z",
+    "schema_version": "1.0",
+    "selections": {
+      "instrument_key": null,
+      "product": null
+    },
+    "text": "Buy 10 shares of MERUBANK"
+  },
+  "proposal": null,
+  "refusal": null,
+  "schema_version": "1.0",
+  "status": "NEEDS_CLARIFICATION",
+  "summary": "That symbol is listed in more than one place. Which one do you mean?",
+  "warnings": []
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "cbpr.sector_map.v1",
+  "source": "fixture:sector-classification",
+  "effective_date": "2026-11-27",
+  "sectors": {
+    "EQ:INE0SYNBK011": "FINANCIALS",
+    "EQ:INE0SYNEN011": "ENERGY",
+    "EQ:INE0SYNTC011": "IT",
+    "EQ:INE0SYNPH011": "PHARMA",
+    "IDX:SYN50": "INDEX"
+  }
+}

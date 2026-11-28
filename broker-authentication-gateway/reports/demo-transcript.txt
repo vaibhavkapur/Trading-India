@@ -1,0 +1,89 @@
+Broker authentication gateway demo (mode: fixture, offline, synthetic)
+Simulated start: 2026-11-30 09:30 IST
+
+ 1. [PASS] normal  User-driven zerodha authorization
+      expected: active, expires 2026-12-01 06:00 IST (documented_policy)
+      observed: active, expires 2026-12-01 06:00 IST (documented_policy)
+      why:      Kite Connect tokens end at 06:00 IST the next day; state travels in redirect_params because Kite has no state parameter.
+ 2. [PASS] normal  User-driven upstox authorization
+      expected: active, expires 2026-12-01 03:30 IST (documented_policy)
+      observed: active, expires 2026-12-01 03:30 IST (documented_policy)
+      why:      Upstox tokens end at 03:30 IST the next day whenever they are issued; the response states no expiry, so the documented rule is applied.
+ 3. [PASS] normal  User-driven groww authorization
+      expected: active, expires 2026-12-01 06:00 IST (broker_response)
+      observed: active, expires 2026-12-01 06:00 IST (broker_response)
+      why:      Groww has no redirect flow: the user approves the key on Groww, then the gateway requests a token. Tokens end at 06:00 IST.
+ 4. [PASS] normal  User-driven dhan authorization
+      expected: active, expires 2026-12-01 09:30 IST (broker_response)
+      observed: active, expires 2026-12-01 09:30 IST (broker_response)
+      why:      Dhan tokens last 24 hours and the response states the expiry. Dhan returns nothing of ours, so the callback is bound by the browser cookie alone.
+ 5. [PASS] normal  Adapter reads the Upstox profile through a scoped handle; it never sees the token
+      expected: forwarded, broker answered HTTP 200
+      observed: forwarded, broker answered HTTP 200
+ 6. [PASS] normal  Read-only capability check and static-IP evidence for Dhan
+      expected: source=fixture partial=false segment.DERIVATIVE=supported data.api=not_entitled static_ip=yes via broker_api_read (203.0.x.x)
+      observed: source=fixture partial=false segment.DERIVATIVE=supported data.api=not_entitled static_ip=yes via broker_api_read (203.0.x.x)
+      why:      The fixture account has derivatives enabled and no data plan. The static IP is read with GET /v2/ip/getIP and stored masked; 203.0.113.10 is a documentation address.
+ 7. [PASS] normal  Static-IP evidence for Zerodha is recorded as a user attestation
+      expected: static_ip=yes via user_attestation (198.51.x.x), requirement=required_for_order_apis
+      observed: static_ip=yes via user_attestation (198.51.x.x), requirement=required_for_order_apis
+      why:      Kite has no API to read the IP whitelist, so the gateway records what the user says they configured and labels it as unverified.
+ 8. [PASS] failure Callback with a forged OAuth state
+      expected: INVALID_STATE, token endpoint calls: 0
+      observed: INVALID_STATE, token endpoint calls: 0
+      why:      The state does not match any login this gateway started, so the code is never exchanged.
+ 9. [PASS] failure Genuine callback URL replayed from a different browser
+      expected: NONCE_MISMATCH
+      observed: NONCE_MISMATCH
+      why:      The state is right but the browser cookie set when the login started is missing.
+10. [PASS] failure Same callback used twice
+      expected: ok then SESSION_REPLAYED
+      observed: ok then SESSION_REPLAYED
+      why:      A login session is single use.
+11. [PASS] failure Read-only handle tries to place an order
+      expected: refused by gateway: SCOPE_DENIED
+      observed: refused by gateway: SCOPE_DENIED
+      why:      The handle holds profile.read and portfolio.read only.
+12. [PASS] failure Handle with every scope tries to change Dhan's static IP
+      expected: refused by gateway: WRITE_BLOCKED, setIP calls reaching the broker: 0
+      observed: refused by gateway: WRITE_BLOCKED, setIP calls reaching the broker: 0
+      why:      Static-IP settings are never changed by the gateway, whatever scopes a handle holds.
+13. [PASS] failure Consumer running in live_read_only mode presents a fixture handle
+      expected: refused by gateway: MODE_MISMATCH
+      observed: refused by gateway: MODE_MISMATCH
+14. [PASS] failure Fixture handle aimed at the real Upstox host
+      expected: refused by gateway: HOST_NOT_ALLOWED
+      observed: refused by gateway: HOST_NOT_ALLOWED
+      why:      Offline modes have no dialing transport; the request is refused before any connection is attempted.
+15. [PASS] failure Opening live_read_only mode without the consent phrase
+      expected: CONFIG_INVALID
+      observed: CONFIG_INVALID
+16. [PASS] failure Call after the Upstox token's 03:30 IST expiry
+      expected: refused by gateway: AUTH_EXPIRED, profile calls reaching the broker: 0
+      observed: refused by gateway: AUTH_EXPIRED, profile calls reaching the broker: 0
+      why:      The clock was advanced to 03:35 IST. The expired secret is purged from the vault at the same moment.
+17. [PASS] failure Stored capability snapshots requested 18 hours after they were taken
+      expected: dhan: was ok, now STALE_INPUT, refresh ok; upstox: STALE_INPUT
+      observed: dhan: was ok, now STALE_INPUT, refresh ok; upstox: STALE_INPUT
+      why:      Snapshots go stale after 12 hours, and at once when the authorization they were taken under ends. Dhan's token runs until 09:30 IST so a refresh works; Upstox needs reauthorization first. Stale or missing capability data is an error, never an empty or zero answer.
+18. [PASS] normal  User reauthorizes Upstox the next morning; the existing handle works again
+      expected: generation 2 -> 3; same handle: forwarded, broker answered HTTP 200
+      observed: generation 2 -> 3; same handle: forwarded, broker answered HTTP 200
+      why:      Generation 2 was the login completed in the replay step. Expiry suspends handles; it does not revoke them. No OTP or password was entered by the gateway at any point.
+19. [PASS] failure Zerodha access revoked; dependent handle is refused
+      expected: handles_revoked=1 secret_purged=true broker_revocation=confirmed; handle: refused by gateway: AUTH_REVOKED
+      observed: handles_revoked=1 secret_purged=true broker_revocation=confirmed; handle: refused by gateway: AUTH_REVOKED
+20. [PASS] failure Dhan access revoked although Dhan has no revocation endpoint
+      expected: handles_revoked=1 secret_purged=true broker_revocation=unsupported; handle: refused by gateway: AUTH_REVOKED
+      observed: handles_revoked=1 secret_purged=true broker_revocation=unsupported; handle: refused by gateway: AUTH_REVOKED
+      why:      Local access ends at once. The result says plainly that the token may stay valid at the broker until it lapses.
+21. [PASS] normal  Health reports per-account authorization state
+      expected: status=ok authorized=1 reauthorization_required=1 revoked=2
+      observed: status=ok authorized=1 reauthorization_required=1 revoked=2
+      why:      Upstox was reauthorized, Groww's token ended at 06:00 IST, Zerodha and Dhan were revoked. Needing reauthorization is a normal daily state, so the gateway itself still reports ok.
+22. [PASS] normal  No token, code, state, nonce or app secret appears in logs or stored files
+      expected: findings=0
+      observed: findings=0
+      why:      43 distinct secrets searched for in 5 files and 9392 bytes of debug logs.
+
+39 audit events recorded. All 22 steps behaved as expected.

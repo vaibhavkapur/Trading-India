@@ -1,0 +1,67 @@
+{
+  "schema_version": "trec.manifest/v1",
+  "manifest_id": "mf_synth_nse_bse_20261127_v1",
+  "recording_id": "rec_synth_nse_bse_20261127",
+  "created_at": "2026-11-27T10:05:00Z",
+  "effective_date": "2026-11-27",
+  "execution_mode": "fixture",
+  "provenance": {
+    "data_rights": "synthetic",
+    "synthetic": true,
+    "capture_id": "synth_nse_bse_20261127_v1",
+    "source_schema_version": "trec.event/v1",
+    "seed": 20261128,
+    "generator_version": "synth-v1"
+  },
+  "format": "jsonl",
+  "segments": [
+    {
+      "id": "seg-001",
+      "path": "segment-001.jsonl",
+      "format": "jsonl",
+      "event_count": 20,
+      "first_ordinal": 1,
+      "last_ordinal": 20,
+      "first_event_ts": "2026-11-27T03:45:00.024Z",
+      "last_event_ts": "2026-11-27T03:45:02.184Z",
+      "first_receive_ts": "2026-11-27T03:45:00.03Z",
+      "last_receive_ts": "2026-11-27T03:45:02.43Z",
+      "byte_size": 17217,
+      "sha256": "c47c4b90cc28273e22d69fcadf2a322fff29b15deb8de9ced1bcbccbcb06b6c4",
+      "chain_prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "chain_head_hash": "76fc78928fb3a25c7e5ae20063da163767f7508a7ab73b71f02d711869f0d3c2",
+      "chain_tail_hash": "7083c8fe7dfb00dcc08a5764aed34adbdfe42dc31baec32380eb47b7f4d58610"
+    },
+    {
+      "id": "seg-002",
+      "path": "segment-002.jsonl",
+      "format": "jsonl",
+      "event_count": 20,
+      "first_ordinal": 21,
+      "last_ordinal": 40,
+      "first_event_ts": "2026-11-27T03:45:02.641Z",
+      "last_event_ts": "2026-11-27T03:45:11.469Z",
+      "first_receive_ts": "2026-11-27T03:45:02.645Z",
+      "last_receive_ts": "2026-11-27T03:45:11.628Z",
+      "byte_size": 17268,
+      "sha256": "de9e206f55d1eda871af9ff9cae7450457538b7deb56a5a92758cfa7019d1548",
+      "chain_prev_hash": "7083c8fe7dfb00dcc08a5764aed34adbdfe42dc31baec32380eb47b7f4d58610",
+      "chain_head_hash": "46d5f12fe1b38783e1b445e1c5e14721797b1ee75438819264cac8d6967f1f1c",
+      "chain_tail_hash": "46a37bfa4cb648964ac26014222f6aefa71af3f80a38f5fc3083056ef82ab340"
+    }
+  ],
+  "instruments": [
+    "BSE:CASH:SYNTHREL",
+    "NSE:CASH:SYNTHHDFC",
+    "NSE:CASH:SYNTHREL",
+    "NSE:CASH:SYNTHTCS"
+  ],
+  "sources": [
+    "dhan",
+    "groww",
+    "upstox",
+    "zerodha"
+  ],
+  "total_events": 40,
+  "manifest_sha256": "cd293c30e5619c5b17c145be31c55a28b5deaa878c882437bcb07c5db05cc324"
+}

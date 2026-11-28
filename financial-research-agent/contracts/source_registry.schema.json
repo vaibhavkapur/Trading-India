@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "SourceEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "access": {
+          "enum": [
+            "fixture",
+            "disabled"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "document_kinds": {
+          "items": {
+            "enum": [
+              "financial_results",
+              "investor_presentation",
+              "annual_report",
+              "press_release",
+              "announcement"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Document Kinds",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "rights_basis": {
+          "minLength": 1,
+          "title": "Rights Basis",
+          "type": "string"
+        },
+        "rights_verified": {
+          "title": "Rights Verified",
+          "type": "boolean"
+        },
+        "source_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{1,79}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "url_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Url Prefixes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source_id",
+        "name",
+        "url_prefixes",
+        "document_kinds",
+        "access",
+        "rights_basis",
+        "rights_verified"
+      ],
+      "title": "SourceEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "registry_version": {
+      "minLength": 1,
+      "title": "Registry Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceEntry"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "registry_version",
+    "sources"
+  ],
+  "title": "SourceRegistry",
+  "type": "object"
+}

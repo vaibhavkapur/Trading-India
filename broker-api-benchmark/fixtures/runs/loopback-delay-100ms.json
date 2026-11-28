@@ -1,0 +1,75 @@
+{
+  "schema_version": "run_config/v1",
+  "run_id": "loopback-delay-100ms",
+  "mode": "fixture",
+  "seed": 20261127,
+  "brokers": [
+    "groww",
+    "upstox"
+  ],
+  "instrument_id": "SYN-NSE-EQ-0001",
+  "instrument_master_file": "../contracts/instrument-master.json",
+  "auth_sessions_file": "../contracts/auth-sessions.json",
+  "stagger": "50ms",
+  "auth_halt_after": 3,
+  "max_budget_utilization": 0.5,
+  "clock": {
+    "required_max_offset": "50ms"
+  },
+  "fixture": {
+    "transport": "loopback",
+    "scenario_file": "../scenarios/delay-100ms.json"
+  },
+  "plans": [
+    {
+      "schema_version": "probe_plan/v1",
+      "id": "rest-full",
+      "endpoint": "quote_full",
+      "rate": {
+        "max_requests": 1,
+        "per": "500ms"
+      },
+      "window": {
+        "duration": "10s",
+        "warmup": "2s"
+      },
+      "timeout": "2s",
+      "connection": "reuse"
+    },
+    {
+      "schema_version": "probe_plan/v1",
+      "id": "rest-ltp",
+      "endpoint": "quote_ltp",
+      "rate": {
+        "max_requests": 1,
+        "per": "500ms"
+      },
+      "window": {
+        "duration": "10s",
+        "warmup": "2s"
+      },
+      "timeout": "2s",
+      "connection": "fresh",
+      "phase": "250ms"
+    },
+    {
+      "schema_version": "probe_plan/v1",
+      "id": "ws-ticks",
+      "endpoint": "ws_ticks",
+      "rate": {
+        "max_requests": 1,
+        "per": "1s"
+      },
+      "window": {
+        "duration": "10s",
+        "warmup": "2s"
+      },
+      "timeout": "2s",
+      "stream": {
+        "stale_after": "3s",
+        "backoff_initial": "500ms",
+        "backoff_max": "8s"
+      }
+    }
+  ]
+}

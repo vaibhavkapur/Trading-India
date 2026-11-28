@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "fee_schedules": [
+    {
+      "schema_version": "1.0.0",
+      "schedule_id": "GOLDEN-NSE-EQ-DELIVERY",
+      "broker": "FIXTURE-BROKER",
+      "exchange": "NSE",
+      "segment": "EQ",
+      "product": "DELIVERY",
+      "effective_from": "2024-01-01",
+      "effective_to": null,
+      "source": "golden-fixture; round illustrative rates chosen for hand calculation, not real charges",
+      "verified": false,
+      "rounding": {"quantum": "0.01", "mode": "half_up"},
+      "components": {
+        "brokerage": {"rate_bps": "0", "sides": ["BUY", "SELL"], "cap": null},
+        "stt": {"rate_bps": "10", "sides": ["BUY", "SELL"], "cap": null},
+        "exchange_txn": {"rate_bps": "0.3", "sides": ["BUY", "SELL"], "cap": null},
+        "sebi": {"rate_bps": "0.01", "sides": ["BUY", "SELL"], "cap": null},
+        "stamp_duty": {"rate_bps": "1.5", "sides": ["BUY"], "cap": null}
+      },
+      "gst": {"rate_pct": "18", "base": ["brokerage", "exchange_txn", "sebi"]}
+    }
+  ]
+}

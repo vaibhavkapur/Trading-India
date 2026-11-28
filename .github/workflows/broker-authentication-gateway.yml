@@ -1,0 +1,47 @@
+# Not yet executed on GitHub: written to match the sibling projects' workflows
+# and checked only by running `make setup` and `make ci` locally on macOS.
+name: Broker authentication gateway
+on:
+  push:
+    paths:
+      - broker-authentication-gateway/**
+      - .github/workflows/broker-authentication-gateway.yml
+  pull_request:
+    paths:
+      - broker-authentication-gateway/**
+      - .github/workflows/broker-authentication-gateway.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: broker-authentication-gateway
+    env:
+      # No job step holds a credential, and every run is a fixture run.
+      TRADING_MODE: fixture
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version-file: broker-authentication-gateway/.go-version
+          cache: false
+      # The core module has no third-party dependencies, so nothing is
+      # downloaded. The optional PostgreSQL module is not built or tested here.
+      - name: Check the toolchain and build
+        run: make setup
+      # Everything below runs with GOPROXY=off against the synthetic broker.
+      - name: Lint, test, demo, HTTP walkthrough and report (offline)
+        run: make ci
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: broker-authentication-gateway-reports
+          path: |
+            broker-authentication-gateway/reports/validation-report.json
+            broker-authentication-gateway/reports/validation-report.md
+            broker-authentication-gateway/reports/demo-transcript.txt

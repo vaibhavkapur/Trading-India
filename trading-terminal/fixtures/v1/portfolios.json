@@ -1,0 +1,139 @@
+{
+  "schema_version": "v1",
+  "source": "synthetic_broker_gateway",
+  "portfolios": [
+    {
+      "portfolio_id": "pf-zerodha-01",
+      "account_id": "acc-zerodha-01",
+      "broker": "zerodha",
+      "as_of": "2026-11-27T04:44:50Z",
+      "ingested_at": "2026-11-27T04:44:50.150Z",
+      "provenance": {
+        "source": "multi-broker-trading-gateway/fixture",
+        "feed_mode": "fixture",
+        "sequence": 11
+      },
+      "currency": "INR",
+      "available_margin_paise": 25000000,
+      "used_margin_paise": 4500000,
+      "cash_balance_paise": 29500000,
+      "holdings": [
+        {
+          "instrument_id": "NSE:CASH:FIXCO",
+          "symbol": "FIXCO",
+          "exchange": "NSE",
+          "quantity": 100,
+          "t1_quantity": 0,
+          "average_price_paise": 12000,
+          "account_id": "acc-zerodha-01"
+        },
+        {
+          "instrument_id": "NSE:CASH:SYNTHBANK",
+          "symbol": "SYNTHBANK",
+          "exchange": "NSE",
+          "quantity": 25,
+          "t1_quantity": 5,
+          "average_price_paise": 148000,
+          "account_id": "acc-zerodha-01"
+        }
+      ],
+      "positions": [
+        {
+          "instrument_id": "NSE:CASH:FIXCO",
+          "symbol": "FIXCO",
+          "exchange": "NSE",
+          "product": "MIS",
+          "net_quantity": 40,
+          "average_price_paise": 12500,
+          "realized_pnl_paise": 0,
+          "account_id": "acc-zerodha-01"
+        }
+      ]
+    },
+    {
+      "portfolio_id": "pf-upstox-01",
+      "account_id": "acc-upstox-01",
+      "broker": "upstox",
+      "as_of": "2026-11-27T04:44:51Z",
+      "ingested_at": "2026-11-27T04:44:51.080Z",
+      "provenance": {
+        "source": "multi-broker-trading-gateway/fixture",
+        "feed_mode": "fixture",
+        "sequence": 21
+      },
+      "currency": "INR",
+      "available_margin_paise": 18000000,
+      "used_margin_paise": 2000000,
+      "cash_balance_paise": 20000000,
+      "holdings": [
+        {
+          "instrument_id": "NSE:CASH:INDTECH",
+          "symbol": "INDTECH",
+          "exchange": "NSE",
+          "quantity": 12,
+          "t1_quantity": 0,
+          "average_price_paise": 330000,
+          "account_id": "acc-upstox-01"
+        }
+      ],
+      "positions": [
+        {
+          "instrument_id": "NSE:CASH:INDTECH",
+          "symbol": "INDTECH",
+          "exchange": "NSE",
+          "product": "MIS",
+          "net_quantity": -6,
+          "average_price_paise": 335500,
+          "realized_pnl_paise": 1200,
+          "account_id": "acc-upstox-01"
+        }
+      ]
+    },
+    {
+      "portfolio_id": "pf-groww-01",
+      "account_id": "acc-groww-01",
+      "broker": "groww",
+      "as_of": "2026-11-27T04:44:49Z",
+      "ingested_at": "2026-11-27T04:44:49.100Z",
+      "provenance": {
+        "source": "multi-broker-trading-gateway/fixture",
+        "feed_mode": "fixture",
+        "sequence": 31
+      },
+      "currency": "INR",
+      "available_margin_paise": 7500000,
+      "used_margin_paise": 0,
+      "cash_balance_paise": 7500000,
+      "holdings": [
+        {
+          "instrument_id": "BSE:CASH:FIXCO",
+          "symbol": "FIXCO",
+          "exchange": "BSE",
+          "quantity": 50,
+          "t1_quantity": 0,
+          "average_price_paise": 12300,
+          "account_id": "acc-groww-01"
+        }
+      ],
+      "positions": []
+    },
+    {
+      "portfolio_id": "pf-dhan-01",
+      "account_id": "acc-dhan-01",
+      "broker": "dhan",
+      "as_of": "2026-11-27T04:44:48Z",
+      "ingested_at": "2026-11-27T04:44:48.100Z",
+      "provenance": {
+        "source": "multi-broker-trading-gateway/fixture",
+        "feed_mode": "fixture",
+        "sequence": 41
+      },
+      "currency": "INR",
+      "available_margin_paise": null,
+      "used_margin_paise": null,
+      "cash_balance_paise": 5000000,
+      "holdings": [],
+      "positions": []
+    }
+  ]
+}

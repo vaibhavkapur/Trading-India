@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "fixture",
+  "generated_at_utc": "2026-11-28T06:00:00Z",
+  "schedules": [
+    {
+      "schedule_id": "fs-zerodha-nse-eq-del-buy-2024-10",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "EQ_DELIVERY",
+      "product": "CNC",
+      "side": "BUY",
+      "effective_date": "2024-10-01",
+      "effective_to": null,
+      "source": "src-zerodha-tariff-2024-10",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-flat-2024-10", "src-stt-finance-act-2024", "src-stamp-duty-isa-2020", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "ZERO", "rate": "0", "flat": "0"},
+      "stt_rate": "0.001",
+      "exchange_txn_rate": "0.0000297",
+      "ipft_rate": "0.000001",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0.00015",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "brokerage": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"},
+        "exchange_txn": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "ipft": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "sebi_fee": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "stamp_duty": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "dp_charges": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "total": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-eq-del-sell-2024-10",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "EQ_DELIVERY",
+      "product": "CNC",
+      "side": "SELL",
+      "effective_date": "2024-10-01",
+      "effective_to": null,
+      "source": "src-zerodha-tariff-2024-10",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-flat-2024-10", "src-stt-finance-act-2024", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "ZERO", "rate": "0", "flat": "0"},
+      "stt_rate": "0.001",
+      "exchange_txn_rate": "0.0000297",
+      "ipft_rate": "0.000001",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0",
+      "dp_charge_flat": "13.50",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "brokerage": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"},
+        "exchange_txn": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "ipft": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "sebi_fee": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "stamp_duty": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "dp_charges": {"precision": 2, "mode": "ROUND_HALF_UP"},
+        "total": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-eq-del-buy-2024-04",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "EQ_DELIVERY",
+      "product": "CNC",
+      "side": "BUY",
+      "effective_date": "2024-04-01",
+      "effective_to": "2024-09-30",
+      "source": "src-nse-txn-legacy-2024-04",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-legacy-2024-04", "src-stt-finance-act-2004-pre2024", "src-stamp-duty-isa-2020", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "ZERO", "rate": "0", "flat": "0"},
+      "stt_rate": "0.001",
+      "exchange_txn_rate": "0.0000325",
+      "ipft_rate": "0.000001",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0.00015",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-eq-intraday-buy-2024-10",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "EQ_INTRADAY",
+      "product": "MIS",
+      "side": "BUY",
+      "effective_date": "2024-10-01",
+      "effective_to": null,
+      "source": "src-zerodha-tariff-2024-10",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-flat-2024-10", "src-stt-finance-act-2024", "src-stamp-duty-isa-2020", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "MIN_PERCENT_OR_FLAT", "rate": "0.0003", "flat": "20"},
+      "stt_rate": "0",
+      "exchange_txn_rate": "0.0000297",
+      "ipft_rate": "0.000001",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0.00003",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-eq-intraday-sell-2024-10",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "EQ_INTRADAY",
+      "product": "MIS",
+      "side": "SELL",
+      "effective_date": "2024-10-01",
+      "effective_to": null,
+      "source": "src-zerodha-tariff-2024-10",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-flat-2024-10", "src-stt-finance-act-2024", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "MIN_PERCENT_OR_FLAT", "rate": "0.0003", "flat": "20"},
+      "stt_rate": "0.00025",
+      "exchange_txn_rate": "0.0000297",
+      "ipft_rate": "0.000001",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-fno-fut-buy-2024-10",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "FNO_FUT",
+      "product": "NRML",
+      "side": "BUY",
+      "effective_date": "2024-10-01",
+      "effective_to": null,
+      "source": "src-zerodha-tariff-2024-10",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-flat-2024-10", "src-stt-finance-act-2024", "src-stamp-duty-isa-2020", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "MIN_PERCENT_OR_FLAT", "rate": "0.0003", "flat": "20"},
+      "stt_rate": "0",
+      "exchange_txn_rate": "0.0000173",
+      "ipft_rate": "0.000001",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0.00002",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-fno-fut-sell-2024-04",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "FNO_FUT",
+      "product": "NRML",
+      "side": "SELL",
+      "effective_date": "2024-04-01",
+      "effective_to": "2024-09-30",
+      "source": "src-stt-finance-act-2004-pre2024",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-legacy-2024-04", "src-stt-finance-act-2004-pre2024", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "MIN_PERCENT_OR_FLAT", "rate": "0.0003", "flat": "20"},
+      "stt_rate": "0.000125",
+      "exchange_txn_rate": "0.000019",
+      "ipft_rate": "0.000001",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-fno-fut-sell-2024-10",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "FNO_FUT",
+      "product": "NRML",
+      "side": "SELL",
+      "effective_date": "2024-10-01",
+      "effective_to": "2026-03-31",
+      "source": "src-stt-finance-act-2024",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-flat-2024-10", "src-stt-finance-act-2024", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "MIN_PERCENT_OR_FLAT", "rate": "0.0003", "flat": "20"},
+      "stt_rate": "0.0002",
+      "exchange_txn_rate": "0.0000173",
+      "ipft_rate": "0.000001",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-fno-fut-sell-2026-04",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "FNO_FUT",
+      "product": "NRML",
+      "side": "SELL",
+      "effective_date": "2026-04-01",
+      "effective_to": null,
+      "source": "src-stt-finance-act-2026",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-flat-2024-10", "src-stt-finance-act-2026", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "MIN_PERCENT_OR_FLAT", "rate": "0.0003", "flat": "20"},
+      "stt_rate": "0.0005",
+      "exchange_txn_rate": "0.0000173",
+      "ipft_rate": "0.000001",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-fno-opt-buy-2024-04",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "FNO_OPT",
+      "product": "NRML",
+      "side": "BUY",
+      "effective_date": "2024-04-01",
+      "effective_to": "2024-09-30",
+      "source": "src-nse-txn-legacy-2024-04",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-legacy-2024-04", "src-stamp-duty-isa-2020", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "FLAT", "rate": "0", "flat": "20"},
+      "stt_rate": "0",
+      "exchange_txn_rate": "0.0005",
+      "ipft_rate": "0.000005",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0.00003",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-fno-opt-buy-2024-10",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "FNO_OPT",
+      "product": "NRML",
+      "side": "BUY",
+      "effective_date": "2024-10-01",
+      "effective_to": null,
+      "source": "src-nse-txn-flat-2024-10",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-flat-2024-10", "src-stamp-duty-isa-2020", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "FLAT", "rate": "0", "flat": "20"},
+      "stt_rate": "0",
+      "exchange_txn_rate": "0.0003503",
+      "ipft_rate": "0.000005",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0.00003",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-fno-opt-sell-2024-04",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "FNO_OPT",
+      "product": "NRML",
+      "side": "SELL",
+      "effective_date": "2024-04-01",
+      "effective_to": "2024-09-30",
+      "source": "src-stt-finance-act-2004-pre2024",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-legacy-2024-04", "src-stt-finance-act-2004-pre2024", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "FLAT", "rate": "0", "flat": "20"},
+      "stt_rate": "0.000625",
+      "exchange_txn_rate": "0.0005",
+      "ipft_rate": "0.000005",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-fno-opt-sell-2024-10",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "FNO_OPT",
+      "product": "NRML",
+      "side": "SELL",
+      "effective_date": "2024-10-01",
+      "effective_to": "2026-03-31",
+      "source": "src-stt-finance-act-2024",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-flat-2024-10", "src-stt-finance-act-2024", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "FLAT", "rate": "0", "flat": "20"},
+      "stt_rate": "0.001",
+      "exchange_txn_rate": "0.0003503",
+      "ipft_rate": "0.000005",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-zerodha-nse-fno-opt-sell-2026-04",
+      "broker": "zerodha",
+      "exchange": "NSE",
+      "segment": "FNO_OPT",
+      "product": "NRML",
+      "side": "SELL",
+      "effective_date": "2026-04-01",
+      "effective_to": null,
+      "source": "src-stt-finance-act-2026",
+      "source_refs": ["src-zerodha-tariff-2024-10", "src-nse-txn-flat-2024-10", "src-stt-finance-act-2026", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "FLAT", "rate": "0", "flat": "20"},
+      "stt_rate": "0.0015",
+      "exchange_txn_rate": "0.0003503",
+      "ipft_rate": "0.000005",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-groww-bse-eq-del-buy-2024-10",
+      "broker": "groww",
+      "exchange": "BSE",
+      "segment": "EQ_DELIVERY",
+      "product": "CNC",
+      "side": "BUY",
+      "effective_date": "2024-10-01",
+      "effective_to": null,
+      "source": "src-groww-tariff-2024-10",
+      "source_refs": ["src-groww-tariff-2024-10", "src-bse-txn-flat-2024-10", "src-stt-finance-act-2024", "src-stamp-duty-isa-2020", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "CLAMPED_PERCENT", "rate": "0.001", "min_fee": "5", "max_fee": "20"},
+      "stt_rate": "0.001",
+      "exchange_txn_rate": "0.0000375",
+      "ipft_rate": "0",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0.00015",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-groww-bse-eq-del-sell-2024-10",
+      "broker": "groww",
+      "exchange": "BSE",
+      "segment": "EQ_DELIVERY",
+      "product": "CNC",
+      "side": "SELL",
+      "effective_date": "2024-10-01",
+      "effective_to": null,
+      "source": "src-groww-tariff-2024-10",
+      "source_refs": ["src-groww-tariff-2024-10", "src-bse-txn-flat-2024-10", "src-stt-finance-act-2024", "src-sebi-turnover-2021", "src-gst-18pct-2017"],
+      "brokerage_rule": {"model": "CLAMPED_PERCENT", "rate": "0.001", "min_fee": "5", "max_fee": "20"},
+      "stt_rate": "0.001",
+      "exchange_txn_rate": "0.0000375",
+      "ipft_rate": "0",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0",
+      "dp_charge_flat": "16.50",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      }
+    },
+    {
+      "schedule_id": "fs-dhan-bse-fno-opt-sell-incomplete-2024-10",
+      "broker": "dhan",
+      "exchange": "BSE",
+      "segment": "FNO_OPT",
+      "product": "NRML",
+      "side": "SELL",
+      "effective_date": "2024-10-01",
+      "effective_to": null,
+      "source": "src-dhan-tariff-2024-10",
+      "source_refs": ["src-dhan-tariff-2024-10"],
+      "brokerage_rule": {"model": "FLAT", "rate": "0", "flat": "20"},
+      "stt_rate": "0.001",
+      "exchange_txn_rate": null,
+      "ipft_rate": "0",
+      "sebi_fee_rate": "0.000001",
+      "stamp_duty_rate": "0",
+      "dp_charge_flat": "0",
+      "gst_config": {
+        "rate": "0.18",
+        "base_components": ["brokerage", "exchange_txn", "ipft", "sebi_fee", "dp_charges"],
+        "rounding": {"precision": 2, "mode": "ROUND_HALF_UP"}
+      },
+      "rounding_rules": {
+        "stt": {"precision": 0, "mode": "ROUND_HALF_UP"}
+      },
+      "notes": "Deliberately missing BSE F&O exchange_txn_rate (null) to verify fail-closed blocking of authoritative totals."
+    }
+  ]
+}

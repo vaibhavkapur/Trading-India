@@ -1,0 +1,66 @@
+{
+  "note": "Every value here is worked out by hand in fixtures/README.md. Amounts are INR.",
+  "fills": [
+    {"session_date": "2024-01-23", "instrument_id": "GLD-EQ-0001", "side": "BUY", "qty": 3000, "price": "100.00", "charges": "355.97"},
+    {"session_date": "2024-01-23", "instrument_id": "GLD-EQ-0002", "side": "BUY", "qty": 1500, "price": "200.00", "charges": "355.97"},
+    {"session_date": "2024-01-23", "instrument_id": "GLD-EQ-0003", "side": "BUY", "qty": 6000, "price": "50.00", "charges": "355.97"}
+  ],
+  "equity": {
+    "2024-01-22": "1000000.00",
+    "2024-01-23": "998932.09",
+    "2024-01-24": "998932.09",
+    "2024-01-25": "998932.09",
+    "2024-01-29": "998932.09",
+    "2024-01-30": "938932.09",
+    "2024-01-31": "944932.09"
+  },
+  "cash": {
+    "2024-01-22": "1000000.00",
+    "2024-01-23": "98932.09",
+    "2024-01-29": "98932.09",
+    "2024-01-30": "344932.09",
+    "2024-01-31": "344932.09"
+  },
+  "receivable": {
+    "2024-01-23": "0.00",
+    "2024-01-24": "6000.00",
+    "2024-01-29": "6000.00",
+    "2024-01-30": "0.00"
+  },
+  "final_positions": {"GLD-EQ-0001": 6000, "GLD-EQ-0002": 1500},
+  "metrics": {
+    "net_pnl": "-55067.91",
+    "realized_pnl": "-60000.00",
+    "unrealized_pnl": "0.00",
+    "dividends": "6000.00",
+    "charges": "1067.91",
+    "slippage": "0.00",
+    "traded_value": "900000.00",
+    "total_return": -0.05506791,
+    "max_drawdown": 0.06106791,
+    "sessions": 7,
+    "fills": 3
+  },
+  "charges_by_component": {
+    "brokerage": "0.00",
+    "stt": "900.00",
+    "exchange_txn": "27.00",
+    "sebi": "0.90",
+    "stamp_duty": "135.00",
+    "gst": "5.01"
+  },
+  "delisting": {
+    "instrument_id": "GLD-EQ-0003",
+    "session_date": "2024-01-30",
+    "qty": 6000,
+    "resolution": "PAID_TERMINAL_VALUE",
+    "proceeds": "240000.00",
+    "realized_pnl": "-60000.00"
+  },
+  "split": {"instrument_id": "GLD-EQ-0001", "session_date": "2024-01-29", "qty_before": 3000, "qty_after": 6000},
+  "benchmark": {
+    "strategy_return": -0.05506791,
+    "benchmark_return": -0.008,
+    "excess_return": -0.04706791
+  }
+}

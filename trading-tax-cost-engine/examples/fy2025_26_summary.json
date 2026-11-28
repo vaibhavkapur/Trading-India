@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "fyrep-c1182e7f8bf3d2d3",
+  "financial_year": "FY2025-26",
+  "fy_start_ist": "2025-04-01",
+  "fy_end_ist": "2026-03-31",
+  "generated_at_utc": "2026-11-28T09:04:51.117497Z",
+  "execution_mode": "fixture",
+  "lot_method": "FIFO",
+  "currency": "INR",
+  "not_tax_advice_notice": "Outputs represent deterministic fee calculations and tax-reporting inputs derived from effective-dated fixtures. They are NOT tax advice or a statutory tax filing. Confirm applicable slabs, exemptions, surcharges, cess, turnover rules, and audit obligations with a qualified Chartered Accountant (CA).",
+  "trade_count": 10,
+  "realized_event_count": 6,
+  "open_lot_count": 1,
+  "total_turnover": "2485500.00",
+  "charges_summary": {
+    "brokerage": "160.00",
+    "stt": "481.00",
+    "exchange_txn": "59.79",
+    "ipft": "2.57",
+    "sebi_fee": "2.48",
+    "stamp_duty": "34.04",
+    "dp_charges": "30.00",
+    "gst": "45.88",
+    "total_charges": "815.76"
+  },
+  "tax_reporting_inputs": [
+    {
+      "bucket": "LTCG_EQUITY_CANDIDATE",
+      "indian_tax_section_hint": "Section 112A (Listed Equity LTCG > 12 months / > 365 days)",
+      "trade_count": 1,
+      "gross_turnover": "120000.00",
+      "gross_pnl": "40000.00",
+      "total_charges": "233.02",
+      "stt_paid": "200.00",
+      "net_pnl_after_all_charges": "39766.98",
+      "tax_input_net_gain_excluding_stt": "39966.98",
+      "requires_professional_review": false,
+      "review_reasons": []
+    },
+    {
+      "bucket": "STCG_EQUITY_CANDIDATE",
+      "indian_tax_section_hint": "Section 111A (Listed Equity STCG <= 12 months)",
+      "trade_count": 2,
+      "gross_turnover": "47000.00",
+      "gross_pnl": "7000.00",
+      "total_charges": "165.92",
+      "stt_paid": "87.00",
+      "net_pnl_after_all_charges": "6834.08",
+      "tax_input_net_gain_excluding_stt": "6921.08",
+      "requires_professional_review": false,
+      "review_reasons": []
+    },
+    {
+      "bucket": "SPECULATIVE_BUSINESS_INCOME_CANDIDATE",
+      "indian_tax_section_hint": "Section 43(5) (Intraday Equity Speculative Business Income)",
+      "trade_count": 1,
+      "gross_turnover": "103000.00",
+      "gross_pnl": "3000.00",
+      "total_charges": "83.79",
+      "stt_paid": "26.00",
+      "net_pnl_after_all_charges": "2916.21",
+      "tax_input_net_gain_excluding_stt": "2916.21",
+      "requires_professional_review": true,
+      "review_reasons": [
+        "Verify intraday turnover computation and tax-audit thresholds (Sec 44AB) with CA."
+      ]
+    },
+    {
+      "bucket": "NON_SPECULATIVE_BUSINESS_INCOME_CANDIDATE",
+      "indian_tax_section_hint": "Section 43(5)(d) (Recognized Exchange F&O Non-Speculative Business Income)",
+      "trade_count": 2,
+      "gross_turnover": "1027500.00",
+      "gross_pnl": "9500.00",
+      "total_charges": "392.66",
+      "stt_paid": "218.00",
+      "net_pnl_after_all_charges": "9107.34",
+      "tax_input_net_gain_excluding_stt": "9107.34",
+      "requires_professional_review": true,
+      "review_reasons": [
+        "Verify F&O turnover (absolute profit/loss + premium rules) and Sec 44AB/44AD applicability with CA."
+      ]
+    }
+  ],
+  "illustrative_liability_estimates": [
+    {
+      "bucket": "LTCG_EQUITY_CANDIDATE",
+      "is_illustrative_estimate": true,
+      "authoritative_tax_liability": false,
+      "taxable_base_input": "39966.98",
+      "assumed_statutory_rate": "0.125",
+      "assumed_exemption_applied": "39966.98",
+      "estimated_base_tax_inr": "0.00",
+      "rate_basis_note": "Illustrative 12.5% above Rs 1,25,000 aggregate Sec 112A exemption (Finance (No. 2) Act, 2024 reference).",
+      "caveat": "Excludes surcharge, 4% cess, other-broker LTCG aggregating into the Rs 1,25,000 limit, and prior-year losses. Not tax advice."
+    },
+    {
+      "bucket": "STCG_EQUITY_CANDIDATE",
+      "is_illustrative_estimate": true,
+      "authoritative_tax_liability": false,
+      "taxable_base_input": "6921.08",
+      "assumed_statutory_rate": "0.20",
+      "assumed_exemption_applied": "0.00",
+      "estimated_base_tax_inr": "1384.22",
+      "rate_basis_note": "Illustrative 20% Sec 111A reference rate (Finance (No. 2) Act, 2024).",
+      "caveat": "Excludes surcharge, 4% cess, basic exemption adjustment, and set-off rules. Not tax advice."
+    },
+    {
+      "bucket": "SPECULATIVE_BUSINESS_INCOME_CANDIDATE",
+      "is_illustrative_estimate": true,
+      "authoritative_tax_liability": false,
+      "taxable_base_input": "2916.21",
+      "assumed_statutory_rate": null,
+      "assumed_exemption_applied": null,
+      "estimated_base_tax_inr": null,
+      "rate_basis_note": "Taxpayer income-slab dependent (old vs new regime); rate is intentionally unknown (null) rather than guessed.",
+      "caveat": "Business income tax depends on aggregate income slab, business expenses, presumptive/audit rules (Sec 44AB/44AD), and loss set-off. Consult a CA."
+    },
+    {
+      "bucket": "NON_SPECULATIVE_BUSINESS_INCOME_CANDIDATE",
+      "is_illustrative_estimate": true,
+      "authoritative_tax_liability": false,
+      "taxable_base_input": "9107.34",
+      "assumed_statutory_rate": null,
+      "assumed_exemption_applied": null,
+      "estimated_base_tax_inr": null,
+      "rate_basis_note": "Taxpayer income-slab dependent (old vs new regime); rate is intentionally unknown (null) rather than guessed.",
+      "caveat": "Business income tax depends on aggregate income slab, business expenses, presumptive/audit rules (Sec 44AB/44AD), and loss set-off. Consult a CA."
+    }
+  ],
+  "reconciliation_summary": {
+    "reconciliation_id": "rec-bcbd30f3d94ab98f",
+    "total_lines_compared": 3,
+    "matched_count": 2,
+    "within_tolerance_count": 0,
+    "discrepancy_count": 1,
+    "missing_count": 0,
+    "blocked_count": 0
+  },
+  "professional_review_flags": [
+    "Contract note reconciliation reported 1 discrepancy line(s); resolve before filing.",
+    "Verify intraday turnover computation and tax-audit thresholds (Sec 44AB) with CA.",
+    "Verify F&O turnover (absolute profit/loss + premium rules) and Sec 44AB/44AD applicability with CA."
+  ],
+  "assumptions": [
+    "Indian Financial Year boundary applied in Asia/Kolkata: 2025-04-01 to 2026-03-31.",
+    "Lot matching methodology: FIFO.",
+    "Capital gains tax inputs exclude STT per Section 48 proviso; business income (intraday/F&O) deducts STT per Section 36(1)(xv).",
+    "Illustrative liability estimates exclude surcharge, 4% health & education cess, set-off/carry-forward of prior losses, grandfathering (Sec 112A pre-31-Jan-2018), and basic exemption limits.",
+    "Broker tariff sheets and statutory schedules are synthetic fixtures modeled from public schedules verified on 2026-11-28; live broker APIs were not called."
+  ],
+  "source_register_ids": [
+    "src-bse-txn-flat-2024-10",
+    "src-dhan-tariff-2024-10",
+    "src-groww-tariff-2024-10",
+    "src-gst-18pct-2017",
+    "src-nse-txn-flat-2024-10",
+    "src-nse-txn-legacy-2024-04",
+    "src-sebi-turnover-2021",
+    "src-stamp-duty-isa-2020",
+    "src-stt-finance-act-2004-pre2024",
+    "src-stt-finance-act-2024",
+    "src-stt-finance-act-2026",
+    "src-upstox-tariff-2024-10",
+    "src-zerodha-tariff-2024-10"
+  ],
+  "authoritative_charges_only": true
+}

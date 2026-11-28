@@ -1,0 +1,28 @@
+name: trading-terminal
+
+on:
+  push:
+    paths:
+      - 'trading-terminal/**'
+      - '.github/workflows/trading-terminal.yml'
+  pull_request:
+    paths:
+      - 'trading-terminal/**'
+      - '.github/workflows/trading-terminal.yml'
+
+jobs:
+  offline-ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: trading-terminal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.1'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Offline build, lint, security, tests, demo, and report
+        run: make ci

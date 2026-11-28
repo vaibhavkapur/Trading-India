@@ -1,0 +1,56 @@
+{
+  "schema_version": "v1",
+  "source": "synthetic_fixture",
+  "effective_date": "2026-11-27",
+  "observed_at": "2026-11-27T04:44:50Z",
+  "accounts": [
+    {
+      "account_id": "acc-zerodha-01",
+      "broker": "zerodha",
+      "display_name": "Zerodha Cash (Synthetic)",
+      "client_code_masked": "ZD****01",
+      "segments": ["NSE_EQ", "BSE_EQ"],
+      "allowed_modes": ["fixture", "paper", "live_read_only"],
+      "sandbox_supported": false,
+      "live_write_allowed": false,
+      "capability_as_of": "2026-11-27",
+      "notes": "No documented order sandbox assumed; paper and fixture modes only."
+    },
+    {
+      "account_id": "acc-upstox-01",
+      "broker": "upstox",
+      "display_name": "Upstox Sandbox-Capable (Synthetic)",
+      "client_code_masked": "UP****01",
+      "segments": ["NSE_EQ", "BSE_EQ"],
+      "allowed_modes": ["fixture", "paper", "sandbox", "live_read_only"],
+      "sandbox_supported": true,
+      "live_write_allowed": false,
+      "capability_as_of": "2026-11-27",
+      "notes": "Documented Upstox order sandbox supported when explicitly enabled."
+    },
+    {
+      "account_id": "acc-groww-01",
+      "broker": "groww",
+      "display_name": "Groww Cash (Synthetic)",
+      "client_code_masked": "GW****01",
+      "segments": ["NSE_EQ", "BSE_EQ"],
+      "allowed_modes": ["fixture", "paper", "live_read_only"],
+      "sandbox_supported": false,
+      "live_write_allowed": false,
+      "capability_as_of": "2026-11-27",
+      "notes": "Read-only and paper fixture mode; no sandbox write endpoint assumed."
+    },
+    {
+      "account_id": "acc-dhan-01",
+      "broker": "dhan",
+      "display_name": "DhanHQ Cash (Synthetic)",
+      "client_code_masked": "DH****01",
+      "segments": ["NSE_EQ", "BSE_EQ"],
+      "allowed_modes": ["fixture", "paper", "live_read_only"],
+      "sandbox_supported": false,
+      "live_write_allowed": false,
+      "capability_as_of": "2026-11-27",
+      "notes": "Read-only and paper fixture mode; no sandbox write endpoint assumed."
+    }
+  ]
+}

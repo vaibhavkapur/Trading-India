@@ -1,0 +1,7 @@
+{
+  "schema_version": "generator.v1",
+  "seed": 1807,
+  "sessions": 360,
+  "start": "2024-01-01",
+  "block_sessions": 16
+}

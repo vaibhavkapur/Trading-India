@@ -1,0 +1,40 @@
+{
+  "schema_version": "bag.capability_snapshot/v1",
+  "id": "cap_0123456789abcdef",
+  "account_ref_id": "acct_6d1f12073d0025c47d35",
+  "broker": "upstox",
+  "mode": "fixture",
+  "token_id": "tok_0123456789abcdef",
+  "observed_at": "2026-11-30T04:00:00Z",
+  "ingested_at": "2026-11-30T04:00:00Z",
+  "stale_after": "2026-11-30T16:00:00Z",
+  "source": "fixture",
+  "partial": true,
+  "capabilities": [
+    {
+      "name": "exchange.NSE",
+      "status": "supported",
+      "evidence": "broker_api:GET /v2/user/profile"
+    },
+    {
+      "name": "account.ddpi",
+      "status": "unknown",
+      "evidence": "broker_api:GET /v2/user/profile",
+      "detail": "field absent"
+    },
+    {
+      "name": "api.orders.write",
+      "status": "unsupported",
+      "evidence": "gateway_policy"
+    }
+  ],
+  "static_ip": {
+    "requirement": "unknown",
+    "configured": "unknown",
+    "evidence_source": "none",
+    "checked_at": null
+  },
+  "warnings": [
+    "funds probe unavailable"
+  ]
+}

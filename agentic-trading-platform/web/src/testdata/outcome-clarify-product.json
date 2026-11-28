@@ -1,0 +1,48 @@
+{
+  "clarification": {
+    "code": "PRODUCT_MISSING",
+    "field": "product",
+    "options": [
+      {
+        "label": "CNC - delivery",
+        "value": "CNC"
+      },
+      {
+        "label": "MIS - intraday",
+        "value": "MIS"
+      }
+    ],
+    "question": "Is this a delivery (CNC) or an intraday (MIS) order?"
+  },
+  "correlation_id": "cor-00000000000000000000000000000003",
+  "intent": {
+    "account_id": "PAPER-0001",
+    "correlation_id": "cor-00000000000000000000000000000003",
+    "draft": {
+      "action": "BUY",
+      "amount_paise": null,
+      "exchange": null,
+      "limit_price_paise": null,
+      "product": null,
+      "quantity": 10,
+      "rationale": "no instrument name was read from the request",
+      "symbol_query": null
+    },
+    "intent_id": "int-00000000000000000000000000000004",
+    "planner": "rule-based-v1",
+    "principal_id": "demo-user",
+    "received_at": "2026-11-27T05:00:00.000Z",
+    "schema_version": "1.0",
+    "selections": {
+      "instrument_key": "NSE:MERUBANK",
+      "product": null
+    },
+    "text": "Buy 10 shares of MERUBANK"
+  },
+  "proposal": null,
+  "refusal": null,
+  "schema_version": "1.0",
+  "status": "NEEDS_CLARIFICATION",
+  "summary": "Is this a delivery (CNC) or an intraday (MIS) order?",
+  "warnings": []
+}

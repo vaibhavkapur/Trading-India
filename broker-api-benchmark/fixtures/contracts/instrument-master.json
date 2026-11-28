@@ -1,0 +1,51 @@
+{
+  "schema_version": "instrument_master/v1",
+  "source": "synthetic fixture standing in for the NSE-BSE Instrument Master Service; not exchange data",
+  "generated_at": "2026-11-27T00:00:00Z",
+  "instruments": [
+    {
+      "instrument_id": "SYN-NSE-EQ-0001",
+      "exchange": "NSE",
+      "segment": "CASH",
+      "symbol": "SYNTHA",
+      "tick_size_paise": 5,
+      "synthetic": true,
+      "effective_from": "2026-01-01",
+      "broker_keys": {
+        "dhan": {
+          "exchange_segment": "NSE_EQ",
+          "security_id": "900001"
+        },
+        "groww": {
+          "exchange": "NSE",
+          "segment": "CASH",
+          "trading_symbol": "SYNTHA"
+        },
+        "upstox": {
+          "instrument_key": "NSE_EQ|INE000S01011",
+          "response_key": "NSE_EQ:SYNTHA"
+        },
+        "zerodha": {
+          "exchange_tradingsymbol": "NSE:SYNTHA",
+          "instrument_token": "900001"
+        }
+      }
+    },
+    {
+      "instrument_id": "SYN-NSE-EQ-0002",
+      "exchange": "NSE",
+      "segment": "CASH",
+      "symbol": "SYNTHB",
+      "tick_size_paise": 5,
+      "synthetic": true,
+      "effective_from": "2025-01-01",
+      "effective_to": "2025-12-31",
+      "broker_keys": {
+        "zerodha": {
+          "exchange_tradingsymbol": "NSE:SYNTHB",
+          "instrument_token": "900002"
+        }
+      }
+    }
+  ]
+}

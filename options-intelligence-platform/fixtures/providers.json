@@ -1,0 +1,12 @@
+{
+  "schema_version": "options-intelligence/v1",
+  "reviewed_on": "2026-11-28",
+  "runtime_provider": "fixture-nse",
+  "live_checks": "unverified",
+  "providers": [
+    {"name":"Upstox","endpoint":"GET /v2/option/chain","depth":"Best bid and ask on each leg","access":"Bearer token and eligible instrument/expiry. Standard and Plus live-feed capacities differ.","sources":["https://upstox.com/developer/api-documentation/get-pc-option-chain/","https://upstox.com/developer/api-documentation/rate-limiting/"]},
+    {"name":"Dhan","endpoint":"POST /v2/optionchain (read)","depth":"Top bid/ask, OI and Greeks. Depth feeds are separate.","access":"Data API entitlement. Respect the documented three-second interval for repeated identical chain requests.","sources":["https://dhanhq.co/docs/v2/option-chain/","https://dhanhq.co/docs/v2/releases/","https://dhan.co/support/platforms/dhanhq-api/how-to-use-algo-in-dhan/"]},
+    {"name":"Groww","endpoint":"GET /v1/option-chain/exchange/{exchange}/underlying/{underlying}","depth":"Chain includes LTP, OI and Greeks. Bid/ask depth requires a separate quote read.","access":"Active Trading API subscription and access token. Expiry date required.","sources":["https://groww.in/trade-api/docs/curl/live-data","https://groww.in/trade-api/docs/curl"]},
+    {"name":"Zerodha","endpoint":"GET /instruments then GET /quote","depth":"Compose by expiry/strike from instrument master and full quotes. Up to five bid/offer levels and 500 instruments per quote request.","access":"Market-data-enabled Kite Connect subscription. Missing quote keys must stay missing.","sources":["https://kite.trade/docs/connect/v3/market-quotes/","https://zerodha.com/products/api/"]}
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "op": "command",
+      "command": {
+        "version": 1,
+        "request_id": "place-LOT-FAIL",
+        "order_id": "LOT-FAIL",
+        "expected_version": 0,
+        "action": "place",
+        "order": {
+          "instrument": "BSE:CASH:FIXCO",
+          "broker": "upstox",
+          "product": "DELIVERY",
+          "side": "BUY",
+          "quantity": 7,
+          "price_paise": 12500
+        }
+      },
+      "error": "INVALID_INPUT"
+    },
+    {
+      "op": "command",
+      "command": {
+        "version": 1,
+        "request_id": "place-TICK-FAIL",
+        "order_id": "TICK-FAIL",
+        "expected_version": 0,
+        "action": "place",
+        "order": {
+          "instrument": "NSE:CASH:FIXCO",
+          "broker": "upstox",
+          "product": "DELIVERY",
+          "side": "BUY",
+          "quantity": 20,
+          "price_paise": 12501
+        }
+      },
+      "error": "INVALID_INPUT"
+    },
+    {
+      "op": "command",
+      "command": {
+        "version": 1,
+        "request_id": "place-ORD-101",
+        "order_id": "ORD-101",
+        "expected_version": 0,
+        "action": "place",
+        "order": {
+          "instrument": "BSE:CASH:FIXCO",
+          "broker": "zerodha",
+          "product": "DELIVERY",
+          "side": "BUY",
+          "quantity": 20,
+          "price_paise": 12500
+        }
+      },
+      "expect": "PENDING"
+    },
+    {
+      "op": "dispatch"
+    },
+    {
+      "op": "evidence",
+      "evidence": {
+        "version": 1,
+        "event_id": "ORD-101-e2",
+        "order_id": "ORD-101",
+        "source": "fixture_gateway",
+        "sequence": 2,
+        "status": "PARTIAL",
+        "cumulative_qty": 5,
+        "observed_at": "2026-11-27T04:01:02Z",
+        "fill": {
+          "fill_id": "exec-ORD-1012",
+          "quantity": 5,
+          "price_paise": 12500
+        }
+      },
+      "expect": "PARTIAL"
+    },
+    {
+      "op": "evidence",
+      "evidence": {
+        "version": 1,
+        "event_id": "redelivered-fill",
+        "order_id": "ORD-101",
+        "source": "fixture_gateway",
+        "sequence": 2,
+        "status": "PARTIAL",
+        "cumulative_qty": 5,
+        "observed_at": "2026-11-27T04:01:02Z",
+        "fill": {
+          "fill_id": "exec-ORD-1012",
+          "quantity": 5,
+          "price_paise": 12500
+        }
+      },
+      "expect": "PARTIAL"
+    },
+    {
+      "op": "command",
+      "command": {
+        "version": 1,
+        "request_id": "cancel-ORD-101",
+        "order_id": "ORD-101",
+        "action": "cancel",
+        "expected_version": 3
+      }
+    },
+    {
+      "op": "dispatch"
+    },
+    {
+      "op": "command",
+      "command": {
+        "version": 1,
+        "request_id": "place-ORD-102",
+        "order_id": "ORD-102",
+        "expected_version": 0,
+        "action": "place",
+        "order": {
+          "instrument": "NSE:CASH:FIXCO",
+          "broker": "upstox",
+          "product": "DELIVERY",
+          "side": "BUY",
+          "quantity": 20,
+          "price_paise": 12500
+        }
+      },
+      "expect": "PENDING"
+    },
+    {
+      "op": "dispatch"
+    },
+    {
+      "op": "command",
+      "command": {
+        "version": 1,
+        "request_id": "cancel-ORD-102",
+        "order_id": "ORD-102",
+        "action": "cancel",
+        "expected_version": 2
+      }
+    },
+    {
+      "op": "evidence",
+      "evidence": {
+        "version": 1,
+        "event_id": "ORD-102-e2",
+        "order_id": "ORD-102",
+        "source": "fixture_gateway",
+        "sequence": 2,
+        "status": "COMPLETE",
+        "cumulative_qty": 20,
+        "observed_at": "2026-11-27T04:01:02Z",
+        "fill": {
+          "fill_id": "exec-ORD-1022",
+          "quantity": 20,
+          "price_paise": 12500
+        }
+      },
+      "expect": "COMPLETE"
+    },
+    {
+      "op": "command",
+      "command": {
+        "version": 1,
+        "request_id": "place-ORD-103",
+        "order_id": "ORD-103",
+        "expected_version": 0,
+        "action": "place",
+        "order": {
+          "instrument": "NSE:CASH:FIXCO",
+          "broker": "upstox",
+          "product": "DELIVERY",
+          "side": "BUY",
+          "quantity": 20,
+          "price_paise": 12500
+        }
+      },
+      "expect": "PENDING"
+    },
+    {
+      "op": "dispatch"
+    },
+    {
+      "op": "command",
+      "command": {
+        "version": 1,
+        "request_id": "amend-ORD-103",
+        "order_id": "ORD-103",
+        "action": "amend",
+        "expected_version": 2,
+        "amend": {
+          "quantity": 30,
+          "price_paise": 12510
+        }
+      }
+    },
+    {
+      "op": "dispatch"
+    },
+    {
+      "op": "evidence",
+      "evidence": {
+        "version": 1,
+        "event_id": "ORD-103-e3",
+        "order_id": "ORD-103",
+        "source": "fixture_gateway",
+        "sequence": 3,
+        "status": "PARTIAL",
+        "cumulative_qty": 10,
+        "observed_at": "2026-11-27T04:01:03Z",
+        "fill": {
+          "fill_id": "exec-ORD-1033",
+          "quantity": 10,
+          "price_paise": 12500
+        }
+      },
+      "expect": "PARTIAL"
+    },
+    {
+      "op": "command",
+      "command": {
+        "version": 1,
+        "request_id": "place-ORD-104",
+        "order_id": "ORD-104",
+        "expected_version": 0,
+        "action": "place",
+        "order": {
+          "instrument": "NSE:CASH:FIXCO",
+          "broker": "upstox",
+          "product": "DELIVERY",
+          "side": "BUY",
+          "quantity": 20,
+          "price_paise": 12500
+        }
+      },
+      "expect": "PENDING"
+    },
+    {
+      "op": "claim"
+    },
+    {
+      "op": "receipt",
+      "expect": "PENDING",
+      "receipt": {
+        "version": 1,
+        "event_id": "ack-104",
+        "order_id": "ORD-104",
+        "request_id": "place-ORD-104",
+        "source": "upstox_sandbox_fixture",
+        "observed_at": "2026-11-27T04:00:00Z",
+        "response": {
+          "status": "success",
+          "data": {
+            "order_id": "SYNTH-104"
+          }
+        }
+      }
+    },
+    {
+      "op": "evidence",
+      "evidence": {
+        "version": 1,
+        "event_id": "ORD-104-e1",
+        "order_id": "ORD-104",
+        "source": "fixture_gateway",
+        "sequence": 1,
+        "status": "UNKNOWN",
+        "cumulative_qty": null,
+        "observed_at": "2026-11-27T04:01:01Z"
+      },
+      "expect": "UNKNOWN"
+    },
+    {
+      "op": "command",
+      "command": {
+        "version": 1,
+        "request_id": "place-ORD-105",
+        "order_id": "ORD-105",
+        "expected_version": 0,
+        "action": "place",
+        "order": {
+          "instrument": "NSE:CASH:FIXCO",
+          "broker": "upstox",
+          "product": "DELIVERY",
+          "side": "BUY",
+          "quantity": 20,
+          "price_paise": 12500
+        }
+      },
+      "expect": "PENDING"
+    },
+    {
+      "op": "claim"
+    },
+    {
+      "op": "evidence",
+      "evidence": {
+        "version": 1,
+        "event_id": "ORD-105-e1",
+        "order_id": "ORD-105",
+        "source": "fixture_gateway",
+        "sequence": 1,
+        "status": "REJECTED",
+        "cumulative_qty": 0,
+        "observed_at": "2026-11-27T04:01:01Z"
+      },
+      "expect": "REJECTED"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "source": "fixture:synthetic-portfolio",
+  "note": "Invented paper account. Holdings are keyed by ISIN because demat holdings are not exchange-specific. No real account identifier, balance or holding is represented.",
+  "account_id": "PAPER-0001",
+  "principal_id": "demo-user",
+  "cash_paise": 50000000,
+  "holdings": [
+    {
+      "isin": "INE0SYN01018",
+      "quantity": 40,
+      "avg_price_paise": 238000
+    },
+    {
+      "isin": "INE0SYN05019",
+      "quantity": 25,
+      "avg_price_paise": 158000
+    }
+  ]
+}

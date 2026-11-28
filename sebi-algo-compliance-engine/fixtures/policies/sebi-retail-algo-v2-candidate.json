@@ -1,0 +1,62 @@
+{
+  "schema_version": "sace.policy_version/v1",
+  "id": "pol-sebi-retail-algo-2026-v2",
+  "version": "2.0.0-rc1",
+  "source_url": "https://www.sebi.gov.in/legal/circulars/sep-2025/extension-of-timeline-for-implementation-of-sebi-circular-dated-february-04-2025-on-safer-participation-of-retail-investors-in-algorithmic-trading-_96979.html",
+  "source_ids": [
+    "SEBI-CIR-2025-02-04",
+    "SEBI-CIR-2025-09-30",
+    "NSE-ALGO-FRAMEWORK-2025",
+    "BSE-ALGO-FRAMEWORK-2025"
+  ],
+  "effective_from": "2026-12-01T00:00:00Z",
+  "effective_until": "2027-09-30T23:59:59Z",
+  "published_at": "2026-11-28T06:00:00Z",
+  "scope": {
+    "jurisdiction": "IN",
+    "exchanges": ["NSE", "BSE"],
+    "segments": ["CASH", "OPT", "FUT"],
+    "brokers": ["zerodha", "upstox", "groww", "dhan"],
+    "modes": ["fixture", "paper", "sandbox", "live_read_only"]
+  },
+  "rules": {
+    "allowed_exchanges": ["NSE", "BSE"],
+    "allowed_segments": ["CASH", "OPT", "FUT"],
+    "allowed_order_types": ["LIMIT", "SL"],
+    "allowed_derivatives_symbols": ["FIXINDEX"],
+    "require_active_auth": true,
+    "require_daily_auth_refresh": true,
+    "require_write_scope": true,
+    "require_static_ip": true,
+    "require_static_ip_verified": true,
+    "require_algo_tag": true,
+    "require_algo_registration_for_all": true,
+    "require_algo_reg_for_categories": ["black_box", "white_box", "api_retail"],
+    "max_single_order_notional_paise": 50000000,
+    "enforce_tick_and_lot_validation": true,
+    "max_input_staleness_seconds": 180,
+    "deny_live_read_only_writes": true,
+    "deny_unsupported_broker_sandbox": true,
+    "enforce_ist_session_window": true,
+    "ist_session_start_hhmm": "09:15",
+    "ist_session_end_hhmm": "15:30",
+    "rate_windows": [
+      {
+        "window_name": "retail_ops_1s",
+        "window_duration_ms": 1000,
+        "per_account_limit_ops": 12,
+        "cross_broker_entity_limit_ops": 10,
+        "shared_actions": ["place", "modify", "cancel"],
+        "require_algo_reg_above_ops": 5
+      },
+      {
+        "window_name": "retail_ops_60s",
+        "window_duration_ms": 60000,
+        "per_account_limit_ops": 120,
+        "cross_broker_entity_limit_ops": 150,
+        "shared_actions": ["place", "modify", "cancel"]
+      }
+    ]
+  },
+  "notes": "Candidate v2 policy for M5 policy change review demonstration: expands FUT segment, requires universal algo registration, raises max single-order notional and per-account 1s OPS limit (triggering high-severity review flag), disables MARKET orders, and enforces IST session window."
+}

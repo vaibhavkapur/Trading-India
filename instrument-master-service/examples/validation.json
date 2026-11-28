@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "mode": "fixture",
+  "status": "passed",
+  "store": "file",
+  "live_broker_verification": "unverified",
+  "revisions": [
+    "b54c8b7f2cd4373f59cfbc3fb7cdd3cffe3cdf6c04193fd29b2ce60c5aa27d9a",
+    "d9711045ef977b98cf222426613c7d2dbdd1c1edd02afe04d7de6d5e8c477f61"
+  ],
+  "source_rows_latest": {
+    "dhan": 4,
+    "groww": 4,
+    "upstox": 4,
+    "zerodha": 4
+  },
+  "refresh_diff": {
+    "added": 1,
+    "changed": 4,
+    "reassigned": 3,
+    "removed": 7
+  },
+  "rerun": "unchanged",
+  "same_symbol_venues": [
+    "BSE",
+    "NSE"
+  ],
+  "ambiguous_lookup": "AMBIGUOUS_LOOKUP",
+  "zerodha_token_77": {
+    "2026-11-26": "OLDFIX",
+    "2026-11-27": "NEWFIX"
+  },
+  "invalid_specs": {
+    "LOT_SIZE": "INVALID_INPUT",
+    "TICK_SIZE": "INVALID_INPUT"
+  },
+  "missing_source": "SOURCE_UNAVAILABLE",
+  "option_last_valid_date": "2026-11-24",
+  "option_next_day": "NOT_FOUND",
+  "rename": [
+    {
+      "symbol": "CEDARFIX",
+      "id": "im1:NSE:CASH:EQ:isin-IN0000000029",
+      "tick_inr": "0.05"
+    },
+    {
+      "symbol": "CEDARNEW",
+      "id": "im1:NSE:CASH:EQ:isin-IN0000000029",
+      "tick_inr": "0.01"
+    }
+  ],
+  "performance": {
+    "arch": "arm64",
+    "correct_resolutions": 10000,
+    "go": "go1.27.4",
+    "iterations": 10000,
+    "mean_ns_per_lookup": 391.175,
+    "os": "darwin",
+    "seed": "fixed fixture v1; no randomness",
+    "snapshots": 2,
+    "workload": "in-memory token 77, alternating two effective dates"
+  },
+  "assumptions": [
+    "Complete synthetic snapshots",
+    "Effective dates in Asia/Kolkata",
+    "Expiry day inclusive",
+    "Amounts in INR, lot in instrument units",
+    "Benchmark measures in-memory lookup after journal load"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "currency": "INR",
+  "entries": [
+    {
+      "brokerage": "0.0003",
+      "effective_from": "2018-01-01",
+      "effective_to": "2020-06-30",
+      "exchange_txn": "0.0000325",
+      "gst_on_fees": "0.18",
+      "sebi_fee": "0.000001",
+      "slippage": "0.001",
+      "stamp_duty_buy": "0.0001",
+      "stt_buy": "0.001",
+      "stt_sell": "0.001"
+    },
+    {
+      "brokerage": "0.0003",
+      "effective_from": "2020-07-01",
+      "effective_to": null,
+      "exchange_txn": "0.00003",
+      "gst_on_fees": "0.18",
+      "sebi_fee": "0.000001",
+      "slippage": "0.001",
+      "stamp_duty_buy": "0.00015",
+      "stt_buy": "0.001",
+      "stt_sell": "0.001"
+    }
+  ],
+  "notes": "Illustrative rates for fixture runs only; not a statutory or broker reference. Rates are fractions of traded notional except gst_on_fees, which applies to brokerage + exchange_txn + sebi_fee. slippage is a modelled impact cost.",
+  "schedule_id": "synthetic-delivery-equity-v1",
+  "schema_version": "1.0.0",
+  "synthetic": true
+}

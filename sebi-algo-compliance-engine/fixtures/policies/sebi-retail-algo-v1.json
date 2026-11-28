@@ -1,0 +1,64 @@
+{
+  "schema_version": "sace.policy_version/v1",
+  "id": "pol-sebi-retail-algo-2025-v1",
+  "version": "1.0.0",
+  "source_url": "https://www.sebi.gov.in/legal/circulars/feb-2025/safer-participation-of-retail-investors-in-algorithmic-trading_91614.html",
+  "source_ids": [
+    "SEBI-CIR-2025-02-04",
+    "SEBI-CIR-2025-09-30",
+    "NSE-ALGO-FRAMEWORK-2025",
+    "BSE-ALGO-FRAMEWORK-2025"
+  ],
+  "effective_from": "2025-10-01T00:00:00Z",
+  "effective_until": "2027-03-31T23:59:59Z",
+  "published_at": "2026-11-20T06:00:00Z",
+  "scope": {
+    "jurisdiction": "IN",
+    "exchanges": ["NSE", "BSE"],
+    "segments": ["CASH", "OPT"],
+    "brokers": ["zerodha", "upstox", "groww", "dhan"],
+    "modes": ["fixture", "paper", "sandbox", "live_read_only"]
+  },
+  "rules": {
+    "allowed_exchanges": ["NSE", "BSE"],
+    "allowed_segments": ["CASH", "OPT"],
+    "allowed_order_types": ["LIMIT", "MARKET", "SL"],
+    "allowed_derivatives_symbols": ["FIXINDEX"],
+    "require_active_auth": true,
+    "require_daily_auth_refresh": true,
+    "require_write_scope": true,
+    "require_static_ip": true,
+    "require_static_ip_verified": true,
+    "require_algo_tag": true,
+    "require_algo_registration_for_all": false,
+    "require_algo_reg_for_categories": ["black_box", "white_box"],
+    "max_single_order_notional_paise": 25000000,
+    "enforce_tick_and_lot_validation": true,
+    "max_input_staleness_seconds": 300,
+    "deny_live_read_only_writes": true,
+    "deny_unsupported_broker_sandbox": true,
+    "enforce_ist_session_window": false,
+    "ist_session_start_hhmm": "09:15",
+    "ist_session_end_hhmm": "15:30",
+    "rate_windows": [
+      {
+        "window_name": "retail_ops_1s",
+        "window_duration_ms": 1000,
+        "per_account_limit_ops": 10,
+        "cross_broker_entity_limit_ops": 10,
+        "shared_actions": ["place", "modify", "cancel"],
+        "require_algo_reg_above_ops": 8
+      },
+      {
+        "window_name": "retail_ops_60s",
+        "window_duration_ms": 60000,
+        "per_account_limit_ops": 120,
+        "cross_broker_entity_limit_ops": 150,
+        "shared_actions": ["place", "modify", "cancel"]
+      }
+    ]
+  },
+  "reviewer": "compliance-prototype-maintainer",
+  "approved_at": "2026-11-20T07:00:00Z",
+  "notes": "Baseline synthetic retail algo policy covering NSE/BSE CASH and NSE FIXINDEX OPT."
+}

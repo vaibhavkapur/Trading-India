@@ -1,0 +1,40 @@
+{
+  "schema_version": "run_config/v1",
+  "run_id": "live-read-only-example",
+  "mode": "live_read_only",
+  "seed": 1,
+  "brokers": ["groww", "upstox", "zerodha"],
+  "instrument_id": "REPLACE-WITH-AN-INSTRUMENT-ID-FROM-YOUR-MASTER",
+  "instrument_master_file": "local/instrument-master.json",
+  "auth_sessions_file": "local/auth-sessions.json",
+  "stagger": "200ms",
+  "auth_halt_after": 1,
+  "max_budget_utilization": 0.5,
+  "clock": {
+    "required_max_offset": "50ms"
+  },
+  "live": {
+    "max_requests_per_broker": 300
+  },
+  "plans": [
+    {
+      "schema_version": "probe_plan/v1",
+      "id": "rest-full",
+      "endpoint": "quote_full",
+      "rate": {"max_requests": 1, "per": "5s"},
+      "window": {"duration": "10m0s", "warmup": "30s"},
+      "timeout": "3s",
+      "connection": "reuse"
+    },
+    {
+      "schema_version": "probe_plan/v1",
+      "id": "rest-ltp",
+      "endpoint": "quote_ltp",
+      "rate": {"max_requests": 1, "per": "5s"},
+      "phase": "2.5s",
+      "window": {"duration": "10m0s", "warmup": "30s"},
+      "timeout": "3s",
+      "connection": "fresh"
+    }
+  ]
+}

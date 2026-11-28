@@ -1,0 +1,14 @@
+# Build output and tool caches.
+/bin/
+/.cache/
+*.test
+*.out
+
+# Local, never committed: environment files and operator-supplied inputs for
+# live read-only runs, and the runs themselves.
+.env
+.env.*
+!.env.example
+/examples/local/
+/runs/
+/build/

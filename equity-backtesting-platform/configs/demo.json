@@ -1,0 +1,36 @@
+{
+  "dataset": "../data/synthetic",
+  "backtest": {
+    "schema_version": "1.0.0",
+    "mode": "fixture",
+    "start_date": "2023-01-02",
+    "end_date": "2024-12-31",
+    "initial_cash": "20000000",
+    "seed": 20240101,
+    "strategy": {
+      "name": "momentum_rotation",
+      "params": {"lookback": 40, "top_n": 3, "rebalance_every": 10, "invest_fraction": "0.95"}
+    },
+    "execution": {
+      "fill_policy": "next_open",
+      "execution_lag_sessions": 1,
+      "slippage_bps": "5",
+      "slippage_jitter_bps": "2",
+      "max_participation_rate": "0.02",
+      "order_ttl_sessions": 3
+    },
+    "costs": {"model": "fee_schedule", "product": "DELIVERY"},
+    "delisting": {"unknown_terminal_value": "freeze"},
+    "decision_delay_minutes": 15,
+    "max_data_age_sessions": 3,
+    "risk_free_rate": "0",
+    "periods_per_year": 252
+  },
+  "walk_forward": {
+    "train_sessions": 180,
+    "test_sessions": 60,
+    "step_sessions": 60,
+    "objective": "sharpe",
+    "param_grid": {"lookback": [20, 40, 60], "top_n": [2, 3]}
+  }
+}

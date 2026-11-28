@@ -1,0 +1,306 @@
+{
+  "schema_version": "microstructure.v1",
+  "window": {
+    "id": "hand-book-v1",
+    "start_us": 1795751100000000,
+    "end_us": 1795751110000000,
+    "effective_date": "2026-11-27",
+    "venue": "NSE",
+    "instrument": "SYNTH-EQ",
+    "source": "synthetic-depth",
+    "mode": "fixture",
+    "granularity": "event",
+    "max_levels": 2,
+    "provides_sizes": true,
+    "imbalance_levels": 2,
+    "tick_paise": 5,
+    "stale_us": 200000,
+    "silence_us": 1500000
+  },
+  "snapshots": [
+    {
+      "id": "pre-open",
+      "receive_us": 1795751099000000,
+      "source_us": 1795751098999000,
+      "sequence": null,
+      "session": "auction",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": 70
+        },
+        {
+          "price_paise": 9995,
+          "shares": 50
+        }
+      ],
+      "asks": [
+        {
+          "price_paise": 10005,
+          "shares": 20
+        },
+        {
+          "price_paise": 10010,
+          "shares": 20
+        }
+      ]
+    },
+    {
+      "id": "opening-book",
+      "receive_us": 1795751100000000,
+      "source_us": 1795751099999000,
+      "sequence": 1,
+      "session": "continuous",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": 70
+        },
+        {
+          "price_paise": 9995,
+          "shares": 50
+        }
+      ],
+      "asks": [
+        {
+          "price_paise": 10005,
+          "shares": 20
+        },
+        {
+          "price_paise": 10010,
+          "shares": 20
+        }
+      ]
+    },
+    {
+      "id": "partial",
+      "receive_us": 1795751101000000,
+      "source_us": 1795751100999000,
+      "sequence": 2,
+      "session": "continuous",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": 70
+        },
+        {
+          "price_paise": 9995,
+          "shares": 50
+        }
+      ],
+      "asks": null
+    },
+    {
+      "id": "regressing-clock",
+      "receive_us": 1795751100500000,
+      "source_us": 1795751100499000,
+      "sequence": 3,
+      "session": "continuous",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": 70
+        },
+        {
+          "price_paise": 9995,
+          "shares": 50
+        }
+      ],
+      "asks": [
+        {
+          "price_paise": 10005,
+          "shares": 20
+        },
+        {
+          "price_paise": 10010,
+          "shares": 20
+        }
+      ]
+    },
+    {
+      "id": "crossed",
+      "receive_us": 1795751102500000,
+      "source_us": 1795751102499000,
+      "sequence": 5,
+      "session": "continuous",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": 70
+        },
+        {
+          "price_paise": 9995,
+          "shares": 50
+        }
+      ],
+      "asks": [
+        {
+          "price_paise": 9995,
+          "shares": 10
+        },
+        {
+          "price_paise": 10000,
+          "shares": 5
+        }
+      ]
+    },
+    {
+      "id": "old-quote",
+      "receive_us": 1795751103000000,
+      "source_us": 1795751102500000,
+      "sequence": 6,
+      "session": "continuous",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": 70
+        },
+        {
+          "price_paise": 9995,
+          "shares": 50
+        }
+      ],
+      "asks": [
+        {
+          "price_paise": 10005,
+          "shares": 20
+        },
+        {
+          "price_paise": 10010,
+          "shares": 20
+        }
+      ]
+    },
+    {
+      "id": "price-only",
+      "receive_us": 1795751104000000,
+      "source_us": null,
+      "sequence": null,
+      "session": "continuous",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": null
+        }
+      ],
+      "asks": [
+        {
+          "price_paise": 10005,
+          "shares": 20
+        },
+        {
+          "price_paise": 10010,
+          "shares": 20
+        }
+      ]
+    },
+    {
+      "id": "auction",
+      "receive_us": 1795751105000000,
+      "source_us": 1795751104999000,
+      "sequence": 7,
+      "session": "auction",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": 70
+        },
+        {
+          "price_paise": 9995,
+          "shares": 50
+        }
+      ],
+      "asks": [
+        {
+          "price_paise": 10005,
+          "shares": 20
+        },
+        {
+          "price_paise": 10010,
+          "shares": 20
+        }
+      ]
+    },
+    {
+      "id": "resumed",
+      "receive_us": 1795751106000000,
+      "source_us": 1795751105999000,
+      "sequence": 8,
+      "session": "continuous",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": 70
+        },
+        {
+          "price_paise": 9995,
+          "shares": 50
+        }
+      ],
+      "asks": [
+        {
+          "price_paise": 10005,
+          "shares": 20
+        },
+        {
+          "price_paise": 10010,
+          "shares": 20
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "receive_us": 1795751109000000,
+      "source_us": 1795751108999000,
+      "sequence": 9,
+      "session": "closed",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": 70
+        },
+        {
+          "price_paise": 9995,
+          "shares": 50
+        }
+      ],
+      "asks": [
+        {
+          "price_paise": 10005,
+          "shares": 20
+        },
+        {
+          "price_paise": 10010,
+          "shares": 20
+        }
+      ]
+    },
+    {
+      "id": "end-exclusive",
+      "receive_us": 1795751110000000,
+      "source_us": 1795751109999000,
+      "sequence": null,
+      "session": "continuous",
+      "bids": [
+        {
+          "price_paise": 10000,
+          "shares": 70
+        },
+        {
+          "price_paise": 9995,
+          "shares": 50
+        }
+      ],
+      "asks": [
+        {
+          "price_paise": 10005,
+          "shares": 20
+        },
+        {
+          "price_paise": 10010,
+          "shares": 20
+        }
+      ]
+    }
+  ]
+}

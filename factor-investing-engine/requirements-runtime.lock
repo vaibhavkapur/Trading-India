@@ -1,0 +1,8 @@
+# Everything the engine imports at run time, with exact versions (CPython 3.9.6, macOS
+# arm64). `make audit-runtime` audits this file on its own. Versions are pinned; artefact
+# hashes are not.
+duckdb==1.4.5
+numpy==2.0.2
+polars==1.36.1
+polars-runtime-32==1.36.1
+tomli==2.5.0 ; python_version < "3.11"

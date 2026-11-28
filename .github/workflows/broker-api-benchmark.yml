@@ -1,0 +1,40 @@
+name: Broker API benchmark
+on:
+  push:
+    paths:
+      - broker-api-benchmark/**
+      - .github/workflows/broker-api-benchmark.yml
+  pull_request:
+    paths:
+      - broker-api-benchmark/**
+      - .github/workflows/broker-api-benchmark.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: broker-api-benchmark
+    env:
+      # No job step holds a credential, and every run is a fixture run.
+      TRADING_MODE: fixture
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version-file: broker-api-benchmark/.go-version
+          cache: false
+      # The only step that uses the network: fetch the pinned modules.
+      - name: Download pinned dependencies
+        run: make setup
+      # Everything below runs with GOPROXY=off against synthetic fixtures.
+      - name: Lint, test, integration test, demo and report (offline)
+        run: make ci OUT=build/reports
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: broker-api-benchmark-reports
+          path: broker-api-benchmark/build/reports

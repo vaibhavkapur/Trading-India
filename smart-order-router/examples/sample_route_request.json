@@ -1,0 +1,24 @@
+{
+  "schema_version": "sor.v1",
+  "request_id": "req-example-reliance-001",
+  "correlation_id": "corr-example-001",
+  "client_order_id": "cid-example-001",
+  "execution_mode": "fixture",
+  "instrument": {
+    "symbol": "RELIANCE",
+    "isin": "INE002A01018",
+    "segment": "EQ_CASH",
+    "allowed_venues": ["NSE", "BSE"],
+    "lot_size": 1,
+    "tick_size_paise": 5
+  },
+  "side": "BUY",
+  "quantity": 50,
+  "order_type": "LIMIT",
+  "product": "CNC",
+  "limit_price_paise": 128500,
+  "evaluation_time_utc": "2026-11-28T03:45:00Z",
+  "max_quote_age_ms": 2000,
+  "min_health_score_bps": 8000,
+  "policy_id": "balanced_v1"
+}

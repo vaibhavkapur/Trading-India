@@ -1,0 +1,35 @@
+{
+  "after_reconcile": "ACCEPTED",
+  "after_restart": "UNKNOWN",
+  "assumptions": [
+    "Synthetic cash equities and fixed IST session date",
+    "Single writer, local filesystem",
+    "Latency varies with storage and host load"
+  ],
+  "credentialed_broker_checks": "unverified",
+  "dispatches_for_repeated_id": 1,
+  "final_state": "FILLED",
+  "fixture_date": "2026-11-27",
+  "ignored_reports": 2,
+  "initial_state": "UNKNOWN",
+  "instrument": "NSE:CASH:FIXCO",
+  "mode": "fixture",
+  "notional_paise": 123450,
+  "order_id": "e68ae35f6240a63ba4deaa2f",
+  "performance": {
+    "arch": "arm64",
+    "baseline": "single local file journal, one writer",
+    "elapsed_us": 1180907,
+    "go": "go1.27.4",
+    "mean_us_per_intent": 11809.07,
+    "os": "darwin",
+    "samples": 100,
+    "seed": "deterministic sequential IDs 000..099",
+    "workload": "sequential distinct LIMIT intents, rotating four adapters, three synced journal appends each"
+  },
+  "price_paise": 12345,
+  "provider_requests": 0,
+  "quantity_shares": 10,
+  "unsupported_product": "UNSUPPORTED_CAPABILITY",
+  "version": 1
+}

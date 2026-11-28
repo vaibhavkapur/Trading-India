@@ -1,0 +1,33 @@
+{
+  "schema_version": "trec.fault_plan/v1",
+  "plan_id": "fp_synth_resilience_v1",
+  "seed": 20261128,
+  "rules": [
+    {
+      "id": "delay_burst_01",
+      "kind": "delay",
+      "target_ordinal": 5,
+      "delay_ms": 120,
+      "details": "simulate downstream feed stall of 120ms"
+    },
+    {
+      "id": "drop_with_gap_02",
+      "kind": "drop",
+      "target_ordinal": 10,
+      "emit_gap": true,
+      "details": "simulate dropped quote frame with explicit gap propagation"
+    },
+    {
+      "id": "disconnect_window_03",
+      "kind": "disconnect_gap",
+      "target_ordinal": 25,
+      "details": "simulate upstream broker feed disconnect notification"
+    },
+    {
+      "id": "consumer_dup_04",
+      "kind": "duplicate",
+      "target_ordinal": 30,
+      "details": "verify downstream strategy idempotency on duplicate tick"
+    }
+  ]
+}

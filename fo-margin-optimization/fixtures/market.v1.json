@@ -1,0 +1,13 @@
+{
+  "schema_version":"1.0", "snapshot_id":"nifty-demo-v1","mode":"fixture",
+  "source":"synthetic-instrument-master","effective_date":"2026-11-23",
+  "observed_at":"2026-11-23T04:30:00Z","ingested_at":"2026-11-23T04:30:01Z","spot_paise":2500000,
+  "contracts":[
+    {"instrument_id":"C25000","underlying":"NIFTY","exchange":"NFO","kind":"CE","strike_paise":2500000,"premium_paise":12000,"lot_units":50,"expiry":"2026-11-25"},
+    {"instrument_id":"C25200","underlying":"NIFTY","exchange":"NFO","kind":"CE","strike_paise":2520000,"premium_paise":4500,"lot_units":50,"expiry":"2026-11-25"},
+    {"instrument_id":"C25400","underlying":"NIFTY","exchange":"NFO","kind":"CE","strike_paise":2540000,"premium_paise":2000,"lot_units":50,"expiry":"2026-11-25"},
+    {"instrument_id":"P25000","underlying":"NIFTY","exchange":"NFO","kind":"PE","strike_paise":2500000,"premium_paise":11000,"lot_units":50,"expiry":"2026-11-25"},
+    {"instrument_id":"P24800","underlying":"NIFTY","exchange":"NFO","kind":"PE","strike_paise":2480000,"premium_paise":4000,"lot_units":50,"expiry":"2026-11-25"},
+    {"instrument_id":"DEC25200","underlying":"NIFTY","exchange":"NFO","kind":"CE","strike_paise":2520000,"premium_paise":6500,"lot_units":50,"expiry":"2026-12-15"}
+  ]
+}

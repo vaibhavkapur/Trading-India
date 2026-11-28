@@ -1,0 +1,19 @@
+{
+  "description": "Example POST /v1/surfaces/scenario/clean and POST /v1/surfaces/{surface_id}/query workflow against synthetic NSE:NIFTY fixtures",
+  "build_endpoint": "POST /v1/surfaces/scenario/clean?preferred_model=svi&reject_on_arbitrage=false",
+  "interior_query_request": {
+    "expiry_date": "2026-12-31",
+    "strike": "24500.00",
+    "allow_extrapolation": false
+  },
+  "extrapolation_rejected_request": {
+    "expiry_date": "2026-12-31",
+    "strike": "32000.00",
+    "allow_extrapolation": false
+  },
+  "extrapolation_opt_in_request": {
+    "expiry_date": "2026-12-31",
+    "strike": "32000.00",
+    "allow_extrapolation": true
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "exchange": "NSE",
+    "segment": "NSE_EQ",
+    "instrument_type": "EQ",
+    "trading_symbol": "LOTUSFIX",
+    "isin": "IN0000000011",
+    "instrument_key": "NSE_EQ|IN0000000011",
+    "tick_size": 5,
+    "lot_size": 1
+  },
+  {
+    "exchange": "BSE",
+    "segment": "BSE_EQ",
+    "instrument_type": "EQ",
+    "trading_symbol": "LOTUSFIX",
+    "isin": "IN0000000011",
+    "instrument_key": "BSE_EQ|IN0000000011",
+    "tick_size": 5,
+    "lot_size": 1
+  },
+  {
+    "exchange": "NSE",
+    "segment": "NSE_EQ",
+    "instrument_type": "EQ",
+    "trading_symbol": "CEDARNEW",
+    "isin": "IN0000000029",
+    "instrument_key": "NSE_EQ|IN0000000029",
+    "tick_size": 1,
+    "lot_size": 1
+  },
+  {
+    "exchange": "NSE",
+    "segment": "NSE_EQ",
+    "instrument_type": "EQ",
+    "trading_symbol": "NEWFIX",
+    "isin": "IN0000000045",
+    "instrument_key": "NSE_EQ|IN0000000045",
+    "tick_size": 5,
+    "lot_size": 1
+  }
+]

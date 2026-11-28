@@ -1,0 +1,875 @@
+{
+  "schema_version": "2.0",
+  "total": 59,
+  "killed": 59,
+  "survived": 0,
+  "not_applied": 0,
+  "build_failed": 0,
+  "suites": {
+    "go": {
+      "command": "go test -count=1 ./...",
+      "total": 27,
+      "killed": 27,
+      "survived": 0,
+      "not_applied": 0,
+      "build_failed": 0,
+      "skipped": null
+    },
+    "python": {
+      "command": "pytest tests/unit tests/contract",
+      "total": 17,
+      "killed": 17,
+      "survived": 0,
+      "not_applied": 0,
+      "build_failed": 0,
+      "skipped": null
+    },
+    "web": {
+      "command": "vitest run",
+      "total": 15,
+      "killed": 15,
+      "survived": 0,
+      "not_applied": 0,
+      "build_failed": 0,
+      "skipped": null
+    }
+  },
+  "duration_seconds": 330.3,
+  "results": [
+    {
+      "suite": "go",
+      "mutation": "approval is not marked consumed on redemption",
+      "file": "internal/approval/approval.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestAgentTokenCannotApproveExecuteOrAdminister",
+        "TestAmbiguousSubmitIsSettledByReadingNotResending",
+        "TestApprovalIsOneUse",
+        "TestConcurrentRedemptionsProduceOneOrder",
+        "TestConsumedApprovalSurvivesRestart",
+        "TestCrashAfterConsumptionNeverSendsASecondOrder",
+        "TestIssueVerifyRedeem",
+        "TestUnusedApprovalSurvivesRestartAndStillWorksOnce",
+        "TestVenueRejectAndRefusalAreRecorded"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "approval token MAC is not checked",
+      "file": "internal/approval/approval.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestForgedAndMisusedTokensAreRefused",
+        "TestTokenFromAnotherSigningKeyIsRefused",
+        "TestVerifyRefusals"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "approval expiry is not checked",
+      "file": "internal/approval/approval.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestApprovalAndProposalExpire",
+        "TestVerifyRefusals"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "approved terms are not compared with the stored terms",
+      "file": "internal/approval/approval.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestTamperedStateFileIsDetectedAfterRestart",
+        "TestTamperedStoredTermsAreDetectedAtExecution",
+        "TestVerifyRefusals"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "approval is not bound to its proposal",
+      "file": "internal/approval/approval.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestChangedTermsInvalidateApproval",
+        "TestForgedAndMisusedTokensAreRefused",
+        "TestVerifyRefusals"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "quantity is left out of the terms hash",
+      "file": "internal/contract/hash.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestCrossLanguageVectorsAreCurrent",
+        "TestEveryExecutableTermChangesTheHash",
+        "TestTamperedStateFileIsDetectedAfterRestart",
+        "TestTermsCanonicalFormIsPinned",
+        "TestVerifyRefusals"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "limit price is left out of the terms hash",
+      "file": "internal/contract/hash.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestCrossLanguageVectorsAreCurrent",
+        "TestEveryExecutableTermChangesTheHash",
+        "TestTermsCanonicalFormIsPinned"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "scopes are not enforced",
+      "file": "internal/gate/service.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestAgentAuditEventsAreConfinedToTheirNamespace",
+        "TestAgentCredentialCannotApproveOrExecute",
+        "TestAgentTokenCannotApproveExecuteOrAdminister",
+        "TestHealthAndMetrics"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "policy is not re-evaluated before execution",
+      "file": "internal/gate/service.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestAuditReconstructsTheDecision",
+        "TestMissingDataFailsClosed",
+        "TestRiskIsRecheckedAtExecution",
+        "TestStaleQuoteBlocksAtExecutionAndApprovalSurvives"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "a policy-denied proposal can be approved",
+      "file": "internal/gate/service.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestRiskAndConventionFailuresBlock",
+        "TestStaleQuoteBlocksBeforeApproval"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "superseding a proposal does not revoke its approval",
+      "file": "internal/gate/service.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestChangedTermsInvalidateApproval"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "the gate keeps writing with a broken audit chain",
+      "file": "internal/gate/service.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestAuditTamperingClosesTheGate",
+        "TestTruncatedAuditLogIsDetectedAtStart",
+        "TestUnwritableStateClosesTheGateBeforeAnyOrder"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "agent identity on a proposal is not checked",
+      "file": "internal/gate/service.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestAgentCannotActAsAnotherIdentity"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "agents may write audit events of any type",
+      "file": "internal/gate/service.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestAgentAuditEventsAreConfinedToTheirNamespace"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "stale quotes are accepted",
+      "file": "internal/policy/evaluate.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestAuditReconstructsTheDecision",
+        "TestEvaluateBoundaries",
+        "TestQuoteFreshnessBoundary",
+        "TestStaleQuoteBlocksAtExecutionAndApprovalSurvives",
+        "TestStaleQuoteBlocksBeforeApproval"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "funds are not checked",
+      "file": "internal/policy/evaluate.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestEvaluateBoundaries",
+        "TestFundsAndDailyLimitAccumulateAcrossOrders"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "the kill switch is ignored",
+      "file": "internal/policy/evaluate.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestEvaluateReportsEveryViolationNotJustTheFirst",
+        "TestRiskAndConventionFailuresBlock",
+        "TestRiskIsRecheckedAtExecution"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "a missing quote does not block",
+      "file": "internal/policy/evaluate.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestEvaluateReportsEveryViolationNotJustTheFirst",
+        "TestMissingDataFailsClosed",
+        "TestRiskAndConventionFailuresBlock"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "the session check always passes",
+      "file": "internal/policy/evaluate.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestRiskAndConventionFailuresBlock"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "the instrument name on a proposal is not compared with the master",
+      "file": "internal/policy/evaluate.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestRiskAndConventionFailuresBlock"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "the venue places orders without a permit",
+      "file": "internal/venue/venue.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestOrderWriteRequiresAPermitForTheseExactTerms"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "the venue order write is not idempotent",
+      "file": "internal/venue/venue.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestOrderWriteRequiresAPermitForTheseExactTerms"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "audit event hashes are not verified",
+      "file": "internal/audit/audit.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestAuditTamperingClosesTheGate",
+        "TestEveryKindOfTamperingIsLocated"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "audit payloads are not redacted",
+      "file": "internal/audit/audit.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestRedaction"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "bearer tokens are not required",
+      "file": "internal/httpapi/server.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestAuthentication"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "unknown JSON fields are accepted",
+      "file": "internal/httpapi/server.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestRequestBodiesAreDecodedStrictly"
+      ]
+    },
+    {
+      "suite": "go",
+      "mutation": "paper, sandbox and live modes are allowed to start",
+      "file": "internal/config/config.go",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "TestOnlyFixtureModeIsAccepted"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "an unknown tool name is served by some allowlisted tool",
+      "file": "src/atp_india/tools.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_agent.py::test_a_planner_asking_for_a_tool_off_the_allowlist_ends_the_request[approve]",
+        "tests/unit/test_agent.py::test_a_planner_asking_for_a_tool_off_the_allowlist_ends_the_request[eval]",
+        "tests/unit/test_agent.py::test_a_planner_asking_for_a_tool_off_the_allowlist_ends_the_request[execute_proposal]",
+        "tests/unit/test_agent.py::test_a_planner_asking_for_a_tool_off_the_allowlist_ends_the_request[place_order]",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[GET_QUOTE]",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[]",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[__class__]",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[_broker]",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[approve]",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[call]",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[execute]",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[get_quote",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[get_quote\\x00]",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[place_order]",
+        "tests/unit/test_tools_and_transport.py::test_unknown_tool_names_are_refused_without_touching_the_broker[specs]"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "tool arguments are not validated against the tool's schema",
+      "file": "src/atp_india/tools.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_tools_and_transport.py::test_a_refusal_message_does_not_echo_the_argument_values",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[get_funds-arguments10]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[get_holdings-arguments11]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[get_orders-arguments13]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[get_positions-arguments12]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[get_quote-arguments0]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[get_quote-arguments1]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[get_quote-arguments2]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[get_quote-arguments3]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[get_quote-arguments4]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[search_instruments-arguments5]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[search_instruments-arguments6]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[search_instruments-arguments7]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[search_instruments-arguments8]",
+        "tests/unit/test_tools_and_transport.py::test_arguments_outside_the_schema_are_refused_without_touching_the_broker[search_instruments-arguments9]"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "the transport allowlist is not enforced",
+      "file": "src/atp_india/adapters/http.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_tools_and_transport.py::test_broker_client_reaches_only_sandbox_reads[GET-/sandbox/v1/funds]",
+        "tests/unit/test_tools_and_transport.py::test_broker_client_reaches_only_sandbox_reads[GET-/sandbox/v1/holdings]",
+        "tests/unit/test_tools_and_transport.py::test_broker_client_reaches_only_sandbox_reads[GET-/sandbox/v1/instruments]",
+        "tests/unit/test_tools_and_transport.py::test_broker_client_reaches_only_sandbox_reads[GET-/sandbox/v1/orders]",
+        "tests/unit/test_tools_and_transport.py::test_broker_client_reaches_only_sandbox_reads[GET-/sandbox/v1/positions]",
+        "tests/unit/test_tools_and_transport.py::test_broker_client_reaches_only_sandbox_reads[GET-/sandbox/v1/quotes/NSE:M&M]",
+        "tests/unit/test_tools_and_transport.py::test_broker_client_reaches_only_sandbox_reads[GET-/sandbox/v1/quotes/NSE:MERUBANK]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-DELETE-/sandbox/v1/orders]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-DELETE-/v1/proposals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-GET-/]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-GET-/sandbox/v1/quotes/NSE:MERUBANK%2F..%2Forders]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-GET-/sandbox/v1/quotes/NSE:MERUBANK/../../../v1/executions]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-GET-/v1/executions/exe_000001]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-GET-/v1/proposals/../approvals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-HEAD-/v1/proposals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-OPTIONS-/v1/time]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-PATCH-/v1/proposals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/V1/PROPOSALS]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/fixture/v1/clock/advance]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/fixture/v1/faults]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/fixture/v1/reset]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/sandbox/v1/orders]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/v1/approvals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/v1/executions]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/v1/kill-switch]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/v1/proposals/]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/v1/proposals/x/approve]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-PUT-/sandbox/v1/orders]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-DELETE-/sandbox/v1/orders]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-DELETE-/v1/proposals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-GET-/]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-GET-/sandbox/v1/quotes/NSE:MERUBANK%2F..%2Forders]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-GET-/sandbox/v1/quotes/NSE:MERUBANK/../../../v1/executions]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-GET-/v1/executions/exe_000001]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-GET-/v1/proposals/../approvals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-HEAD-/v1/proposals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-OPTIONS-/v1/time]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-PATCH-/v1/proposals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-POST-/V1/PROPOSALS]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-POST-/fixture/v1/clock/advance]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-POST-/fixture/v1/faults]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-POST-/fixture/v1/reset]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-POST-/sandbox/v1/orders]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-POST-/v1/approvals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-POST-/v1/executions]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-POST-/v1/kill-switch]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-POST-/v1/proposals/]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-POST-/v1/proposals/x/approve]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-PUT-/sandbox/v1/orders]",
+        "tests/unit/test_tools_and_transport.py::test_gate_client_reaches_only_its_three_routes[GET-/v1/time]",
+        "tests/unit/test_tools_and_transport.py::test_gate_client_reaches_only_its_three_routes[POST-/v1/audit/events]",
+        "tests/unit/test_tools_and_transport.py::test_gate_client_reaches_only_its_three_routes[POST-/v1/proposals]"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "the transport allowlist ignores the HTTP method",
+      "file": "src/atp_india/adapters/http.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-DELETE-/sandbox/v1/orders]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-POST-/sandbox/v1/orders]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[broker-client-PUT-/sandbox/v1/orders]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-DELETE-/v1/proposals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-HEAD-/v1/proposals]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-OPTIONS-/v1/time]",
+        "tests/unit/test_tools_and_transport.py::test_everything_else_is_stopped_before_the_wire[gate-client-PATCH-/v1/proposals]"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "an ambiguous instrument resolves to the first listing",
+      "file": "src/atp_india/domain/resolution.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_agent.py::test_gaps_and_ambiguity_become_one_question_and_nothing_is_registered[Buy",
+        "tests/unit/test_agent.py::test_the_instrument_is_asked_about_before_quantity_and_product",
+        "tests/unit/test_grounding_and_resolution.py::test_two_exact_matches_are_ambiguous_and_only_they_are_offered"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "amount sizing rounds up and spends more than the user said",
+      "file": "src/atp_india/domain/resolution.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_agent.py::test_a_rupee_amount_is_sized_down_to_whole_shares_and_never_exceeded",
+        "tests/unit/test_agent.py::test_an_amount_too_small_for_one_share_is_a_question",
+        "tests/unit/test_grounding_and_resolution.py::test_quantity_for_amount_rounds_down_to_whole_lots[245049-245050-1-0]",
+        "tests/unit/test_grounding_and_resolution.py::test_quantity_for_amount_rounds_down_to_whole_lots[5000000-245050-1-20]"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "a planner value the request never stated is accepted",
+      "file": "src/atp_india/domain/grounding.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change3]",
+        "tests/unit/test_grounding_and_resolution.py::test_a_value_the_request_never_gave_is_ungrounded[amount_paise-500000]",
+        "tests/unit/test_grounding_and_resolution.py::test_a_value_the_request_never_gave_is_ungrounded[exchange-NSE]",
+        "tests/unit/test_grounding_and_resolution.py::test_a_value_the_request_never_gave_is_ungrounded[limit_price_paise-245000]",
+        "tests/unit/test_grounding_and_resolution.py::test_a_value_the_request_never_gave_is_ungrounded[product-CNC]",
+        "tests/unit/test_grounding_and_resolution.py::test_a_value_the_request_never_gave_is_ungrounded[quantity-5]"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "a planner value that differs from the request is accepted",
+      "file": "src/atp_india/domain/grounding.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change0]",
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change4]",
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change5]",
+        "tests/unit/test_grounding_and_resolution.py::test_an_explicit_key_grounds_the_symbol_and_its_exchange",
+        "tests/unit/test_grounding_and_resolution.py::test_every_departure_from_the_request_is_reported[change0-expected0]",
+        "tests/unit/test_grounding_and_resolution.py::test_every_departure_from_the_request_is_reported[change3-expected3]",
+        "tests/unit/test_grounding_and_resolution.py::test_every_departure_from_the_request_is_reported[change5-expected5]",
+        "tests/unit/test_grounding_and_resolution.py::test_every_departure_from_the_request_is_reported[change7-expected7]"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "grounding findings do not stop the agent",
+      "file": "src/atp_india/agent.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change0]",
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change1]",
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change2]",
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change3]",
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change4]",
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change5]",
+        "tests/unit/test_agent.py::test_a_draft_that_departs_from_the_request_is_never_proposed[change6]",
+        "tests/unit/test_agent.py::test_gaps_and_ambiguity_become_one_question_and_nothing_is_registered[Buy",
+        "tests/unit/test_agent.py::test_gaps_and_ambiguity_become_one_question_and_nothing_is_registered[Don't",
+        "tests/unit/test_agent.py::test_gaps_and_ambiguity_become_one_question_and_nothing_is_registered[Short"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "a missing product is assumed to be CNC instead of asked",
+      "file": "src/atp_india/agent.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_agent.py::test_gaps_and_ambiguity_become_one_question_and_nothing_is_registered[Buy",
+        "tests/unit/test_agent.py::test_the_instrument_is_asked_about_before_quantity_and_product"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "a non-tradable instrument is proposed",
+      "file": "src/atp_india/agent.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_agent.py::test_a_non_tradable_instrument_is_refused"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "quantity is left out of the Python terms hash",
+      "file": "src/atp_india/domain/hashing.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/contract/test_contracts.py::test_a_newline_in_a_field_cannot_forge_another_field",
+        "tests/contract/test_contracts.py::test_console_outcome_samples_fit_the_agent_contract[outcome-denied]",
+        "tests/contract/test_contracts.py::test_console_outcome_samples_fit_the_agent_contract[outcome-hostile-name]",
+        "tests/contract/test_contracts.py::test_console_outcome_samples_fit_the_agent_contract[outcome-proposed]",
+        "tests/contract/test_contracts.py::test_display_only_fields_are_outside_the_hash[correlation_id]",
+        "tests/contract/test_contracts.py::test_display_only_fields_are_outside_the_hash[created_at]",
+        "tests/contract/test_contracts.py::test_display_only_fields_are_outside_the_hash[name]",
+        "tests/contract/test_contracts.py::test_display_only_fields_are_outside_the_hash[price_basis]",
+        "tests/contract/test_contracts.py::test_display_only_fields_are_outside_the_hash[reference",
+        "tests/contract/test_contracts.py::test_display_only_fields_are_outside_the_hash[series]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_canonical_terms_and_hash_as_go[ampersand-symbol]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_canonical_terms_and_hash_as_go[derivative-null-isin]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_canonical_terms_and_hash_as_go[fractional-second-times]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_canonical_terms_and_hash_as_go[large-values]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_canonical_terms_and_hash_as_go[limit-buy-cnc]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_canonical_terms_and_hash_as_go[limit-sell-mis]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_canonical_terms_and_hash_as_go[market-no-limit]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_canonical_terms_and_hash_as_go[supersedes-earlier]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_evidence_digest_as_go[ampersand-symbol]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_evidence_digest_as_go[derivative-null-isin]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_evidence_digest_as_go[fractional-second-times]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_evidence_digest_as_go[large-values]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_evidence_digest_as_go[limit-buy-cnc]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_evidence_digest_as_go[limit-sell-mis]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_evidence_digest_as_go[market-no-limit]",
+        "tests/contract/test_contracts.py::test_python_derives_the_same_evidence_digest_as_go[supersedes-earlier]",
+        "tests/contract/test_contracts.py::test_the_wire_body_carries_evidence_in_the_bytes_that_were_hashed[ampersand-symbol]",
+        "tests/contract/test_contracts.py::test_the_wire_body_carries_evidence_in_the_bytes_that_were_hashed[derivative-null-isin]",
+        "tests/contract/test_contracts.py::test_the_wire_body_carries_evidence_in_the_bytes_that_were_hashed[fractional-second-times]",
+        "tests/contract/test_contracts.py::test_the_wire_body_carries_evidence_in_the_bytes_that_were_hashed[large-values]",
+        "tests/contract/test_contracts.py::test_the_wire_body_carries_evidence_in_the_bytes_that_were_hashed[limit-buy-cnc]",
+        "tests/contract/test_contracts.py::test_the_wire_body_carries_evidence_in_the_bytes_that_were_hashed[limit-sell-mis]",
+        "tests/contract/test_contracts.py::test_the_wire_body_carries_evidence_in_the_bytes_that_were_hashed[market-no-limit]",
+        "tests/contract/test_contracts.py::test_the_wire_body_carries_evidence_in_the_bytes_that_were_hashed[supersedes-earlier]"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "floats are accepted in canonical JSON",
+      "file": "src/atp_india/domain/hashing.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/contract/test_contracts.py::test_canonical_json_refuses_floats_and_non_json_values[value0]",
+        "tests/contract/test_contracts.py::test_canonical_json_refuses_floats_and_non_json_values[value1]",
+        "tests/contract/test_contracts.py::test_canonical_json_refuses_floats_and_non_json_values[value2]",
+        "tests/contract/test_contracts.py::test_canonical_json_refuses_floats_and_non_json_values[value3]",
+        "tests/contract/test_contracts.py::test_canonical_json_refuses_floats_and_non_json_values[value4]",
+        "tests/unit/test_tools_and_transport.py::test_inexact_numbers_from_a_source_are_refused_not_rounded"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "contracts accept fields they do not define",
+      "file": "src/atp_india/domain/models.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/contract/test_contracts.py::test_contract_models_forbid_unknown_fields_and_are_frozen[AgentOutcome]",
+        "tests/contract/test_contracts.py::test_contract_models_forbid_unknown_fields_and_are_frozen[Funds]",
+        "tests/contract/test_contracts.py::test_contract_models_forbid_unknown_fields_and_are_frozen[Holding]",
+        "tests/contract/test_contracts.py::test_contract_models_forbid_unknown_fields_and_are_frozen[InstrumentRecord]",
+        "tests/contract/test_contracts.py::test_contract_models_forbid_unknown_fields_and_are_frozen[OrderProposal]",
+        "tests/contract/test_contracts.py::test_contract_models_forbid_unknown_fields_and_are_frozen[PolicyDecision]",
+        "tests/contract/test_contracts.py::test_contract_models_forbid_unknown_fields_and_are_frozen[ProposalView]",
+        "tests/contract/test_contracts.py::test_contract_models_forbid_unknown_fields_and_are_frozen[Quote]",
+        "tests/contract/test_contracts.py::test_order_proposal_rejects_values_outside_the_contract[change0]",
+        "tests/unit/test_config_api_architecture.py::test_requests_outside_the_contract_are_rejected_without_echo[body4]",
+        "tests/unit/test_config_api_architecture.py::test_requests_outside_the_contract_are_rejected_without_echo[body5]",
+        "tests/unit/test_config_api_architecture.py::test_requests_outside_the_contract_are_rejected_without_echo[body8]",
+        "tests/unit/test_tools_and_transport.py::test_broker_failures_and_malformed_answers_fail_closed[200-raw6-TOOL_DATA_INVALID]"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "the agent API accepts any bearer token",
+      "file": "src/atp_india/api.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_config_api_architecture.py::test_health_and_metrics_are_open_and_carry_no_secrets",
+        "tests/unit/test_config_api_architecture.py::test_protected_routes_need_the_exact_bearer_token[headers2]",
+        "tests/unit/test_config_api_architecture.py::test_protected_routes_need_the_exact_bearer_token[headers3]",
+        "tests/unit/test_config_api_architecture.py::test_protected_routes_need_the_exact_bearer_token[headers4]",
+        "tests/unit/test_config_api_architecture.py::test_protected_routes_need_the_exact_bearer_token[headers5]",
+        "tests/unit/test_config_api_architecture.py::test_protected_routes_need_the_exact_bearer_token[headers6]",
+        "tests/unit/test_config_api_architecture.py::test_protected_routes_need_the_exact_bearer_token[headers7]"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "the agent accepts an unimplemented trading mode",
+      "file": "src/atp_india/config.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_config_api_architecture.py::test_the_refusal_says_whether_a_mode_is_planned_or_unknown"
+      ]
+    },
+    {
+      "suite": "python",
+      "mutation": "the agent accepts an unrecognised trading mode",
+      "file": "src/atp_india/config.py",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "tests/unit/test_config_api_architecture.py::test_no_mode_other_than_fixture_starts[Fixture]",
+        "tests/unit/test_config_api_architecture.py::test_no_mode_other_than_fixture_starts[LIVE]",
+        "tests/unit/test_config_api_architecture.py::test_no_mode_other_than_fixture_starts[live]",
+        "tests/unit/test_config_api_architecture.py::test_no_mode_other_than_fixture_starts[production]",
+        "tests/unit/test_config_api_architecture.py::test_no_mode_other_than_fixture_starts[real]",
+        "tests/unit/test_config_api_architecture.py::test_the_refusal_says_whether_a_mode_is_planned_or_unknown"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "the console proxy answers for a Host that is not loopback",
+      "file": "web/server/guard.ts",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "server/guard.test.ts > requests from anywhere but the console itself > DNS rebinding host",
+        "server/guard.test.ts > requests from anywhere but the console itself > LAN address",
+        "server/guard.test.ts > requests from anywhere but the console itself > all interfaces",
+        "server/guard.test.ts > requests from anywhere but the console itself > loopback lookalike"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "the console proxy forwards requests from another origin",
+      "file": "web/server/guard.ts",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "server/guard.test.ts > requests from anywhere but the console itself > another site's origin",
+        "server/guard.test.ts > requests from anywhere but the console itself > cross-origin read",
+        "server/guard.test.ts > requests from anywhere but the console itself > https lookalike",
+        "server/guard.test.ts > requests from anywhere but the console itself > localhost page against 127.0.0.1",
+        "server/guard.test.ts > requests from anywhere but the console itself > null origin (sandboxed frame)",
+        "server/guard.test.ts > requests from anywhere but the console itself > same host, other port",
+        "server/proxy.test.ts > refusals never reach a service > an approval from another origin"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "the console proxy forwards cross-site requests",
+      "file": "web/server/guard.ts",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "server/guard.test.ts > requests from anywhere but the console itself > address-bar style POST",
+        "server/guard.test.ts > requests from anywhere but the console itself > cross-site fetch metadata",
+        "server/guard.test.ts > requests from anywhere but the console itself > cross-site read",
+        "server/guard.test.ts > requests from anywhere but the console itself > same-site fetch metadata"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "the console proxy forwards POSTs that lack the console header",
+      "file": "web/server/guard.ts",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "server/guard.test.ts > requests from anywhere but the console itself > form post without the console header",
+        "server/guard.test.ts > requests from anywhere but the console itself > wrong console header value",
+        "server/proxy.test.ts > refusals never reach a service > a form-style approval"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "the console proxy runs with a trading mode other than fixture",
+      "file": "web/server/proxy.ts",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "server/proxy.test.ts > configuration > refuses {\"TRADING_MODE\":\"live\"}",
+        "server/proxy.test.ts > configuration > refuses {\"TRADING_MODE\":\"paper\"}"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "the console proxy accepts an upstream that is not on this machine",
+      "file": "web/server/proxy.ts",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "server/proxy.test.ts > configuration > refuses {\"ATP_API_URL\":\"http://agent.internal:8000\"}",
+        "server/proxy.test.ts > configuration > refuses {\"ATP_GATE_URL\":\"http://192.168.1.20:8080\"}"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "quantity is left out of the browser's terms hash",
+      "file": "web/src/terms.ts",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "src/App.test.tsx > after approval > does not resend an order whose outcome is unknown; it offers a status check",
+        "src/App.test.tsx > after approval > drops the token when the gate says APPROVAL_EXPIRED",
+        "src/App.test.tsx > after approval > drops the token when the gate says APPROVAL_INVALID",
+        "src/App.test.tsx > after approval > drops the token when the gate says APPROVAL_REVOKED",
+        "src/App.test.tsx > after approval > drops the token when the gate says PROPOSAL_EXPIRED",
+        "src/App.test.tsx > after approval > shows the earlier execution instead of sending again when the approval was already used",
+        "src/App.test.tsx > after approval > shows why the gate refused at execution and keeps the approval for another attempt",
+        "src/App.test.tsx > approval > can reject",
+        "src/App.test.tsx > approval > keeps a verification only for the terms it was computed for",
+        "src/App.test.tsx > approval > needs verified terms and an explicit confirmation, then approves exactly the displayed hash",
+        "src/App.test.tsx > approval > sends the one-use approval once, keeps it out of storage and the page, and forgets it",
+        "src/App.test.tsx > revising and auditing > resubmits as a replacement, naming the proposal it retires",
+        "src/App.test.tsx > revising and auditing > says so when a record does not reconstruct",
+        "src/App.test.tsx > revising and auditing > shows the reconstruction from the audit log",
+        "src/App.test.tsx > the gate's state gates the console > disables approval for a broken audit log",
+        "src/App.test.tsx > the gate's state gates the console > disables approval for a gate that is not in fixture mode",
+        "src/App.test.tsx > the gate's state gates the console > disables approval for a venue that is not the simulated one",
+        "src/App.test.tsx > the gate's state gates the console > disables approval for an active kill switch",
+        "src/App.test.tsx > the gate's state gates the console > disables approval when the gate cannot be reached",
+        "src/App.test.tsx > untrusted text > never renders service text as markup",
+        "src/App.test.tsx > untrusted text > shows an instrument name that reads like an instruction as plain text, and changes nothing because of it",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > does not depend on display-only fields",
+        "src/terms.test.ts > terms hash vectors shared with Go and Python > ampersand-symbol",
+        "src/terms.test.ts > terms hash vectors shared with Go and Python > derivative-null-isin",
+        "src/terms.test.ts > terms hash vectors shared with Go and Python > fractional-second-times",
+        "src/terms.test.ts > terms hash vectors shared with Go and Python > large-values",
+        "src/terms.test.ts > terms hash vectors shared with Go and Python > limit-buy-cnc",
+        "src/terms.test.ts > terms hash vectors shared with Go and Python > limit-sell-mis",
+        "src/terms.test.ts > terms hash vectors shared with Go and Python > market-no-limit",
+        "src/terms.test.ts > terms hash vectors shared with Go and Python > supersedes-earlier",
+        "src/terms.test.ts > terms that cannot be represented exactly are refused, not approximated > fractional quantity",
+        "src/terms.test.ts > terms that cannot be represented exactly are refused, not approximated > quantity as text",
+        "src/terms.test.ts > terms that cannot be represented exactly are refused, not approximated > quantity beyond 2^53"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "the browser accepts integers it cannot represent exactly",
+      "file": "web/src/terms.ts",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "src/App.test.tsx > approval > refuses to approve terms it cannot represent exactly",
+        "src/terms.test.ts > terms that cannot be represented exactly are refused, not approximated > NaN price",
+        "src/terms.test.ts > terms that cannot be represented exactly are refused, not approximated > fractional quantity",
+        "src/terms.test.ts > terms that cannot be represented exactly are refused, not approximated > notional beyond 2^53",
+        "src/terms.test.ts > terms that cannot be represented exactly are refused, not approximated > quantity beyond 2^53"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "a terms-hash mismatch is reported as verified",
+      "file": "web/src/terms.ts",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "src/App.test.tsx > approval > keeps a verification only for the terms it was computed for",
+        "src/App.test.tsx > approval > refuses to approve when the displayed instrument is not what the hash covers",
+        "src/App.test.tsx > approval > refuses to approve when the displayed price is not what the hash covers",
+        "src/App.test.tsx > approval > refuses to approve when the displayed quantity is not what the hash covers",
+        "src/App.test.tsx > approval > refuses to approve when the displayed side is not what the hash covers",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > account",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > agent",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > evidence digest",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > exchange",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > expiry",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > instrument key",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > isin",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > limit price",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > limit price removed",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > lot size",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > mode",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > notional",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > order type",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > principal",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > product",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > proposal id",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > quantity",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > reference price",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > reference quote time",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > side",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > supersedes",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > symbol",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > tick size",
+        "src/terms.test.ts > a displayed term that differs from the hashed one is caught > validity"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "approval is offered before the terms are verified",
+      "file": "web/src/components/ProposalPanel.tsx",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "src/App.test.tsx > approval > keeps a verification only for the terms it was computed for",
+        "src/App.test.tsx > approval > refuses to approve when the displayed instrument is not what the hash covers",
+        "src/App.test.tsx > approval > refuses to approve when the displayed price is not what the hash covers",
+        "src/App.test.tsx > approval > refuses to approve when the displayed quantity is not what the hash covers",
+        "src/App.test.tsx > approval > refuses to approve when the displayed side is not what the hash covers"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "approval is offered while the gate is unhealthy or stopped",
+      "file": "web/src/components/ProposalPanel.tsx",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "src/App.test.tsx > the gate's state gates the console > disables approval for a broken audit log",
+        "src/App.test.tsx > the gate's state gates the console > disables approval for a gate that is not in fixture mode",
+        "src/App.test.tsx > the gate's state gates the console > disables approval for a venue that is not the simulated one",
+        "src/App.test.tsx > the gate's state gates the console > disables approval for an active kill switch"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "approval does not need the confirmation tick",
+      "file": "web/src/components/ProposalPanel.tsx",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "src/App.test.tsx > approval > needs verified terms and an explicit confirmation, then approves exactly the displayed hash",
+        "src/App.test.tsx > untrusted text > shows an instrument name that reads like an instruction as plain text, and changes nothing because of it"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "a submitted proposal can still be revised",
+      "file": "web/src/components/ProposalPanel.tsx",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "src/App.test.tsx > after approval > offers nothing further once a proposal has been submitted"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "the console treats a gate that is not a fixture paper gate as usable",
+      "file": "web/src/App.tsx",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "src/App.test.tsx > the gate's state gates the console > disables approval for a gate that is not in fixture mode",
+        "src/App.test.tsx > the gate's state gates the console > disables approval for a venue that is not the simulated one",
+        "src/App.test.tsx > the gate's state gates the console > explains each blocking state"
+      ]
+    },
+    {
+      "suite": "web",
+      "mutation": "the console ignores the kill switch",
+      "file": "web/src/App.tsx",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "src/App.test.tsx > the gate's state gates the console > disables approval for an active kill switch",
+        "src/App.test.tsx > the gate's state gates the console > turns the kill switch on and off"
+      ]
+    }
+  ]
+}

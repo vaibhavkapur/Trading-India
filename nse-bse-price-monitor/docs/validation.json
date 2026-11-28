@@ -1,0 +1,73 @@
+{
+  "schema_version": "monitor.validation/v1",
+  "verified_on": "2026-11-28",
+  "mode": "fixture",
+  "environment": {
+    "os": "macOS 26.5.1",
+    "arch": "arm64",
+    "go": "1.27.4",
+    "python": "3.9.6"
+  },
+  "workload": {
+    "config": "fixtures/config.json",
+    "feed": "fixtures/quotes.jsonl",
+    "seed": null,
+    "generation": "Fixed synthetic sequence without randomness",
+    "rows": 12
+  },
+  "report_sha256": "fe0c79e4a45a82ab49967fa1bd6b4ea7a0d29e19e57bfff1233f3a63e33ba8e7",
+  "job_id": "8f7d56528565ee0cfd117406a38032261c0c3771b73f8f2cf4d41cb47955713d",
+  "reference": "Independent Python Decimal calculation in INR, rounded upwards per fee leg to one paise",
+  "reference_observations": 8,
+  "max_absolute_net_error_paise": 0,
+  "regression_tolerance_paise": 0,
+  "statistics": {
+    "input_rows": 12,
+    "aligned_pairs": 4,
+    "positive_gross_directions": 3,
+    "positive_net_directions": 2,
+    "positive_gross_negative_net": 1,
+    "diagnostics_by_code": {
+      "awaiting_counterpart": 2,
+      "crossed_quote": 1,
+      "isin_mismatch": 1,
+      "non_equivalent_series": 1,
+      "stale_input": 1,
+      "unaligned_quotes": 1,
+      "unsupported_capability": 1
+    },
+    "venue_coverage": {
+      "BSE": {
+        "rows": 8,
+        "accepted_quotes": 4,
+        "max_observed_age_ms": 5
+      },
+      "NSE": {
+        "rows": 4,
+        "accepted_quotes": 4,
+        "max_observed_age_ms": 5
+      }
+    }
+  },
+  "matched_size_shares": {
+    "samples": 8,
+    "min": 40,
+    "lower_median": 40,
+    "max": 80
+  },
+  "observed_positive_spans_ms": {
+    "samples": 1,
+    "min": 30,
+    "lower_median": 30,
+    "max": 30
+  },
+  "verification": {
+    "offline_make_ci": "passed",
+    "clean_local_git_checkout": "passed",
+    "byte_identical_demo_and_report": "passed",
+    "credential_pattern_scan": "passed",
+    "dependency_and_advisory_scan": "passed",
+    "broker_tests": "unverified",
+    "hosted_workflow": "not run"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "cbpr.broker_snapshot.v1",
+  "snapshot_id": "dhan-dh-main-20261127T0930Z",
+  "broker": "dhan",
+  "account_alias": "dh-main",
+  "mode": "fixture",
+  "source": "fixture:multi-broker-mcp-gateway",
+  "as_of": "2026-11-27T09:29:30Z",
+  "ingested_at": "2026-11-27T09:29:32Z",
+  "status": "OK",
+  "scope": [
+    "holdings",
+    "positions"
+  ],
+  "partial": false,
+  "holdings": [
+    {
+      "instrument_id": "NSE:EQ:SYNPHAR",
+      "free_quantity": 300,
+      "pledged_quantity": 0
+    }
+  ],
+  "positions": [
+    {
+      "instrument_id": "NSE:OPT:SYN50:2026-12-29:23500:PE",
+      "quantity": 2,
+      "quantity_unit": "LOTS"
+    },
+    {
+      "instrument_id": "NSE:FUT:SYNBANK:2026-12-29",
+      "quantity": -1,
+      "quantity_unit": "LOTS"
+    }
+  ]
+}

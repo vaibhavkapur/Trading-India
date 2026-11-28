@@ -1,0 +1,28 @@
+{
+  "schema_version": "cbpr.scenario_manifest.v1",
+  "scenario_id": "degraded",
+  "description": "Same book, but the Dhan source is unavailable and the SYNENRG price is 45 minutes old.",
+  "mode": "fixture",
+  "valuation_time": "2026-11-27T09:30:00Z",
+  "accounts": [
+    {
+      "broker": "zerodha",
+      "account_alias": "zr-main",
+      "snapshot": "brokers/zerodha_zr-main.v1.json"
+    },
+    {
+      "broker": "upstox",
+      "account_alias": "ux-main",
+      "snapshot": "brokers/upstox_ux-main.v1.json"
+    },
+    {
+      "broker": "dhan",
+      "account_alias": "dh-main",
+      "snapshot": "brokers/dhan_dh-main.unavailable.v1.json"
+    }
+  ],
+  "instruments": "reference/instruments.v1.json",
+  "quotes": "market/quotes_stale_energy.v1.json",
+  "sectors": "reference/sectors.v1.json",
+  "history": "market/closes_daily.csv"
+}

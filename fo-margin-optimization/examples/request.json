@@ -1,0 +1,5 @@
+{
+  "schema_version":"1.0","account_mode":"flat",
+  "legs":[{"instrument_id":"C25000","side":"SELL","quantity":50}],
+  "constraint":{"max_added_lots":1,"max_added_premium_paise":300000,"max_gross_units":100}
+}

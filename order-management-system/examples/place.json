@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "request_id": "place-example",
+  "order_id": "EXAMPLE-1",
+  "expected_version": 0,
+  "action": "place",
+  "order": {
+    "instrument": "BSE:CASH:FIXCO",
+    "broker": "zerodha",
+    "product": "DELIVERY",
+    "side": "BUY",
+    "quantity": 20,
+    "price_paise": 12500
+  }
+}

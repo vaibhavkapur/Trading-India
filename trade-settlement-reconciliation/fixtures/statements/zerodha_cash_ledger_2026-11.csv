@@ -1,0 +1,4 @@
+entry_id,broker,account_ref,posting_date,value_date,category,currency,debit,credit,running_balance,reference_id,description
+CSH-20261119-001,ZERODHA,SYNTH_ACCT_01,2026-11-19,2026-11-19,OPENING_BALANCE,INR,,500000.0000,500000.0000,OPENING-2026-11,Synthetic opening ledger balance
+CSH-20261123-001,ZERODHA,SYNTH_ACCT_01,2026-11-23,2026-11-23,TRADE_DEBIT,INR,33463.3300,,466536.6700,CN-2026-1120-001,Net settlement debit for BSE EQ trade date 2026-11-20
+CSH-20261125-001,ZERODHA,SYNTH_ACCT_01,2026-11-25,2026-11-25,TRADE_DEBIT,INR,222788.5800,,243748.0900,CN-2026-1123-001,Net settlement debit for NSE EQ/T2T trade date 2026-11-23 (shifted across Nov 24 holiday)

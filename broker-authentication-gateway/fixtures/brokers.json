@@ -1,0 +1,50 @@
+{
+  "schema_version": "bag.fixture_brokers/v1",
+  "synthetic": true,
+  "note": "Synthetic only. Nothing here was copied from a broker, a real account or a market data feed. Values prefixed fxapp- are fixture app credentials that only the offline fixture broker accepts.",
+  "seed": "bag-fixture-seed-20261128",
+  "clock_start": "2026-11-30T04:00:00Z",
+  "brokers": {
+    "upstox": {
+      "app": { "client_id": "fxapp-upstox-client", "client_secret": "fxapp-upstox-secret" },
+      "user_id": "FXU0001",
+      "profile": {
+        "exchanges": ["NSE", "BSE", "NFO"],
+        "products": ["D", "I"],
+        "order_types": ["MARKET", "LIMIT", "SL", "SL-M"],
+        "is_active": true,
+        "ddpi": false,
+        "poa": false
+      }
+    },
+    "zerodha": {
+      "app": { "client_id": "fxapp-zerodha-key", "client_secret": "fxapp-zerodha-secret" },
+      "user_id": "FXZ0001",
+      "profile": {
+        "exchanges": ["NSE", "BSE"],
+        "products": ["CNC", "MIS"],
+        "order_types": ["MARKET", "LIMIT", "SL", "SL-M"]
+      }
+    },
+    "dhan": {
+      "app": { "client_id": "fxapp-dhan-app", "client_secret": "fxapp-dhan-secret", "broker_client_id": "FXD0001" },
+      "user_id": "FXD0001",
+      "profile": {
+        "activeSegment": "Equity, Derivative",
+        "ddpi": "Active",
+        "dataPlan": "Deactive"
+      },
+      "static_ip": {
+        "primaryIP": "203.0.113.10",
+        "secondaryIP": "",
+        "modifyDatePrimary": "2026-11-20",
+        "modifyDateSecondary": ""
+      }
+    },
+    "groww": {
+      "app": { "client_id": "fxapp-groww-key", "client_secret": "fxapp-groww-secret" },
+      "user_id": "FXG0001",
+      "key_approved": true
+    }
+  }
+}

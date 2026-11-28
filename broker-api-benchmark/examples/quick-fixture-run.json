@@ -1,0 +1,37 @@
+{
+  "schema_version": "run_config/v1",
+  "run_id": "quick-fixture-run",
+  "mode": "fixture",
+  "seed": 7,
+  "brokers": ["groww", "upstox"],
+  "instrument_id": "SYN-NSE-EQ-0001",
+  "instrument_master_file": "../fixtures/contracts/instrument-master.json",
+  "auth_sessions_file": "../fixtures/contracts/auth-sessions.json",
+  "stagger": "100ms",
+  "clock": {},
+  "fixture": {
+    "transport": "simulated",
+    "scenario_file": "../fixtures/scenarios/baseline.json",
+    "start_at": "2026-11-27T04:45:00Z"
+  },
+  "plans": [
+    {
+      "schema_version": "probe_plan/v1",
+      "id": "rest-full",
+      "endpoint": "quote_full",
+      "rate": {"max_requests": 1, "per": "2s"},
+      "window": {"duration": "5m0s", "warmup": "10s"},
+      "timeout": "2s",
+      "connection": "reuse"
+    },
+    {
+      "schema_version": "probe_plan/v1",
+      "id": "ws-ticks",
+      "endpoint": "ws_ticks",
+      "rate": {"max_requests": 1, "per": "1s"},
+      "window": {"duration": "5m0s", "warmup": "10s"},
+      "timeout": "5s",
+      "stream": {"stale_after": "3s", "backoff_initial": "500ms", "backoff_max": "8s"}
+    }
+  ]
+}

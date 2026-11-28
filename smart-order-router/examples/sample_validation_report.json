@@ -1,0 +1,350 @@
+{
+  "schema_version": "sor.v1",
+  "generated_at_utc": "2026-11-28T08:58:08.252749Z",
+  "generated_at_ist": "2026-11-28T14:28:08.252749+05:30",
+  "execution_mode": "fixture",
+  "broker_live_tests_verified": false,
+  "broker_verification_note": "UNVERIFIED: No live broker accounts or live endpoints were accessed. All checks ran offline against versioned synthetic fixtures and the paper gateway.",
+  "all_scenarios_passed": true,
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "No route with insufficient margin or stale price",
+      "passed": true,
+      "details": "margin_status=NO_ROUTE(ERR_INSUFFICIENT_MARGIN), stale_status=NO_ROUTE(ERR_STALE_QUOTE)",
+      "evidence": {
+        "insufficient_margin_code": "ERR_INSUFFICIENT_MARGIN",
+        "insufficient_margin_status": "NO_ROUTE",
+        "stale_price_code": "ERR_STALE_QUOTE",
+        "stale_price_status": "NO_ROUTE"
+      }
+    },
+    {
+      "id": "S2",
+      "name": "Equal scores have stable tie break",
+      "passed": true,
+      "details": "orderA_winner=dhan, orderB_winner=dhan, equal_score=96750",
+      "evidence": {
+        "order_a_winner": "dhan",
+        "order_b_winner": "dhan",
+        "tie_break_key": "score=096750|cost=1286324|age=000300|lat=000075|dhan|NSE|dhn-1",
+        "tied_score": 96750
+      }
+    },
+    {
+      "id": "S3",
+      "name": "Route ranking changes with fees and health",
+      "passed": true,
+      "details": "baseline=dhan -\u003e after_fee_increase=zerodha, after_health_degrade=zerodha",
+      "evidence": {
+        "after_degraded_score": 96099,
+        "after_degraded_winner": "zerodha",
+        "after_fee_hike_score": 96440,
+        "after_fee_hike_winner": "zerodha",
+        "baseline_score": 97120,
+        "baseline_winner": "dhan"
+      }
+    },
+    {
+      "id": "S4",
+      "name": "No retry through another broker on ambiguous acknowledgment",
+      "passed": true,
+      "details": "first_attempts=1(ERR_AMBIGUOUS_ACK_NO_REROUTE), second_reroute_attempts=0(ERR_AMBIGUOUS_ACK_NO_REROUTE)",
+      "evidence": {
+        "ambiguous_locked": true,
+        "first_dispatch_attempts": 1,
+        "first_dispatch_state": "UNKNOWN_PENDING_RECONCILIATION",
+        "primary_broker": "dhan",
+        "second_dispatch_attempts": 0,
+        "second_dispatch_code": "ERR_AMBIGUOUS_ACK_NO_REROUTE"
+      }
+    },
+    {
+      "id": "S5",
+      "name": "Route policy cannot evade rate limits",
+      "passed": true,
+      "details": "status=NO_ROUTE, error_code=ERR_RATE_LIMIT_EVASION_BLOCKED (entity window 10/10 blocked despite per-broker spare capacity)",
+      "evidence": {
+        "decision_status": "NO_ROUTE",
+        "entity_current_count": 10,
+        "entity_max_per_window": 10,
+        "error_code": "ERR_RATE_LIMIT_EVASION_BLOCKED",
+        "rejected_candidate_cnt": 4
+      }
+    }
+  ],
+  "corpus_replay": {
+    "schema_version": "sor.corpus.v1",
+    "seed": 20261128,
+    "total_orders": 8,
+    "baselines": [
+      {
+        "strategy": "smart_router_balanced",
+        "description": "Constrained multi-factor router (cost 35%, spread 20%, health 20%, latency 15%, margin 10%)",
+        "total_orders": 8,
+        "routed_orders": 7,
+        "no_route_orders": 1,
+        "total_fees_paise": 90993,
+        "total_fees_inr": "₹909.93",
+        "avg_spread_bps": 3,
+        "avg_p95_latency_ms": 69,
+        "avg_health_success_bps": 9901,
+        "broker_selections": {
+          "dhan": 3,
+          "upstox": 4
+        }
+      },
+      {
+        "strategy": "baseline_fixed_zerodha",
+        "description": "Fixed single-broker baseline pinned to Zerodha",
+        "total_orders": 8,
+        "routed_orders": 6,
+        "no_route_orders": 2,
+        "total_fees_paise": 53300,
+        "total_fees_inr": "₹533.00",
+        "avg_spread_bps": 5,
+        "avg_p95_latency_ms": 88,
+        "avg_health_success_bps": 9940,
+        "broker_selections": {
+          "zerodha": 6
+        }
+      },
+      {
+        "strategy": "baseline_fixed_upstox",
+        "description": "Fixed single-broker baseline pinned to Upstox",
+        "total_orders": 8,
+        "routed_orders": 7,
+        "no_route_orders": 1,
+        "total_fees_paise": 96089,
+        "total_fees_inr": "₹960.89",
+        "avg_spread_bps": 4,
+        "avg_p95_latency_ms": 74,
+        "avg_health_success_bps": 9910,
+        "broker_selections": {
+          "upstox": 7
+        }
+      },
+      {
+        "strategy": "baseline_lowest_cost_only",
+        "description": "Single-factor baseline optimizing estimated all-in cost only (100% cost weight)",
+        "total_orders": 8,
+        "routed_orders": 7,
+        "no_route_orders": 1,
+        "total_fees_paise": 88692,
+        "total_fees_inr": "₹886.92",
+        "avg_spread_bps": 3,
+        "avg_p95_latency_ms": 75,
+        "avg_health_success_bps": 9913,
+        "broker_selections": {
+          "dhan": 2,
+          "upstox": 3,
+          "zerodha": 2
+        }
+      },
+      {
+        "strategy": "baseline_lowest_latency_only",
+        "description": "Single-factor baseline optimizing broker p95 latency only (100% latency weight)",
+        "total_orders": 8,
+        "routed_orders": 7,
+        "no_route_orders": 1,
+        "total_fees_paise": 88634,
+        "total_fees_inr": "₹886.34",
+        "avg_spread_bps": 3,
+        "avg_p95_latency_ms": 64,
+        "avg_health_success_bps": 9893,
+        "broker_selections": {
+          "dhan": 6,
+          "upstox": 1
+        }
+      }
+    ],
+    "orders": [
+      {
+        "request_id": "req-corpus-001",
+        "symbol": "RELIANCE",
+        "segment": "EQ_CASH",
+        "side": "BUY",
+        "quantity": 50,
+        "product": "CNC",
+        "smart_status": "ROUTED",
+        "smart_broker": "dhan",
+        "smart_venue": "NSE",
+        "smart_fees_paise": 7620,
+        "smart_score": 97120,
+        "baseline_choices": {
+          "baseline_fixed_upstox": "upstox/NSE (₹99.80)",
+          "baseline_fixed_zerodha": "zerodha/NSE (₹76.20)",
+          "baseline_lowest_cost_only": "dhan/NSE (₹76.20)",
+          "baseline_lowest_latency_only": "dhan/NSE (₹76.20)",
+          "smart_router_balanced": "dhan/NSE (₹76.20)"
+        }
+      },
+      {
+        "request_id": "req-corpus-002",
+        "symbol": "TCS",
+        "segment": "EQ_CASH",
+        "side": "BUY",
+        "quantity": 25,
+        "product": "MIS",
+        "smart_status": "ROUTED",
+        "smart_broker": "upstox",
+        "smart_venue": "NSE",
+        "smart_fees_paise": 3042,
+        "smart_score": 97200,
+        "baseline_choices": {
+          "baseline_fixed_upstox": "upstox/NSE (₹30.42)",
+          "baseline_fixed_zerodha": "zerodha/NSE (₹30.42)",
+          "baseline_lowest_cost_only": "upstox/NSE (₹30.42)",
+          "baseline_lowest_latency_only": "dhan/NSE (₹30.42)",
+          "smart_router_balanced": "upstox/NSE (₹30.42)"
+        }
+      },
+      {
+        "request_id": "req-corpus-003",
+        "symbol": "INFY",
+        "segment": "EQ_CASH",
+        "side": "SELL",
+        "quantity": 60,
+        "product": "CNC",
+        "smart_status": "ROUTED",
+        "smart_broker": "dhan",
+        "smart_venue": "NSE",
+        "smart_fees_paise": 13053,
+        "smart_score": 96528,
+        "baseline_choices": {
+          "baseline_fixed_upstox": "upstox/NSE (₹157.89)",
+          "baseline_fixed_zerodha": "zerodha/NSE (₹131.12)",
+          "baseline_lowest_cost_only": "zerodha/NSE (₹131.12)",
+          "baseline_lowest_latency_only": "dhan/NSE (₹130.53)",
+          "smart_router_balanced": "dhan/NSE (₹130.53)"
+        }
+      },
+      {
+        "request_id": "req-corpus-004",
+        "symbol": "HDFCBANK",
+        "segment": "EQ_CASH",
+        "side": "BUY",
+        "quantity": 100,
+        "product": "CNC",
+        "smart_status": "ROUTED",
+        "smart_broker": "upstox",
+        "smart_venue": "NSE",
+        "smart_fees_paise": 23005,
+        "smart_score": 94871,
+        "baseline_choices": {
+          "baseline_fixed_upstox": "upstox/NSE (₹230.05)",
+          "baseline_fixed_zerodha": "zerodha/NSE (₹206.45)",
+          "baseline_lowest_cost_only": "zerodha/NSE (₹206.45)",
+          "baseline_lowest_latency_only": "dhan/NSE (₹206.46)",
+          "smart_router_balanced": "upstox/NSE (₹230.05)"
+        }
+      },
+      {
+        "request_id": "req-corpus-005",
+        "symbol": "RELIANCE",
+        "segment": "EQ_CASH",
+        "side": "SELL",
+        "quantity": 80,
+        "product": "MIS",
+        "smart_status": "ROUTED",
+        "smart_broker": "upstox",
+        "smart_venue": "NSE",
+        "smart_fees_paise": 5301,
+        "smart_score": 96800,
+        "baseline_choices": {
+          "baseline_fixed_upstox": "upstox/NSE (₹53.01)",
+          "baseline_fixed_zerodha": "zerodha/NSE (₹53.01)",
+          "baseline_lowest_cost_only": "upstox/NSE (₹53.01)",
+          "baseline_lowest_latency_only": "dhan/NSE (₹53.01)",
+          "smart_router_balanced": "upstox/NSE (₹53.01)"
+        }
+      },
+      {
+        "request_id": "req-corpus-006",
+        "symbol": "NIFTY26NOV24500CE",
+        "segment": "FO_OPT",
+        "side": "BUY",
+        "quantity": 150,
+        "product": "NRML",
+        "smart_status": "ROUTED",
+        "smart_broker": "dhan",
+        "smart_venue": "NSE",
+        "smart_fees_paise": 3580,
+        "smart_score": 93520,
+        "baseline_choices": {
+          "baseline_fixed_upstox": "upstox/NSE (₹35.80)",
+          "baseline_fixed_zerodha": "zerodha/NSE (₹35.80)",
+          "baseline_lowest_cost_only": "dhan/NSE (₹35.80)",
+          "baseline_lowest_latency_only": "dhan/NSE (₹35.80)",
+          "smart_router_balanced": "dhan/NSE (₹35.80)"
+        }
+      },
+      {
+        "request_id": "req-corpus-007",
+        "symbol": "HDFCBANK",
+        "segment": "EQ_CASH",
+        "side": "BUY",
+        "quantity": 160,
+        "product": "CNC",
+        "smart_status": "ROUTED",
+        "smart_broker": "upstox",
+        "smart_venue": "NSE",
+        "smart_fees_paise": 35392,
+        "smart_score": 92580,
+        "baseline_choices": {
+          "baseline_fixed_upstox": "upstox/NSE (₹353.92)",
+          "baseline_fixed_zerodha": "NO_ROUTE (ERR_INSUFFICIENT_MARGIN)",
+          "baseline_lowest_cost_only": "upstox/NSE (₹353.92)",
+          "baseline_lowest_latency_only": "upstox/NSE (₹353.92)",
+          "smart_router_balanced": "upstox/NSE (₹353.92)"
+        }
+      },
+      {
+        "request_id": "req-corpus-008",
+        "symbol": "STALECO",
+        "segment": "EQ_CASH",
+        "side": "BUY",
+        "quantity": 10,
+        "product": "CNC",
+        "smart_status": "NO_ROUTE",
+        "smart_fees_paise": 0,
+        "smart_score": 0,
+        "baseline_choices": {
+          "baseline_fixed_upstox": "NO_ROUTE (ERR_MISSING_QUOTE)",
+          "baseline_fixed_zerodha": "NO_ROUTE (ERR_STALE_QUOTE)",
+          "baseline_lowest_cost_only": "NO_ROUTE (ERR_STALE_QUOTE)",
+          "baseline_lowest_latency_only": "NO_ROUTE (ERR_STALE_QUOTE)",
+          "smart_router_balanced": "NO_ROUTE (ERR_STALE_QUOTE)"
+        }
+      }
+    ],
+    "notes": [
+      "All inputs are synthetic Indian-market fixtures; replay metrics are for deterministic routing verification only.",
+      "Fixed-broker baselines fail closed on orders where that broker lacks sufficient margin, capability, or fresh quotes.",
+      "Explainable broker selection under configured constraints; does not constitute a best-execution guarantee or investment advice."
+    ]
+  },
+  "benchmark": {
+    "workload": "synthetic_indian_equity_fo_corpus_routing",
+    "seed": 20261128,
+    "iterations": 100,
+    "orders_per_iteration": 8,
+    "total_evaluations": 800,
+    "environment": "go1.27.1 darwin/arm64",
+    "total_duration_ms": 28,
+    "mean_microseconds": 34,
+    "p50_microseconds": 28,
+    "p95_microseconds": 59,
+    "observed_fixture_target": "fixture-observed p95=59us on darwin/arm64 (local offline benchmark, not a production SLA)"
+  },
+  "assumptions": [
+    "All accounts, quotes, fee schedules, and broker health records are synthetic Indian-market fixtures.",
+    "Monetary amounts are modeled as exact integer paise (1 INR = 100 paise) with half-up fixed-point rounding.",
+    "Persisted timestamps use UTC; display timestamps use Asia/Kolkata (+05:30).",
+    "Unknown margin, price, or health metrics fail closed (ERR_UNKNOWN_VALUE) and are never coerced to zero.",
+    "Ambiguous broker acknowledgments lock client_order_id in UNKNOWN_PENDING_RECONCILIATION and block cross-broker retries until reconciled.",
+    "Both per-account and global cross-broker entity rate limits are enforced so routing cannot evade retail algo rate windows.",
+    "Explainable broker selection under configured constraints; does not constitute a best-execution guarantee or investment advice."
+  ],
+  "metrics_snapshot": "# HELP sor_route_requests_total Total routing requests evaluated.\n# TYPE sor_route_requests_total counter\nsor_route_requests_total 5\n# HELP sor_route_decisions_total Route decisions grouped by outcome status.\n# TYPE sor_route_decisions_total counter\nsor_route_decisions_total{status=\"NO_ROUTE\"} 3\nsor_route_decisions_total{status=\"ROUTED\"} 2\n# HELP sor_errors_total Failures grouped by explicit error code.\n# TYPE sor_errors_total counter\nsor_errors_total{code=\"ERR_AMBIGUOUS_ACK_NO_REROUTE\"} 2\nsor_errors_total{code=\"ERR_INSUFFICIENT_MARGIN\"} 1\nsor_errors_total{code=\"ERR_RATE_LIMIT_EVASION_BLOCKED\"} 1\nsor_errors_total{code=\"ERR_STALE_QUOTE\"} 1\n# HELP sor_dispatch_outcomes_total Paper/sandbox dispatch outcomes grouped by final state.\n# TYPE sor_dispatch_outcomes_total counter\nsor_dispatch_outcomes_total{state=\"UNKNOWN_PENDING_RECONCILIATION\"} 2\n# HELP sor_ambiguous_ack_locks_total Orders locked in UNKNOWN_PENDING_RECONCILIATION.\n# TYPE sor_ambiguous_ack_locks_total counter\nsor_ambiguous_ack_locks_total 2\n# HELP sor_rate_limit_blocks_total Route rejections caused by per-broker or global entity rate limits.\n# TYPE sor_rate_limit_blocks_total counter\nsor_rate_limit_blocks_total 1\n# HELP sor_route_duration_microseconds_sum Cumulative routing evaluation duration in microseconds.\n# TYPE sor_route_duration_microseconds_sum counter\nsor_route_duration_microseconds_sum 271\n# HELP sor_route_duration_microseconds_count Total routing evaluations timed.\n# TYPE sor_route_duration_microseconds_count counter\nsor_route_duration_microseconds_count 5\n# HELP sor_quote_freshness_ms_max Maximum observed selected quote age in milliseconds.\n# TYPE sor_quote_freshness_ms_max gauge\nsor_quote_freshness_ms_max 300\n"
+}

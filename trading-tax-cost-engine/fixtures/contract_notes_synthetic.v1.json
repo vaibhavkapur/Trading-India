@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "fixture",
+  "description": "Synthetic broker contract notes exercising exact match, rounding-tolerance match, discrepancy detection, and redacted metadata.",
+  "contract_notes": [
+    {
+      "contract_note_id": "cn-syn-zerodha-2025-09-12",
+      "broker": "zerodha",
+      "trade_date_ist": "2025-09-12",
+      "account_ref": "ACCT_SYN_01",
+      "redacted": true,
+      "source_format": "synthetic_json_v1",
+      "lines": [
+        {
+          "trade_id": "trd-fy-004",
+          "order_id": "ord-fy-004",
+          "brokerage": "20.00",
+          "stt": "0.00",
+          "exchange_txn": "2.97",
+          "ipft": "0.10",
+          "sebi_fee": "0.10",
+          "stamp_duty": "3.00",
+          "dp_charges": "0.00",
+          "gst": "4.17",
+          "total_charges": "30.34"
+        },
+        {
+          "trade_id": "trd-fy-005",
+          "order_id": "ord-fy-005",
+          "brokerage": "20.00",
+          "stt": "26.00",
+          "exchange_txn": "3.06",
+          "ipft": "0.10",
+          "sebi_fee": "0.10",
+          "stamp_duty": "0.00",
+          "dp_charges": "0.00",
+          "gst": "4.19",
+          "total_charges": "53.45"
+        }
+      ]
+    },
+    {
+      "contract_note_id": "cn-syn-zerodha-2025-11-12-variance",
+      "broker": "zerodha",
+      "trade_date_ist": "2025-11-12",
+      "account_ref": "ACCT_SYN_01",
+      "redacted": true,
+      "source_format": "synthetic_json_v1",
+      "lines": [
+        {
+          "trade_id": "trd-fy-007",
+          "order_id": "ord-fy-007",
+          "brokerage": "25.00",
+          "stt": "203.00",
+          "exchange_txn": "17.52",
+          "ipft": "1.01",
+          "sebi_fee": "1.01",
+          "stamp_duty": "0.00",
+          "dp_charges": "0.00",
+          "gst": "8.02",
+          "total_charges": "255.56",
+          "notes": "Intentional Rs 5 brokerage overcharge (+GST) to verify discrepancy detection."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "pia.quote_bundle.v1",
+  "source": "fixture:nse-bse-quotes-stale",
+  "quotes": [
+    {
+      "instrument_id": "NSE:EQ:SYNBANK",
+      "isin": "INE901SYN016",
+      "last_price_inr": "1600.00",
+      "as_of": "2026-11-27T09:28:00Z",
+      "observed_at": "2026-11-27T09:28:02Z"
+    },
+    {
+      "instrument_id": "NSE:EQ:SYNTECH",
+      "isin": "INE902SYN014",
+      "last_price_inr": "3400.00",
+      "as_of": "2026-11-27T09:28:30Z",
+      "observed_at": "2026-11-27T09:28:32Z"
+    },
+    {
+      "instrument_id": "NSE:EQ:SYNENRG",
+      "isin": "INE903SYN012",
+      "last_price_inr": "2500.00",
+      "as_of": "2026-11-27T08:30:00Z",
+      "observed_at": "2026-11-27T08:30:05Z"
+    },
+    {
+      "instrument_id": "NSE:EQ:SYNPHAR",
+      "isin": "INE904SYN010",
+      "last_price_inr": "1200.00",
+      "as_of": "2026-11-27T09:27:00Z",
+      "observed_at": "2026-11-27T09:27:02Z"
+    },
+    {
+      "instrument_id": "NSE:ETF:SYNETF5",
+      "isin": "INF905SYN016",
+      "last_price_inr": "250.00",
+      "as_of": "2026-11-27T09:29:15Z",
+      "observed_at": "2026-11-27T09:29:16Z"
+    },
+    {
+      "instrument_id": "NFO:FUT:SYN50:2026-12-29",
+      "last_price_inr": "24000.00",
+      "as_of": "2026-11-27T09:29:30Z",
+      "observed_at": "2026-11-27T09:29:31Z"
+    },
+    {
+      "instrument_id": "NFO:OPT:SYN50:2026-12-29:24500:CE",
+      "last_price_inr": "180.00",
+      "as_of": "2026-11-27T09:29:30Z",
+      "observed_at": "2026-11-27T09:29:31Z"
+    }
+  ]
+}

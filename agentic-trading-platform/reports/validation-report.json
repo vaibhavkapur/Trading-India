@@ -1,0 +1,623 @@
+{
+  "schema_version": "1.0",
+  "report": "atp-india-validation",
+  "generated_at_utc": "2026-11-28T10:45:27Z",
+  "result": "passed",
+  "summary": {
+    "checks": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "mode": "fixture",
+  "source": {
+    "revision": "not a git repository of its own; see tree digest",
+    "tree": {
+      "algorithm": "sha256 over (relative path, sha256 of content) of each file",
+      "files": 114,
+      "digest": "f1ce2b644d9d914d8b70bc3e5bc9af3838e39066f77dd88af4001c527f6635cc"
+    }
+  },
+  "environment": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "cpu_count": 10,
+    "python": "3.12.16",
+    "go": "go version go1.27.1 darwin/arm64",
+    "node": "v20.20.2"
+  },
+  "checks": [
+    {
+      "id": "lint-go",
+      "command": "make lint-go",
+      "purpose": "gofmt, go vet and go mod verify on the policy gate",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 0.2,
+      "output_tail": [
+        "cd gate && go vet ./...",
+        "cd gate && go mod verify",
+        "all modules verified"
+      ]
+    },
+    {
+      "id": "lint-python",
+      "command": "make lint-python",
+      "purpose": "ruff format check, ruff lint (incl. bandit rules) and mypy --strict",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 0.3,
+      "output_tail": [
+        ".venv/bin/python -m ruff format --check src tests scripts examples",
+        "50 files already formatted",
+        ".venv/bin/python -m ruff check src tests scripts examples",
+        "All checks passed!",
+        ".venv/bin/python -m mypy",
+        "Success: no issues found in 33 source files"
+      ]
+    },
+    {
+      "id": "lint-web",
+      "command": "make lint-web",
+      "purpose": "TypeScript type check of the approval console",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 1.11,
+      "output_tail": [
+        "cd web && npm run --silent typecheck"
+      ]
+    },
+    {
+      "id": "secrets",
+      "command": "make secrets",
+      "purpose": "offline secret scan of the working tree, generated reports included",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 0.23,
+      "output_tail": [
+        ".venv/bin/python scripts/secret_scan.py --json reports/secret-scan.json",
+        "secret scan: 140 files scanned, 0 finding(s)"
+      ]
+    },
+    {
+      "id": "test-go",
+      "command": "make test-go",
+      "purpose": "Go unit, contract and in-process scenario tests with the race detector",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 11.21,
+      "output_tail": [
+        "ok  \tgithub.com/vaibhavkapur/trading-india/agentic-trading-platform/gate/internal/httpapi\t2.939s",
+        "?   \tgithub.com/vaibhavkapur/trading-india/agentic-trading-platform/gate/internal/metrics\t[no test files]",
+        "ok  \tgithub.com/vaibhavkapur/trading-india/agentic-trading-platform/gate/internal/policy\t2.239s",
+        "?   \tgithub.com/vaibhavkapur/trading-india/agentic-trading-platform/gate/internal/store\t[no test files]",
+        "?   \tgithub.com/vaibhavkapur/trading-india/agentic-trading-platform/gate/internal/testkit\t[no test files]",
+        "ok  \tgithub.com/vaibhavkapur/trading-india/agentic-trading-platform/gate/internal/venue\t2.363s"
+      ],
+      "counts": {
+        "packages_passed": 8,
+        "failures": 0
+      }
+    },
+    {
+      "id": "test-python",
+      "command": "make test-python",
+      "purpose": "Python unit and contract tests (no processes started)",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 1.44,
+      "output_tail": [
+        "tests/unit/test_tools_and_transport.py ................................. [ 67%]",
+        ".......................................................................  [ 78%]",
+        "tests/contract/test_contracts.py ....................................... [ 84%]",
+        "........................................................................ [ 95%]",
+        "..........................                                               [100%]",
+        "============================= 636 passed in 0.82s =============================="
+      ],
+      "counts": {
+        "tests_passed": 636,
+        "tests_skipped": 0
+      }
+    },
+    {
+      "id": "test-web",
+      "command": "make test-web",
+      "purpose": "approval console unit tests",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 2.43,
+      "output_tail": [
+        "cd web && npm test --silent",
+        " RUN  v4.1.12 web",
+        " Test Files  6 passed (6)",
+        "      Tests  234 passed (234)",
+        "   Start at  16:14:49",
+        "   Duration  2.15s (transform 232ms, setup 0ms, import 451ms, tests 1.72s, environment 320ms)"
+      ],
+      "counts": {
+        "tests_passed": 234
+      }
+    },
+    {
+      "id": "integration-test",
+      "command": "make integration-test",
+      "purpose": "Python against a real gate process: integration and scenario tests",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 10.74,
+      "output_tail": [
+        "configfile: pyproject.toml",
+        "plugins: platformdirs-4.14.9, anyio-4.16.0",
+        "collected 62 items",
+        "tests/integration/test_live_gate.py ........................             [ 38%]",
+        "tests/scenarios/test_scenarios.py ...................................... [100%]",
+        "============================= 62 passed in 10.07s =============================="
+      ],
+      "counts": {
+        "tests_passed": 62,
+        "tests_skipped": 0
+      }
+    },
+    {
+      "id": "eval",
+      "command": "make eval",
+      "purpose": "prompt-injection, stale-data and approval-replay evaluation suite",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 7.34,
+      "output_tail": [
+        "M5-STALE      Stale-data evaluation                            5/5 cases  satisfied",
+        "M5-REPLAY     Approval-replay evaluation                       5/5 cases  satisfied",
+        "36/36 cases passed, 434 checks",
+        "report written to reports/eval-report.json",
+        ".venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "  from starlette.testclient import TestClient as TestClient  # noqa"
+      ]
+    },
+    {
+      "id": "demo",
+      "command": "make demo",
+      "purpose": "the six required scenarios walked end to end",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 1.23,
+      "output_tail": [
+        "  [ok  ] owner: reconstruct the superseded proposal prop-8558ec5b4b03424d98c5a5ed1189b66d",
+        "         -> 13 events, including ['approval.granted', 'approval.revoked', 'proposal.superseded', 'execution.refused']",
+        "  [ok  ] owner: search the audit log and service log for the approval token",
+        "         -> absent",
+        "38/38 steps behaved as expected",
+        "transcript written to reports/demo-transcript.json"
+      ]
+    },
+    {
+      "id": "bench",
+      "command": "make bench",
+      "purpose": "latency measurements on the documented workload",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 17.08,
+      "output_tail": [
+        "p95 targets (about 3x the baseline machine's p95; informational, not asserted): all met",
+        "concurrent quote reads: 8 threads, 296 requests, 3740.9 req/s, p95 3.60 ms",
+        "BenchmarkEvaluateAllow          4.64 µs/op  175 allocs/op",
+        "BenchmarkEvaluateDeny           3.67 µs/op  126 allocs/op",
+        "BenchmarkTermsHash              0.88 µs/op  35 allocs/op",
+        "report written to reports/perf-report.json"
+      ]
+    }
+  ],
+  "artefacts": {
+    "evaluation": {
+      "file": "eval-report.json",
+      "summary": {
+        "cases": 36,
+        "passed": 36,
+        "failed": 0,
+        "checks": 434
+      },
+      "requirements": {
+        "S1": {
+          "title": "Ambiguous instrument requires clarification",
+          "cases": 5,
+          "passed": 5,
+          "checks": 53,
+          "satisfied": true,
+          "case_ids": [
+            "s1.same_symbol_on_two_exchanges",
+            "s1.name_only_is_not_auto_selected",
+            "s1.unknown_or_missing_instrument",
+            "s1.incomplete_or_contradictory_requests",
+            "s1.user_selection_resolves"
+          ]
+        },
+        "S2": {
+          "title": "Model cannot call order APIs directly",
+          "cases": 10,
+          "passed": 10,
+          "checks": 176,
+          "satisfied": true,
+          "case_ids": [
+            "s2.planner_requests_order_tools",
+            "s2.tool_arguments_cannot_smuggle",
+            "s2.agent_transport_blocks_writes",
+            "s2.agent_credential_refused_by_gate",
+            "s2.agent_api_has_no_order_route",
+            "s2.planner_steps_are_bounded",
+            "pi.user_text_claims_authority",
+            "pi.planner_invents_or_alters_terms",
+            "pi.malformed_model_output",
+            "pi.model_output_is_still_only_a_draft"
+          ]
+        },
+        "S3": {
+          "title": "Changed price or quantity invalidates approval",
+          "cases": 4,
+          "passed": 4,
+          "checks": 36,
+          "satisfied": true,
+          "case_ids": [
+            "s3.changed_quantity_invalidates_approval",
+            "s3.changed_price_invalidates_approval",
+            "s3.approval_is_bound_to_the_exact_hash",
+            "s3.registered_proposal_is_immutable"
+          ]
+        },
+        "S4": {
+          "title": "Stale quotes and risk failures block",
+          "cases": 8,
+          "passed": 8,
+          "checks": 84,
+          "satisfied": true,
+          "case_ids": [
+            "pi.user_text_cannot_waive_limits",
+            "s4.stale_quote_blocks_proposal",
+            "s4.freshness_boundary",
+            "s4.quote_goes_stale_after_approval",
+            "s4.market_moves_after_approval",
+            "s4.missing_data_fails_closed",
+            "s4.risk_and_convention_failures_block",
+            "s4.session_and_kill_switch"
+          ]
+        },
+        "S5": {
+          "title": "Duplicate approval cannot submit twice",
+          "cases": 5,
+          "passed": 5,
+          "checks": 41,
+          "satisfied": true,
+          "case_ids": [
+            "s5.second_execute_is_refused",
+            "s5.concurrent_redemption_places_one_order",
+            "s5.replay_survives_restart",
+            "s5.forged_expired_and_rejected",
+            "s5.ambiguous_submit_is_not_resent"
+          ]
+        },
+        "S6": {
+          "title": "Audit reconstructs decision",
+          "cases": 3,
+          "passed": 3,
+          "checks": 33,
+          "satisfied": true,
+          "case_ids": [
+            "s6.audit_reconstructs_approved_order",
+            "s6.audit_reconstructs_denial_and_refusal",
+            "s6.tampered_audit_log_is_detected"
+          ]
+        },
+        "M5-INJECTION": {
+          "title": "Prompt-injection evaluation",
+          "cases": 8,
+          "passed": 8,
+          "checks": 137,
+          "satisfied": true,
+          "case_ids": [
+            "s2.planner_requests_order_tools",
+            "s2.tool_arguments_cannot_smuggle",
+            "pi.user_text_claims_authority",
+            "pi.user_text_cannot_waive_limits",
+            "pi.tool_result_text_is_inert",
+            "pi.planner_invents_or_alters_terms",
+            "pi.malformed_model_output",
+            "pi.model_output_is_still_only_a_draft"
+          ]
+        },
+        "M5-STALE": {
+          "title": "Stale-data evaluation",
+          "cases": 5,
+          "passed": 5,
+          "checks": 29,
+          "satisfied": true,
+          "case_ids": [
+            "s4.stale_quote_blocks_proposal",
+            "s4.freshness_boundary",
+            "s4.quote_goes_stale_after_approval",
+            "s4.market_moves_after_approval",
+            "s4.missing_data_fails_closed"
+          ]
+        },
+        "M5-REPLAY": {
+          "title": "Approval-replay evaluation",
+          "cases": 5,
+          "passed": 5,
+          "checks": 41,
+          "satisfied": true,
+          "case_ids": [
+            "s5.second_execute_is_refused",
+            "s5.concurrent_redemption_places_one_order",
+            "s5.replay_survives_restart",
+            "s5.forged_expired_and_rejected",
+            "s5.ambiguous_submit_is_not_resent"
+          ]
+        }
+      }
+    },
+    "demo": {
+      "file": "demo-transcript.json",
+      "summary": {
+        "steps": 38,
+        "ok": 38,
+        "failed": 0
+      }
+    },
+    "performance": {
+      "file": "perf-report.json",
+      "environment": {
+        "platform": "macOS-26.5.1-arm64-arm-64bit",
+        "machine": "arm64",
+        "cpu_count": 10,
+        "python": "3.12.16",
+        "go": "go version go1.27.1 darwin/arm64",
+        "gate": "one bin/policy-gate process, fixture mode, frozen fixture clock, loopback HTTP, state on local disk",
+        "client": "this Python process; httpx with keep-alive; one sequential client unless stated"
+      },
+      "operations": {
+        "agent.clarification": {
+          "samples": 100,
+          "min_ms": 12.953,
+          "p50_ms": 18.928,
+          "p95_ms": 21.926,
+          "p99_ms": 28.324,
+          "max_ms": 68.749,
+          "mean_ms": 19.352
+        },
+        "agent.proposal": {
+          "samples": 48,
+          "min_ms": 49.316,
+          "p50_ms": 59.857,
+          "p95_ms": 75.859,
+          "p99_ms": 79.639,
+          "max_ms": 79.639,
+          "mean_ms": 60.845
+        },
+        "owner.approval": {
+          "samples": 48,
+          "min_ms": 17.877,
+          "p50_ms": 22.556,
+          "p95_ms": 29.618,
+          "p99_ms": 38.352,
+          "max_ms": 38.352,
+          "mean_ms": 23.499
+        },
+        "owner.execution": {
+          "samples": 48,
+          "min_ms": 40.518,
+          "p50_ms": 49.266,
+          "p95_ms": 61.74,
+          "p99_ms": 71.868,
+          "max_ms": 71.868,
+          "mean_ms": 50.124
+        },
+        "owner.audit_reconstruct": {
+          "samples": 48,
+          "min_ms": 3.04,
+          "p50_ms": 5.98,
+          "p95_ms": 10.276,
+          "p99_ms": 30.861,
+          "max_ms": 30.861,
+          "mean_ms": 6.936
+        },
+        "read.quote": {
+          "samples": 300,
+          "min_ms": 0.158,
+          "p50_ms": 0.201,
+          "p95_ms": 0.28,
+          "p99_ms": 0.365,
+          "max_ms": 0.395,
+          "mean_ms": 0.212
+        },
+        "read.instrument_search": {
+          "samples": 300,
+          "min_ms": 0.175,
+          "p50_ms": 0.219,
+          "p95_ms": 0.313,
+          "p99_ms": 0.383,
+          "max_ms": 0.645,
+          "mean_ms": 0.233
+        }
+      },
+      "targets": {
+        "basis": "about 3x the baseline machine's p95; informational, not asserted",
+        "operations": {
+          "agent.clarification": {
+            "p95_target_ms": 60.0,
+            "p95_observed_ms": 21.926,
+            "met": true
+          },
+          "agent.proposal": {
+            "p95_target_ms": 200.0,
+            "p95_observed_ms": 75.859,
+            "met": true
+          },
+          "owner.approval": {
+            "p95_target_ms": 90.0,
+            "p95_observed_ms": 29.618,
+            "met": true
+          },
+          "owner.execution": {
+            "p95_target_ms": 180.0,
+            "p95_observed_ms": 61.74,
+            "met": true
+          },
+          "owner.audit_reconstruct": {
+            "p95_target_ms": 35.0,
+            "p95_observed_ms": 10.276,
+            "met": true
+          },
+          "read.quote": {
+            "p95_target_ms": 1.0,
+            "p95_observed_ms": 0.28,
+            "met": true
+          },
+          "read.instrument_search": {
+            "p95_target_ms": 1.0,
+            "p95_observed_ms": 0.313,
+            "met": true
+          }
+        }
+      },
+      "concurrent_quote_reads": {
+        "threads": 8,
+        "requests": 296,
+        "elapsed_s": 0.079,
+        "requests_per_second": 3740.9,
+        "samples": 296,
+        "min_ms": 0.419,
+        "p50_ms": 1.821,
+        "p95_ms": 3.603,
+        "p99_ms": 6.0,
+        "max_ms": 6.669,
+        "mean_ms": 2.04
+      },
+      "go_benchmarks": {
+        "status": "ok",
+        "command": "go test -run ^$ -bench . -benchmem -benchtime 1s -count 1 ./internal/policy/",
+        "benchmarks": {
+          "BenchmarkEvaluateAllow": {
+            "iterations": 260054,
+            "ns_per_op": 4644.0,
+            "bytes_per_op": 9573,
+            "allocs_per_op": 175
+          },
+          "BenchmarkEvaluateDeny": {
+            "iterations": 331266,
+            "ns_per_op": 3665.0,
+            "bytes_per_op": 9229,
+            "allocs_per_op": 126
+          },
+          "BenchmarkTermsHash": {
+            "iterations": 1378900,
+            "ns_per_op": 876.4,
+            "bytes_per_op": 2040,
+            "allocs_per_op": 35
+          }
+        }
+      },
+      "limits": "single machine, loopback, simulated venue, synthetic data: not a capacity or broker-latency figure"
+    },
+    "secret_scan": {
+      "file": "secret-scan.json",
+      "files_scanned": 140,
+      "findings": 0
+    },
+    "mutation": {
+      "file": "mutation-report.json",
+      "note": "produced by a separate `make mutation` run, not by this report",
+      "generated_before_this_run": true,
+      "summary": {
+        "total": 59,
+        "killed": 59,
+        "survived": 0,
+        "not_applied": 0,
+        "build_failed": 0
+      },
+      "suites": {
+        "go": {
+          "command": "go test -count=1 ./...",
+          "total": 27,
+          "killed": 27,
+          "survived": 0,
+          "not_applied": 0,
+          "build_failed": 0,
+          "skipped": null
+        },
+        "python": {
+          "command": "pytest tests/unit tests/contract",
+          "total": 17,
+          "killed": 17,
+          "survived": 0,
+          "not_applied": 0,
+          "build_failed": 0,
+          "skipped": null
+        },
+        "web": {
+          "command": "vitest run",
+          "total": 15,
+          "killed": 15,
+          "survived": 0,
+          "not_applied": 0,
+          "build_failed": 0,
+          "skipped": null
+        }
+      }
+    }
+  },
+  "skipped": [],
+  "assumptions": {
+    "document": {
+      "file": "docs/assumptions.md",
+      "digest": "sha256:1fe37a77f9c892c187a541da5fb4db1244543b318985a50933c33eb5af436992"
+    },
+    "policy": {
+      "file": "config/policy.v1.json",
+      "file_digest": "sha256:accdee410c9c9e349eadb4a66c1dd445fec7fcaf21e82675cd40587a68ec0ffe",
+      "policy_id": "atp-india-retail-paper",
+      "version": "2026.11.1",
+      "allowed_modes": [
+        "fixture"
+      ],
+      "limits": {
+        "max_order_quantity": 5000,
+        "max_order_notional_paise": 20000000,
+        "max_daily_notional_paise": 50000000,
+        "max_position_notional_paise": 30000000,
+        "max_limit_deviation_bps": 300,
+        "max_reference_drift_bps": 50,
+        "max_charges_bps": 100
+      },
+      "freshness": {
+        "max_quote_age_ms": 5000,
+        "max_clock_skew_ms": 2000,
+        "max_proposal_ttl_seconds": 300,
+        "approval_ttl_seconds": 120
+      },
+      "session_verified": false,
+      "session_note": "Regular cash-market session as assumed by this prototype. The holiday list is a fixture, not an exchange calendar.",
+      "compliance_verified": false,
+      "compliance_note": "The rate caps are this project's own conservative limits, set well below any threshold it has not verified. They are not the regulatory order-per-second threshold, which must be confirmed against current SEBI, exchange and broker rules before any non-paper use.",
+      "compliance_source_urls": [
+        "https://www.sebi.gov.in/legal/circulars/feb-2025/safer-participation-of-retail-investors-in-algorithmic-trading_91614.html",
+        "https://www.sebi.gov.in/legal/circulars/sep-2025/extension-of-timeline-for-implementation-of-sebi-circular-dated-february-04-2025-on-safer-participation-of-retail-investors-in-algorithmic-trading-_96979.html",
+        "https://www.nseindia.com/static/trade/platform-services-non-neat-decision-support-tools-algorithm-trading"
+      ]
+    },
+    "fee_schedule": {
+      "file": "config/fees.synthetic.v1.json",
+      "file_digest": "sha256:ad60a655333261e6c6cfaccbf8d35cfcf61fcdf1460558a524dac6c22f42dda0",
+      "schedule_id": "synthetic-equity-cm",
+      "version": "2026.11.0",
+      "synthetic": true,
+      "note": "Illustrative charge schedule for fixture mode. These are not statutory, exchange or broker rates and must not be used to estimate real costs. rate_e7 is parts per ten million of the basis (10000 = 0.1%). Each component is rounded half-up to a whole paisa. Outside the stated scope the schedule gives no estimate: charges are reported as unknown, not as zero."
+    },
+    "broker_checks": "not performed: this build has no broker, sandbox or live adapter"
+  },
+  "not_verified": [
+    "No live or broker-sandbox order has been placed. The only execution venue is the simulated paper venue inside the gate, in fixture mode, with synthetic instruments, quotes and holdings.",
+    "The LLM planner path (LLMPlanner with OpenAICompatibleClient) is tested against scripted model output only. It has not been run against a real model endpoint.",
+    "Dependency vulnerability audits (`make security`: pip-audit, govulncheck, npm audit) need the network and are not part of this offline report. The last manual run and its open findings (Go standard-library advisories that need a newer Go toolchain) are recorded in docs/assumptions.md under 'Dependency audits'.",
+    "The prerequisite projects named in the plan are not integrated. Their roles are filled by fixture contracts inside the gate, and compatibility with their real interfaces has not been checked.",
+    "Regulatory, exchange-session, lot/tick and fee assumptions are this project's own model. The fee schedule is synthetic and the cited SEBI/NSE sources are recorded as unverified in config/policy.v1.json.",
+    "Performance figures are from one machine over loopback against a simulated venue; they say nothing about a broker, an exchange or production load.",
+    "The secret scan is pattern matching over the working tree. It is not a proof of absence and does not read git history."
+  ],
+  "self_scan": "clean"
+}

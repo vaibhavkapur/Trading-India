@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "atp-india-retail-paper",
+  "version": "2026.11.1",
+  "description": "Prototype pre-trade policy for fixture-mode paper orders in NSE/BSE cash equities. Not a compliance certification and not evidence that any order would be permitted by a broker or exchange.",
+  "allowed_modes": ["fixture"],
+  "allowed_exchanges": ["NSE", "BSE"],
+  "allowed_segments": ["CM"],
+  "allowed_products": ["CNC", "MIS"],
+  "allowed_order_types": ["LIMIT"],
+  "allowed_validities": ["DAY"],
+  "allow_short_sell": false,
+  "limits": {
+    "max_order_quantity": 5000,
+    "max_order_notional_paise": 20000000,
+    "max_daily_notional_paise": 50000000,
+    "max_position_notional_paise": 30000000,
+    "max_limit_deviation_bps": 300,
+    "max_reference_drift_bps": 50,
+    "max_charges_bps": 100
+  },
+  "freshness": {
+    "max_quote_age_ms": 5000,
+    "max_clock_skew_ms": 2000,
+    "max_proposal_ttl_seconds": 300,
+    "approval_ttl_seconds": 120
+  },
+  "session": {
+    "timezone": "Asia/Kolkata",
+    "open": "09:15",
+    "close": "15:30",
+    "weekdays": [1, 2, 3, 4, 5],
+    "holidays": ["2026-12-25"],
+    "note": "Regular cash-market session as assumed by this prototype. The holiday list is a fixture, not an exchange calendar.",
+    "verified": false
+  },
+  "compliance": {
+    "regime": "Internal prototype model of retail algo controls",
+    "source_urls": [
+      "https://www.sebi.gov.in/legal/circulars/feb-2025/safer-participation-of-retail-investors-in-algorithmic-trading_91614.html",
+      "https://www.sebi.gov.in/legal/circulars/sep-2025/extension-of-timeline-for-implementation-of-sebi-circular-dated-february-04-2025-on-safer-participation-of-retail-investors-in-algorithmic-trading-_96979.html",
+      "https://www.nseindia.com/static/trade/platform-services-non-neat-decision-support-tools-algorithm-trading"
+    ],
+    "effective_from": null,
+    "verified": false,
+    "require_human_approval": true,
+    "require_agent_identity": true,
+    "max_orders_per_second": 1,
+    "max_orders_per_minute": 10,
+    "note": "The rate caps are this project's own conservative limits, set well below any threshold it has not verified. They are not the regulatory order-per-second threshold, which must be confirmed against current SEBI, exchange and broker rules before any non-paper use."
+  },
+  "duplicate_window_seconds": 60
+}

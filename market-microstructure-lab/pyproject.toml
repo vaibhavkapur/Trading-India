@@ -1,0 +1,11 @@
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_cli.py" = ["S603"]
+"microstructure/experiment.py" = ["S311"] # Seeded simulation
+"scripts/check_tool.py" = ["S603"] # Explicit developer-provided linter executable

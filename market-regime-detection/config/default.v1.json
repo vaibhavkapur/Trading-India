@@ -1,0 +1,12 @@
+{
+  "schema_version": "config.v1",
+  "lookback": 5,
+  "train_sessions": 96,
+  "refit_every": 12,
+  "confidence_floor": 0.70,
+  "temperature": 0.75,
+  "drift_window": 8,
+  "drift_threshold": 1.5,
+  "max_lag_seconds": 180,
+  "trend_threshold": 0.002
+}

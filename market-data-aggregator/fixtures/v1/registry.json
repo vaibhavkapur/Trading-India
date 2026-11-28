@@ -1,0 +1,33 @@
+{
+  "schema_version": "mda.instrument_map/v1",
+  "mappings": [
+    {
+      "source": "zerodha",
+      "key": "768001",
+      "instrument": "NSE:CASH:SYNTH",
+      "valid_from": "2026-11-01",
+      "valid_until": "2026-12-01"
+    },
+    {
+      "source": "groww",
+      "key": "NSE:3000",
+      "instrument": "NSE:CASH:SYNTH",
+      "valid_from": "2026-11-01",
+      "valid_until": "2026-12-01"
+    },
+    {
+      "source": "upstox",
+      "key": "NSE_EQ|SYNTH0000001",
+      "instrument": "NSE:CASH:SYNTH",
+      "valid_from": "2026-11-01",
+      "valid_until": "2026-12-01"
+    },
+    {
+      "source": "dhan",
+      "key": "BSE:8001",
+      "instrument": "BSE:CASH:SYNTH",
+      "valid_from": "2026-11-01",
+      "valid_until": "2026-12-01"
+    }
+  ]
+}

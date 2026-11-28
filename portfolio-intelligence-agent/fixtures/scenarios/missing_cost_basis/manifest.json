@@ -1,0 +1,13 @@
+{
+  "scenario": "missing_cost_basis",
+  "description": "Missing cost basis for SYNPHAR (full) and SYNTECH (partial on Upstox) plus stale SYNENRG quote; missing cost must never become zero.",
+  "reference_now": "2026-11-27T09:30:00Z",
+  "instruments_file": "reference/instruments.v1.json",
+  "quotes_file": "market/quotes_stale_energy.v1.json",
+  "snapshot_files": [
+    "brokers/zerodha_zr-demo.v1.json",
+    "brokers/groww_gr-demo.missing_cost.v1.json",
+    "brokers/upstox_ux-demo.missing_cost.v1.json",
+    "brokers/dhan_dh-demo.v1.json"
+  ]
+}

@@ -1,0 +1,7 @@
+.venv/
+build/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.env

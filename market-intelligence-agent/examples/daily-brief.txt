@@ -1,0 +1,18 @@
+Indian market brief | 2026-11-26 17:00 IST | synthetic fixture
+Coverage 5/6
+
+Facts
+  [macro] The statistics office scheduled its next price index release for 27 November. — Synthetic statistics office, 2026-11-26 14:00 IST (fixture://statistics/release-calendar)
+  [corporate-actions] Saffron Motors declared a dividend of INR 1.25 per share. — NSE fixture disclosures, 2026-11-26 11:15 IST (fixture://nse/payout)
+  [earnings] Saffron Motors reported quarterly profit of INR 12.40 crore. — Saffron Motors fixture releases, 2026-11-26 10:00 IST (fixture://issuer/results)
+  [macro] The fixture RBI bulletin announced a liquidity review. — RBI fixture desk, 2026-11-26 09:00 IST (fixture://rbi/liquidity)
+
+Opinion
+  [sector] The fixture analyst expects stronger orders for manufacturers. — Synthetic market desk, 2026-11-26 12:00 IST (fixture://desk/sector-view)
+
+Unverified
+  [sector] A desk correspondent heard that Saffron Motors may add a plant. — Synthetic market desk, 2026-11-26 13:00 IST (fixture://desk/plant-rumor)
+
+Announced calendar
+  2026-11-27 10:00 IST — Price index release (Synthetic statistics office, 2026-11-26 14:00 IST)
+Coverage warning | bse | source_unavailable

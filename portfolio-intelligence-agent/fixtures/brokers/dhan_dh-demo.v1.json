@@ -1,0 +1,60 @@
+{
+  "schema_version": "pia.account_snapshot.v1",
+  "snapshot_id": "snap-dhan-dh-demo-20261127T0929Z",
+  "broker": "dhan",
+  "account_alias": "dh-demo",
+  "available": true,
+  "status": "OK",
+  "source": "fixture:multi-broker-mcp-gateway",
+  "effective_date": "2026-11-27",
+  "as_of": "2026-11-27T09:29:10Z",
+  "observed_at": "2026-11-27T09:29:12Z",
+  "execution_mode": "fixture",
+  "holdings": [
+    {
+      "holding_id": "dh-h-001",
+      "raw_instrument_id": "NSE:ETF:SYNETF5",
+      "symbol": "SYNETF5",
+      "venue": "NSE",
+      "isin": "INF905SYN016",
+      "free_quantity": "200",
+      "pledged_quantity": "0",
+      "quantity_unit": "SHARES",
+      "average_cost_inr": "230.00"
+    },
+    {
+      "holding_id": "dh-h-002",
+      "raw_instrument_id": "NSE:EQ:SYNBANK",
+      "symbol": "SYNBANK",
+      "venue": "NSE",
+      "isin": "INE901SYN016",
+      "free_quantity": "50",
+      "pledged_quantity": "0",
+      "quantity_unit": "SHARES",
+      "average_cost_inr": "1450.00"
+    }
+  ],
+  "positions": [
+    {
+      "position_id": "dh-p-001",
+      "raw_instrument_id": "NFO:OPT:SYN50:2026-12-29:24500:CE",
+      "symbol": "SYN5026DEC24500CE",
+      "venue": "NFO",
+      "instrument_type": "OPTION",
+      "quantity": "-50",
+      "quantity_unit": "UNITS",
+      "lot_size": 50,
+      "average_price_inr": "210.00",
+      "underlying_symbol": "SYN50",
+      "expiry": "2026-12-29",
+      "strike": "24500",
+      "right": "CE"
+    }
+  ],
+  "cash": {
+    "cash_id": "dh-demo:cash",
+    "available_cash_inr": "50000.00",
+    "utilized_margin_inr": "60000.00",
+    "collateral_credit_inr": "0.00"
+  }
+}

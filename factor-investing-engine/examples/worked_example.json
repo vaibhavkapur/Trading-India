@@ -1,0 +1,173 @@
+{
+  "demo_date_portfolio": {
+    "cash_ppm": 0,
+    "five_largest_ppm": {
+      "SYN-EQ-0020": 80000,
+      "SYN-EQ-0032": 80000,
+      "SYN-EQ-0037": 80000,
+      "SYN-EQ-0040": 80000,
+      "SYN-EQ-0053": 80000
+    },
+    "holdings": 20,
+    "invested_ppm": 1000000,
+    "name_cap_ppm": 80000,
+    "planned_one_way_turnover": 0.13799884717537247,
+    "sector_cap_ppm": 200000,
+    "sector_weights_ppm": {
+      "AUTO": 95238,
+      "ENERGY": 133333,
+      "FINANCIALS": 119048,
+      "FMCG": 138095,
+      "INFRA": 195238,
+      "IT": 71428,
+      "METALS": 76191,
+      "PHARMA": 171429
+    },
+    "signal_date": "2021-06-30",
+    "total_ppm": 1000000,
+    "turnover_cap": 0.15,
+    "what": "Target weights decided on the demo signal date, in parts per million."
+  },
+  "disclaimer": "Synthetic data with planted factor premia. Simulated fills only. Not investment advice.",
+  "first_rebalance_ledger": {
+    "buy_notional_paise": 9974126430,
+    "cash_after_paise": 1002789,
+    "cash_before_paise": 10000000000,
+    "cash_identity": "10000000000 + 0 - 9974126430 - 24870781 = 1002789",
+    "costs_paise": {
+      "brokerage": 2992239,
+      "exchange_txn": 324158,
+      "gst": 598747,
+      "sebi_fee": 9973,
+      "slippage": 9974126,
+      "stamp_duty": 997412,
+      "stt": 9974126
+    },
+    "execution_date": "2020-01-01",
+    "largest_fill": {
+      "costs_paise": {
+        "brokerage": 239429,
+        "exchange_txn": 25938,
+        "gst": 47910,
+        "sebi_fee": 798,
+        "slippage": 798096,
+        "stamp_duty": 79810,
+        "stt": 798096
+      },
+      "instrument_id": "SYN-EQ-0049",
+      "notional_paise": 798095970,
+      "price_paise": 38010,
+      "quantity": 20997,
+      "side": "BUY"
+    },
+    "nav_after_paise": 9975129219,
+    "nav_before_paise": 10000000000,
+    "nav_identity": "10000000000 - 24870781 = 9975129219",
+    "one_way_turnover_ppm": 498706,
+    "sell_notional_paise": 0,
+    "signal_date": "2019-12-31",
+    "total_cost_paise": 24870781,
+    "trades": 20,
+    "what": "The first rebalance invests the initial capital. Cash moves by sells - buys - costs and NAV falls by exactly the costs."
+  },
+  "request": {
+    "command": "python -m factor_engine report",
+    "config": "config/baseline.toml",
+    "config_sha256": "e75d7769d70db2bfeaf311c2d5dcddf07934d0c549ee31b0c7897ff9c874bf4b",
+    "dataset_id": "syn-in-eq-3deb5199f0ad",
+    "trading_mode": "fixture"
+  },
+  "restated_fundamental": {
+    "restated_row": {
+      "net_profit_paise": 936193350026,
+      "published_at_utc": "2021-09-20T12:30:00Z",
+      "revision": 1
+    },
+    "signal_after_release": {
+      "close_paise": 94625,
+      "decision_time_utc": "2021-09-30T10:00:00Z",
+      "earnings_yield": 0.09082555392273778,
+      "engine_observation": {
+        "available_at_utc": "2021-09-30T10:00:00Z",
+        "status": "OK",
+        "value": 0.09082555392273778
+      },
+      "market_cap_paise": 34797836843875,
+      "quarters_used": [
+        {
+          "fiscal_period_end": "2021-06-30",
+          "net_profit_paise": 1040545914754,
+          "released_at_utc": "2021-07-30T12:30:00Z",
+          "revision": 0
+        },
+        {
+          "fiscal_period_end": "2021-03-31",
+          "net_profit_paise": 936193350026,
+          "released_at_utc": "2021-09-20T12:30:00Z",
+          "revision": 1
+        },
+        {
+          "fiscal_period_end": "2020-12-31",
+          "net_profit_paise": 683091525269,
+          "released_at_utc": "2021-01-24T06:30:00Z",
+          "revision": 0
+        },
+        {
+          "fiscal_period_end": "2020-09-30",
+          "net_profit_paise": 500702016609,
+          "released_at_utc": "2021-04-13T12:30:00Z",
+          "revision": 1
+        }
+      ],
+      "shares_outstanding": 367744643,
+      "signal_date": "2021-09-30",
+      "ttm_net_profit_paise": 3160532806658
+    },
+    "signal_before_release": {
+      "close_paise": 98970,
+      "decision_time_utc": "2021-08-31T10:00:00Z",
+      "earnings_yield": 0.08169358393199533,
+      "engine_observation": {
+        "available_at_utc": "2021-08-31T10:00:00Z",
+        "status": "OK",
+        "value": 0.08169358393199533
+      },
+      "market_cap_paise": 36395687317710,
+      "quarters_used": [
+        {
+          "fiscal_period_end": "2021-06-30",
+          "net_profit_paise": 1040545914754,
+          "released_at_utc": "2021-07-30T12:30:00Z",
+          "revision": 0
+        },
+        {
+          "fiscal_period_end": "2021-03-31",
+          "net_profit_paise": 748954680020,
+          "released_at_utc": "2021-05-20T12:30:00Z",
+          "revision": 0
+        },
+        {
+          "fiscal_period_end": "2020-12-31",
+          "net_profit_paise": 683091525269,
+          "released_at_utc": "2021-01-24T06:30:00Z",
+          "revision": 0
+        },
+        {
+          "fiscal_period_end": "2020-09-30",
+          "net_profit_paise": 500702016609,
+          "released_at_utc": "2021-04-13T12:30:00Z",
+          "revision": 1
+        }
+      ],
+      "shares_outstanding": 367744643,
+      "signal_date": "2021-08-31",
+      "ttm_net_profit_paise": 2973294136652
+    },
+    "what": "SYN-EQ-0001 restated its March-2021 quarter; the restatement was released on 2021-09-20. The signal of 2021-08-31 must use the original figure and the signal of 2021-09-30 the restated one."
+  },
+  "result_summary": {
+    "final_nav_inr": "195689368.03",
+    "initial_capital_inr": "100000000.00",
+    "rebalances": 60
+  }
+}

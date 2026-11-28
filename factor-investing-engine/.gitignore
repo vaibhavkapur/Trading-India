@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+build/
+*.egg-info/
+
+# Run outputs are reproducible from the fixtures; examples/ holds a committed sample.
+reports/
+
+# Local settings. .env.example is the committed template.
+.env

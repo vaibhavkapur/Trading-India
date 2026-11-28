@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "source_id": "nse",
+  "checks": [
+    {
+      "at": "2026-11-26T16:50:00+05:30",
+      "status": "ok"
+    },
+    {
+      "at": "2026-11-27T16:50:00+05:30",
+      "status": "ok"
+    }
+  ],
+  "events": [
+    {
+      "schema_version": 1,
+      "kind": "fact",
+      "event_time": "2026-11-26T11:15:00+05:30",
+      "observed_at": "2026-11-26T11:15:00+05:30",
+      "ingested_at": "2026-11-26T11:15:02+05:30",
+      "tags": [],
+      "instruments": [
+        "saffron-motors"
+      ],
+      "origin_story": null,
+      "scheduled_for": null,
+      "evidence": {
+        "schema_version": 1,
+        "kind": "passage",
+        "evidence_id": "ev-nse-payout",
+        "document_id": "nse-payout",
+        "version_id": "nse-payout@1",
+        "revision": 1,
+        "source_id": "nse",
+        "source_url": "fixture://nse/payout",
+        "title": "Dividend disclosure",
+        "published_at": "2026-11-26T11:15:00+05:30",
+        "hash": "sha256:6e4c458a38f5e5ed6e83ac87eb84629b3c99862b628bde281c1652d1a212df7a",
+        "start": 0,
+        "end": 57,
+        "quote": "Saffron Motors declared a dividend of INR 1.25 per share.",
+        "locator": null
+      }
+    }
+  ]
+}

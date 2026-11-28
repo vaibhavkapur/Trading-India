@@ -1,0 +1,44 @@
+{
+  "schema_version": "pia.account_snapshot.v1",
+  "snapshot_id": "snap-upstox-ux-demo-20261127T0929Z",
+  "broker": "upstox",
+  "account_alias": "ux-demo",
+  "available": true,
+  "status": "OK",
+  "source": "fixture:multi-broker-mcp-gateway",
+  "effective_date": "2026-11-27",
+  "as_of": "2026-11-27T09:28:50Z",
+  "observed_at": "2026-11-27T09:28:55Z",
+  "execution_mode": "fixture",
+  "holdings": [
+    {
+      "holding_id": "ux-h-001",
+      "raw_instrument_id": "BSE:EQ:SYNTECH",
+      "symbol": "SYNTECH",
+      "venue": "BSE",
+      "isin": "INE902SYN014",
+      "free_quantity": "10",
+      "pledged_quantity": "0",
+      "quantity_unit": "SHARES",
+      "average_cost_inr": "3200.00"
+    },
+    {
+      "holding_id": "ux-h-002",
+      "raw_instrument_id": "NSE:EQ:SYNENRG",
+      "symbol": "SYNENRG",
+      "venue": "NSE",
+      "isin": "INE903SYN012",
+      "free_quantity": "60",
+      "pledged_quantity": "20",
+      "quantity_unit": "SHARES",
+      "average_cost_inr": "2200.00"
+    }
+  ],
+  "positions": [],
+  "cash": {
+    "cash_id": "ux-demo:cash",
+    "available_cash_inr": "30000.00",
+    "utilized_margin_inr": "15000.00",
+    "collateral_credit_inr": "42000.00"
+  }
+}

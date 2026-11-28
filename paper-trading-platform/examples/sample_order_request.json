@@ -1,0 +1,12 @@
+{
+  "client_order_id": "EXAMPLE-BUY-001",
+  "account_id": "PAPER-001",
+  "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+  "side": "BUY",
+  "order_type": "LIMIT",
+  "product": "CNC",
+  "quantity": 100,
+  "limit_price_paise": 250500,
+  "correlation_id": "corr-example-001",
+  "submitted_at_utc": "2026-11-27T03:45:02Z"
+}

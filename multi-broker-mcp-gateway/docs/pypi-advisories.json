@@ -1,0 +1,187 @@
+{
+  "source": "https://pypi.org/pypi/{project}/{version}/json",
+  "checked_at": "2026-11-28T08:42:35.812857+00:00",
+  "lock_sha256": "010c5ec74501d16eb27f2bd6fc79bcb09ea779323a0b52de0e02266ab410cfc9",
+  "releases": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "active_advisories": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "active_advisories": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "active_advisories": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "active_advisories": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "active_advisories": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "active_advisories": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "active_advisories": []
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "active_advisories": []
+    },
+    {
+      "name": "detect-secrets",
+      "version": "1.5.0",
+      "active_advisories": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "active_advisories": []
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "active_advisories": []
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "active_advisories": []
+    },
+    {
+      "name": "httpx-sse",
+      "version": "0.4.3",
+      "active_advisories": []
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "active_advisories": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "active_advisories": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "active_advisories": []
+    },
+    {
+      "name": "mcp",
+      "version": "1.30.0",
+      "active_advisories": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "active_advisories": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "active_advisories": []
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "active_advisories": []
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.16.3",
+      "active_advisories": []
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "active_advisories": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "active_advisories": []
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "active_advisories": []
+    },
+    {
+      "name": "pywin32",
+      "version": "312",
+      "active_advisories": []
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "active_advisories": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "active_advisories": []
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "active_advisories": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "active_advisories": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.6",
+      "active_advisories": []
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.7.1",
+      "active_advisories": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "active_advisories": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "active_advisories": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "active_advisories": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "active_advisories": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "active_advisories": []
+    }
+  ]
+}

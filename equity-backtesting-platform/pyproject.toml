@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "india-equity-backtesting-platform"
+version = "0.1.0"
+description = "Point-in-time NSE/BSE cash-equity backtesting on synthetic fixtures (simulation only)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "polars>=1.30,<2",
+    "duckdb>=1.2,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+# A project-local base directory instead of the shared /tmp/pytest-of-<user>
+# (PYSEC-2026-1845, which is only fixed in a pytest that needs Python 3.10).
+addopts = "-q --basetemp=.pytest_tmp"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "tests"]
+extend-exclude = [".venv*", "data", "runs", "reports", ".pytest_tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+# S311: the simulator uses seeded pseudo-randomness on purpose; nothing here is cryptographic.
+ignore = ["S311"]
+
+[tool.ruff.lint.per-file-ignores]
+# S603: tests start this project's own command line with fixed arguments.
+"tests/**" = ["S101", "S603"]
+"scripts/**" = ["S603"]
+"examples/**" = ["S603"]

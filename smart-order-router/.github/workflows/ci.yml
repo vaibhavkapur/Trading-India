@@ -1,0 +1,25 @@
+name: smart-order-router-offline-ci
+
+on:
+  push:
+    paths:
+      - "smart-order-router/**"
+  pull_request:
+    paths:
+      - "smart-order-router/**"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: smart-order-router
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: smart-order-router/go.mod
+      - name: Run offline CI pipeline
+        run: make ci
+      - name: Run local synthetic demo
+        run: make demo

@@ -1,0 +1,120 @@
+{
+  "schema_version": "v1",
+  "source": "synthetic_market_data_aggregator",
+  "quotes": [
+    {
+      "quote_id": "qt-fixco-nse-001",
+      "instrument_id": "NSE:CASH:FIXCO",
+      "exchange": "NSE",
+      "symbol": "FIXCO",
+      "as_of": "2026-11-27T04:44:58Z",
+      "ingested_at": "2026-11-27T04:44:58.120Z",
+      "provenance": {
+        "source": "market-data-aggregator/fixture",
+        "feed_mode": "fixture",
+        "sequence": 1042,
+        "broker_token": "NSE:FIXCO"
+      },
+      "last_traded_price_paise": 12550,
+      "bid_paise": 12545,
+      "ask_paise": 12555,
+      "prev_close_paise": 12400,
+      "volume": 182450
+    },
+    {
+      "quote_id": "qt-fixco-bse-001",
+      "instrument_id": "BSE:CASH:FIXCO",
+      "exchange": "BSE",
+      "symbol": "FIXCO",
+      "as_of": "2026-11-27T04:44:52Z",
+      "ingested_at": "2026-11-27T04:44:52.200Z",
+      "provenance": {
+        "source": "market-data-aggregator/fixture",
+        "feed_mode": "fixture",
+        "sequence": 2088,
+        "broker_token": "BSE:FIXCO"
+      },
+      "last_traded_price_paise": 12560,
+      "bid_paise": 12550,
+      "ask_paise": 12570,
+      "prev_close_paise": 12410,
+      "volume": 42100
+    },
+    {
+      "quote_id": "qt-synthbank-nse-001",
+      "instrument_id": "NSE:CASH:SYNTHBANK",
+      "exchange": "NSE",
+      "symbol": "SYNTHBANK",
+      "as_of": "2026-11-27T04:44:59Z",
+      "ingested_at": "2026-11-27T04:44:59.050Z",
+      "provenance": {
+        "source": "market-data-aggregator/fixture",
+        "feed_mode": "fixture",
+        "sequence": 3105,
+        "broker_token": "NSE:SYNTHBANK"
+      },
+      "last_traded_price_paise": 152425,
+      "bid_paise": 152415,
+      "ask_paise": 152435,
+      "prev_close_paise": 151000,
+      "volume": 954200
+    },
+    {
+      "quote_id": "qt-indtech-nse-001",
+      "instrument_id": "NSE:CASH:INDTECH",
+      "exchange": "NSE",
+      "symbol": "INDTECH",
+      "as_of": "2026-11-27T04:44:57Z",
+      "ingested_at": "2026-11-27T04:44:57.090Z",
+      "provenance": {
+        "source": "market-data-aggregator/fixture",
+        "feed_mode": "fixture",
+        "sequence": 4412,
+        "broker_token": "NSE:INDTECH"
+      },
+      "last_traded_price_paise": 334850,
+      "bid_paise": 334800,
+      "ask_paise": 334900,
+      "prev_close_paise": 336000,
+      "volume": 318000
+    },
+    {
+      "quote_id": "qt-staleco-nse-001",
+      "instrument_id": "NSE:CASH:STALECO",
+      "exchange": "NSE",
+      "symbol": "STALECO",
+      "as_of": "2026-11-27T04:42:10Z",
+      "ingested_at": "2026-11-27T04:42:10.300Z",
+      "provenance": {
+        "source": "market-data-aggregator/fixture",
+        "feed_mode": "fixture",
+        "sequence": 5001,
+        "broker_token": "NSE:STALECO"
+      },
+      "last_traded_price_paise": 50250,
+      "bid_paise": 50240,
+      "ask_paise": 50260,
+      "prev_close_paise": 50000,
+      "volume": 12400
+    },
+    {
+      "quote_id": "qt-noquote-bse-001",
+      "instrument_id": "BSE:CASH:NOQUOTE",
+      "exchange": "BSE",
+      "symbol": "NOQUOTE",
+      "as_of": "",
+      "ingested_at": "2026-11-27T04:44:50Z",
+      "provenance": {
+        "source": "market-data-aggregator/fixture",
+        "feed_mode": "fixture",
+        "sequence": 0,
+        "broker_token": "BSE:NOQUOTE"
+      },
+      "last_traded_price_paise": null,
+      "bid_paise": null,
+      "ask_paise": null,
+      "prev_close_paise": 10000,
+      "volume": null
+    }
+  ]
+}

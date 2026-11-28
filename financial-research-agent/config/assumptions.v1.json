@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-28",
+  "assumptions": [
+    {
+      "id": "A1",
+      "status": "decision",
+      "statement": "Only TRADING_MODE=fixture is implemented. paper, sandbox and live_read_only fail closed with unsupported_capability because this project has no broker or exchange integration."
+    },
+    {
+      "id": "A2",
+      "status": "decision",
+      "statement": "No network fetcher exists. Real NSE and BSE sources are registered but disabled; all ingested documents are generated fixtures under reserved .example URLs."
+    },
+    {
+      "id": "A3",
+      "status": "unverified",
+      "statement": "Exchange and company terms for collecting, retaining, deriving from and applying AI to filings were not reviewed. They must be checked against current official documentation before any real source is enabled."
+    },
+    {
+      "id": "A4",
+      "status": "decision",
+      "statement": "A document is knowable at an as-of instant when its published_at is at or before that instant. observed_at and ingested_at are stored as provenance but do not gate availability, so backfilled history remains usable."
+    },
+    {
+      "id": "A5",
+      "status": "decision",
+      "statement": "Period labels such as 'Q4 FY2024-25' assume an April-March financial year. Stored period keys use the explicit end date printed in each column header and do not depend on that assumption."
+    },
+    {
+      "id": "A6",
+      "status": "decision",
+      "statement": "Blank cells ('-', 'NA', empty) are stored as missing values, never zero. 'Nil' is read as zero. A table with no explicit INR unit declaration yields no values, and an undeclared basis is stored as 'unknown'."
+    },
+    {
+      "id": "A7",
+      "status": "decision",
+      "statement": "Two reported values agree when they differ by no more than half a unit in the last printed digit of the coarser one; otherwise the brief reports a contradiction and asserts no value."
+    },
+    {
+      "id": "A8",
+      "status": "decision",
+      "statement": "Storage is SQLite behind a storage port so the demo and CI run offline with no services. The PostgreSQL/pgvector adapter named in the plan's target stack is not implemented."
+    },
+    {
+      "id": "A9",
+      "status": "decision",
+      "statement": "The vector channel uses deterministic hashed character trigrams, not a learned embedding model, so results are reproducible offline. It is a lexical-similarity signal, not semantic search."
+    },
+    {
+      "id": "A10",
+      "status": "decision",
+      "statement": "Extraction is rule-based with exact alias matching from config/metric_catalog.v1.json. No language model is used anywhere, so a brief contains only quoted or arithmetically derived content."
+    },
+    {
+      "id": "A11",
+      "status": "unverified",
+      "statement": "The instrument-master dependency (project 26) is represented by this project's own issuer-keyed consumer fixture, instrument-master.cash-equity.v1, covering NSE/BSE cash equities. It was not derived from or tested against instrument-master-service's v1 REST lookup contract, which identifies venue listings (im1:...) rather than issuers and validates ISIN check digits. Synthetic ISINs here use the ZZ prefix and their check digits are not validated."
+    },
+    {
+      "id": "A12",
+      "status": "verified",
+      "statement": "The Trading-Agentic repository (commit a7ebecb on main, inspected 2026-11-28) contains no licence file. Its financial-research-agent and financial-intelligence-rag-platform were read for design only; no code or data was copied."
+    },
+    {
+      "id": "A13",
+      "status": "decision",
+      "statement": "The API has no authentication and refuses to bind to anything but loopback. It serves synthetic data on a single machine."
+    },
+    {
+      "id": "A14",
+      "status": "decision",
+      "statement": "Citations point into a canonical text rendered deterministically from the hash-pinned source bytes. Changing the parser's rendering requires re-ingestion; verification detects the mismatch and fails closed."
+    },
+    {
+      "id": "A15",
+      "status": "decision",
+      "statement": "requirements.lock pins exact versions but not artifact hashes. Installation uses binary wheels only."
+    },
+    {
+      "id": "A16",
+      "status": "unverified",
+      "statement": "The GitHub Actions workflow follows the sibling projects' offline pattern but has never been executed. Its runner uses a newer Python than the 3.9.6 interpreter on which every result here was produced."
+    }
+  ],
+  "not_verified": [
+    "No real NSE, BSE or company document was fetched or parsed; behaviour on real filing layouts, PDFs and XBRL is untested.",
+    "No broker, exchange or market-data API was contacted. There are no broker tests to report.",
+    "PostgreSQL/pgvector storage is not implemented and therefore not tested.",
+    "Only Python 3.9.6 on macOS arm64 was exercised; other interpreters and platforms were not run.",
+    "The GitHub Actions workflow was written but never executed.",
+    "Compatibility with instrument-master-service's real v1 contract was not tested; only this project's own consumer fixture was.",
+    "Retrieval was measured on nine synthetic queries; the figures say nothing about retrieval quality on real filings."
+  ],
+  "known_issues": [
+    {
+      "id": "K1",
+      "found_on": "2026-11-28",
+      "summary": "`make audit` (pip-audit against the PyPI advisory database) reports 8 known vulnerabilities in the locked versions: anyio 4.12.1 (PYSEC-2026-4024, PYSEC-2026-4025; fixed in 4.14.2), starlette 0.49.3 (PYSEC-2026-161, PYSEC-2026-248, PYSEC-2026-249, PYSEC-2026-2280, PYSEC-2026-2281; fixed across 1.0.1 to 1.3.1) and pytest 8.4.2 (PYSEC-2026-1845; fixed in 9.0.3).",
+      "status": "open",
+      "detail": "No fixed release of these packages installs on Python 3.9, the only interpreter available when this was built, so the lock cannot be moved to fixed versions without a newer Python and a re-run of the whole suite. The advisories concern Host-header and path handling when rebuilding request URLs, form-parsing limits, StaticFiles on Windows, HTTPEndpoint method dispatch, AnyIO TLS name checks and process pools, and pytest's shared temporary directory. This code does not call those features directly and the API binds to loopback only, but exposure was assessed by reading the advisories, not by testing."
+    }
+  ]
+}

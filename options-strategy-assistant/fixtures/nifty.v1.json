@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "snapshot_id": "nifty-research-20261123-v1",
+  "source": "synthetic-options-desk",
+  "mode": "fixture",
+  "underlying": "NIFTY",
+  "effective_date": "2026-11-23",
+  "observed_at": "2026-11-23T04:30:00Z",
+  "ingested_at": "2026-11-23T04:30:01Z",
+  "replay_at": "2026-11-23T04:30:02Z",
+  "valid_for_seconds": 300,
+  "spot_paise": 2500000,
+  "annual_rate_bps": 600,
+  "fee_paise_per_lot": 2000,
+  "short_margin_bps": 1200,
+  "contracts": [
+    {"instrument_id":"DEMO-C25000","expiry":"2026-12-15","strike_paise":2500000,"right":"CE","lot_units":50,"premium_paise":12000,"iv_bps":1800,"liquidity":{"half_spread_paise":50,"depth_lots_per_side":2}},
+    {"instrument_id":"DEMO-C25200","expiry":"2026-12-15","strike_paise":2520000,"right":"CE","lot_units":50,"premium_paise":4500,"iv_bps":1900,"liquidity":{"half_spread_paise":75,"depth_lots_per_side":1}},
+    {"instrument_id":"DEMO-P25000","expiry":"2026-12-15","strike_paise":2500000,"right":"PE","lot_units":50,"premium_paise":11000,"iv_bps":1800,"liquidity":{"half_spread_paise":60,"depth_lots_per_side":2}},
+    {"instrument_id":"DEMO-P24800","expiry":"2026-12-15","strike_paise":2480000,"right":"PE","lot_units":50,"premium_paise":4000,"iv_bps":1950,"liquidity":{"half_spread_paise":80,"depth_lots_per_side":1}}
+  ]
+}

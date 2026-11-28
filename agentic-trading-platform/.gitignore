@@ -1,0 +1,26 @@
+# Local environment and credentials. Only .env.example is ever committed.
+.env
+.env.*
+!.env.example
+
+# Dependencies and toolchains installed by `make setup`
+.venv/
+.tooling/
+web/node_modules/
+
+# Build output and local state
+bin/
+data/
+web/dist/
+
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,98 @@
+{
+  "schema_version": "fault_script/v1",
+  "id": "delay-100ms",
+  "description": "Baseline plus a constant 100 ms added to every groww REST response.",
+  "brokers": {
+    "dhan": {
+      "rest": {
+        "latency": {
+          "base": "30ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "15ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "groww": {
+      "rest": {
+        "latency": {
+          "base": "40ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms",
+        "faults": [
+          {
+            "kind": "extra_latency",
+            "from": "0s",
+            "delay": "100ms"
+          }
+        ]
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "20ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "upstox": {
+      "rest": {
+        "latency": {
+          "base": "50ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "25ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "zerodha": {
+      "rest": {
+        "latency": {
+          "base": "60ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "30ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    }
+  }
+}

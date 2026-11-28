@@ -1,0 +1,11 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/vaibhavkapur/trading-india/broker-api-benchmark/tests/perf
+BenchmarkRecorderRecord-10                	359573725	         3.861 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecorderSummary-10               	     248	   4163950 ns/op	      96 B/op	      11 allocs/op
+BenchmarkLimiterWaitUncontended-10        	 6774550	       189.2 ns/op	     141 B/op	       0 allocs/op
+BenchmarkProbeFloorLoopbackTLSReuse-10    	   31915	     38937 ns/op	        33.79 p50-µs	        79.36 p99-µs	   12383 B/op	     142 allocs/op
+BenchmarkProbeFloorLoopbackTLSFresh-10    	    1048	   1102782 ns/op	      1069 p50-µs	      1408 p99-µs	  147094 B/op	     996 allocs/op
+BenchmarkSimulatedBaselineRun-10          	      20	  56999138 ns/op	     25040 observations/run	    439305 observations/s	67369674 B/op	  720683 allocs/op
+PASS
+ok  	github.com/vaibhavkapur/trading-india/broker-api-benchmark/tests/perf	7.753s

@@ -1,0 +1,20 @@
+{
+  "schema_version": "v1",
+  "fee_schedule_version": "in-eq-2026-11-synthetic",
+  "effective_from": "2026-11-01",
+  "effective_until": "2026-12-31",
+  "currency": "INR",
+  "cnc_brokerage_paise": 0,
+  "mis_brokerage_bps": 3,
+  "mis_brokerage_cap_paise": 2000,
+  "stt_cnc_bps": 10,
+  "stt_mis_sell_bps_hundredths": 250,
+  "nse_txn_bps_hundredths": 30,
+  "bse_txn_bps_hundredths": 38,
+  "sebi_bps_hundredths": 1,
+  "stamp_cnc_buy_bps_hundredths": 150,
+  "stamp_mis_buy_bps_hundredths": 30,
+  "gst_percent": 18,
+  "cnc_margin_percent": 100,
+  "mis_margin_percent": 20
+}

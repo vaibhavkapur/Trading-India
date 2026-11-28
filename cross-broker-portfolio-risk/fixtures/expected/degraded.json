@@ -1,0 +1,58 @@
+{
+  "description": "Expected results for the 'degraded' scenario: the Dhan source is unavailable and the SYNENRG price is 2700 seconds old. Figures are hand arithmetic on the two remaining accounts; the single option figure is the same call position as in baseline.json.",
+  "scenario_id": "degraded",
+  "completeness": "PARTIAL",
+  "missing_accounts": ["dhan:dh-main"],
+  "exposure": {
+    "gross_notional": "8371950.00",
+    "net_notional": "1151950.00",
+    "gross_notional_after_contract_netting": "3551950.00",
+    "net_delta_exposure": "1928944.00",
+    "netted_delta_by_underlying": "1928944.00",
+    "pledged_collateral_value": "150000.00"
+  },
+  "net_delta_by_underlying": {
+    "EQ:INE0SYNBK011": "524950.00",
+    "EQ:INE0SYNEN011": "360000.00",
+    "EQ:INE0SYNTC011": "256000.00",
+    "IDX:SYN50": "787994.00"
+  },
+  "stale": {
+    "positions": ["zerodha:zr-main/HOLDING/NSE:EQ:SYNENRG"],
+    "price_age_seconds": 2700,
+    "stale_price_gross_notional": "360000.00"
+  },
+  "stress": {
+    "SCN-EQ-DOWN-10": {
+      "linear_pnl": "-235195.00",
+      "option_pnl": "10278.58",
+      "total_pnl": "-224916.42"
+    },
+    "SCN-EQ-UP-10": {
+      "linear_pnl": "235195.00",
+      "option_pnl": "-91535.84",
+      "total_pnl": "143659.16"
+    },
+    "SCN-FIN-DOWN-15": {
+      "linear_pnl": "-78742.50",
+      "option_pnl": "0.00",
+      "total_pnl": "-78742.50"
+    }
+  },
+  "limit_breaches": [
+    {
+      "limit_id": "max_underlying_share",
+      "scope": "underlying:IDX:SYN50",
+      "observed": "0.408511",
+      "threshold": "0.30"
+    },
+    {
+      "limit_id": "max_sector_share",
+      "scope": "sector:INDEX",
+      "observed": "0.408511",
+      "threshold": "0.40"
+    }
+  ],
+  "limit_status_counts": {"OK": 0, "BREACH": 2, "INDETERMINATE": 11},
+  "warning_codes": ["SOURCE_UNAVAILABLE", "PRICE_STALE"]
+}

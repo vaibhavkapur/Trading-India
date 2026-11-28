@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "source": "synthetic",
+  "effective_from": "2026-11-01",
+  "effective_until": "2026-11-30",
+  "observed_at": "2026-11-27T03:45:00Z",
+  "account": "demo",
+  "max_quantity": 1000,
+  "instruments": [
+    {"id":"NSE:CASH:FIXCO","lot_units":1,"tick_paise":5,"tokens":{"zerodha":"NSE:FIXCO","groww":"NSE-FIXCO","upstox":"NSE_EQ|INE000F01001","dhan":"900001"}},
+    {"id":"BSE:CASH:FIXCO","lot_units":5,"tick_paise":10,"tokens":{"zerodha":"BSE:FIXCO","groww":"BSE-FIXCO","upstox":"BSE_EQ|INE000F01001","dhan":"990001"}}
+  ]
+}

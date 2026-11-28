@@ -1,0 +1,80 @@
+[
+  {
+    "schema_version": "bag.token_metadata/v1",
+    "token_id": "tok_fix_zerodha_01",
+    "account_ref_id": "acct_fix_zerodha_01",
+    "broker": "zerodha",
+    "mode": "fixture",
+    "status": "active",
+    "scopes": ["orders.read", "orders.write", "portfolio.read", "profile.read"],
+    "issued_at": "2026-11-28T03:00:00Z",
+    "expires_at": "2026-11-29T00:30:00Z",
+    "daily_login_verified": "true",
+    "registered_static_ip": "198.51.100.10"
+  },
+  {
+    "schema_version": "bag.token_metadata/v1",
+    "token_id": "tok_fix_upstox_01",
+    "account_ref_id": "acct_fix_upstox_01",
+    "broker": "upstox",
+    "mode": "sandbox",
+    "status": "active",
+    "scopes": ["orders.read", "orders.write", "portfolio.read", "profile.read"],
+    "issued_at": "2026-11-28T03:00:00Z",
+    "expires_at": "2026-11-29T00:30:00Z",
+    "daily_login_verified": "true",
+    "registered_static_ip": "198.51.100.11"
+  },
+  {
+    "schema_version": "bag.token_metadata/v1",
+    "token_id": "tok_fix_groww_01",
+    "account_ref_id": "acct_fix_groww_01",
+    "broker": "groww",
+    "mode": "fixture",
+    "status": "active",
+    "scopes": ["orders.read", "orders.write", "profile.read"],
+    "issued_at": "2026-11-28T03:00:00Z",
+    "expires_at": "2026-11-29T00:30:00Z",
+    "daily_login_verified": "true",
+    "registered_static_ip": "198.51.100.12"
+  },
+  {
+    "schema_version": "bag.token_metadata/v1",
+    "token_id": "tok_fix_dhan_01",
+    "account_ref_id": "acct_fix_dhan_01",
+    "broker": "dhan",
+    "mode": "fixture",
+    "status": "active",
+    "scopes": ["orders.read", "orders.write", "portfolio.read", "profile.read"],
+    "issued_at": "2026-11-28T03:00:00Z",
+    "expires_at": "2026-11-29T00:30:00Z",
+    "daily_login_verified": "true",
+    "registered_static_ip": "198.51.100.13"
+  },
+  {
+    "schema_version": "bag.token_metadata/v1",
+    "token_id": "tok_fix_readonly_01",
+    "account_ref_id": "acct_fix_readonly_01",
+    "broker": "zerodha",
+    "mode": "live_read_only",
+    "status": "active",
+    "scopes": ["orders.read", "portfolio.read", "profile.read"],
+    "issued_at": "2026-11-28T03:00:00Z",
+    "expires_at": "2026-11-29T00:30:00Z",
+    "daily_login_verified": "true",
+    "registered_static_ip": "198.51.100.10"
+  },
+  {
+    "schema_version": "bag.token_metadata/v1",
+    "token_id": "tok_fix_expired_01",
+    "account_ref_id": "acct_fix_expired_01",
+    "broker": "zerodha",
+    "mode": "fixture",
+    "status": "expired",
+    "scopes": ["orders.read", "orders.write"],
+    "issued_at": "2026-11-27T03:00:00Z",
+    "expires_at": "2026-11-27T23:59:59Z",
+    "daily_login_verified": "false",
+    "registered_static_ip": "198.51.100.10"
+  }
+]

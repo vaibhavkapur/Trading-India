@@ -1,0 +1,7 @@
+{
+  "schema_version": "tool-audit.v1",
+  "checked_on": "2026-11-28",
+  "release": "ruff==0.17.6",
+  "source": "https://pypi.org/pypi/ruff/0.17.6/json",
+  "vulnerability_ids": []
+}

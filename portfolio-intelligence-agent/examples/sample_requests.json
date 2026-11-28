@@ -1,0 +1,34 @@
+{
+  "example_api_requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/analyze?scenario=baseline",
+      "description": "Full 4-broker consolidated exposure, overlap, P&L, risk signals, and evidence-bound explanation."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/explain?scenario=unavailable_broker",
+      "description": "Evidence-bound explanation when Dhan is unavailable (coverage_status=PARTIAL)."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/shock?scenario=baseline",
+      "body": {
+        "name": "Financials -15% / Broad -5% Stress",
+        "default_equity_shock_pct": "-5",
+        "sector_shocks_pct": {
+          "Financials": "-15"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tools/execute",
+      "body": {
+        "operation": "place_order"
+      },
+      "expected_status": 403,
+      "expected_error_code": "WRITE_OPERATION_DENIED"
+    }
+  ]
+}

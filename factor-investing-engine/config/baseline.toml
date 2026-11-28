@@ -1,0 +1,107 @@
+# Factor engine research configuration, version 1.
+#
+# Every value here is a research default, not a recommendation. Decimal quantities (money,
+# caps, multipliers) are quoted strings so they stay exact. See docs/assumptions.md.
+
+config_version = 1
+
+[data]
+fixtures_dir = "fixtures/synthetic_v1"
+benchmark_id = "SYNCAP_TR"               # synthetic cap-weighted index in the fixture set
+cost_schedule_file = "cost_schedule.json" # relative to fixtures_dir
+
+[lags]
+decision_time_ist = "15:30"               # decide at the close of the signal date
+execution_lag_sessions = 1                # fill at the next session's close
+fundamentals_fallback_lag_days = 60       # used only when a row has no release timestamp
+max_fundamental_age_days = 200            # older than this => fundamentals are stale
+
+[universe]
+eligible_series = ["EQ"]
+min_listing_sessions = 252
+liquidity_window_sessions = 63
+min_median_traded_value_inr = "10000000"  # INR 1 crore per day
+min_price_inr = "20"
+
+[factors]
+momentum_lookback_sessions = 252
+momentum_skip_sessions = 21
+volatility_window_sessions = 252
+volatility_min_observations = 200
+
+[factors.group_weights]
+value = 1.0
+momentum = 1.0
+quality = 1.0
+size = 1.0
+volatility = 1.0
+
+[ranking]
+# Share of values replaced in each tail (rounded down to a whole count) by the nearest
+# remaining value. 0.0 / 1.0 disables winsorisation.
+winsor_lower_quantile = 0.05
+winsor_upper_quantile = 0.95
+neutralization = "sector"                 # "sector" or "universe"
+min_sector_size = 4
+min_factors_present = 3                   # of the five factor groups
+
+[portfolio]
+top_n = 20
+buffer_rank = 30                          # holdings ranked this well are retained
+weighting = "rank_linear"                 # "rank_linear" or "equal"
+# The three limits below are set tight enough that each one binds on some rebalances of the
+# synthetic fixture, so the demo exercises them. They are not tuned for return.
+name_cap = "0.08"
+sector_cap = "0.20"
+turnover_cap = "0.15"                     # one-way, per rebalance; "1" disables it
+
+[simulation]
+initial_capital_inr = "100000000"         # INR 10 crore
+cost_multiplier = "1"
+
+[walk_forward]
+train_months = 24
+test_months = 12
+step_months = 12
+selection_metric = "information_ratio"    # "information_ratio", "active_return" or "sharpe"
+
+[report]
+demo_signal_date = "2021-06-30"           # milestone evidence is shown for this signal date
+
+# Sensitivity variants. Each is the baseline with the listed overrides. Variants must not
+# change the simulation calendar (lags, factor windows, simulation dates).
+[[sensitivity.variants]]
+name = "top_15"
+overrides = { "portfolio.top_n" = 15, "portfolio.buffer_rank" = 22 }
+
+[[sensitivity.variants]]
+name = "top_30"
+overrides = { "portfolio.top_n" = 30, "portfolio.buffer_rank" = 45 }
+
+[[sensitivity.variants]]
+name = "equal_weighted"
+overrides = { "portfolio.weighting" = "equal" }
+
+[[sensitivity.variants]]
+name = "turnover_cap_10pct"
+overrides = { "portfolio.turnover_cap" = "0.10" }
+
+[[sensitivity.variants]]
+name = "turnover_uncapped"
+overrides = { "portfolio.turnover_cap" = "1" }
+
+[[sensitivity.variants]]
+name = "no_retention_buffer"
+overrides = { "portfolio.buffer_rank" = 20 }
+
+[[sensitivity.variants]]
+name = "costs_doubled"
+overrides = { "simulation.cost_multiplier" = "2" }
+
+[[sensitivity.variants]]
+name = "universe_wide_zscores"
+overrides = { "ranking.neutralization" = "universe" }
+
+[[sensitivity.variants]]
+name = "no_winsorisation"
+overrides = { "ranking.winsor_lower_quantile" = 0.0, "ranking.winsor_upper_quantile" = 1.0 }

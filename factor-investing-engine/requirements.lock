@@ -1,0 +1,56 @@
+# Exact versions of the environment this project was built and verified in
+# (`pip freeze`, CPython 3.9.6, macOS arm64). Install with `make setup`.
+# Versions are pinned; artefact hashes are not.
+#
+# Runtime (what the engine imports)
+-r requirements-runtime.lock
+#
+# Everything below is development tooling: it runs the checks and is never imported by
+# src/factor_engine. `make audit` reports known advisories against some of these pins that
+# have no fixed release for Python 3.9; see docs/validation-report.md.
+#
+# Tests
+attrs==26.1.0
+exceptiongroup==1.3.2 ; python_version < "3.11"
+hypothesis==6.141.1
+iniconfig==2.1.0
+packaging==26.3
+pluggy==1.6.0
+Pygments==2.21.0
+pytest==8.4.2
+sortedcontainers==2.4.0
+typing_extensions==4.16.0
+#
+# Lint and type checking
+librt==0.16.0
+mypy==1.19.1
+mypy_extensions==1.1.0
+pathspec==1.1.1
+ruff==0.17.6
+#
+# Secret scanning and dependency audit
+boolean.py==5.0
+CacheControl==0.14.3
+certifi==2026.11.20
+charset-normalizer==3.5.3
+cyclonedx-python-lib==9.1.0
+defusedxml==0.7.1
+detect-secrets==1.5.0
+filelock==3.19.1
+idna==3.20
+license-expression==30.4.4
+markdown-it-py==3.0.0
+mdurl==0.1.2
+msgpack==1.1.2
+packageurl-python==0.17.6
+pip-requirements-parser==32.0.1
+pip_api==0.0.35
+pip_audit==2.9.0
+platformdirs==4.4.0
+py-serializable==2.2.0
+pyparsing==3.3.3
+PyYAML==6.0.3
+requests==2.32.5
+rich==15.0.0
+toml==0.10.2
+urllib3==2.6.3

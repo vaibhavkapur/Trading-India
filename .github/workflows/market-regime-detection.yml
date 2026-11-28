@@ -1,0 +1,26 @@
+name: Market regime fixture verification
+on:
+  push:
+    paths:
+      - "market-regime-detection/**"
+      - ".github/workflows/market-regime-detection.yml"
+  pull_request:
+    paths:
+      - "market-regime-detection/**"
+      - ".github/workflows/market-regime-detection.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: market-regime-detection
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Stage pinned verification tool
+        run: make setup-tools
+      - name: Verify in an isolated network namespace
+        run: sudo unshare --net -- sudo -u "$(id -un)" -- make ci

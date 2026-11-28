@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "fixture",
+  "effective_date": "2026-11-27",
+  "source": "instrument-master-service/fixtures/2026-11-27",
+  "instruments": [
+    {
+      "instrument_id": "im1:NSE:CASH:EQ:isin-INE0SYNLT001",
+      "symbol": "LOTUSFIX",
+      "exchange": "NSE",
+      "segment": "EQ_DELIVERY",
+      "instrument_type": "EQ",
+      "isin": "INE0SYNLT001",
+      "tick_size": "0.05",
+      "lot_size": 1,
+      "broker_tokens": {"zerodha": "41", "groww": "41", "upstox": "NSE_EQ|INE0SYNLT001", "dhan": "41"}
+    },
+    {
+      "instrument_id": "im1:BSE:CASH:EQ:isin-INE0SYNLT001",
+      "symbol": "LOTUSFIX",
+      "exchange": "BSE",
+      "segment": "EQ_DELIVERY",
+      "instrument_type": "EQ",
+      "isin": "INE0SYNLT001",
+      "tick_size": "0.05",
+      "lot_size": 1,
+      "broker_tokens": {"zerodha": "42", "groww": "42", "upstox": "BSE_EQ|INE0SYNLT001", "dhan": "42"}
+    },
+    {
+      "instrument_id": "im1:NSE:CASH:EQ:isin-INE0SYNCD002",
+      "symbol": "CEDARNEW",
+      "exchange": "NSE",
+      "segment": "EQ_DELIVERY",
+      "instrument_type": "EQ",
+      "isin": "INE0SYNCD002",
+      "tick_size": "0.01",
+      "lot_size": 1,
+      "broker_tokens": {"zerodha": "43", "groww": "43"}
+    },
+    {
+      "instrument_id": "im1:NSE:FNO:FUT:FIXINDEX-2025-11-27",
+      "symbol": "FIXINDEX25NOVFUT",
+      "exchange": "NSE",
+      "segment": "FNO_FUT",
+      "instrument_type": "FUT",
+      "isin": null,
+      "tick_size": "0.05",
+      "lot_size": 50,
+      "expiry_date": "2025-11-27",
+      "broker_tokens": {"zerodha": "901"}
+    },
+    {
+      "instrument_id": "im1:NSE:FNO:OPT:FIXINDEX-2025-11-27-24000-CE",
+      "symbol": "FIXINDEX25NOV24000CE",
+      "exchange": "NSE",
+      "segment": "FNO_OPT",
+      "instrument_type": "CE",
+      "isin": null,
+      "tick_size": "0.05",
+      "lot_size": 50,
+      "expiry_date": "2025-11-27",
+      "strike": "24000.00",
+      "broker_tokens": {"zerodha": "902"}
+    }
+  ]
+}

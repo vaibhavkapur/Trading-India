@@ -1,0 +1,8 @@
+# Local state & generated artifacts
+.local-state/
+bin/
+reports/
+*.out
+coverage.txt
+.env
+.DS_Store

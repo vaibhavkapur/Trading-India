@@ -1,0 +1,48 @@
+[
+  {
+    "schema_version": "mda.market_event/v1",
+    "id": "mda_synth_0001",
+    "mode": "fixture",
+    "source": "zerodha",
+    "instrument": "NSE:CASH:SYNTHREL",
+    "mapping_effective_date": "2026-11-27",
+    "receive_ts": "2026-11-27T03:45:00.015Z",
+    "ingest_ts": "2026-11-27T03:45:00.017Z",
+    "sequence": 1001,
+    "bid_paise": 294995,
+    "ask_paise": 295005,
+    "provider_key": "768001",
+    "product": "full",
+    "last_paise": 295000,
+    "exchange_ts": "2026-11-27T03:45:00.000Z",
+    "depth": {
+      "bids": [
+        {"price_paise": 294995, "quantity_shares": 120},
+        {"price_paise": 294990, "quantity_shares": 240}
+      ],
+      "asks": [
+        {"price_paise": 295005, "quantity_shares": 95},
+        {"price_paise": 295010, "quantity_shares": 180}
+      ]
+    }
+  },
+  {
+    "schema_version": "mda.market_event/v1",
+    "id": "mda_synth_0002",
+    "mode": "fixture",
+    "source": "dhan",
+    "instrument": "BSE:CASH:SYNTHREL",
+    "mapping_effective_date": "2026-11-27",
+    "receive_ts": "2026-11-27T03:45:00.050Z",
+    "ingest_ts": "2026-11-27T03:45:00.052Z",
+    "sequence": null,
+    "bid_paise": null,
+    "ask_paise": null,
+    "provider_key": "BSE:8001",
+    "product": "ticker",
+    "last_paise": 295010,
+    "exchange_ts": null,
+    "provider_ts": null,
+    "last_trade_ts": null
+  }
+]

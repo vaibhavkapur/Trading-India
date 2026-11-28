@@ -1,0 +1,15 @@
+{
+  "schema_version": "monitor.config/v1",
+  "id": "synthetic-cash-day-1",
+  "mode": "fixture",
+  "source": "synthetic-book-v1",
+  "session_date_ist": "2026-11-27",
+  "max_age_ms": 500,
+  "max_skew_ms": 100,
+  "target_shares": 100,
+  "fees": {"schema_version":"monitor.cost/v1","effective_date":"2026-11-27","buy_bps":5,"sell_bps":5},
+  "pairs": [{
+    "nse": {"venue":"NSE","listing_id":"FIXALPHA","isin":"IN0000000011","series":"EQ","segment":"CASH","tick_paise":5,"available_shares":null},
+    "bse": {"venue":"BSE","listing_id":"590001","isin":"IN0000000011","series":"A","segment":"CASH","tick_paise":5,"available_shares":20}
+  }]
+}

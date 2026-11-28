@@ -1,0 +1,130 @@
+{
+  "schema_version": "cbpr.instrument_master.v1",
+  "source": "fixture:instrument-master-service",
+  "effective_date": "2026-11-27",
+  "ingested_at": "2026-11-27T03:00:00Z",
+  "instruments": [
+    {
+      "instrument_id": "NSE:EQ:SYNBANK",
+      "exchange": "NSE",
+      "segment": "NSE_EQ",
+      "instrument_type": "EQUITY",
+      "symbol": "SYNBANK",
+      "lot_size": 1,
+      "isin": "INE0SYNBK011",
+      "series": "EQ",
+      "tick_size": "0.05"
+    },
+    {
+      "instrument_id": "BSE:EQ:SYNBANK",
+      "exchange": "BSE",
+      "segment": "BSE_EQ",
+      "instrument_type": "EQUITY",
+      "symbol": "SYNBANK",
+      "lot_size": 1,
+      "isin": "INE0SYNBK011",
+      "series": "A",
+      "tick_size": "0.05"
+    },
+    {
+      "instrument_id": "NSE:EQ:SYNENRG",
+      "exchange": "NSE",
+      "segment": "NSE_EQ",
+      "instrument_type": "EQUITY",
+      "symbol": "SYNENRG",
+      "lot_size": 1,
+      "isin": "INE0SYNEN011",
+      "series": "EQ",
+      "tick_size": "0.05"
+    },
+    {
+      "instrument_id": "NSE:EQ:SYNTECH",
+      "exchange": "NSE",
+      "segment": "NSE_EQ",
+      "instrument_type": "EQUITY",
+      "symbol": "SYNTECH",
+      "lot_size": 1,
+      "isin": "INE0SYNTC011",
+      "series": "EQ",
+      "tick_size": "0.05"
+    },
+    {
+      "instrument_id": "NSE:EQ:SYNPHAR",
+      "exchange": "NSE",
+      "segment": "NSE_EQ",
+      "instrument_type": "EQUITY",
+      "symbol": "SYNPHAR",
+      "lot_size": 1,
+      "isin": "INE0SYNPH011",
+      "series": "EQ",
+      "tick_size": "0.05"
+    },
+    {
+      "instrument_id": "NSE:IDX:SYN50",
+      "exchange": "NSE",
+      "segment": "NSE_INDEX",
+      "instrument_type": "INDEX",
+      "symbol": "SYN50",
+      "lot_size": 1
+    },
+    {
+      "instrument_id": "NSE:FUT:SYN50:2026-12-29",
+      "exchange": "NSE",
+      "segment": "NSE_FO",
+      "instrument_type": "FUTURE",
+      "symbol": "SYN50",
+      "lot_size": 50,
+      "underlying_id": "NSE:IDX:SYN50",
+      "expiry": "2026-12-29",
+      "tick_size": "0.05"
+    },
+    {
+      "instrument_id": "NSE:FUT:SYN50:2027-01-28",
+      "exchange": "NSE",
+      "segment": "NSE_FO",
+      "instrument_type": "FUTURE",
+      "symbol": "SYN50",
+      "lot_size": 50,
+      "underlying_id": "NSE:IDX:SYN50",
+      "expiry": "2027-01-28",
+      "tick_size": "0.05"
+    },
+    {
+      "instrument_id": "NSE:FUT:SYNBANK:2026-12-29",
+      "exchange": "NSE",
+      "segment": "NSE_FO",
+      "instrument_type": "FUTURE",
+      "symbol": "SYNBANK",
+      "lot_size": 400,
+      "underlying_id": "NSE:EQ:SYNBANK",
+      "expiry": "2026-12-29",
+      "tick_size": "0.05"
+    },
+    {
+      "instrument_id": "NSE:OPT:SYN50:2026-12-29:24500:CE",
+      "exchange": "NSE",
+      "segment": "NSE_FO",
+      "instrument_type": "OPTION",
+      "symbol": "SYN50",
+      "lot_size": 50,
+      "underlying_id": "NSE:IDX:SYN50",
+      "expiry": "2026-12-29",
+      "tick_size": "0.05",
+      "strike": "24500",
+      "right": "CE"
+    },
+    {
+      "instrument_id": "NSE:OPT:SYN50:2026-12-29:23500:PE",
+      "exchange": "NSE",
+      "segment": "NSE_FO",
+      "instrument_type": "OPTION",
+      "symbol": "SYN50",
+      "lot_size": 50,
+      "underlying_id": "NSE:IDX:SYN50",
+      "expiry": "2026-12-29",
+      "tick_size": "0.05",
+      "strike": "23500",
+      "right": "PE"
+    }
+  ]
+}

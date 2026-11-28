@@ -1,0 +1,30 @@
+{
+  "approvals": 0,
+  "audit": {
+    "events": 0,
+    "first_bad_seq": null,
+    "head_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "ok": true
+  },
+  "clock_kind": "fixture-frozen",
+  "environment": "PAPER_SIMULATED",
+  "executions": 0,
+  "faults": {
+    "freeze_quotes": false,
+    "max_fill_per_match": 0,
+    "portfolio_unavailable": false,
+    "price_shift_bps": 0,
+    "quotes_unavailable": false,
+    "status_unavailable": false,
+    "submit_fault": ""
+  },
+  "fee_schedule": "synthetic-equity-cm 2026.11.0",
+  "kill_switch": false,
+  "mode": "fixture",
+  "now": "2026-11-27T05:00:00Z",
+  "policy_hash": "sha256:610e6ef16c522ef8ed1e6318696356fb5382fda5f3ce9fe32284ed61be84f675",
+  "policy_id": "atp-india-retail-paper",
+  "policy_version": "2026.11.1",
+  "proposals": 0,
+  "status": "ok"
+}

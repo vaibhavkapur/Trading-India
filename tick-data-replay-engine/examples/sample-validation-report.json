@@ -1,0 +1,182 @@
+{
+  "schema_version": "trec.report/v1",
+  "generated_at": "2026-11-28T08:58:33.097787Z",
+  "execution_mode": "fixture",
+  "synthetic_only": true,
+  "broker_live_tests": "unverified (offline synthetic fixture mode only; no broker API or account accessed)",
+  "environment": {
+    "go_version": "go1.27.1",
+    "goarch": "arm64",
+    "goos": "darwin",
+    "num_cpu": "10"
+  },
+  "workload": {
+    "benchmark_events": 25000,
+    "benchmark_seed": 20261128,
+    "currency_unit": "INR paise (int64)",
+    "effective_date_ist": "2026-11-27",
+    "fixture_events": 40,
+    "fixture_manifest_id": "mf_synth_nse_bse_20261127_v1"
+  },
+  "scenarios": [
+    {
+      "name": "same_manifest_produces_same_event_sequence_and_hash",
+      "passed": true,
+      "details": {
+        "duplicates_skipped": "1",
+        "events_delivered": "38",
+        "gaps_emitted": "3",
+        "runs": "3",
+        "stream_sha256": "643e792fa309fe614c2983e00df8b84ce14b919247fc7703ed527fab584e9ec4"
+      }
+    },
+    {
+      "name": "pause_resume_does_not_skip_or_duplicate",
+      "passed": true,
+      "details": {
+        "baseline_items": "41",
+        "baseline_sha256": "643e792fa309fe614c2983e00df8b84ce14b919247fc7703ed527fab584e9ec4",
+        "combined_items": "41",
+        "cursor_sha256_p1": "c4264e25699f5befc56a7a4e8f84c5160030a7042e0b87ba2bd9e958c038f0e9",
+        "hops": "3 (2 pauses + completion)",
+        "resumed_sha256": "643e792fa309fe614c2983e00df8b84ce14b919247fc7703ed527fab584e9ec4"
+      }
+    },
+    {
+      "name": "equal_timestamp_ties_stable",
+      "passed": true,
+      "details": {
+        "baseline_sha256": "643e792fa309fe614c2983e00df8b84ce14b919247fc7703ed527fab584e9ec4",
+        "shuffled_sha256": "643e792fa309fe614c2983e00df8b84ce14b919247fc7703ed527fab584e9ec4"
+      }
+    },
+    {
+      "name": "gap_markers_propagate",
+      "passed": true,
+      "details": {
+        "disconnect_gaps": "2",
+        "fault_drop_gaps": "1",
+        "faults_injected": "4",
+        "sequence_gaps": "1",
+        "time_gaps": "1",
+        "total_gaps": "5"
+      }
+    },
+    {
+      "name": "event_and_arrival_axes_with_injected_virtual_clock",
+      "passed": true,
+      "details": {
+        "hash_invariant_speed": "true",
+        "receive_axis_elapsed_ms": "11598",
+        "virtual_elapsed_10x_ms": "1160",
+        "virtual_elapsed_1x_ms": "11604"
+      }
+    },
+    {
+      "name": "fail_closed_private_capture_and_capability_boundaries",
+      "passed": true,
+      "details": {
+        "host_allowlist_code": "PERMISSION_DENIED",
+        "parquet_adapter_code": "UNSUPPORTED_CAPABILITY",
+        "private_capture_code": "PRIVATE_CAPTURE_REJECTED",
+        "write_attempt_code": "PERMISSION_DENIED"
+      }
+    },
+    {
+      "name": "tampered_segment_rejected",
+      "passed": true,
+      "details": {
+        "detected_error_code": "INVALID_INPUT"
+      }
+    }
+  ],
+  "benchmarks": [
+    {
+      "format": "jsonl",
+      "event_count": 25000,
+      "segment_bytes": 21389552,
+      "write_duration_ms": 247.07,
+      "read_verify_duration_ms": 266.19,
+      "replay_duration_ms": 79.17,
+      "replay_events_per_sec": 315775.68,
+      "replay_mb_per_sec": 257.66,
+      "stream_sha256": "7deef7722e979a757acb260d7697dda590e269eee393f5c816e1a883ba4825da",
+      "segment_sha256": "3f569a864aa7287bf2e8b0d1a05ba9e2dc7cda5a20a4dc8e395c2f49fea57b56"
+    },
+    {
+      "format": "trec_bin",
+      "event_count": 25000,
+      "segment_bytes": 11635174,
+      "write_duration_ms": 194.31,
+      "read_verify_duration_ms": 43.63,
+      "replay_duration_ms": 70.99,
+      "replay_events_per_sec": 352184.81,
+      "replay_mb_per_sec": 156.32,
+      "stream_sha256": "7deef7722e979a757acb260d7697dda590e269eee393f5c816e1a883ba4825da",
+      "segment_sha256": "3a87c65b8665cac05ef44eb8b35310d33e9fa42943787478a19bdd9cba525ab5"
+    }
+  ],
+  "cross_format_checksum_match": true,
+  "capabilities": [
+    {
+      "name": "jsonl_segment_store",
+      "category": "storage",
+      "implemented": true,
+      "default_mode": "fixture",
+      "notes": "Immutable JSONL with SHA-256 hash chain and ReplayManifest verification"
+    },
+    {
+      "name": "trec_bin_segment_store",
+      "category": "storage",
+      "implemented": true,
+      "default_mode": "fixture",
+      "notes": "Compact binary TREC v1 with per-frame CRC32 and segment SHA-256 verification"
+    },
+    {
+      "name": "mda_v1_fixture_adapter",
+      "category": "ingestion",
+      "implemented": true,
+      "default_mode": "fixture",
+      "notes": "Offline adapter for mda.market_event/v1 and mda.instrument_map/v1 contracts"
+    },
+    {
+      "name": "parquet_arrow_export",
+      "category": "storage",
+      "implemented": false,
+      "default_mode": "disabled",
+      "notes": "Planned optional adapter; offline zero-dependency MVP returns UNSUPPORTED_CAPABILITY"
+    },
+    {
+      "name": "clickhouse_sink",
+      "category": "storage",
+      "implemented": false,
+      "default_mode": "disabled",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "notes": "Planned optional local sink; fail-closed unless explicitly enabled and implemented"
+    },
+    {
+      "name": "broker_live_capture",
+      "category": "capture",
+      "implemented": false,
+      "default_mode": "disabled",
+      "allowed_hosts": [
+        "api.kite.trade",
+        "api.upstox.com",
+        "api.dhan.co",
+        "api.groww.in"
+      ],
+      "notes": "Excluded from offline MVP; requires explicit data rights, entitlement, and live_read_only mode"
+    }
+  ],
+  "assumptions": [
+    "All committed fixtures and benchmark ticks are 100% synthetic (data_rights=synthetic, synthetic=true).",
+    "Monetary values are stored as exact int64 INR paise; optional fields remain null rather than coerced to zero.",
+    "Persisted timestamps use UTC; Indian exchange session boundaries and effective dates use Asia/Kolkata (UTC+05:30).",
+    "Parquet/Arrow, ClickHouse, and live broker capture adapters are explicitly unimplemented in the offline MVP and fail closed with UNSUPPORTED_CAPABILITY / PERMISSION_DENIED.",
+    "Throughput figures are observed fixture baselines on the local machine above, not production SLA commitments."
+  ],
+  "all_scenarios_passed": true
+}

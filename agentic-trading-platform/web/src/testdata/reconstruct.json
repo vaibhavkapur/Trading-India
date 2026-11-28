@@ -1,0 +1,2089 @@
+{
+  "approval": {
+    "account_id": "PAPER-0001",
+    "approval_id": "apr_000001",
+    "approver_id": "demo-user",
+    "consumed_at": null,
+    "decision": "APPROVE",
+    "execution_id": null,
+    "expires_at": "2026-11-27T05:02:00Z",
+    "issued_at": "2026-11-27T05:00:00Z",
+    "nonce": "782618ad4f337903e9af2a9b221aff5b",
+    "proposal_id": "prop-00000000000000000000000000000007",
+    "schema_version": "1.0",
+    "status": "ISSUED",
+    "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5"
+  },
+  "approval_consumed": true,
+  "chain": {
+    "events": 42,
+    "first_bad_seq": null,
+    "head_hash": "3d74d0878e4ed0e81c1369ce8298df8d2a937dbd1d0da1f690311b9c716974be",
+    "ok": true
+  },
+  "complete": true,
+  "correlation_id": "cor-00000000000000000000000000000005",
+  "decisions": [
+    {
+      "decision": {
+        "charges": {
+          "breakdown": [
+            {
+              "amount_paise": 74,
+              "code": "EXCHANGE_TXN"
+            },
+            {
+              "amount_paise": 2451,
+              "code": "SECURITIES_TXN_TAX"
+            },
+            {
+              "amount_paise": 368,
+              "code": "STAMP_DUTY"
+            },
+            {
+              "amount_paise": 2,
+              "code": "REGULATORY_FEE"
+            },
+            {
+              "amount_paise": 14,
+              "code": "GST"
+            }
+          ],
+          "schedule_id": "synthetic-equity-cm",
+          "schedule_version": "2026.11.0",
+          "synthetic": true,
+          "total_paise": 2909
+        },
+        "checks": [
+          {
+            "category": "MODE",
+            "code": "MODE_PERMITTED",
+            "detail": "proposal mode \"fixture\"; gate runs in \"fixture\"; policy permits fixture",
+            "limit": "fixture",
+            "observed": "fixture",
+            "passed": true
+          },
+          {
+            "category": "MODE",
+            "code": "KILL_SWITCH_OFF",
+            "detail": "kill switch is off",
+            "passed": true
+          },
+          {
+            "category": "INSTRUMENT",
+            "code": "INSTRUMENT_KNOWN",
+            "detail": "NSE:MERUBANK found in the instrument master",
+            "passed": true
+          },
+          {
+            "category": "INSTRUMENT",
+            "code": "INSTRUMENT_MATCHES_MASTER",
+            "detail": "name, ISIN, series, lot size and tick size on the proposal are compared with the gate's own master record",
+            "passed": true
+          },
+          {
+            "category": "INSTRUMENT",
+            "code": "INSTRUMENT_TRADABLE",
+            "detail": "instrument is tradable",
+            "passed": true
+          },
+          {
+            "category": "INSTRUMENT",
+            "code": "EXCHANGE_PERMITTED",
+            "detail": "exchange must be one the policy permits",
+            "limit": "NSE,BSE",
+            "observed": "NSE",
+            "passed": true
+          },
+          {
+            "category": "INSTRUMENT",
+            "code": "SEGMENT_PERMITTED",
+            "detail": "segment must be one the policy permits",
+            "limit": "CM",
+            "observed": "CM",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "PRODUCT_PERMITTED",
+            "detail": "product must be one the policy permits",
+            "limit": "CNC,MIS",
+            "observed": "CNC",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "ORDER_TYPE_PERMITTED",
+            "detail": "order type must be one the policy permits",
+            "limit": "LIMIT",
+            "observed": "LIMIT",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "VALIDITY_PERMITTED",
+            "detail": "validity must be one the policy permits",
+            "limit": "DAY",
+            "observed": "DAY",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "QUANTITY_LOT_MULTIPLE",
+            "detail": "quantity must be a whole multiple of the lot size",
+            "limit": "1",
+            "observed": "10",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "PRICE_ON_TICK",
+            "detail": "limit price must be a whole multiple of the tick size",
+            "limit": "₹0.05",
+            "observed": "₹2,450.50",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "PROPOSAL_NOT_EXPIRED",
+            "detail": "proposal must not have expired",
+            "limit": "2026-11-27T05:05:00Z",
+            "observed": "2026-11-27T05:00:00Z",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "PROPOSAL_TTL_WITHIN_LIMIT",
+            "detail": "a proposal may not be valid for longer than the policy allows",
+            "limit": "5m0s",
+            "observed": "5m0s",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "PROPOSAL_CLOCK_SKEW",
+            "detail": "proposal creation time must not be ahead of the gate clock",
+            "limit": "2026-11-27T05:00:00Z",
+            "observed": "2026-11-27T05:00:00Z",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "QUOTE_AVAILABLE",
+            "detail": "quote from fixture:synthetic-quotes",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "QUOTE_FRESH",
+            "detail": "exchange timestamp must be recent",
+            "limit": "5000ms",
+            "observed": "400ms",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "QUOTE_CLOCK_SKEW",
+            "detail": "exchange timestamp must not be ahead of the gate clock",
+            "limit": "-2000ms",
+            "observed": "400ms",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "REFERENCE_PRICE_DRIFT",
+            "detail": "last price is ₹2,450.25 now against ₹2,450.25 when the proposal was priced",
+            "limit": "50bps",
+            "observed": "0bps",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "PRICE_WITHIN_CIRCUIT",
+            "detail": "limit price must sit inside the day's price band",
+            "limit": "₹2,187.00 to ₹2,673.00",
+            "observed": "₹2,450.50",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "LIMIT_NEAR_MARKET",
+            "detail": "limit ₹2,450.50 against last price ₹2,450.25",
+            "limit": "300bps",
+            "observed": "1bps",
+            "passed": true
+          },
+          {
+            "category": "SESSION",
+            "code": "MARKET_SESSION_OPEN",
+            "detail": "Fri 2026-11-27 10:30 IST is within 09:15-15:30",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "MAX_ORDER_QUANTITY",
+            "detail": "order quantity limit",
+            "limit": "5000",
+            "observed": "10",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "MAX_ORDER_NOTIONAL",
+            "detail": "order value limit",
+            "limit": "₹2,00,000.00",
+            "observed": "₹24,505.00",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "MAX_DAILY_NOTIONAL",
+            "detail": "value already sent today ₹0.00 plus this order",
+            "limit": "₹5,00,000.00",
+            "observed": "₹24,505.00",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "NO_DUPLICATE_PROPOSAL",
+            "detail": "no identical live proposal in the duplicate window",
+            "limit": "window 60s",
+            "observed": "0",
+            "passed": true
+          },
+          {
+            "category": "COST",
+            "code": "CHARGES_ESTIMATED",
+            "detail": "estimated with schedule synthetic-equity-cm 2026.11.0",
+            "observed": "₹29.09",
+            "passed": true
+          },
+          {
+            "category": "COST",
+            "code": "CHARGES_WITHIN_LIMIT",
+            "detail": "estimated charges as a share of order value",
+            "limit": "100bps",
+            "observed": "12bps",
+            "passed": true
+          },
+          {
+            "category": "FUNDS",
+            "code": "PORTFOLIO_AVAILABLE",
+            "detail": "portfolio snapshot loaded",
+            "passed": true
+          },
+          {
+            "category": "FUNDS",
+            "code": "SUFFICIENT_FUNDS",
+            "detail": "order value plus estimated charges against available funds",
+            "limit": "₹5,00,000.00",
+            "observed": "₹24,534.09",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "MAX_POSITION_NOTIONAL",
+            "detail": "existing 40 plus working buys 0 at last price, plus this order",
+            "limit": "₹3,00,000.00",
+            "observed": "₹1,22,515.00",
+            "passed": true
+          },
+          {
+            "category": "COMPLIANCE",
+            "code": "AGENT_IDENTIFIED",
+            "detail": "the originating agent must be identified on the order",
+            "observed": "atp-agent",
+            "passed": true
+          },
+          {
+            "category": "COMPLIANCE",
+            "code": "ORDER_RATE_PER_SECOND",
+            "detail": "orders sent in the last second",
+            "limit": "fewer than 1",
+            "observed": "0",
+            "passed": true
+          },
+          {
+            "category": "COMPLIANCE",
+            "code": "ORDER_RATE_PER_MINUTE",
+            "detail": "orders sent in the last minute",
+            "limit": "fewer than 10",
+            "observed": "0",
+            "passed": true
+          }
+        ],
+        "decision_id": "dec_000001",
+        "evaluated_at": "2026-11-27T05:00:00Z",
+        "fee_schedule_hash": "sha256:9bac7535f6e25d213cc06ccbcc28a2b5929c1928e1f5bfa5da36c0cb461e7034",
+        "inputs": {
+          "approval": null,
+          "day_notional_paise": 0,
+          "duplicate_proposal_ids": [],
+          "gate_mode": "fixture",
+          "kill_switch": false,
+          "master": {
+            "instrument": {
+              "exchange": "NSE",
+              "instrument_key": "NSE:MERUBANK",
+              "isin": "INE0SYN01018",
+              "lot_size": 1,
+              "name": "Meru Bank Ltd",
+              "segment": "CM",
+              "series": "EQ",
+              "symbol": "MERUBANK",
+              "tick_size_paise": 5
+            },
+            "tradable": true
+          },
+          "now": "2026-11-27T05:00:00Z",
+          "orders_last_minute": 0,
+          "orders_last_second": 0,
+          "portfolio": {
+            "available_funds_paise": 50000000,
+            "held_quantity": 40,
+            "open_buy_quantity": 0,
+            "open_sell_quantity": 0
+          },
+          "proposal": {
+            "account_id": "PAPER-0001",
+            "agent_id": "atp-agent",
+            "correlation_id": "cor-00000000000000000000000000000005",
+            "created_at": "2026-11-27T05:00:00Z",
+            "evidence": null,
+            "evidence_digest": "sha256:21a7ce9667ce6d2d9979a831c930311525a084843f3b7595032692b73b9af25f",
+            "expires_at": "2026-11-27T05:05:00Z",
+            "instrument": {
+              "exchange": "NSE",
+              "instrument_key": "NSE:MERUBANK",
+              "isin": "INE0SYN01018",
+              "lot_size": 1,
+              "name": "Meru Bank Ltd",
+              "segment": "CM",
+              "series": "EQ",
+              "symbol": "MERUBANK",
+              "tick_size_paise": 5
+            },
+            "intent_id": "int-00000000000000000000000000000006",
+            "limit_price_paise": 245050,
+            "mode": "fixture",
+            "notional_paise": 2450500,
+            "order_type": "LIMIT",
+            "price_basis": "TOUCH",
+            "principal_id": "demo-user",
+            "product": "CNC",
+            "proposal_id": "prop-00000000000000000000000000000007",
+            "quantity": 10,
+            "reference_quote": {
+              "ask_paise": 245050,
+              "bid_paise": 245000,
+              "exchange_ts": "2026-11-27T04:59:59.6Z",
+              "ltp_paise": 245025,
+              "received_at": "2026-11-27T04:59:59.72Z",
+              "source": "fixture:synthetic-quotes"
+            },
+            "schema_version": "1.0",
+            "side": "BUY",
+            "supersedes": null,
+            "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+            "validity": "DAY"
+          },
+          "quote": {
+            "ask_paise": 245050,
+            "bid_paise": 245000,
+            "exchange_ts": "2026-11-27T04:59:59.6Z",
+            "instrument_key": "NSE:MERUBANK",
+            "lower_circuit_paise": 218700,
+            "ltp_paise": 245025,
+            "prev_close_paise": 243000,
+            "received_at": "2026-11-27T04:59:59.72Z",
+            "source": "fixture:synthetic-quotes",
+            "synthetic": true,
+            "upper_circuit_paise": 267300
+          },
+          "stage": "PRE_APPROVAL"
+        },
+        "policy_hash": "sha256:610e6ef16c522ef8ed1e6318696356fb5382fda5f3ce9fe32284ed61be84f675",
+        "policy_id": "atp-india-retail-paper",
+        "policy_version": "2026.11.1",
+        "proposal_id": "prop-00000000000000000000000000000007",
+        "quote_age_ms": 400,
+        "result": "ALLOW",
+        "schema_version": "1.0",
+        "stage": "PRE_APPROVAL",
+        "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+        "violations": []
+      },
+      "replay_available": true,
+      "replay_matches": true
+    },
+    {
+      "decision": {
+        "charges": {
+          "breakdown": [
+            {
+              "amount_paise": 74,
+              "code": "EXCHANGE_TXN"
+            },
+            {
+              "amount_paise": 2451,
+              "code": "SECURITIES_TXN_TAX"
+            },
+            {
+              "amount_paise": 368,
+              "code": "STAMP_DUTY"
+            },
+            {
+              "amount_paise": 2,
+              "code": "REGULATORY_FEE"
+            },
+            {
+              "amount_paise": 14,
+              "code": "GST"
+            }
+          ],
+          "schedule_id": "synthetic-equity-cm",
+          "schedule_version": "2026.11.0",
+          "synthetic": true,
+          "total_paise": 2909
+        },
+        "checks": [
+          {
+            "category": "MODE",
+            "code": "MODE_PERMITTED",
+            "detail": "proposal mode \"fixture\"; gate runs in \"fixture\"; policy permits fixture",
+            "limit": "fixture",
+            "observed": "fixture",
+            "passed": true
+          },
+          {
+            "category": "MODE",
+            "code": "KILL_SWITCH_OFF",
+            "detail": "kill switch is off",
+            "passed": true
+          },
+          {
+            "category": "INSTRUMENT",
+            "code": "INSTRUMENT_KNOWN",
+            "detail": "NSE:MERUBANK found in the instrument master",
+            "passed": true
+          },
+          {
+            "category": "INSTRUMENT",
+            "code": "INSTRUMENT_MATCHES_MASTER",
+            "detail": "name, ISIN, series, lot size and tick size on the proposal are compared with the gate's own master record",
+            "passed": true
+          },
+          {
+            "category": "INSTRUMENT",
+            "code": "INSTRUMENT_TRADABLE",
+            "detail": "instrument is tradable",
+            "passed": true
+          },
+          {
+            "category": "INSTRUMENT",
+            "code": "EXCHANGE_PERMITTED",
+            "detail": "exchange must be one the policy permits",
+            "limit": "NSE,BSE",
+            "observed": "NSE",
+            "passed": true
+          },
+          {
+            "category": "INSTRUMENT",
+            "code": "SEGMENT_PERMITTED",
+            "detail": "segment must be one the policy permits",
+            "limit": "CM",
+            "observed": "CM",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "PRODUCT_PERMITTED",
+            "detail": "product must be one the policy permits",
+            "limit": "CNC,MIS",
+            "observed": "CNC",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "ORDER_TYPE_PERMITTED",
+            "detail": "order type must be one the policy permits",
+            "limit": "LIMIT",
+            "observed": "LIMIT",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "VALIDITY_PERMITTED",
+            "detail": "validity must be one the policy permits",
+            "limit": "DAY",
+            "observed": "DAY",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "QUANTITY_LOT_MULTIPLE",
+            "detail": "quantity must be a whole multiple of the lot size",
+            "limit": "1",
+            "observed": "10",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "PRICE_ON_TICK",
+            "detail": "limit price must be a whole multiple of the tick size",
+            "limit": "₹0.05",
+            "observed": "₹2,450.50",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "PROPOSAL_NOT_EXPIRED",
+            "detail": "proposal must not have expired",
+            "limit": "2026-11-27T05:05:00Z",
+            "observed": "2026-11-27T05:00:00Z",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "PROPOSAL_TTL_WITHIN_LIMIT",
+            "detail": "a proposal may not be valid for longer than the policy allows",
+            "limit": "5m0s",
+            "observed": "5m0s",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "PROPOSAL_CLOCK_SKEW",
+            "detail": "proposal creation time must not be ahead of the gate clock",
+            "limit": "2026-11-27T05:00:00Z",
+            "observed": "2026-11-27T05:00:00Z",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "QUOTE_AVAILABLE",
+            "detail": "quote from fixture:synthetic-quotes",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "QUOTE_FRESH",
+            "detail": "exchange timestamp must be recent",
+            "limit": "5000ms",
+            "observed": "400ms",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "QUOTE_CLOCK_SKEW",
+            "detail": "exchange timestamp must not be ahead of the gate clock",
+            "limit": "-2000ms",
+            "observed": "400ms",
+            "passed": true
+          },
+          {
+            "category": "FRESHNESS",
+            "code": "REFERENCE_PRICE_DRIFT",
+            "detail": "last price is ₹2,450.25 now against ₹2,450.25 when the proposal was priced",
+            "limit": "50bps",
+            "observed": "0bps",
+            "passed": true
+          },
+          {
+            "category": "ORDER",
+            "code": "PRICE_WITHIN_CIRCUIT",
+            "detail": "limit price must sit inside the day's price band",
+            "limit": "₹2,187.00 to ₹2,673.00",
+            "observed": "₹2,450.50",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "LIMIT_NEAR_MARKET",
+            "detail": "limit ₹2,450.50 against last price ₹2,450.25",
+            "limit": "300bps",
+            "observed": "1bps",
+            "passed": true
+          },
+          {
+            "category": "SESSION",
+            "code": "MARKET_SESSION_OPEN",
+            "detail": "Fri 2026-11-27 10:30 IST is within 09:15-15:30",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "MAX_ORDER_QUANTITY",
+            "detail": "order quantity limit",
+            "limit": "5000",
+            "observed": "10",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "MAX_ORDER_NOTIONAL",
+            "detail": "order value limit",
+            "limit": "₹2,00,000.00",
+            "observed": "₹24,505.00",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "MAX_DAILY_NOTIONAL",
+            "detail": "value already sent today ₹0.00 plus this order",
+            "limit": "₹5,00,000.00",
+            "observed": "₹24,505.00",
+            "passed": true
+          },
+          {
+            "category": "COST",
+            "code": "CHARGES_ESTIMATED",
+            "detail": "estimated with schedule synthetic-equity-cm 2026.11.0",
+            "observed": "₹29.09",
+            "passed": true
+          },
+          {
+            "category": "COST",
+            "code": "CHARGES_WITHIN_LIMIT",
+            "detail": "estimated charges as a share of order value",
+            "limit": "100bps",
+            "observed": "12bps",
+            "passed": true
+          },
+          {
+            "category": "FUNDS",
+            "code": "PORTFOLIO_AVAILABLE",
+            "detail": "portfolio snapshot loaded",
+            "passed": true
+          },
+          {
+            "category": "FUNDS",
+            "code": "SUFFICIENT_FUNDS",
+            "detail": "order value plus estimated charges against available funds",
+            "limit": "₹5,00,000.00",
+            "observed": "₹24,534.09",
+            "passed": true
+          },
+          {
+            "category": "RISK",
+            "code": "MAX_POSITION_NOTIONAL",
+            "detail": "existing 40 plus working buys 0 at last price, plus this order",
+            "limit": "₹3,00,000.00",
+            "observed": "₹1,22,515.00",
+            "passed": true
+          },
+          {
+            "category": "COMPLIANCE",
+            "code": "AGENT_IDENTIFIED",
+            "detail": "the originating agent must be identified on the order",
+            "observed": "atp-agent",
+            "passed": true
+          },
+          {
+            "category": "COMPLIANCE",
+            "code": "ORDER_RATE_PER_SECOND",
+            "detail": "orders sent in the last second",
+            "limit": "fewer than 1",
+            "observed": "0",
+            "passed": true
+          },
+          {
+            "category": "COMPLIANCE",
+            "code": "ORDER_RATE_PER_MINUTE",
+            "detail": "orders sent in the last minute",
+            "limit": "fewer than 10",
+            "observed": "0",
+            "passed": true
+          },
+          {
+            "category": "COMPLIANCE",
+            "code": "HUMAN_APPROVAL_PRESENT",
+            "detail": "approval apr_000001 by demo-user",
+            "passed": true
+          }
+        ],
+        "decision_id": "dec_000004",
+        "evaluated_at": "2026-11-27T05:00:00Z",
+        "fee_schedule_hash": "sha256:9bac7535f6e25d213cc06ccbcc28a2b5929c1928e1f5bfa5da36c0cb461e7034",
+        "inputs": {
+          "approval": {
+            "approval_id": "apr_000001",
+            "approver_id": "demo-user"
+          },
+          "day_notional_paise": 0,
+          "duplicate_proposal_ids": [],
+          "gate_mode": "fixture",
+          "kill_switch": false,
+          "master": {
+            "instrument": {
+              "exchange": "NSE",
+              "instrument_key": "NSE:MERUBANK",
+              "isin": "INE0SYN01018",
+              "lot_size": 1,
+              "name": "Meru Bank Ltd",
+              "segment": "CM",
+              "series": "EQ",
+              "symbol": "MERUBANK",
+              "tick_size_paise": 5
+            },
+            "tradable": true
+          },
+          "now": "2026-11-27T05:00:00Z",
+          "orders_last_minute": 0,
+          "orders_last_second": 0,
+          "portfolio": {
+            "available_funds_paise": 50000000,
+            "held_quantity": 40,
+            "open_buy_quantity": 0,
+            "open_sell_quantity": 0
+          },
+          "proposal": {
+            "account_id": "PAPER-0001",
+            "agent_id": "atp-agent",
+            "correlation_id": "cor-00000000000000000000000000000005",
+            "created_at": "2026-11-27T05:00:00Z",
+            "evidence": null,
+            "evidence_digest": "sha256:21a7ce9667ce6d2d9979a831c930311525a084843f3b7595032692b73b9af25f",
+            "expires_at": "2026-11-27T05:05:00Z",
+            "instrument": {
+              "exchange": "NSE",
+              "instrument_key": "NSE:MERUBANK",
+              "isin": "INE0SYN01018",
+              "lot_size": 1,
+              "name": "Meru Bank Ltd",
+              "segment": "CM",
+              "series": "EQ",
+              "symbol": "MERUBANK",
+              "tick_size_paise": 5
+            },
+            "intent_id": "int-00000000000000000000000000000006",
+            "limit_price_paise": 245050,
+            "mode": "fixture",
+            "notional_paise": 2450500,
+            "order_type": "LIMIT",
+            "price_basis": "TOUCH",
+            "principal_id": "demo-user",
+            "product": "CNC",
+            "proposal_id": "prop-00000000000000000000000000000007",
+            "quantity": 10,
+            "reference_quote": {
+              "ask_paise": 245050,
+              "bid_paise": 245000,
+              "exchange_ts": "2026-11-27T04:59:59.6Z",
+              "ltp_paise": 245025,
+              "received_at": "2026-11-27T04:59:59.72Z",
+              "source": "fixture:synthetic-quotes"
+            },
+            "schema_version": "1.0",
+            "side": "BUY",
+            "supersedes": null,
+            "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+            "validity": "DAY"
+          },
+          "quote": {
+            "ask_paise": 245050,
+            "bid_paise": 245000,
+            "exchange_ts": "2026-11-27T04:59:59.6Z",
+            "instrument_key": "NSE:MERUBANK",
+            "lower_circuit_paise": 218700,
+            "ltp_paise": 245025,
+            "prev_close_paise": 243000,
+            "received_at": "2026-11-27T04:59:59.72Z",
+            "source": "fixture:synthetic-quotes",
+            "synthetic": true,
+            "upper_circuit_paise": 267300
+          },
+          "stage": "PRE_EXECUTION"
+        },
+        "policy_hash": "sha256:610e6ef16c522ef8ed1e6318696356fb5382fda5f3ce9fe32284ed61be84f675",
+        "policy_id": "atp-india-retail-paper",
+        "policy_version": "2026.11.1",
+        "proposal_id": "prop-00000000000000000000000000000007",
+        "quote_age_ms": 400,
+        "result": "ALLOW",
+        "schema_version": "1.0",
+        "stage": "PRE_EXECUTION",
+        "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+        "violations": []
+      },
+      "replay_available": true,
+      "replay_matches": true
+    }
+  ],
+  "evidence_digest_matches": true,
+  "execution": {
+    "approval_id": "apr_000001",
+    "avg_fill_price_paise": 245050,
+    "charges_paise": 2909,
+    "client_order_id": "ATP-apr_000001",
+    "correlation_id": "cor-00000000000000000000000000000005",
+    "decision_id": "dec_000004",
+    "environment": "PAPER_SIMULATED",
+    "execution_id": "exe_000001",
+    "filled_quantity": 10,
+    "fills": [
+      {
+        "exchange_ts": "2026-11-27T04:59:59.6Z",
+        "fill_id": "PF00000001",
+        "price_paise": 245050,
+        "quantity": 10,
+        "received_at": "2026-11-27T05:00:00Z"
+      }
+    ],
+    "instrument_key": "NSE:MERUBANK",
+    "limit_price_paise": 245050,
+    "mode": "fixture",
+    "order_type": "LIMIT",
+    "outcome": "ACKED",
+    "product": "CNC",
+    "proposal_id": "prop-00000000000000000000000000000007",
+    "quantity": 10,
+    "schema_version": "1.0",
+    "side": "BUY",
+    "status": "COMPLETE",
+    "submitted_at": "2026-11-27T05:00:00Z",
+    "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+    "updated_at": "2026-11-27T05:00:00Z",
+    "venue_order_id": "PV00000001"
+  },
+  "gaps": [],
+  "intent": {
+    "account_id": "PAPER-0001",
+    "intent_id": "int-00000000000000000000000000000006",
+    "planner": "rule-based-v1",
+    "principal_id": "demo-user",
+    "request_text": "Buy 10 shares of MERUBANK",
+    "selections": {
+      "instrument_key": "NSE:MERUBANK",
+      "product": "CNC"
+    },
+    "supersedes": null
+  },
+  "proposal": {
+    "account_id": "PAPER-0001",
+    "agent_id": "atp-agent",
+    "correlation_id": "cor-00000000000000000000000000000005",
+    "created_at": "2026-11-27T05:00:00Z",
+    "evidence": {
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "funds": {
+        "available_paise": 50000000,
+        "blocked_paise": 0,
+        "cash_paise": 50000000
+      },
+      "generated_at": "2026-11-27T05:00:00.000Z",
+      "held_quantity": 40,
+      "instrument": {
+        "exchange": "NSE",
+        "instrument_key": "NSE:MERUBANK",
+        "isin": "INE0SYN01018",
+        "lot_size": 1,
+        "name": "Meru Bank Ltd",
+        "scrip_code": null,
+        "segment": "CM",
+        "series": "EQ",
+        "symbol": "MERUBANK",
+        "tick_size_paise": 5,
+        "tradable": true
+      },
+      "intent": {
+        "action": "BUY",
+        "amount_paise": null,
+        "exchange": null,
+        "limit_price_paise": null,
+        "product": null,
+        "quantity": 10,
+        "rationale": "no instrument name was read from the request",
+        "symbol_query": null
+      },
+      "intent_id": "int-00000000000000000000000000000006",
+      "planner": "rule-based-v1",
+      "price_basis": "TOUCH",
+      "quote": {
+        "ask_paise": 245050,
+        "bid_paise": 245000,
+        "exchange_ts": "2026-11-27T04:59:59.600Z",
+        "instrument_key": "NSE:MERUBANK",
+        "lower_circuit_paise": 218700,
+        "ltp_paise": 245025,
+        "prev_close_paise": 243000,
+        "received_at": "2026-11-27T04:59:59.720Z",
+        "source": "fixture:synthetic-quotes",
+        "synthetic": true,
+        "upper_circuit_paise": 267300
+      },
+      "request_text": "Buy 10 shares of MERUBANK",
+      "schema_version": "1.0",
+      "selections": {
+        "instrument_key": "NSE:MERUBANK",
+        "product": "CNC"
+      },
+      "sizing": {
+        "amount_paise": null,
+        "basis": "USER_QUANTITY",
+        "lot_size": 1,
+        "price_used_paise": 245050,
+        "quantity": 10
+      },
+      "tool_calls": [
+        {
+          "arguments": {
+            "query": "NSE:MERUBANK"
+          },
+          "as_of": "2026-11-27T05:00:00.000Z",
+          "partial": false,
+          "requested_by": "orchestrator",
+          "result_digest": "sha256:912f377ff80b3d96ef523e96718ce60e3edeecc8ce21ade2e9a8efcea4967e9f",
+          "source": "fixture:synthetic-instruments",
+          "tool": "search_instruments"
+        },
+        {
+          "arguments": {
+            "instrument_key": "NSE:MERUBANK"
+          },
+          "as_of": "2026-11-27T05:00:00.000Z",
+          "partial": false,
+          "requested_by": "orchestrator",
+          "result_digest": "sha256:749f619ca887d8a4ef9be95fb6263c413793ff29f233eb2eb40420c2fdec9311",
+          "source": "fixture:synthetic-quotes",
+          "tool": "get_quote"
+        },
+        {
+          "arguments": {},
+          "as_of": "2026-11-27T05:00:00.000Z",
+          "partial": false,
+          "requested_by": "orchestrator",
+          "result_digest": "sha256:05fe8f7be1f62e7928018abd7adb3fe9a39cd4a7fea8f523ef7b2e7eefd91de7",
+          "source": "fixture:synthetic-portfolio",
+          "tool": "get_funds"
+        },
+        {
+          "arguments": {},
+          "as_of": "2026-11-27T05:00:00.000Z",
+          "partial": false,
+          "requested_by": "orchestrator",
+          "result_digest": "sha256:44dba78891e3278e9f490290211a2718a377063163c951741a75226d6cd185e1",
+          "source": "fixture:synthetic-portfolio",
+          "tool": "get_holdings"
+        }
+      ],
+      "untrusted_narrative": "no instrument name was read from the request",
+      "warnings": [
+        "Instrument names and planner notes are untrusted text; they are shown, never acted on."
+      ]
+    },
+    "evidence_digest": "sha256:21a7ce9667ce6d2d9979a831c930311525a084843f3b7595032692b73b9af25f",
+    "expires_at": "2026-11-27T05:05:00Z",
+    "instrument": {
+      "exchange": "NSE",
+      "instrument_key": "NSE:MERUBANK",
+      "isin": "INE0SYN01018",
+      "lot_size": 1,
+      "name": "Meru Bank Ltd",
+      "segment": "CM",
+      "series": "EQ",
+      "symbol": "MERUBANK",
+      "tick_size_paise": 5
+    },
+    "intent_id": "int-00000000000000000000000000000006",
+    "limit_price_paise": 245050,
+    "mode": "fixture",
+    "notional_paise": 2450500,
+    "order_type": "LIMIT",
+    "price_basis": "TOUCH",
+    "principal_id": "demo-user",
+    "product": "CNC",
+    "proposal_id": "prop-00000000000000000000000000000007",
+    "quantity": 10,
+    "reference_quote": {
+      "ask_paise": 245050,
+      "bid_paise": 245000,
+      "exchange_ts": "2026-11-27T04:59:59.6Z",
+      "ltp_paise": 245025,
+      "received_at": "2026-11-27T04:59:59.72Z",
+      "source": "fixture:synthetic-quotes"
+    },
+    "schema_version": "1.0",
+    "side": "BUY",
+    "supersedes": null,
+    "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+    "validity": "DAY"
+  },
+  "proposal_id": "prop-00000000000000000000000000000007",
+  "refusals": [],
+  "terms_hash_matches": true,
+  "timeline": [
+    {
+      "actor": "atp-agent",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000008",
+      "hash": "c0581767dacdce9b3d18a850725022735947ceccbedb18a80407b90b12f3c9e1",
+      "payload": {
+        "account_id": "PAPER-0001",
+        "intent_id": "int-00000000000000000000000000000006",
+        "planner": "rule-based-v1",
+        "principal_id": "demo-user",
+        "request_text": "Buy 10 shares of MERUBANK",
+        "selections": {
+          "instrument_key": "NSE:MERUBANK",
+          "product": "CNC"
+        },
+        "supersedes": null
+      },
+      "prev_hash": "d1b4864d3c93d5e1456c0bce29bcaced07a4a5c8e67a75ade3ba2ce357650377",
+      "seq": 8,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "agent.intent.received"
+    },
+    {
+      "actor": "atp-agent",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000009",
+      "hash": "1a7f214f0086a7bc95df8a1de80ec10ed30f1d2db26c27b5ff24a0adb42c6b65",
+      "payload": {
+        "arguments": {
+          "query": "NSE:MERUBANK"
+        },
+        "as_of": "2026-11-27T05:00:00.000Z",
+        "partial": false,
+        "requested_by": "orchestrator",
+        "result_digest": "sha256:912f377ff80b3d96ef523e96718ce60e3edeecc8ce21ade2e9a8efcea4967e9f",
+        "source": "fixture:synthetic-instruments",
+        "tool": "search_instruments"
+      },
+      "prev_hash": "c0581767dacdce9b3d18a850725022735947ceccbedb18a80407b90b12f3c9e1",
+      "seq": 9,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "agent.tool.called"
+    },
+    {
+      "actor": "atp-agent",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000010",
+      "hash": "7753819e4f7863b7287cdee12d90bb4a7f672dbdf1c8e0b3b3efcd009a4c067b",
+      "payload": {
+        "arguments": {
+          "instrument_key": "NSE:MERUBANK"
+        },
+        "as_of": "2026-11-27T05:00:00.000Z",
+        "partial": false,
+        "requested_by": "orchestrator",
+        "result_digest": "sha256:749f619ca887d8a4ef9be95fb6263c413793ff29f233eb2eb40420c2fdec9311",
+        "source": "fixture:synthetic-quotes",
+        "tool": "get_quote"
+      },
+      "prev_hash": "1a7f214f0086a7bc95df8a1de80ec10ed30f1d2db26c27b5ff24a0adb42c6b65",
+      "seq": 10,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "agent.tool.called"
+    },
+    {
+      "actor": "atp-agent",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000011",
+      "hash": "492a7080fff53c1907e6dc436e99a3b671959e22c7d25afcd724aafe5579e634",
+      "payload": {
+        "arguments": {},
+        "as_of": "2026-11-27T05:00:00.000Z",
+        "partial": false,
+        "requested_by": "orchestrator",
+        "result_digest": "sha256:05fe8f7be1f62e7928018abd7adb3fe9a39cd4a7fea8f523ef7b2e7eefd91de7",
+        "source": "fixture:synthetic-portfolio",
+        "tool": "get_funds"
+      },
+      "prev_hash": "7753819e4f7863b7287cdee12d90bb4a7f672dbdf1c8e0b3b3efcd009a4c067b",
+      "seq": 11,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "agent.tool.called"
+    },
+    {
+      "actor": "atp-agent",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000012",
+      "hash": "8724e3cc8196d305eb82593e4ae4d885e9ca7435925eaadcc922153e42f54a66",
+      "payload": {
+        "arguments": {},
+        "as_of": "2026-11-27T05:00:00.000Z",
+        "partial": false,
+        "requested_by": "orchestrator",
+        "result_digest": "sha256:44dba78891e3278e9f490290211a2718a377063163c951741a75226d6cd185e1",
+        "source": "fixture:synthetic-portfolio",
+        "tool": "get_holdings"
+      },
+      "prev_hash": "492a7080fff53c1907e6dc436e99a3b671959e22c7d25afcd724aafe5579e634",
+      "seq": 12,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "agent.tool.called"
+    },
+    {
+      "actor": "atp-agent",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000013",
+      "hash": "a2b06a8c9fc2831c34beb92f61599ef517a30e60330f36444f4e042e06a7e716",
+      "payload": {
+        "evidence_digest": "sha256:21a7ce9667ce6d2d9979a831c930311525a084843f3b7595032692b73b9af25f",
+        "proposal_id": "prop-00000000000000000000000000000007",
+        "supersedes": null,
+        "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5"
+      },
+      "prev_hash": "8724e3cc8196d305eb82593e4ae4d885e9ca7435925eaadcc922153e42f54a66",
+      "proposal_id": "prop-00000000000000000000000000000007",
+      "seq": 13,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "agent.proposal.built"
+    },
+    {
+      "actor": "atp-agent",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000014",
+      "hash": "15a3946f4f29003d5b1fb8510a43ecc8bc64f40276ffc4dce00403b3e1e875fb",
+      "payload": {
+        "evidence_json": "{\"correlation_id\":\"cor-00000000000000000000000000000005\",\"funds\":{\"available_paise\":50000000,\"blocked_paise\":0,\"cash_paise\":50000000},\"generated_at\":\"2026-11-27T05:00:00.000Z\",\"held_quantity\":40,\"instrument\":{\"exchange\":\"NSE\",\"instrument_key\":\"NSE:MERUBANK\",\"isin\":\"INE0SYN01018\",\"lot_size\":1,\"name\":\"Meru Bank Ltd\",\"scrip_code\":null,\"segment\":\"CM\",\"series\":\"EQ\",\"symbol\":\"MERUBANK\",\"tick_size_paise\":5,\"tradable\":true},\"intent\":{\"action\":\"BUY\",\"amount_paise\":null,\"exchange\":null,\"limit_price_paise\":null,\"product\":null,\"quantity\":10,\"rationale\":\"no instrument name was read from the request\",\"symbol_query\":null},\"intent_id\":\"int-00000000000000000000000000000006\",\"planner\":\"rule-based-v1\",\"price_basis\":\"TOUCH\",\"quote\":{\"ask_paise\":245050,\"bid_paise\":245000,\"exchange_ts\":\"2026-11-27T04:59:59.600Z\",\"instrument_key\":\"NSE:MERUBANK\",\"lower_circuit_paise\":218700,\"ltp_paise\":245025,\"prev_close_paise\":243000,\"received_at\":\"2026-11-27T04:59:59.720Z\",\"source\":\"fixture:synthetic-quotes\",\"synthetic\":true,\"upper_circuit_paise\":267300},\"request_text\":\"Buy 10 shares of MERUBANK\",\"schema_version\":\"1.0\",\"selections\":{\"instrument_key\":\"NSE:MERUBANK\",\"product\":\"CNC\"},\"sizing\":{\"amount_paise\":null,\"basis\":\"USER_QUANTITY\",\"lot_size\":1,\"price_used_paise\":245050,\"quantity\":10},\"tool_calls\":[{\"arguments\":{\"query\":\"NSE:MERUBANK\"},\"as_of\":\"2026-11-27T05:00:00.000Z\",\"partial\":false,\"requested_by\":\"orchestrator\",\"result_digest\":\"sha256:912f377ff80b3d96ef523e96718ce60e3edeecc8ce21ade2e9a8efcea4967e9f\",\"source\":\"fixture:synthetic-instruments\",\"tool\":\"search_instruments\"},{\"arguments\":{\"instrument_key\":\"NSE:MERUBANK\"},\"as_of\":\"2026-11-27T05:00:00.000Z\",\"partial\":false,\"requested_by\":\"orchestrator\",\"result_digest\":\"sha256:749f619ca887d8a4ef9be95fb6263c413793ff29f233eb2eb40420c2fdec9311\",\"source\":\"fixture:synthetic-quotes\",\"tool\":\"get_quote\"},{\"arguments\":{},\"as_of\":\"2026-11-27T05:00:00.000Z\",\"partial\":false,\"requested_by\":\"orchestrator\",\"result_digest\":\"sha256:05fe8f7be1f62e7928018abd7adb3fe9a39cd4a7fea8f523ef7b2e7eefd91de7\",\"source\":\"fixture:synthetic-portfolio\",\"tool\":\"get_funds\"},{\"arguments\":{},\"as_of\":\"2026-11-27T05:00:00.000Z\",\"partial\":false,\"requested_by\":\"orchestrator\",\"result_digest\":\"sha256:44dba78891e3278e9f490290211a2718a377063163c951741a75226d6cd185e1\",\"source\":\"fixture:synthetic-portfolio\",\"tool\":\"get_holdings\"}],\"untrusted_narrative\":\"no instrument name was read from the request\",\"warnings\":[\"Instrument names and planner notes are untrusted text; they are shown, never acted on.\"]}",
+        "proposal": {
+          "account_id": "PAPER-0001",
+          "agent_id": "atp-agent",
+          "correlation_id": "cor-00000000000000000000000000000005",
+          "created_at": "2026-11-27T05:00:00Z",
+          "evidence": null,
+          "evidence_digest": "sha256:21a7ce9667ce6d2d9979a831c930311525a084843f3b7595032692b73b9af25f",
+          "expires_at": "2026-11-27T05:05:00Z",
+          "instrument": {
+            "exchange": "NSE",
+            "instrument_key": "NSE:MERUBANK",
+            "isin": "INE0SYN01018",
+            "lot_size": 1,
+            "name": "Meru Bank Ltd",
+            "segment": "CM",
+            "series": "EQ",
+            "symbol": "MERUBANK",
+            "tick_size_paise": 5
+          },
+          "intent_id": "int-00000000000000000000000000000006",
+          "limit_price_paise": 245050,
+          "mode": "fixture",
+          "notional_paise": 2450500,
+          "order_type": "LIMIT",
+          "price_basis": "TOUCH",
+          "principal_id": "demo-user",
+          "product": "CNC",
+          "proposal_id": "prop-00000000000000000000000000000007",
+          "quantity": 10,
+          "reference_quote": {
+            "ask_paise": 245050,
+            "bid_paise": 245000,
+            "exchange_ts": "2026-11-27T04:59:59.6Z",
+            "ltp_paise": 245025,
+            "received_at": "2026-11-27T04:59:59.72Z",
+            "source": "fixture:synthetic-quotes"
+          },
+          "schema_version": "1.0",
+          "side": "BUY",
+          "supersedes": null,
+          "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+          "validity": "DAY"
+        },
+        "status": "AWAITING_APPROVAL"
+      },
+      "prev_hash": "a2b06a8c9fc2831c34beb92f61599ef517a30e60330f36444f4e042e06a7e716",
+      "proposal_id": "prop-00000000000000000000000000000007",
+      "seq": 14,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "proposal.registered"
+    },
+    {
+      "actor": "gate",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000015",
+      "hash": "e280cff958f163653fc556a2db22a542560e8107c877d2fb4ea9bdb430f0f855",
+      "payload": {
+        "decision": {
+          "charges": {
+            "breakdown": [
+              {
+                "amount_paise": 74,
+                "code": "EXCHANGE_TXN"
+              },
+              {
+                "amount_paise": 2451,
+                "code": "SECURITIES_TXN_TAX"
+              },
+              {
+                "amount_paise": 368,
+                "code": "STAMP_DUTY"
+              },
+              {
+                "amount_paise": 2,
+                "code": "REGULATORY_FEE"
+              },
+              {
+                "amount_paise": 14,
+                "code": "GST"
+              }
+            ],
+            "schedule_id": "synthetic-equity-cm",
+            "schedule_version": "2026.11.0",
+            "synthetic": true,
+            "total_paise": 2909
+          },
+          "checks": [
+            {
+              "category": "MODE",
+              "code": "MODE_PERMITTED",
+              "detail": "proposal mode \"fixture\"; gate runs in \"fixture\"; policy permits fixture",
+              "limit": "fixture",
+              "observed": "fixture",
+              "passed": true
+            },
+            {
+              "category": "MODE",
+              "code": "KILL_SWITCH_OFF",
+              "detail": "kill switch is off",
+              "passed": true
+            },
+            {
+              "category": "INSTRUMENT",
+              "code": "INSTRUMENT_KNOWN",
+              "detail": "NSE:MERUBANK found in the instrument master",
+              "passed": true
+            },
+            {
+              "category": "INSTRUMENT",
+              "code": "INSTRUMENT_MATCHES_MASTER",
+              "detail": "name, ISIN, series, lot size and tick size on the proposal are compared with the gate's own master record",
+              "passed": true
+            },
+            {
+              "category": "INSTRUMENT",
+              "code": "INSTRUMENT_TRADABLE",
+              "detail": "instrument is tradable",
+              "passed": true
+            },
+            {
+              "category": "INSTRUMENT",
+              "code": "EXCHANGE_PERMITTED",
+              "detail": "exchange must be one the policy permits",
+              "limit": "NSE,BSE",
+              "observed": "NSE",
+              "passed": true
+            },
+            {
+              "category": "INSTRUMENT",
+              "code": "SEGMENT_PERMITTED",
+              "detail": "segment must be one the policy permits",
+              "limit": "CM",
+              "observed": "CM",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "PRODUCT_PERMITTED",
+              "detail": "product must be one the policy permits",
+              "limit": "CNC,MIS",
+              "observed": "CNC",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "ORDER_TYPE_PERMITTED",
+              "detail": "order type must be one the policy permits",
+              "limit": "LIMIT",
+              "observed": "LIMIT",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "VALIDITY_PERMITTED",
+              "detail": "validity must be one the policy permits",
+              "limit": "DAY",
+              "observed": "DAY",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "QUANTITY_LOT_MULTIPLE",
+              "detail": "quantity must be a whole multiple of the lot size",
+              "limit": "1",
+              "observed": "10",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "PRICE_ON_TICK",
+              "detail": "limit price must be a whole multiple of the tick size",
+              "limit": "₹0.05",
+              "observed": "₹2,450.50",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "PROPOSAL_NOT_EXPIRED",
+              "detail": "proposal must not have expired",
+              "limit": "2026-11-27T05:05:00Z",
+              "observed": "2026-11-27T05:00:00Z",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "PROPOSAL_TTL_WITHIN_LIMIT",
+              "detail": "a proposal may not be valid for longer than the policy allows",
+              "limit": "5m0s",
+              "observed": "5m0s",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "PROPOSAL_CLOCK_SKEW",
+              "detail": "proposal creation time must not be ahead of the gate clock",
+              "limit": "2026-11-27T05:00:00Z",
+              "observed": "2026-11-27T05:00:00Z",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "QUOTE_AVAILABLE",
+              "detail": "quote from fixture:synthetic-quotes",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "QUOTE_FRESH",
+              "detail": "exchange timestamp must be recent",
+              "limit": "5000ms",
+              "observed": "400ms",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "QUOTE_CLOCK_SKEW",
+              "detail": "exchange timestamp must not be ahead of the gate clock",
+              "limit": "-2000ms",
+              "observed": "400ms",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "REFERENCE_PRICE_DRIFT",
+              "detail": "last price is ₹2,450.25 now against ₹2,450.25 when the proposal was priced",
+              "limit": "50bps",
+              "observed": "0bps",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "PRICE_WITHIN_CIRCUIT",
+              "detail": "limit price must sit inside the day's price band",
+              "limit": "₹2,187.00 to ₹2,673.00",
+              "observed": "₹2,450.50",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "LIMIT_NEAR_MARKET",
+              "detail": "limit ₹2,450.50 against last price ₹2,450.25",
+              "limit": "300bps",
+              "observed": "1bps",
+              "passed": true
+            },
+            {
+              "category": "SESSION",
+              "code": "MARKET_SESSION_OPEN",
+              "detail": "Fri 2026-11-27 10:30 IST is within 09:15-15:30",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "MAX_ORDER_QUANTITY",
+              "detail": "order quantity limit",
+              "limit": "5000",
+              "observed": "10",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "MAX_ORDER_NOTIONAL",
+              "detail": "order value limit",
+              "limit": "₹2,00,000.00",
+              "observed": "₹24,505.00",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "MAX_DAILY_NOTIONAL",
+              "detail": "value already sent today ₹0.00 plus this order",
+              "limit": "₹5,00,000.00",
+              "observed": "₹24,505.00",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "NO_DUPLICATE_PROPOSAL",
+              "detail": "no identical live proposal in the duplicate window",
+              "limit": "window 60s",
+              "observed": "0",
+              "passed": true
+            },
+            {
+              "category": "COST",
+              "code": "CHARGES_ESTIMATED",
+              "detail": "estimated with schedule synthetic-equity-cm 2026.11.0",
+              "observed": "₹29.09",
+              "passed": true
+            },
+            {
+              "category": "COST",
+              "code": "CHARGES_WITHIN_LIMIT",
+              "detail": "estimated charges as a share of order value",
+              "limit": "100bps",
+              "observed": "12bps",
+              "passed": true
+            },
+            {
+              "category": "FUNDS",
+              "code": "PORTFOLIO_AVAILABLE",
+              "detail": "portfolio snapshot loaded",
+              "passed": true
+            },
+            {
+              "category": "FUNDS",
+              "code": "SUFFICIENT_FUNDS",
+              "detail": "order value plus estimated charges against available funds",
+              "limit": "₹5,00,000.00",
+              "observed": "₹24,534.09",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "MAX_POSITION_NOTIONAL",
+              "detail": "existing 40 plus working buys 0 at last price, plus this order",
+              "limit": "₹3,00,000.00",
+              "observed": "₹1,22,515.00",
+              "passed": true
+            },
+            {
+              "category": "COMPLIANCE",
+              "code": "AGENT_IDENTIFIED",
+              "detail": "the originating agent must be identified on the order",
+              "observed": "atp-agent",
+              "passed": true
+            },
+            {
+              "category": "COMPLIANCE",
+              "code": "ORDER_RATE_PER_SECOND",
+              "detail": "orders sent in the last second",
+              "limit": "fewer than 1",
+              "observed": "0",
+              "passed": true
+            },
+            {
+              "category": "COMPLIANCE",
+              "code": "ORDER_RATE_PER_MINUTE",
+              "detail": "orders sent in the last minute",
+              "limit": "fewer than 10",
+              "observed": "0",
+              "passed": true
+            }
+          ],
+          "decision_id": "dec_000001",
+          "evaluated_at": "2026-11-27T05:00:00Z",
+          "fee_schedule_hash": "sha256:9bac7535f6e25d213cc06ccbcc28a2b5929c1928e1f5bfa5da36c0cb461e7034",
+          "inputs": {
+            "approval": null,
+            "day_notional_paise": 0,
+            "duplicate_proposal_ids": [],
+            "gate_mode": "fixture",
+            "kill_switch": false,
+            "master": {
+              "instrument": {
+                "exchange": "NSE",
+                "instrument_key": "NSE:MERUBANK",
+                "isin": "INE0SYN01018",
+                "lot_size": 1,
+                "name": "Meru Bank Ltd",
+                "segment": "CM",
+                "series": "EQ",
+                "symbol": "MERUBANK",
+                "tick_size_paise": 5
+              },
+              "tradable": true
+            },
+            "now": "2026-11-27T05:00:00Z",
+            "orders_last_minute": 0,
+            "orders_last_second": 0,
+            "portfolio": {
+              "available_funds_paise": 50000000,
+              "held_quantity": 40,
+              "open_buy_quantity": 0,
+              "open_sell_quantity": 0
+            },
+            "proposal": {
+              "account_id": "PAPER-0001",
+              "agent_id": "atp-agent",
+              "correlation_id": "cor-00000000000000000000000000000005",
+              "created_at": "2026-11-27T05:00:00Z",
+              "evidence": null,
+              "evidence_digest": "sha256:21a7ce9667ce6d2d9979a831c930311525a084843f3b7595032692b73b9af25f",
+              "expires_at": "2026-11-27T05:05:00Z",
+              "instrument": {
+                "exchange": "NSE",
+                "instrument_key": "NSE:MERUBANK",
+                "isin": "INE0SYN01018",
+                "lot_size": 1,
+                "name": "Meru Bank Ltd",
+                "segment": "CM",
+                "series": "EQ",
+                "symbol": "MERUBANK",
+                "tick_size_paise": 5
+              },
+              "intent_id": "int-00000000000000000000000000000006",
+              "limit_price_paise": 245050,
+              "mode": "fixture",
+              "notional_paise": 2450500,
+              "order_type": "LIMIT",
+              "price_basis": "TOUCH",
+              "principal_id": "demo-user",
+              "product": "CNC",
+              "proposal_id": "prop-00000000000000000000000000000007",
+              "quantity": 10,
+              "reference_quote": {
+                "ask_paise": 245050,
+                "bid_paise": 245000,
+                "exchange_ts": "2026-11-27T04:59:59.6Z",
+                "ltp_paise": 245025,
+                "received_at": "2026-11-27T04:59:59.72Z",
+                "source": "fixture:synthetic-quotes"
+              },
+              "schema_version": "1.0",
+              "side": "BUY",
+              "supersedes": null,
+              "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+              "validity": "DAY"
+            },
+            "quote": {
+              "ask_paise": 245050,
+              "bid_paise": 245000,
+              "exchange_ts": "2026-11-27T04:59:59.6Z",
+              "instrument_key": "NSE:MERUBANK",
+              "lower_circuit_paise": 218700,
+              "ltp_paise": 245025,
+              "prev_close_paise": 243000,
+              "received_at": "2026-11-27T04:59:59.72Z",
+              "source": "fixture:synthetic-quotes",
+              "synthetic": true,
+              "upper_circuit_paise": 267300
+            },
+            "stage": "PRE_APPROVAL"
+          },
+          "policy_hash": "sha256:610e6ef16c522ef8ed1e6318696356fb5382fda5f3ce9fe32284ed61be84f675",
+          "policy_id": "atp-india-retail-paper",
+          "policy_version": "2026.11.1",
+          "proposal_id": "prop-00000000000000000000000000000007",
+          "quote_age_ms": 400,
+          "result": "ALLOW",
+          "schema_version": "1.0",
+          "stage": "PRE_APPROVAL",
+          "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+          "violations": []
+        }
+      },
+      "prev_hash": "15a3946f4f29003d5b1fb8510a43ecc8bc64f40276ffc4dce00403b3e1e875fb",
+      "proposal_id": "prop-00000000000000000000000000000007",
+      "seq": 15,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "policy.evaluated"
+    },
+    {
+      "actor": "demo-user",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000039",
+      "hash": "298c9578f8edc40b41cf874d84b7d1f1ff6aa861097b53a7b206783d05e95e28",
+      "payload": {
+        "approval": {
+          "account_id": "PAPER-0001",
+          "approval_id": "apr_000001",
+          "approver_id": "demo-user",
+          "consumed_at": null,
+          "decision": "APPROVE",
+          "execution_id": null,
+          "expires_at": "2026-11-27T05:02:00Z",
+          "issued_at": "2026-11-27T05:00:00Z",
+          "nonce": "782618ad4f337903e9af2a9b221aff5b",
+          "proposal_id": "prop-00000000000000000000000000000007",
+          "schema_version": "1.0",
+          "status": "ISSUED",
+          "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5"
+        }
+      },
+      "prev_hash": "88bd6ff7fe598a5ce866a6d6adf4a257b769c4cff0d7a887ba136d61b2b517c0",
+      "proposal_id": "prop-00000000000000000000000000000007",
+      "seq": 39,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "approval.granted"
+    },
+    {
+      "actor": "gate",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000040",
+      "hash": "c964ac968436912bdf0009ab7578503c17473827deeeb07bad2dc33abc6f02c5",
+      "payload": {
+        "decision": {
+          "charges": {
+            "breakdown": [
+              {
+                "amount_paise": 74,
+                "code": "EXCHANGE_TXN"
+              },
+              {
+                "amount_paise": 2451,
+                "code": "SECURITIES_TXN_TAX"
+              },
+              {
+                "amount_paise": 368,
+                "code": "STAMP_DUTY"
+              },
+              {
+                "amount_paise": 2,
+                "code": "REGULATORY_FEE"
+              },
+              {
+                "amount_paise": 14,
+                "code": "GST"
+              }
+            ],
+            "schedule_id": "synthetic-equity-cm",
+            "schedule_version": "2026.11.0",
+            "synthetic": true,
+            "total_paise": 2909
+          },
+          "checks": [
+            {
+              "category": "MODE",
+              "code": "MODE_PERMITTED",
+              "detail": "proposal mode \"fixture\"; gate runs in \"fixture\"; policy permits fixture",
+              "limit": "fixture",
+              "observed": "fixture",
+              "passed": true
+            },
+            {
+              "category": "MODE",
+              "code": "KILL_SWITCH_OFF",
+              "detail": "kill switch is off",
+              "passed": true
+            },
+            {
+              "category": "INSTRUMENT",
+              "code": "INSTRUMENT_KNOWN",
+              "detail": "NSE:MERUBANK found in the instrument master",
+              "passed": true
+            },
+            {
+              "category": "INSTRUMENT",
+              "code": "INSTRUMENT_MATCHES_MASTER",
+              "detail": "name, ISIN, series, lot size and tick size on the proposal are compared with the gate's own master record",
+              "passed": true
+            },
+            {
+              "category": "INSTRUMENT",
+              "code": "INSTRUMENT_TRADABLE",
+              "detail": "instrument is tradable",
+              "passed": true
+            },
+            {
+              "category": "INSTRUMENT",
+              "code": "EXCHANGE_PERMITTED",
+              "detail": "exchange must be one the policy permits",
+              "limit": "NSE,BSE",
+              "observed": "NSE",
+              "passed": true
+            },
+            {
+              "category": "INSTRUMENT",
+              "code": "SEGMENT_PERMITTED",
+              "detail": "segment must be one the policy permits",
+              "limit": "CM",
+              "observed": "CM",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "PRODUCT_PERMITTED",
+              "detail": "product must be one the policy permits",
+              "limit": "CNC,MIS",
+              "observed": "CNC",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "ORDER_TYPE_PERMITTED",
+              "detail": "order type must be one the policy permits",
+              "limit": "LIMIT",
+              "observed": "LIMIT",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "VALIDITY_PERMITTED",
+              "detail": "validity must be one the policy permits",
+              "limit": "DAY",
+              "observed": "DAY",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "QUANTITY_LOT_MULTIPLE",
+              "detail": "quantity must be a whole multiple of the lot size",
+              "limit": "1",
+              "observed": "10",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "PRICE_ON_TICK",
+              "detail": "limit price must be a whole multiple of the tick size",
+              "limit": "₹0.05",
+              "observed": "₹2,450.50",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "PROPOSAL_NOT_EXPIRED",
+              "detail": "proposal must not have expired",
+              "limit": "2026-11-27T05:05:00Z",
+              "observed": "2026-11-27T05:00:00Z",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "PROPOSAL_TTL_WITHIN_LIMIT",
+              "detail": "a proposal may not be valid for longer than the policy allows",
+              "limit": "5m0s",
+              "observed": "5m0s",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "PROPOSAL_CLOCK_SKEW",
+              "detail": "proposal creation time must not be ahead of the gate clock",
+              "limit": "2026-11-27T05:00:00Z",
+              "observed": "2026-11-27T05:00:00Z",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "QUOTE_AVAILABLE",
+              "detail": "quote from fixture:synthetic-quotes",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "QUOTE_FRESH",
+              "detail": "exchange timestamp must be recent",
+              "limit": "5000ms",
+              "observed": "400ms",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "QUOTE_CLOCK_SKEW",
+              "detail": "exchange timestamp must not be ahead of the gate clock",
+              "limit": "-2000ms",
+              "observed": "400ms",
+              "passed": true
+            },
+            {
+              "category": "FRESHNESS",
+              "code": "REFERENCE_PRICE_DRIFT",
+              "detail": "last price is ₹2,450.25 now against ₹2,450.25 when the proposal was priced",
+              "limit": "50bps",
+              "observed": "0bps",
+              "passed": true
+            },
+            {
+              "category": "ORDER",
+              "code": "PRICE_WITHIN_CIRCUIT",
+              "detail": "limit price must sit inside the day's price band",
+              "limit": "₹2,187.00 to ₹2,673.00",
+              "observed": "₹2,450.50",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "LIMIT_NEAR_MARKET",
+              "detail": "limit ₹2,450.50 against last price ₹2,450.25",
+              "limit": "300bps",
+              "observed": "1bps",
+              "passed": true
+            },
+            {
+              "category": "SESSION",
+              "code": "MARKET_SESSION_OPEN",
+              "detail": "Fri 2026-11-27 10:30 IST is within 09:15-15:30",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "MAX_ORDER_QUANTITY",
+              "detail": "order quantity limit",
+              "limit": "5000",
+              "observed": "10",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "MAX_ORDER_NOTIONAL",
+              "detail": "order value limit",
+              "limit": "₹2,00,000.00",
+              "observed": "₹24,505.00",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "MAX_DAILY_NOTIONAL",
+              "detail": "value already sent today ₹0.00 plus this order",
+              "limit": "₹5,00,000.00",
+              "observed": "₹24,505.00",
+              "passed": true
+            },
+            {
+              "category": "COST",
+              "code": "CHARGES_ESTIMATED",
+              "detail": "estimated with schedule synthetic-equity-cm 2026.11.0",
+              "observed": "₹29.09",
+              "passed": true
+            },
+            {
+              "category": "COST",
+              "code": "CHARGES_WITHIN_LIMIT",
+              "detail": "estimated charges as a share of order value",
+              "limit": "100bps",
+              "observed": "12bps",
+              "passed": true
+            },
+            {
+              "category": "FUNDS",
+              "code": "PORTFOLIO_AVAILABLE",
+              "detail": "portfolio snapshot loaded",
+              "passed": true
+            },
+            {
+              "category": "FUNDS",
+              "code": "SUFFICIENT_FUNDS",
+              "detail": "order value plus estimated charges against available funds",
+              "limit": "₹5,00,000.00",
+              "observed": "₹24,534.09",
+              "passed": true
+            },
+            {
+              "category": "RISK",
+              "code": "MAX_POSITION_NOTIONAL",
+              "detail": "existing 40 plus working buys 0 at last price, plus this order",
+              "limit": "₹3,00,000.00",
+              "observed": "₹1,22,515.00",
+              "passed": true
+            },
+            {
+              "category": "COMPLIANCE",
+              "code": "AGENT_IDENTIFIED",
+              "detail": "the originating agent must be identified on the order",
+              "observed": "atp-agent",
+              "passed": true
+            },
+            {
+              "category": "COMPLIANCE",
+              "code": "ORDER_RATE_PER_SECOND",
+              "detail": "orders sent in the last second",
+              "limit": "fewer than 1",
+              "observed": "0",
+              "passed": true
+            },
+            {
+              "category": "COMPLIANCE",
+              "code": "ORDER_RATE_PER_MINUTE",
+              "detail": "orders sent in the last minute",
+              "limit": "fewer than 10",
+              "observed": "0",
+              "passed": true
+            },
+            {
+              "category": "COMPLIANCE",
+              "code": "HUMAN_APPROVAL_PRESENT",
+              "detail": "approval apr_000001 by demo-user",
+              "passed": true
+            }
+          ],
+          "decision_id": "dec_000004",
+          "evaluated_at": "2026-11-27T05:00:00Z",
+          "fee_schedule_hash": "sha256:9bac7535f6e25d213cc06ccbcc28a2b5929c1928e1f5bfa5da36c0cb461e7034",
+          "inputs": {
+            "approval": {
+              "approval_id": "apr_000001",
+              "approver_id": "demo-user"
+            },
+            "day_notional_paise": 0,
+            "duplicate_proposal_ids": [],
+            "gate_mode": "fixture",
+            "kill_switch": false,
+            "master": {
+              "instrument": {
+                "exchange": "NSE",
+                "instrument_key": "NSE:MERUBANK",
+                "isin": "INE0SYN01018",
+                "lot_size": 1,
+                "name": "Meru Bank Ltd",
+                "segment": "CM",
+                "series": "EQ",
+                "symbol": "MERUBANK",
+                "tick_size_paise": 5
+              },
+              "tradable": true
+            },
+            "now": "2026-11-27T05:00:00Z",
+            "orders_last_minute": 0,
+            "orders_last_second": 0,
+            "portfolio": {
+              "available_funds_paise": 50000000,
+              "held_quantity": 40,
+              "open_buy_quantity": 0,
+              "open_sell_quantity": 0
+            },
+            "proposal": {
+              "account_id": "PAPER-0001",
+              "agent_id": "atp-agent",
+              "correlation_id": "cor-00000000000000000000000000000005",
+              "created_at": "2026-11-27T05:00:00Z",
+              "evidence": null,
+              "evidence_digest": "sha256:21a7ce9667ce6d2d9979a831c930311525a084843f3b7595032692b73b9af25f",
+              "expires_at": "2026-11-27T05:05:00Z",
+              "instrument": {
+                "exchange": "NSE",
+                "instrument_key": "NSE:MERUBANK",
+                "isin": "INE0SYN01018",
+                "lot_size": 1,
+                "name": "Meru Bank Ltd",
+                "segment": "CM",
+                "series": "EQ",
+                "symbol": "MERUBANK",
+                "tick_size_paise": 5
+              },
+              "intent_id": "int-00000000000000000000000000000006",
+              "limit_price_paise": 245050,
+              "mode": "fixture",
+              "notional_paise": 2450500,
+              "order_type": "LIMIT",
+              "price_basis": "TOUCH",
+              "principal_id": "demo-user",
+              "product": "CNC",
+              "proposal_id": "prop-00000000000000000000000000000007",
+              "quantity": 10,
+              "reference_quote": {
+                "ask_paise": 245050,
+                "bid_paise": 245000,
+                "exchange_ts": "2026-11-27T04:59:59.6Z",
+                "ltp_paise": 245025,
+                "received_at": "2026-11-27T04:59:59.72Z",
+                "source": "fixture:synthetic-quotes"
+              },
+              "schema_version": "1.0",
+              "side": "BUY",
+              "supersedes": null,
+              "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+              "validity": "DAY"
+            },
+            "quote": {
+              "ask_paise": 245050,
+              "bid_paise": 245000,
+              "exchange_ts": "2026-11-27T04:59:59.6Z",
+              "instrument_key": "NSE:MERUBANK",
+              "lower_circuit_paise": 218700,
+              "ltp_paise": 245025,
+              "prev_close_paise": 243000,
+              "received_at": "2026-11-27T04:59:59.72Z",
+              "source": "fixture:synthetic-quotes",
+              "synthetic": true,
+              "upper_circuit_paise": 267300
+            },
+            "stage": "PRE_EXECUTION"
+          },
+          "policy_hash": "sha256:610e6ef16c522ef8ed1e6318696356fb5382fda5f3ce9fe32284ed61be84f675",
+          "policy_id": "atp-india-retail-paper",
+          "policy_version": "2026.11.1",
+          "proposal_id": "prop-00000000000000000000000000000007",
+          "quote_age_ms": 400,
+          "result": "ALLOW",
+          "schema_version": "1.0",
+          "stage": "PRE_EXECUTION",
+          "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+          "violations": []
+        }
+      },
+      "prev_hash": "298c9578f8edc40b41cf874d84b7d1f1ff6aa861097b53a7b206783d05e95e28",
+      "proposal_id": "prop-00000000000000000000000000000007",
+      "seq": 40,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "policy.evaluated"
+    },
+    {
+      "actor": "gate",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000041",
+      "hash": "307d9e8853c179d9940ddc813a3b91260716f6316b167d9b4534e1f7e44cefa7",
+      "payload": {
+        "approval_id": "apr_000001",
+        "client_order_id": "ATP-apr_000001",
+        "execution_id": "exe_000001"
+      },
+      "prev_hash": "c964ac968436912bdf0009ab7578503c17473827deeeb07bad2dc33abc6f02c5",
+      "proposal_id": "prop-00000000000000000000000000000007",
+      "seq": 41,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "approval.consumed"
+    },
+    {
+      "actor": "gate",
+      "correlation_id": "cor-00000000000000000000000000000005",
+      "event_id": "evt_00000042",
+      "hash": "3d74d0878e4ed0e81c1369ce8298df8d2a937dbd1d0da1f690311b9c716974be",
+      "payload": {
+        "execution": {
+          "approval_id": "apr_000001",
+          "avg_fill_price_paise": 245050,
+          "charges_paise": 2909,
+          "client_order_id": "ATP-apr_000001",
+          "correlation_id": "cor-00000000000000000000000000000005",
+          "decision_id": "dec_000004",
+          "environment": "PAPER_SIMULATED",
+          "execution_id": "exe_000001",
+          "filled_quantity": 10,
+          "fills": [
+            {
+              "exchange_ts": "2026-11-27T04:59:59.6Z",
+              "fill_id": "PF00000001",
+              "price_paise": 245050,
+              "quantity": 10,
+              "received_at": "2026-11-27T05:00:00Z"
+            }
+          ],
+          "instrument_key": "NSE:MERUBANK",
+          "limit_price_paise": 245050,
+          "mode": "fixture",
+          "order_type": "LIMIT",
+          "outcome": "ACKED",
+          "product": "CNC",
+          "proposal_id": "prop-00000000000000000000000000000007",
+          "quantity": 10,
+          "schema_version": "1.0",
+          "side": "BUY",
+          "status": "COMPLETE",
+          "submitted_at": "2026-11-27T05:00:00Z",
+          "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+          "updated_at": "2026-11-27T05:00:00Z",
+          "venue_order_id": "PV00000001"
+        }
+      },
+      "prev_hash": "307d9e8853c179d9940ddc813a3b91260716f6316b167d9b4534e1f7e44cefa7",
+      "proposal_id": "prop-00000000000000000000000000000007",
+      "seq": 42,
+      "ts": "2026-11-27T05:00:00Z",
+      "type": "execution.acknowledged"
+    }
+  ]
+}

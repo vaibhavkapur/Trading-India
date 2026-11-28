@@ -1,0 +1,27 @@
+name: Options intelligence fixture verification
+on:
+  push:
+    paths:
+      - 'options-intelligence-platform/**'
+      - '.github/workflows/options-intelligence.yml'
+  pull_request:
+    paths:
+      - 'options-intelligence-platform/**'
+      - '.github/workflows/options-intelligence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: options-intelligence-platform
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Provision pinned development tools
+        run: make setup-tools
+      - name: Verify synthetic replay without network access
+        run: sudo unshare --net -- make ci

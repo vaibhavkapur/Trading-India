@@ -1,0 +1,1115 @@
+{
+  "schema_version": "cbpr.risk_report.v1",
+  "report_id": "rr-0807248b57a057fe",
+  "engine_version": "0.1.0",
+  "mode": "fixture",
+  "scenario_id": "degraded",
+  "base_currency": "INR",
+  "valuation_time": "2026-11-27T09:30:00Z",
+  "valuation_time_ist": "2026-11-27T15:00:00+05:30",
+  "completeness": {
+    "status": "PARTIAL",
+    "expected_accounts": 3,
+    "complete_accounts": 2,
+    "partial_accounts": 0,
+    "missing_accounts": 1,
+    "rejected_positions": 0,
+    "unvalued_positions": 0,
+    "reasons": [
+      {
+        "code": "SOURCE_UNAVAILABLE",
+        "scope": "account:dhan:dh-main"
+      }
+    ]
+  },
+  "freshness": {
+    "quote_stale_after_seconds": 120,
+    "snapshot_stale_after_seconds": 300,
+    "stale_price_positions": 1,
+    "stale_price_gross_notional": "360000.00",
+    "stale_snapshots": 0,
+    "oldest_price_age_seconds": 2700
+  },
+  "accounts": [
+    {
+      "broker": "zerodha",
+      "account_alias": "zr-main",
+      "status": "COMPLETE",
+      "reasons": [],
+      "detail": "",
+      "sections_included": [
+        "holdings",
+        "positions"
+      ],
+      "snapshot_as_of": "2026-11-27T09:29:00Z",
+      "snapshot_age_seconds": 60,
+      "snapshot_stale": false,
+      "position_count": 5,
+      "rejected_count": 0
+    },
+    {
+      "broker": "upstox",
+      "account_alias": "ux-main",
+      "status": "COMPLETE",
+      "reasons": [],
+      "detail": "",
+      "sections_included": [
+        "holdings",
+        "positions"
+      ],
+      "snapshot_as_of": "2026-11-27T09:28:30Z",
+      "snapshot_age_seconds": 90,
+      "snapshot_stale": false,
+      "position_count": 4,
+      "rejected_count": 0
+    },
+    {
+      "broker": "dhan",
+      "account_alias": "dh-main",
+      "status": "MISSING",
+      "reasons": [
+        "SOURCE_UNAVAILABLE"
+      ],
+      "detail": "broker source reported the account as unavailable",
+      "sections_included": [],
+      "snapshot_as_of": null,
+      "snapshot_age_seconds": null,
+      "snapshot_stale": false,
+      "position_count": 0,
+      "rejected_count": 0
+    }
+  ],
+  "positions": [
+    {
+      "position_id": "upstox:ux-main/FUTURE/NSE:FUT:SYN50:2026-12-29",
+      "broker": "upstox",
+      "account_alias": "ux-main",
+      "kind": "FUTURE",
+      "instrument_id": "NSE:FUT:SYN50:2026-12-29",
+      "instrument_type": "FUTURE",
+      "economic_key": "NSE:FUT:SYN50:2026-12-29",
+      "underlying_key": "IDX:SYN50",
+      "sector": "INDEX",
+      "qty": "-2",
+      "multiplier": "50",
+      "units": "-100",
+      "price": {
+        "instrument_id": "NSE:FUT:SYN50:2026-12-29",
+        "status": "FRESH",
+        "price": "24100.00",
+        "basis": "LAST",
+        "timestamp_basis": "EXCHANGE",
+        "age_seconds": 5,
+        "unit_uncertainty": "1.00",
+        "source": "fixture:market-data-aggregator",
+        "detail": null
+      },
+      "underlying_price": null,
+      "notional": "-2410000.00",
+      "market_value": null,
+      "delta": "1",
+      "delta_exposure": "-2410000.00",
+      "implied_vol": null,
+      "time_to_expiry_years": "0.08772831",
+      "value_uncertainty": "100.00",
+      "valued": true,
+      "exclusion_reasons": [],
+      "flags": [],
+      "snapshot_source": "fixture:multi-broker-mcp-gateway",
+      "snapshot_as_of": "2026-11-27T09:28:30Z"
+    },
+    {
+      "position_id": "upstox:ux-main/FUTURE/NSE:FUT:SYN50:2027-01-28",
+      "broker": "upstox",
+      "account_alias": "ux-main",
+      "kind": "FUTURE",
+      "instrument_id": "NSE:FUT:SYN50:2027-01-28",
+      "instrument_type": "FUTURE",
+      "economic_key": "NSE:FUT:SYN50:2027-01-28",
+      "underlying_key": "IDX:SYN50",
+      "sector": "INDEX",
+      "qty": "1",
+      "multiplier": "50",
+      "units": "50",
+      "price": {
+        "instrument_id": "NSE:FUT:SYN50:2027-01-28",
+        "status": "FRESH",
+        "price": "24220.00",
+        "basis": "LAST",
+        "timestamp_basis": "EXCHANGE",
+        "age_seconds": 5,
+        "unit_uncertainty": "2.00",
+        "source": "fixture:market-data-aggregator",
+        "detail": null
+      },
+      "underlying_price": null,
+      "notional": "1211000.00",
+      "market_value": null,
+      "delta": "1",
+      "delta_exposure": "1211000.00",
+      "implied_vol": null,
+      "time_to_expiry_years": "0.16992009",
+      "value_uncertainty": "100.00",
+      "valued": true,
+      "exclusion_reasons": [],
+      "flags": [],
+      "snapshot_source": "fixture:multi-broker-mcp-gateway",
+      "snapshot_as_of": "2026-11-27T09:28:30Z"
+    },
+    {
+      "position_id": "upstox:ux-main/HOLDING/BSE:EQ:SYNBANK",
+      "broker": "upstox",
+      "account_alias": "ux-main",
+      "kind": "HOLDING",
+      "instrument_id": "BSE:EQ:SYNBANK",
+      "instrument_type": "EQUITY",
+      "economic_key": "EQ:INE0SYNBK011",
+      "underlying_key": "EQ:INE0SYNBK011",
+      "sector": "FINANCIALS",
+      "qty": "50",
+      "multiplier": "1",
+      "units": "50",
+      "price": {
+        "instrument_id": "BSE:EQ:SYNBANK",
+        "status": "FRESH",
+        "price": "1499.00",
+        "basis": "LAST",
+        "timestamp_basis": "EXCHANGE",
+        "age_seconds": 5,
+        "unit_uncertainty": "1.00",
+        "source": "fixture:market-data-aggregator",
+        "detail": null
+      },
+      "underlying_price": null,
+      "notional": "74950.00",
+      "market_value": "74950.00",
+      "delta": "1",
+      "delta_exposure": "74950.00",
+      "implied_vol": null,
+      "time_to_expiry_years": null,
+      "value_uncertainty": "50.00",
+      "valued": true,
+      "exclusion_reasons": [],
+      "flags": [],
+      "snapshot_source": "fixture:multi-broker-mcp-gateway",
+      "snapshot_as_of": "2026-11-27T09:28:30Z"
+    },
+    {
+      "position_id": "upstox:ux-main/HOLDING/NSE:EQ:SYNTECH",
+      "broker": "upstox",
+      "account_alias": "ux-main",
+      "kind": "HOLDING",
+      "instrument_id": "NSE:EQ:SYNTECH",
+      "instrument_type": "EQUITY",
+      "economic_key": "EQ:INE0SYNTC011",
+      "underlying_key": "EQ:INE0SYNTC011",
+      "sector": "IT",
+      "qty": "80",
+      "multiplier": "1",
+      "units": "80",
+      "price": {
+        "instrument_id": "NSE:EQ:SYNTECH",
+        "status": "FRESH",
+        "price": "3200.00",
+        "basis": "LAST",
+        "timestamp_basis": "EXCHANGE",
+        "age_seconds": 5,
+        "unit_uncertainty": "1.00",
+        "source": "fixture:market-data-aggregator",
+        "detail": null
+      },
+      "underlying_price": null,
+      "notional": "256000.00",
+      "market_value": "256000.00",
+      "delta": "1",
+      "delta_exposure": "256000.00",
+      "implied_vol": null,
+      "time_to_expiry_years": null,
+      "value_uncertainty": "80.00",
+      "valued": true,
+      "exclusion_reasons": [],
+      "flags": [],
+      "snapshot_source": "fixture:multi-broker-mcp-gateway",
+      "snapshot_as_of": "2026-11-27T09:28:30Z"
+    },
+    {
+      "position_id": "zerodha:zr-main/FUTURE/NSE:FUT:SYN50:2026-12-29",
+      "broker": "zerodha",
+      "account_alias": "zr-main",
+      "kind": "FUTURE",
+      "instrument_id": "NSE:FUT:SYN50:2026-12-29",
+      "instrument_type": "FUTURE",
+      "economic_key": "NSE:FUT:SYN50:2026-12-29",
+      "underlying_key": "IDX:SYN50",
+      "sector": "INDEX",
+      "qty": "2",
+      "multiplier": "50",
+      "units": "100",
+      "price": {
+        "instrument_id": "NSE:FUT:SYN50:2026-12-29",
+        "status": "FRESH",
+        "price": "24100.00",
+        "basis": "LAST",
+        "timestamp_basis": "EXCHANGE",
+        "age_seconds": 5,
+        "unit_uncertainty": "1.00",
+        "source": "fixture:market-data-aggregator",
+        "detail": null
+      },
+      "underlying_price": null,
+      "notional": "2410000.00",
+      "market_value": null,
+      "delta": "1",
+      "delta_exposure": "2410000.00",
+      "implied_vol": null,
+      "time_to_expiry_years": "0.08772831",
+      "value_uncertainty": "100.00",
+      "valued": true,
+      "exclusion_reasons": [],
+      "flags": [],
+      "snapshot_source": "fixture:multi-broker-mcp-gateway",
+      "snapshot_as_of": "2026-11-27T09:29:00Z"
+    },
+    {
+      "position_id": "zerodha:zr-main/HOLDING/NSE:EQ:SYNBANK",
+      "broker": "zerodha",
+      "account_alias": "zr-main",
+      "kind": "HOLDING",
+      "instrument_id": "NSE:EQ:SYNBANK",
+      "instrument_type": "EQUITY",
+      "economic_key": "EQ:INE0SYNBK011",
+      "underlying_key": "EQ:INE0SYNBK011",
+      "sector": "FINANCIALS",
+      "qty": "200",
+      "multiplier": "1",
+      "units": "200",
+      "price": {
+        "instrument_id": "NSE:EQ:SYNBANK",
+        "status": "FRESH",
+        "price": "1500.00",
+        "basis": "LAST",
+        "timestamp_basis": "EXCHANGE",
+        "age_seconds": 5,
+        "unit_uncertainty": "0.50",
+        "source": "fixture:market-data-aggregator",
+        "detail": null
+      },
+      "underlying_price": null,
+      "notional": "300000.00",
+      "market_value": "300000.00",
+      "delta": "1",
+      "delta_exposure": "300000.00",
+      "implied_vol": null,
+      "time_to_expiry_years": null,
+      "value_uncertainty": "100.00",
+      "valued": true,
+      "exclusion_reasons": [],
+      "flags": [],
+      "snapshot_source": "fixture:multi-broker-mcp-gateway",
+      "snapshot_as_of": "2026-11-27T09:29:00Z"
+    },
+    {
+      "position_id": "zerodha:zr-main/HOLDING/NSE:EQ:SYNENRG",
+      "broker": "zerodha",
+      "account_alias": "zr-main",
+      "kind": "HOLDING",
+      "instrument_id": "NSE:EQ:SYNENRG",
+      "instrument_type": "EQUITY",
+      "economic_key": "EQ:INE0SYNEN011",
+      "underlying_key": "EQ:INE0SYNEN011",
+      "sector": "ENERGY",
+      "qty": "150",
+      "multiplier": "1",
+      "units": "150",
+      "price": {
+        "instrument_id": "NSE:EQ:SYNENRG",
+        "status": "STALE",
+        "price": "2400.00",
+        "basis": "LAST",
+        "timestamp_basis": "EXCHANGE",
+        "age_seconds": 2700,
+        "unit_uncertainty": "1.00",
+        "source": "fixture:market-data-aggregator",
+        "detail": null
+      },
+      "underlying_price": null,
+      "notional": "360000.00",
+      "market_value": "360000.00",
+      "delta": "1",
+      "delta_exposure": "360000.00",
+      "implied_vol": null,
+      "time_to_expiry_years": null,
+      "value_uncertainty": "150.00",
+      "valued": true,
+      "exclusion_reasons": [],
+      "flags": [
+        "PRICE_STALE"
+      ],
+      "snapshot_source": "fixture:multi-broker-mcp-gateway",
+      "snapshot_as_of": "2026-11-27T09:29:00Z"
+    },
+    {
+      "position_id": "zerodha:zr-main/OPTION/NSE:OPT:SYN50:2026-12-29:24500:CE",
+      "broker": "zerodha",
+      "account_alias": "zr-main",
+      "kind": "OPTION",
+      "instrument_id": "NSE:OPT:SYN50:2026-12-29:24500:CE",
+      "instrument_type": "OPTION",
+      "economic_key": "NSE:OPT:SYN50:2026-12-29:24500:CE",
+      "underlying_key": "IDX:SYN50",
+      "sector": "INDEX",
+      "qty": "-1",
+      "multiplier": "50",
+      "units": "-50",
+      "price": {
+        "instrument_id": "NSE:OPT:SYN50:2026-12-29:24500:CE",
+        "status": "FRESH",
+        "price": "210.00",
+        "basis": "LAST",
+        "timestamp_basis": "EXCHANGE",
+        "age_seconds": 5,
+        "unit_uncertainty": "1.00",
+        "source": "fixture:market-data-aggregator",
+        "detail": null
+      },
+      "underlying_price": {
+        "instrument_id": "NSE:IDX:SYN50",
+        "status": "FRESH",
+        "price": "24000.00",
+        "basis": "LAST",
+        "timestamp_basis": "EXCHANGE",
+        "age_seconds": 5,
+        "unit_uncertainty": null,
+        "source": "fixture:market-data-aggregator",
+        "detail": null
+      },
+      "notional": "-1200000.00",
+      "market_value": "-10500.00",
+      "delta": "0.352505",
+      "delta_exposure": "-423006.00",
+      "implied_vol": "0.126751",
+      "time_to_expiry_years": "0.08772831",
+      "value_uncertainty": "50.00",
+      "valued": true,
+      "exclusion_reasons": [],
+      "flags": [],
+      "snapshot_source": "fixture:multi-broker-mcp-gateway",
+      "snapshot_as_of": "2026-11-27T09:29:00Z"
+    },
+    {
+      "position_id": "zerodha:zr-main/PLEDGED_COLLATERAL/NSE:EQ:SYNBANK",
+      "broker": "zerodha",
+      "account_alias": "zr-main",
+      "kind": "PLEDGED_COLLATERAL",
+      "instrument_id": "NSE:EQ:SYNBANK",
+      "instrument_type": "EQUITY",
+      "economic_key": "EQ:INE0SYNBK011",
+      "underlying_key": "EQ:INE0SYNBK011",
+      "sector": "FINANCIALS",
+      "qty": "100",
+      "multiplier": "1",
+      "units": "100",
+      "price": {
+        "instrument_id": "NSE:EQ:SYNBANK",
+        "status": "FRESH",
+        "price": "1500.00",
+        "basis": "LAST",
+        "timestamp_basis": "EXCHANGE",
+        "age_seconds": 5,
+        "unit_uncertainty": "0.50",
+        "source": "fixture:market-data-aggregator",
+        "detail": null
+      },
+      "underlying_price": null,
+      "notional": "150000.00",
+      "market_value": "150000.00",
+      "delta": "1",
+      "delta_exposure": "150000.00",
+      "implied_vol": null,
+      "time_to_expiry_years": null,
+      "value_uncertainty": "50.00",
+      "valued": true,
+      "exclusion_reasons": [],
+      "flags": [],
+      "snapshot_source": "fixture:multi-broker-mcp-gateway",
+      "snapshot_as_of": "2026-11-27T09:29:00Z"
+    }
+  ],
+  "rejected_positions": [],
+  "exposure": {
+    "gross_notional": "8371950.00",
+    "net_notional": "1151950.00",
+    "gross_notional_after_contract_netting": "3551950.00",
+    "gross_delta_exposure": "7594956.00",
+    "net_delta_exposure": "1928944.00",
+    "netted_delta_by_underlying": "1928944.00",
+    "pledged_collateral_value": "150000.00",
+    "valuation_uncertainty": {
+      "known_amount": "780.00",
+      "positions_with_unknown_uncertainty": 0
+    },
+    "valued_positions": 9,
+    "unvalued_positions": 0,
+    "contract_groups": [
+      {
+        "economic_key": "EQ:INE0SYNBK011",
+        "instrument_type": "EQUITY",
+        "net_units": "350",
+        "fully_offset": false,
+        "accounts": [
+          "upstox:ux-main",
+          "zerodha:zr-main"
+        ],
+        "notional": {
+          "long": "524950.00",
+          "short": "0",
+          "gross": "524950.00",
+          "net": "524950.00",
+          "position_count": 3
+        }
+      },
+      {
+        "economic_key": "EQ:INE0SYNEN011",
+        "instrument_type": "EQUITY",
+        "net_units": "150",
+        "fully_offset": false,
+        "accounts": [
+          "zerodha:zr-main"
+        ],
+        "notional": {
+          "long": "360000.00",
+          "short": "0",
+          "gross": "360000.00",
+          "net": "360000.00",
+          "position_count": 1
+        }
+      },
+      {
+        "economic_key": "EQ:INE0SYNTC011",
+        "instrument_type": "EQUITY",
+        "net_units": "80",
+        "fully_offset": false,
+        "accounts": [
+          "upstox:ux-main"
+        ],
+        "notional": {
+          "long": "256000.00",
+          "short": "0",
+          "gross": "256000.00",
+          "net": "256000.00",
+          "position_count": 1
+        }
+      },
+      {
+        "economic_key": "NSE:FUT:SYN50:2026-12-29",
+        "instrument_type": "FUTURE",
+        "net_units": "0",
+        "fully_offset": true,
+        "accounts": [
+          "upstox:ux-main",
+          "zerodha:zr-main"
+        ],
+        "notional": {
+          "long": "2410000.00",
+          "short": "-2410000.00",
+          "gross": "4820000.00",
+          "net": "0.00",
+          "position_count": 2
+        }
+      },
+      {
+        "economic_key": "NSE:FUT:SYN50:2027-01-28",
+        "instrument_type": "FUTURE",
+        "net_units": "50",
+        "fully_offset": false,
+        "accounts": [
+          "upstox:ux-main"
+        ],
+        "notional": {
+          "long": "1211000.00",
+          "short": "0",
+          "gross": "1211000.00",
+          "net": "1211000.00",
+          "position_count": 1
+        }
+      },
+      {
+        "economic_key": "NSE:OPT:SYN50:2026-12-29:24500:CE",
+        "instrument_type": "OPTION",
+        "net_units": "-50",
+        "fully_offset": false,
+        "accounts": [
+          "zerodha:zr-main"
+        ],
+        "notional": {
+          "long": "0",
+          "short": "-1200000.00",
+          "gross": "1200000.00",
+          "net": "-1200000.00",
+          "position_count": 1
+        }
+      }
+    ],
+    "by_underlying": [
+      {
+        "underlying_key": "EQ:INE0SYNBK011",
+        "sector": "FINANCIALS",
+        "delta_exposure": {
+          "long": "524950.00",
+          "short": "0",
+          "gross": "524950.00",
+          "net": "524950.00",
+          "position_count": 3
+        },
+        "share_of_netted_delta": "0.272144"
+      },
+      {
+        "underlying_key": "EQ:INE0SYNEN011",
+        "sector": "ENERGY",
+        "delta_exposure": {
+          "long": "360000.00",
+          "short": "0",
+          "gross": "360000.00",
+          "net": "360000.00",
+          "position_count": 1
+        },
+        "share_of_netted_delta": "0.186631"
+      },
+      {
+        "underlying_key": "EQ:INE0SYNTC011",
+        "sector": "IT",
+        "delta_exposure": {
+          "long": "256000.00",
+          "short": "0",
+          "gross": "256000.00",
+          "net": "256000.00",
+          "position_count": 1
+        },
+        "share_of_netted_delta": "0.132715"
+      },
+      {
+        "underlying_key": "IDX:SYN50",
+        "sector": "INDEX",
+        "delta_exposure": {
+          "long": "3621000.00",
+          "short": "-2833006.00",
+          "gross": "6454006.00",
+          "net": "787994.00",
+          "position_count": 4
+        },
+        "share_of_netted_delta": "0.408511"
+      }
+    ],
+    "by_sector": [
+      {
+        "sector": "ENERGY",
+        "delta_exposure": {
+          "long": "360000.00",
+          "short": "0",
+          "gross": "360000.00",
+          "net": "360000.00",
+          "position_count": 1
+        },
+        "abs_net_by_underlying": "360000.00",
+        "share_of_netted_delta": "0.186631"
+      },
+      {
+        "sector": "FINANCIALS",
+        "delta_exposure": {
+          "long": "524950.00",
+          "short": "0",
+          "gross": "524950.00",
+          "net": "524950.00",
+          "position_count": 3
+        },
+        "abs_net_by_underlying": "524950.00",
+        "share_of_netted_delta": "0.272144"
+      },
+      {
+        "sector": "INDEX",
+        "delta_exposure": {
+          "long": "3621000.00",
+          "short": "-2833006.00",
+          "gross": "6454006.00",
+          "net": "787994.00",
+          "position_count": 4
+        },
+        "abs_net_by_underlying": "787994.00",
+        "share_of_netted_delta": "0.408511"
+      },
+      {
+        "sector": "IT",
+        "delta_exposure": {
+          "long": "256000.00",
+          "short": "0",
+          "gross": "256000.00",
+          "net": "256000.00",
+          "position_count": 1
+        },
+        "abs_net_by_underlying": "256000.00",
+        "share_of_netted_delta": "0.132715"
+      }
+    ],
+    "notional_by_kind": {
+      "FUTURE": {
+        "long": "3621000.00",
+        "short": "-2410000.00",
+        "gross": "6031000.00",
+        "net": "1211000.00",
+        "position_count": 3
+      },
+      "HOLDING": {
+        "long": "990950.00",
+        "short": "0",
+        "gross": "990950.00",
+        "net": "990950.00",
+        "position_count": 4
+      },
+      "OPTION": {
+        "long": "0",
+        "short": "-1200000.00",
+        "gross": "1200000.00",
+        "net": "-1200000.00",
+        "position_count": 1
+      },
+      "PLEDGED_COLLATERAL": {
+        "long": "150000.00",
+        "short": "0",
+        "gross": "150000.00",
+        "net": "150000.00",
+        "position_count": 1
+      }
+    },
+    "notional_by_account": {
+      "upstox:ux-main": {
+        "long": "1541950.00",
+        "short": "-2410000.00",
+        "gross": "3951950.00",
+        "net": "-868050.00",
+        "position_count": 4
+      },
+      "zerodha:zr-main": {
+        "long": "3220000.00",
+        "short": "-1200000.00",
+        "gross": "4420000.00",
+        "net": "2020000.00",
+        "position_count": 5
+      }
+    }
+  },
+  "stress": {
+    "library_id": "fixture-stress-v1",
+    "library_sha256": "a16872c7fc3fbd1c5996f6d6f399a5546fa1dc91405804e7635003a27ddff0d1",
+    "results": [
+      {
+        "scenario_id": "SCN-EQ-DOWN-10",
+        "version": "1",
+        "name": "Broad equity -10%, volatility +5 points",
+        "complete": true,
+        "positions_included": 9,
+        "positions_excluded": 0,
+        "total_pnl": "-224916.42",
+        "linear_pnl": "-235195.00",
+        "option_pnl": "10278.58",
+        "pnl_by_underlying": {
+          "EQ:INE0SYNBK011": "-52495.00",
+          "EQ:INE0SYNEN011": "-36000.00",
+          "EQ:INE0SYNTC011": "-25600.00",
+          "IDX:SYN50": "-110821.42"
+        },
+        "pnl_by_account": {
+          "upstox:ux-main": "86805.00",
+          "zerodha:zr-main": "-311721.42"
+        },
+        "pnl_by_position": {
+          "upstox:ux-main/FUTURE/NSE:FUT:SYN50:2026-12-29": "241000.00",
+          "upstox:ux-main/FUTURE/NSE:FUT:SYN50:2027-01-28": "-121100.00",
+          "upstox:ux-main/HOLDING/BSE:EQ:SYNBANK": "-7495.00",
+          "upstox:ux-main/HOLDING/NSE:EQ:SYNTECH": "-25600.00",
+          "zerodha:zr-main/FUTURE/NSE:FUT:SYN50:2026-12-29": "-241000.00",
+          "zerodha:zr-main/HOLDING/NSE:EQ:SYNBANK": "-30000.00",
+          "zerodha:zr-main/HOLDING/NSE:EQ:SYNENRG": "-36000.00",
+          "zerodha:zr-main/OPTION/NSE:OPT:SYN50:2026-12-29:24500:CE": "10278.58",
+          "zerodha:zr-main/PLEDGED_COLLATERAL/NSE:EQ:SYNBANK": "-15000.00"
+        }
+      },
+      {
+        "scenario_id": "SCN-EQ-UP-10",
+        "version": "1",
+        "name": "Broad equity +10%, volatility -2 points",
+        "complete": true,
+        "positions_included": 9,
+        "positions_excluded": 0,
+        "total_pnl": "143659.16",
+        "linear_pnl": "235195.00",
+        "option_pnl": "-91535.84",
+        "pnl_by_underlying": {
+          "EQ:INE0SYNBK011": "52495.00",
+          "EQ:INE0SYNEN011": "36000.00",
+          "EQ:INE0SYNTC011": "25600.00",
+          "IDX:SYN50": "29564.16"
+        },
+        "pnl_by_account": {
+          "upstox:ux-main": "-86805.00",
+          "zerodha:zr-main": "230464.16"
+        },
+        "pnl_by_position": {
+          "upstox:ux-main/FUTURE/NSE:FUT:SYN50:2026-12-29": "-241000.00",
+          "upstox:ux-main/FUTURE/NSE:FUT:SYN50:2027-01-28": "121100.00",
+          "upstox:ux-main/HOLDING/BSE:EQ:SYNBANK": "7495.00",
+          "upstox:ux-main/HOLDING/NSE:EQ:SYNTECH": "25600.00",
+          "zerodha:zr-main/FUTURE/NSE:FUT:SYN50:2026-12-29": "241000.00",
+          "zerodha:zr-main/HOLDING/NSE:EQ:SYNBANK": "30000.00",
+          "zerodha:zr-main/HOLDING/NSE:EQ:SYNENRG": "36000.00",
+          "zerodha:zr-main/OPTION/NSE:OPT:SYN50:2026-12-29:24500:CE": "-91535.84",
+          "zerodha:zr-main/PLEDGED_COLLATERAL/NSE:EQ:SYNBANK": "15000.00"
+        }
+      },
+      {
+        "scenario_id": "SCN-FIN-DOWN-15",
+        "version": "1",
+        "name": "Financials -15%, everything else unchanged",
+        "complete": true,
+        "positions_included": 9,
+        "positions_excluded": 0,
+        "total_pnl": "-78742.50",
+        "linear_pnl": "-78742.50",
+        "option_pnl": "0.00",
+        "pnl_by_underlying": {
+          "EQ:INE0SYNBK011": "-78742.50",
+          "EQ:INE0SYNEN011": "0.00",
+          "EQ:INE0SYNTC011": "0.00",
+          "IDX:SYN50": "0.00"
+        },
+        "pnl_by_account": {
+          "upstox:ux-main": "-11242.50",
+          "zerodha:zr-main": "-67500.00"
+        },
+        "pnl_by_position": {
+          "upstox:ux-main/FUTURE/NSE:FUT:SYN50:2026-12-29": "0.00",
+          "upstox:ux-main/FUTURE/NSE:FUT:SYN50:2027-01-28": "0.00",
+          "upstox:ux-main/HOLDING/BSE:EQ:SYNBANK": "-11242.50",
+          "upstox:ux-main/HOLDING/NSE:EQ:SYNTECH": "0.00",
+          "zerodha:zr-main/FUTURE/NSE:FUT:SYN50:2026-12-29": "0.00",
+          "zerodha:zr-main/HOLDING/NSE:EQ:SYNBANK": "-45000.00",
+          "zerodha:zr-main/HOLDING/NSE:EQ:SYNENRG": "0.00",
+          "zerodha:zr-main/OPTION/NSE:OPT:SYN50:2026-12-29:24500:CE": "0.00",
+          "zerodha:zr-main/PLEDGED_COLLATERAL/NSE:EQ:SYNBANK": "-22500.00"
+        }
+      }
+    ]
+  },
+  "limits": {
+    "summary": {
+      "OK": 0,
+      "BREACH": 2,
+      "INDETERMINATE": 11
+    },
+    "breaches": [
+      {
+        "limit_id": "max_underlying_share",
+        "metric": "share_of_netted_delta",
+        "scope": "underlying:IDX:SYN50",
+        "observed": "0.408511",
+        "threshold": "0.30",
+        "excess": "0.108511",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_sector_share",
+        "metric": "share_of_netted_delta",
+        "scope": "sector:INDEX",
+        "observed": "0.408511",
+        "threshold": "0.40",
+        "excess": "0.008511",
+        "evaluated_on_partial_data": true
+      }
+    ],
+    "checks": [
+      {
+        "limit_id": "max_gross_notional",
+        "metric": "gross_notional",
+        "scope": "portfolio",
+        "observed": "8371950.00",
+        "threshold": "15000000",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_abs_net_delta_exposure",
+        "metric": "abs_net_delta_exposure",
+        "scope": "portfolio",
+        "observed": "1928944.00",
+        "threshold": "2500000",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_underlying_share",
+        "metric": "share_of_netted_delta",
+        "scope": "underlying:EQ:INE0SYNBK011",
+        "observed": "0.272144",
+        "threshold": "0.30",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_underlying_share",
+        "metric": "share_of_netted_delta",
+        "scope": "underlying:EQ:INE0SYNEN011",
+        "observed": "0.186631",
+        "threshold": "0.30",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_underlying_share",
+        "metric": "share_of_netted_delta",
+        "scope": "underlying:EQ:INE0SYNTC011",
+        "observed": "0.132715",
+        "threshold": "0.30",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_underlying_share",
+        "metric": "share_of_netted_delta",
+        "scope": "underlying:IDX:SYN50",
+        "observed": "0.408511",
+        "threshold": "0.30",
+        "status": "BREACH",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_sector_share",
+        "metric": "share_of_netted_delta",
+        "scope": "sector:ENERGY",
+        "observed": "0.186631",
+        "threshold": "0.40",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_sector_share",
+        "metric": "share_of_netted_delta",
+        "scope": "sector:FINANCIALS",
+        "observed": "0.272144",
+        "threshold": "0.40",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_sector_share",
+        "metric": "share_of_netted_delta",
+        "scope": "sector:INDEX",
+        "observed": "0.408511",
+        "threshold": "0.40",
+        "status": "BREACH",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_sector_share",
+        "metric": "share_of_netted_delta",
+        "scope": "sector:IT",
+        "observed": "0.132715",
+        "threshold": "0.40",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_stress_loss",
+        "metric": "stress_loss",
+        "scope": "scenario:SCN-EQ-DOWN-10",
+        "observed": "224916.42",
+        "threshold": "250000",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_stress_loss",
+        "metric": "stress_loss",
+        "scope": "scenario:SCN-EQ-UP-10",
+        "observed": "0.00",
+        "threshold": "250000",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      },
+      {
+        "limit_id": "max_stress_loss",
+        "metric": "stress_loss",
+        "scope": "scenario:SCN-FIN-DOWN-15",
+        "observed": "78742.50",
+        "threshold": "250000",
+        "status": "INDETERMINATE",
+        "evaluated_on_partial_data": true
+      }
+    ]
+  },
+  "historical_risk": {
+    "status": "COMPUTED",
+    "reason": null,
+    "detail": null,
+    "method": "historical simulation; 1-day horizon; delta-linear (pnl_t = sum over underlyings of net delta exposure x simple daily return); VaR = k-th worst pnl and ES = mean of k worst, k = ceil(n x (1 - confidence))",
+    "observations": 250,
+    "window_start": "2025-12-12",
+    "window_end": "2026-11-26",
+    "dates_dropped_in_alignment": 0,
+    "daily_volatility": "18914.58",
+    "annualised_volatility": "300259.59",
+    "tail_metrics": [
+      {
+        "confidence": "0.95",
+        "tail_observations": 13,
+        "value_at_risk": "30746.21",
+        "expected_shortfall": "39596.52"
+      },
+      {
+        "confidence": "0.99",
+        "tail_observations": 3,
+        "value_at_risk": "46471.82",
+        "expected_shortfall": "48318.37"
+      }
+    ],
+    "underlyings": [
+      "EQ:INE0SYNBK011",
+      "EQ:INE0SYNEN011",
+      "EQ:INE0SYNTC011",
+      "IDX:SYN50"
+    ],
+    "based_on_partial_data": true
+  },
+  "warnings": [
+    {
+      "code": "SOURCE_UNAVAILABLE",
+      "scope": "account:dhan:dh-main",
+      "message": "Account is missing from the aggregate: broker source reported the account as unavailable",
+      "affects_completeness": true
+    },
+    {
+      "code": "PRICE_STALE",
+      "scope": "position:zerodha:zr-main/HOLDING/NSE:EQ:SYNENRG",
+      "message": "Valued with a price that is 2700s old",
+      "affects_completeness": false
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "manifest",
+      "path": "scenarios/degraded/manifest.json",
+      "schema_version": "cbpr.scenario_manifest.v1",
+      "source": null,
+      "effective": null,
+      "ingested_at": null,
+      "sha256": "72c0cb61c900fa502ef3bf3ce62e17574df02526c5181f4bd1007245a15a6e3d"
+    },
+    {
+      "kind": "instrument_master",
+      "path": "reference/instruments.v1.json",
+      "schema_version": "cbpr.instrument_master.v1",
+      "source": "fixture:instrument-master-service",
+      "effective": "2026-11-27",
+      "ingested_at": "2026-11-27T03:00:00Z",
+      "sha256": "7bcb7e1a81c4a1df39b6a955db69c7b6b47c9b92120ce5614e3757c0350a9455"
+    },
+    {
+      "kind": "quotes",
+      "path": "market/quotes_stale_energy.v1.json",
+      "schema_version": "cbpr.quote_set.v1",
+      "source": "fixture:market-data-aggregator",
+      "effective": null,
+      "ingested_at": "2026-11-27T09:29:59Z",
+      "sha256": "d4926a13d33ade64a0d603ddfb98884ef63d14de67e4ff501f6ba61f2fd071b9"
+    },
+    {
+      "kind": "sector_map",
+      "path": "reference/sectors.v1.json",
+      "schema_version": "cbpr.sector_map.v1",
+      "source": "fixture:sector-classification",
+      "effective": "2026-11-27",
+      "ingested_at": null,
+      "sha256": "b0048de1e299e876d52d23bb8b68313f5f0772e9ec3006a3ba6da88981b52d4b"
+    },
+    {
+      "kind": "price_history",
+      "path": "market/closes_daily.csv",
+      "schema_version": null,
+      "source": null,
+      "effective": null,
+      "ingested_at": null,
+      "sha256": "bd72e9ed5c058dae4a20320236dbcd04ac5e9dac1fc629d37b317a68b4b77f18"
+    },
+    {
+      "kind": "broker_snapshot",
+      "path": "brokers/zerodha_zr-main.v1.json",
+      "schema_version": "cbpr.broker_snapshot.v1",
+      "source": "fixture:multi-broker-mcp-gateway",
+      "effective": "2026-11-27T09:29:00Z",
+      "ingested_at": "2026-11-27T09:29:02Z",
+      "sha256": "2893d5da2167200ad9ed3979531b3d38a1e1e07480ab34a943d6778dd6190228"
+    },
+    {
+      "kind": "broker_snapshot",
+      "path": "brokers/upstox_ux-main.v1.json",
+      "schema_version": "cbpr.broker_snapshot.v1",
+      "source": "fixture:multi-broker-mcp-gateway",
+      "effective": "2026-11-27T09:28:30Z",
+      "ingested_at": "2026-11-27T09:28:32Z",
+      "sha256": "f22ab684cf03c0d029da87de72029aeb823fbf63c38a8a14bee87acf7625e45c"
+    },
+    {
+      "kind": "broker_snapshot",
+      "path": "brokers/dhan_dh-main.unavailable.v1.json",
+      "schema_version": "cbpr.broker_snapshot.v1",
+      "source": "fixture:multi-broker-mcp-gateway",
+      "effective": "2026-11-27T09:29:30Z",
+      "ingested_at": "2026-11-27T09:29:32Z",
+      "sha256": "5dc5e7ed13a1b43ee4cc268d2359614126a69eb2e64e1d9909664ca70f4e3f78"
+    }
+  ],
+  "config": {
+    "config_id": "fixture-default-v1",
+    "sha256": "e8120dd1da101490a91be1a0c31bf93e44ab21b4287d52e2044e1fc95245c063"
+  },
+  "assumptions": [
+    {
+      "id": "A1-quantity",
+      "text": "qty is shares for cash equities and lots for derivatives; multiplier is the contract lot size from the instrument master (1 for cash); notional = qty x multiplier x price."
+    },
+    {
+      "id": "A2-notional",
+      "text": "Cash and futures notional use the instrument's own price. Option notional uses the underlying spot and is signed by position side, so it is not a directional measure; use delta exposure for direction. Futures carry no market value because entry prices are not an input."
+    },
+    {
+      "id": "A3-netting",
+      "text": "Positions net only when economically equivalent: the same ISIN for cash (across NSE and BSE), or the identical derivative contract. Gross notional is always the sum of absolute line notionals and is never reduced by netting."
+    },
+    {
+      "id": "A4-pledged",
+      "text": "Pledged shares remain owned and keep full market exposure; they are reported as a separate position kind. Margin haircuts are not modelled."
+    },
+    {
+      "id": "A5-prices",
+      "text": "Mark is last traded price, else bid-ask mid. A price older than 120s is used and flagged stale; a missing price excludes the position. Uncertainty is half the bid-ask spread per unit and is unknown without a two-sided quote."
+    },
+    {
+      "id": "A6-options",
+      "text": "Option model: black-scholes-merton (Trading-Risk/stress-testing-platform, European, q=0). Risk-free rate 0.065 (configured assumption), ACT/365, expiry at 15:30 IST. Implied volatility is solved from the option premium and the underlying spot; delta comes from that fit."
+    },
+    {
+      "id": "A7-stress",
+      "text": "Stress shocks are instantaneous and deterministic. Linear positions lose notional x shock; options are fully revalued at the shocked spot and shifted volatility. Unvalued positions are excluded and make a scenario incomplete."
+    },
+    {
+      "id": "A8-historical",
+      "text": "historical simulation; 1-day horizon; delta-linear (pnl_t = sum over underlyings of net delta exposure x simple daily return); VaR = k-th worst pnl and ES = mean of k worst, k = ceil(n x (1 - confidence))"
+    },
+    {
+      "id": "A9-rounding",
+      "text": "Money is INR in exact decimals, quantised to paise with banker's rounding. Model outputs are quantised (volatility and delta to 6 dp, unit option price to 4 dp) before they are multiplied into money."
+    },
+    {
+      "id": "A10-data",
+      "text": "Fixture mode uses generated, synthetic instruments, prices and positions. Nothing here is real market or account data, and no result is investment advice."
+    }
+  ]
+}

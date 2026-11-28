@@ -1,0 +1,240 @@
+{
+  "AuthSession": [
+    "broker",
+    "session_id",
+    "issued_at",
+    "expires_at",
+    "scopes"
+  ],
+  "BenchmarkReport": [
+    "schema_version",
+    "metadata",
+    "caveats",
+    "rest",
+    "streams",
+    "rate_usage",
+    "assumptions"
+  ],
+  "BenchmarkReport.rest[].brokers[]": [
+    "broker",
+    "endpoint",
+    "endpoint_verified",
+    "coverage",
+    "coverage_ratio",
+    "status_counts",
+    "error_rate",
+    "rate_limited",
+    "auth_errors",
+    "source_ts",
+    "metrics",
+    "halted",
+    "halt_reason (omitempty)"
+  ],
+  "BenchmarkReport.streams[].brokers[]": [
+    "broker",
+    "connect_attempts",
+    "connect_status_counts",
+    "ticks",
+    "ticks_with_source_ts",
+    "ticks_without_source_ts",
+    "missed_ticks",
+    "outages",
+    "unrecovered_outages",
+    "metrics",
+    "halted",
+    "halt_reason (omitempty)"
+  ],
+  "CapabilityMatrix": [
+    "schema_version",
+    "docs_checked_on",
+    "brokers"
+  ],
+  "CapabilityMatrix.brokers[].operations[]": [
+    "operation",
+    "endpoint (omitempty)",
+    "rate_group",
+    "fixture",
+    "live_read_only",
+    "reason (omitempty)",
+    "source_ts",
+    "verification (omitempty)"
+  ],
+  "Coverage": [
+    "scheduled",
+    "scheduled_measured",
+    "sent",
+    "measured",
+    "ok",
+    "skipped_overrun",
+    "skipped_backoff",
+    "skipped_halted",
+    "skipped_canceled"
+  ],
+  "InstrumentRef": [
+    "instrument_id",
+    "exchange",
+    "segment",
+    "symbol",
+    "tick_size_paise",
+    "synthetic",
+    "effective_from",
+    "effective_to (omitempty)",
+    "broker_keys"
+  ],
+  "PercentileSummary": [
+    "schema_version",
+    "metric",
+    "unit",
+    "count",
+    "min_ns",
+    "max_ns",
+    "mean_ns",
+    "p50",
+    "p95",
+    "p99",
+    "confidence_level",
+    "significant_figures",
+    "excluded_negative",
+    "excluded_out_of_range"
+  ],
+  "PercentileSummary.p50": [
+    "quantile",
+    "value_ns",
+    "ci_low_ns",
+    "ci_high_ns",
+    "reliable",
+    "caveat (omitempty)"
+  ],
+  "ProbePlan": [
+    "schema_version",
+    "id",
+    "endpoint",
+    "rate",
+    "window",
+    "phase (omitempty)",
+    "timeout",
+    "connection (omitempty)",
+    "stream (omitempty)"
+  ],
+  "ProbePlan.rate": [
+    "max_requests",
+    "per"
+  ],
+  "ProbePlan.stream": [
+    "stale_after",
+    "backoff_initial",
+    "backoff_max"
+  ],
+  "ProbePlan.window": [
+    "duration",
+    "warmup"
+  ],
+  "RunComparison": [
+    "schema_version",
+    "baseline_run_id",
+    "candidate_run_id",
+    "differences",
+    "rows"
+  ],
+  "RunComparison.rows[]": [
+    "plan_id",
+    "broker",
+    "metric",
+    "quantile",
+    "baseline_n",
+    "candidate_n",
+    "baseline_ns",
+    "candidate_ns",
+    "delta_ns",
+    "delta_pct",
+    "verdict"
+  ],
+  "RunConfig": [
+    "schema_version",
+    "run_id",
+    "mode",
+    "seed",
+    "brokers",
+    "instrument_id",
+    "instrument_master_file",
+    "auth_sessions_file",
+    "stagger",
+    "auth_halt_after (omitempty)",
+    "max_budget_utilization (omitempty)",
+    "clock",
+    "fixture (omitempty)",
+    "live (omitempty)",
+    "plans"
+  ],
+  "RunMetadata": [
+    "schema_version",
+    "run_id",
+    "mode",
+    "transport",
+    "seed",
+    "config_sha256",
+    "scenario_id (omitempty)",
+    "started_at",
+    "finished_at",
+    "started_at_ist",
+    "inside_cash_session",
+    "complete",
+    "incomplete_reason (omitempty)",
+    "tool",
+    "clock",
+    "brokers",
+    "plans",
+    "instrument",
+    "max_budget_utilization"
+  ],
+  "RunMetadata.brokers[]": [
+    "broker",
+    "host",
+    "credential_source",
+    "session_id (omitempty)"
+  ],
+  "RunMetadata.clock": [
+    "monotonic_source",
+    "monotonic_granularity_ns",
+    "read_overhead_ns",
+    "wall_sync",
+    "wall_offset_bound_ns",
+    "required_max_offset_ns",
+    "age_comparable"
+  ],
+  "RunMetadata.tool": [
+    "name",
+    "version",
+    "go_version",
+    "goos",
+    "goarch",
+    "num_cpu"
+  ],
+  "Sample": [
+    "schema_version",
+    "run_id",
+    "plan_id",
+    "broker",
+    "operation",
+    "slot",
+    "correlation_id",
+    "warmup",
+    "intended_ns",
+    "start_ns",
+    "end_ns",
+    "observed_at_unix_ns",
+    "source_ts_unix_ns",
+    "source_ts_kind",
+    "source_ts_invalid (omitempty)",
+    "status",
+    "http_status",
+    "phases"
+  ],
+  "Sample.phases": [
+    "dns_ns",
+    "connect_ns",
+    "tls_ns",
+    "ttfb_ns",
+    "conn_reused"
+  ]
+}

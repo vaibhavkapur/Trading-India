@@ -1,0 +1,486 @@
+{
+  "schema_version": "1.0",
+  "mode": "fixture",
+  "broker_checks": "unverified",
+  "spread": {
+    "schema_version": "1.0",
+    "early_exit": null,
+    "scenario_id": "scenario-0fc580e82c784ec9f020f1bc",
+    "strategy_id": "strategy-87452e2876092b9dfed07d3b",
+    "provenance": {
+      "snapshot_id": "nifty-research-20261123-v1",
+      "source": "synthetic-options-desk",
+      "mode": "fixture",
+      "effective_date": "2026-11-23",
+      "observed_at": "2026-11-23T04:30:00Z",
+      "ingested_at": "2026-11-23T04:30:01Z",
+      "as_of": "2026-11-23T04:30:02Z",
+      "age_seconds": 2.0
+    },
+    "underlying": "NIFTY",
+    "currency": "INR",
+    "legs": [
+      {
+        "expiry": "2026-12-15",
+        "strike_paise": 2500000,
+        "right": "CE",
+        "signed_lots": 1,
+        "instrument_id": "DEMO-C25000",
+        "lot_units": 50,
+        "signed_units": 50,
+        "premium_paise": 12000
+      },
+      {
+        "expiry": "2026-12-15",
+        "strike_paise": 2520000,
+        "right": "CE",
+        "signed_lots": -1,
+        "instrument_id": "DEMO-C25200",
+        "lot_units": 50,
+        "signed_units": -50,
+        "premium_paise": 4500
+      }
+    ],
+    "payoff": {
+      "schema_version": "1.0",
+      "points": [
+        {
+          "spot_paise": 0,
+          "pnl_paise": -379000
+        },
+        {
+          "spot_paise": 2250000,
+          "pnl_paise": -379000
+        },
+        {
+          "spot_paise": 2375000,
+          "pnl_paise": -379000
+        },
+        {
+          "spot_paise": 2500000,
+          "pnl_paise": -379000
+        },
+        {
+          "spot_paise": 2520000,
+          "pnl_paise": 621000
+        },
+        {
+          "spot_paise": 2625000,
+          "pnl_paise": 621000
+        },
+        {
+          "spot_paise": 2750000,
+          "pnl_paise": 621000
+        }
+      ],
+      "fees_paise": 4000,
+      "net_premium_debit_paise": 375000,
+      "loss_type": "bounded",
+      "max_loss_paise": 379000
+    },
+    "greeks": {
+      "delta_units": 3.44666228,
+      "gamma_units_per_inr": 0.00088756,
+      "vega_inr_per_vol_point": -3.80844376,
+      "theta_inr_per_day": 15.5913475,
+      "rho_inr_per_rate_point": 50.26246493
+    },
+    "margin": {
+      "schema_version": "1.0",
+      "method": "fixture-gross-v1",
+      "estimated_paise": 15600000
+    },
+    "shocks": [
+      {
+        "spot_change_bps": -1000,
+        "spot_paise": 2250000,
+        "expiry_pnl_paise": -379000,
+        "estimated_margin_paise": 14100000
+      },
+      {
+        "spot_change_bps": -500,
+        "spot_paise": 2375000,
+        "expiry_pnl_paise": -379000,
+        "estimated_margin_paise": 14850000
+      },
+      {
+        "spot_change_bps": 0,
+        "spot_paise": 2500000,
+        "expiry_pnl_paise": -379000,
+        "estimated_margin_paise": 15600000
+      },
+      {
+        "spot_change_bps": 500,
+        "spot_paise": 2625000,
+        "expiry_pnl_paise": 621000,
+        "estimated_margin_paise": 16350000
+      },
+      {
+        "spot_change_bps": 1000,
+        "spot_paise": 2750000,
+        "expiry_pnl_paise": 621000,
+        "estimated_margin_paise": 17100000
+      }
+    ],
+    "explanation": "The position has a net premium debit of ₹3,750.00 and ₹40.00 of modeled fees. The largest modeled expiry loss is ₹3,790.00 across nonnegative index levels. At replay time, a one-point index rise changes the modeled position value by approximately ₹3.45, holding other inputs fixed. The gross fixture margin estimate is ₹156,000.00.",
+    "warnings": [
+      "Synthetic research scenario. Actual premiums, fees and margin can differ.",
+      "Finite spot shocks illustrate outcomes within the sampled range."
+    ]
+  },
+  "early_exit": {
+    "schema_version": "1.0",
+    "early_exit": {
+      "at": "2026-11-26T04:30:02Z",
+      "spot_paise": 2510000,
+      "mark_pnl_paise": 26700,
+      "full_close_pnl_paise": 20450,
+      "fills": [
+        {
+          "instrument_id": "DEMO-C25000",
+          "net_position_units": 50,
+          "mark_paise_per_unit": 50781,
+          "closing_price_paise_per_unit": 50731,
+          "filled_units": 50,
+          "remaining_units": 0
+        },
+        {
+          "instrument_id": "DEMO-C25200",
+          "net_position_units": -50,
+          "mark_paise_per_unit": 42667,
+          "closing_price_paise_per_unit": 42742,
+          "filled_units": 50,
+          "remaining_units": 0
+        }
+      ]
+    },
+    "scenario_id": "scenario-ee73c67eb0d9bb19625076b1",
+    "strategy_id": "strategy-87452e2876092b9dfed07d3b",
+    "provenance": {
+      "snapshot_id": "nifty-research-20261123-v1",
+      "source": "synthetic-options-desk",
+      "mode": "fixture",
+      "effective_date": "2026-11-23",
+      "observed_at": "2026-11-23T04:30:00Z",
+      "ingested_at": "2026-11-23T04:30:01Z",
+      "as_of": "2026-11-23T04:30:02Z",
+      "age_seconds": 2.0
+    },
+    "underlying": "NIFTY",
+    "currency": "INR",
+    "legs": [
+      {
+        "expiry": "2026-12-15",
+        "strike_paise": 2500000,
+        "right": "CE",
+        "signed_lots": 1,
+        "instrument_id": "DEMO-C25000",
+        "lot_units": 50,
+        "signed_units": 50,
+        "premium_paise": 12000
+      },
+      {
+        "expiry": "2026-12-15",
+        "strike_paise": 2520000,
+        "right": "CE",
+        "signed_lots": -1,
+        "instrument_id": "DEMO-C25200",
+        "lot_units": 50,
+        "signed_units": -50,
+        "premium_paise": 4500
+      }
+    ],
+    "payoff": {
+      "schema_version": "1.0",
+      "points": [
+        {
+          "spot_paise": 0,
+          "pnl_paise": -379000
+        },
+        {
+          "spot_paise": 2250000,
+          "pnl_paise": -379000
+        },
+        {
+          "spot_paise": 2375000,
+          "pnl_paise": -379000
+        },
+        {
+          "spot_paise": 2500000,
+          "pnl_paise": -379000
+        },
+        {
+          "spot_paise": 2520000,
+          "pnl_paise": 621000
+        },
+        {
+          "spot_paise": 2625000,
+          "pnl_paise": 621000
+        },
+        {
+          "spot_paise": 2750000,
+          "pnl_paise": 621000
+        }
+      ],
+      "fees_paise": 4000,
+      "net_premium_debit_paise": 375000,
+      "loss_type": "bounded",
+      "max_loss_paise": 379000
+    },
+    "greeks": {
+      "delta_units": 3.44666228,
+      "gamma_units_per_inr": 0.00088756,
+      "vega_inr_per_vol_point": -3.80844376,
+      "theta_inr_per_day": 15.5913475,
+      "rho_inr_per_rate_point": 50.26246493
+    },
+    "margin": {
+      "schema_version": "1.0",
+      "method": "fixture-gross-v1",
+      "estimated_paise": 15600000
+    },
+    "shocks": [
+      {
+        "spot_change_bps": -1000,
+        "spot_paise": 2250000,
+        "expiry_pnl_paise": -379000,
+        "estimated_margin_paise": 14100000
+      },
+      {
+        "spot_change_bps": -500,
+        "spot_paise": 2375000,
+        "expiry_pnl_paise": -379000,
+        "estimated_margin_paise": 14850000
+      },
+      {
+        "spot_change_bps": 0,
+        "spot_paise": 2500000,
+        "expiry_pnl_paise": -379000,
+        "estimated_margin_paise": 15600000
+      },
+      {
+        "spot_change_bps": 500,
+        "spot_paise": 2625000,
+        "expiry_pnl_paise": 621000,
+        "estimated_margin_paise": 16350000
+      },
+      {
+        "spot_change_bps": 1000,
+        "spot_paise": 2750000,
+        "expiry_pnl_paise": 621000,
+        "estimated_margin_paise": 17100000
+      }
+    ],
+    "explanation": "The position has a net premium debit of ₹3,750.00 and ₹40.00 of modeled fees. The largest modeled expiry loss is ₹3,790.00 across nonnegative index levels. At replay time, a one-point index rise changes the modeled position value by approximately ₹3.45, holding other inputs fixed. The gross fixture margin estimate is ₹156,000.00.",
+    "warnings": [
+      "Synthetic research scenario. Actual premiums, fees and margin can differ.",
+      "Finite spot shocks illustrate outcomes within the sampled range."
+    ]
+  },
+  "long_call": {
+    "schema_version": "1.0",
+    "early_exit": null,
+    "scenario_id": "scenario-9686dc355efadc3c02577d59",
+    "strategy_id": "strategy-666655a1fd29cf9eae9c14bb",
+    "provenance": {
+      "snapshot_id": "nifty-research-20261123-v1",
+      "source": "synthetic-options-desk",
+      "mode": "fixture",
+      "effective_date": "2026-11-23",
+      "observed_at": "2026-11-23T04:30:00Z",
+      "ingested_at": "2026-11-23T04:30:01Z",
+      "as_of": "2026-11-23T04:30:02Z",
+      "age_seconds": 2.0
+    },
+    "underlying": "NIFTY",
+    "currency": "INR",
+    "legs": [
+      {
+        "expiry": "2026-12-15",
+        "strike_paise": 2500000,
+        "right": "CE",
+        "signed_lots": 1,
+        "instrument_id": "DEMO-C25000",
+        "lot_units": 50,
+        "signed_units": 50,
+        "premium_paise": 12000
+      }
+    ],
+    "payoff": {
+      "schema_version": "1.0",
+      "points": [
+        {
+          "spot_paise": 0,
+          "pnl_paise": -602000
+        },
+        {
+          "spot_paise": 2250000,
+          "pnl_paise": -602000
+        },
+        {
+          "spot_paise": 2375000,
+          "pnl_paise": -602000
+        },
+        {
+          "spot_paise": 2500000,
+          "pnl_paise": -602000
+        },
+        {
+          "spot_paise": 2625000,
+          "pnl_paise": 5648000
+        },
+        {
+          "spot_paise": 2750000,
+          "pnl_paise": 11898000
+        }
+      ],
+      "fees_paise": 2000,
+      "net_premium_debit_paise": 600000,
+      "loss_type": "bounded",
+      "max_loss_paise": 602000
+    },
+    "greeks": {
+      "delta_units": 27.08011834,
+      "gamma_units_per_inr": 0.01786416,
+      "vega_inr_per_vol_point": 1223.95375012,
+      "theta_inr_per_day": -602.81361998,
+      "rho_inr_per_rate_point": 397.40778705
+    },
+    "margin": {
+      "schema_version": "1.0",
+      "method": "fixture-gross-v1",
+      "estimated_paise": 600000
+    },
+    "shocks": [
+      {
+        "spot_change_bps": -1000,
+        "spot_paise": 2250000,
+        "expiry_pnl_paise": -602000,
+        "estimated_margin_paise": 600000
+      },
+      {
+        "spot_change_bps": -500,
+        "spot_paise": 2375000,
+        "expiry_pnl_paise": -602000,
+        "estimated_margin_paise": 600000
+      },
+      {
+        "spot_change_bps": 0,
+        "spot_paise": 2500000,
+        "expiry_pnl_paise": -602000,
+        "estimated_margin_paise": 600000
+      },
+      {
+        "spot_change_bps": 500,
+        "spot_paise": 2625000,
+        "expiry_pnl_paise": 5648000,
+        "estimated_margin_paise": 600000
+      },
+      {
+        "spot_change_bps": 1000,
+        "spot_paise": 2750000,
+        "expiry_pnl_paise": 11898000,
+        "estimated_margin_paise": 600000
+      }
+    ],
+    "explanation": "The position has a net premium debit of ₹6,000.00 and ₹20.00 of modeled fees. The largest modeled expiry loss is ₹6,020.00 across nonnegative index levels. At replay time, a one-point index rise changes the modeled position value by approximately ₹27.08, holding other inputs fixed. The gross fixture margin estimate is ₹6,000.00.",
+    "warnings": [
+      "Synthetic research scenario. Actual premiums, fees and margin can differ.",
+      "Finite spot shocks illustrate outcomes within the sampled range."
+    ]
+  },
+  "unlisted_strike": {
+    "code": "CONTRACT_NOT_LISTED",
+    "message": "No listed fixture contract matches this leg."
+  },
+  "assumptions": {
+    "source": {
+      "schema_version": "1.0",
+      "snapshot_id": "nifty-research-20261123-v1",
+      "source": "synthetic-options-desk",
+      "mode": "fixture",
+      "underlying": "NIFTY",
+      "effective_date": "2026-11-23",
+      "observed_at": "2026-11-23T04:30:00Z",
+      "ingested_at": "2026-11-23T04:30:01Z",
+      "replay_at": "2026-11-23T04:30:02Z",
+      "valid_for_seconds": 300,
+      "spot_paise": 2500000,
+      "annual_rate_bps": 600,
+      "fee_paise_per_lot": 2000,
+      "short_margin_bps": 1200,
+      "contracts": [
+        {
+          "liquidity": {
+            "half_spread_paise": 50,
+            "depth_lots_per_side": 2
+          },
+          "instrument_id": "DEMO-C25000",
+          "expiry": "2026-12-15",
+          "strike_paise": 2500000,
+          "right": "CE",
+          "lot_units": 50,
+          "premium_paise": 12000,
+          "iv_bps": 1800
+        },
+        {
+          "liquidity": {
+            "half_spread_paise": 75,
+            "depth_lots_per_side": 1
+          },
+          "instrument_id": "DEMO-C25200",
+          "expiry": "2026-12-15",
+          "strike_paise": 2520000,
+          "right": "CE",
+          "lot_units": 50,
+          "premium_paise": 4500,
+          "iv_bps": 1900
+        },
+        {
+          "liquidity": {
+            "half_spread_paise": 60,
+            "depth_lots_per_side": 2
+          },
+          "instrument_id": "DEMO-P25000",
+          "expiry": "2026-12-15",
+          "strike_paise": 2500000,
+          "right": "PE",
+          "lot_units": 50,
+          "premium_paise": 11000,
+          "iv_bps": 1800
+        },
+        {
+          "liquidity": {
+            "half_spread_paise": 80,
+            "depth_lots_per_side": 1
+          },
+          "instrument_id": "DEMO-P24800",
+          "expiry": "2026-12-15",
+          "strike_paise": 2480000,
+          "right": "PE",
+          "lot_units": 50,
+          "premium_paise": 4000,
+          "iv_bps": 1950
+        }
+      ]
+    },
+    "pricing": "European Black-Scholes, zero dividend yield, ACT/365F",
+    "fees": "One flat round-trip allowance per absolute lot",
+    "margin": "Long premium plus haircut on gross short notional, rounded up to paise; no offsets"
+  },
+  "numerical_accuracy": {
+    "workload": "Two European vanilla options, spot and strike INR 100, one ACT/365F year, annual rate 5%, volatility 20%, zero yield",
+    "seed": null,
+    "environment": "CPython 3.12.15 / Darwin / arm64",
+    "baseline_inr": {
+      "call_inr": 10.450583572185565,
+      "put_inr": 5.573526022256971
+    },
+    "computed_inr": {
+      "call_inr": 10.450583572185565,
+      "put_inr": 5.573526022256971
+    },
+    "max_absolute_error_inr": 0.0,
+    "regression_tolerance_inr": 1e-12
+  }
+}

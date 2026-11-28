@@ -1,0 +1,151 @@
+{
+  "schema_version": "mda.replay/v1",
+  "mode": "fixture",
+  "synthetic": true,
+  "start": "2026-11-27T03:45:00+00:00",
+  "queue_capacity": 2,
+  "fresh_ms": 2000,
+  "retention_ms": 60000,
+  "subscription_quota": 1,
+  "handle_ids": {
+    "zerodha": "hnd_fixture_zerodha",
+    "groww": "hnd_fixture_groww",
+    "upstox": "hnd_fixture_upstox",
+    "dhan": "hnd_fixture_dhan"
+  },
+  "subscriptions": [
+    {
+      "schema_version": "mda.subscription/v1",
+      "id": "9e696cb8152eba21687a8a9f17a5b2e7",
+      "source": "zerodha",
+      "provider_key": "768001",
+      "product": "full"
+    },
+    {
+      "schema_version": "mda.subscription/v1",
+      "id": "e246ad8b0e7f8d9e16fda14ac1384840",
+      "source": "groww",
+      "provider_key": "NSE:3000",
+      "product": "ltp"
+    },
+    {
+      "schema_version": "mda.subscription/v1",
+      "id": "d2b4bd4a7353041f5c63a12df9164d4f",
+      "source": "upstox",
+      "provider_key": "NSE_EQ|SYNTH0000001",
+      "product": "ltpc"
+    },
+    {
+      "schema_version": "mda.subscription/v1",
+      "id": "316f05fcaf908a2566c05352532f5064",
+      "source": "dhan",
+      "provider_key": "BSE:8001",
+      "product": "ticker"
+    }
+  ],
+  "steps": [
+    {
+      "op": "connect",
+      "ms": 0,
+      "source": "zerodha",
+      "generation": 1
+    },
+    {
+      "op": "connect",
+      "ms": 0,
+      "source": "groww",
+      "generation": 1
+    },
+    {
+      "op": "connect",
+      "ms": 0,
+      "source": "upstox",
+      "generation": 1
+    },
+    {
+      "op": "connect",
+      "ms": 0,
+      "source": "dhan",
+      "generation": 1
+    },
+    {
+      "op": "frame",
+      "ms": 10,
+      "source": "zerodha",
+      "generation": 1,
+      "frame": "kite.bin"
+    },
+    {
+      "op": "frame",
+      "ms": 20,
+      "source": "groww",
+      "generation": 1,
+      "frame": "groww.json"
+    },
+    {
+      "op": "frame",
+      "ms": 30,
+      "source": "upstox",
+      "generation": 1,
+      "frame": "upstox.pb"
+    },
+    {
+      "op": "drain",
+      "ms": 30
+    },
+    {
+      "op": "disconnect",
+      "ms": 40,
+      "source": "upstox",
+      "generation": 1
+    },
+    {
+      "op": "connect",
+      "ms": 50,
+      "source": "upstox",
+      "generation": 2
+    },
+    {
+      "op": "connect",
+      "ms": 50,
+      "source": "upstox",
+      "generation": 2
+    },
+    {
+      "op": "frame",
+      "ms": 60,
+      "source": "upstox",
+      "generation": 2,
+      "frame": "upstox.pb"
+    },
+    {
+      "op": "frame",
+      "ms": 65,
+      "source": "dhan",
+      "generation": 1,
+      "frame": "dhan.bin"
+    },
+    {
+      "op": "drain",
+      "ms": 65
+    },
+    {
+      "op": "frame",
+      "ms": 70,
+      "source": "zerodha",
+      "generation": 1,
+      "frame": "bad.bin"
+    },
+    {
+      "op": "frame",
+      "ms": 80,
+      "source": "groww",
+      "generation": 1,
+      "frame": "groww-late.json"
+    },
+    {
+      "op": "drain",
+      "ms": 100
+    }
+  ]
+}

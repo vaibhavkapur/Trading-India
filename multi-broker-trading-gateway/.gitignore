@@ -1,0 +1,6 @@
+.cache/
+.state/
+bin/
+.env
+__pycache__/
+reports/*.tmp

@@ -1,0 +1,4 @@
+{
+  "schema_version":"1.0","account_mode":"flat",
+  "legs":[{"instrument_id":"C25000","side":"SELL","quantity":50},{"instrument_id":"C25200","side":"BUY","quantity":50}]
+}

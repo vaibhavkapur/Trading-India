@@ -1,0 +1,50 @@
+{
+  "schema_version": "trec.manifest/v1",
+  "manifest_id": "mf_synth_nse_bse_20261127_bin_v1",
+  "recording_id": "rec_synth_nse_bse_20261127",
+  "created_at": "2026-11-27T10:05:00Z",
+  "effective_date": "2026-11-27",
+  "execution_mode": "fixture",
+  "provenance": {
+    "data_rights": "synthetic",
+    "synthetic": true,
+    "capture_id": "synth_nse_bse_20261127_v1",
+    "source_schema_version": "trec.event/v1",
+    "seed": 20261128,
+    "generator_version": "synth-v1"
+  },
+  "format": "trec_bin",
+  "segments": [
+    {
+      "id": "seg-bin-001",
+      "path": "segment-all.trec",
+      "format": "trec_bin",
+      "event_count": 40,
+      "first_ordinal": 1,
+      "last_ordinal": 40,
+      "first_event_ts": "2026-11-27T03:45:00.024Z",
+      "last_event_ts": "2026-11-27T03:45:11.469Z",
+      "first_receive_ts": "2026-11-27T03:45:00.03Z",
+      "last_receive_ts": "2026-11-27T03:45:11.628Z",
+      "byte_size": 18962,
+      "sha256": "86c0c00db2deb7c9e2d65aa668caff0517fa3cffec685711105658eb3e9cb70e",
+      "chain_prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "chain_head_hash": "76fc78928fb3a25c7e5ae20063da163767f7508a7ab73b71f02d711869f0d3c2",
+      "chain_tail_hash": "46a37bfa4cb648964ac26014222f6aefa71af3f80a38f5fc3083056ef82ab340"
+    }
+  ],
+  "instruments": [
+    "BSE:CASH:SYNTHREL",
+    "NSE:CASH:SYNTHHDFC",
+    "NSE:CASH:SYNTHREL",
+    "NSE:CASH:SYNTHTCS"
+  ],
+  "sources": [
+    "dhan",
+    "groww",
+    "upstox",
+    "zerodha"
+  ],
+  "total_events": 40,
+  "manifest_sha256": "e819a6c388b0de6c984985d4219a624000795eb890ab3123b398c147060022cc"
+}

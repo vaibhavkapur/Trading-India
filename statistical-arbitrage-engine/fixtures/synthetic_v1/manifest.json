@@ -1,0 +1,74 @@
+{
+  "date_range": {
+    "end_date": "2025-11-25",
+    "start_date": "2024-04-01",
+    "trading_days": 420
+  },
+  "files": {
+    "bars.parquet": {
+      "rows": 7061,
+      "sha256": "0e35a4b6024f7cdff572e636e317434a3864500203509599faacb01fc34a4501"
+    },
+    "borrow.parquet": {
+      "rows": 36,
+      "sha256": "91902489cc71edb8639e81b3784ff3590d92fd07e98754068192604dcabebcda"
+    },
+    "instruments.parquet": {
+      "rows": 18,
+      "sha256": "c3cf35a5d07fae1d00a714c831c43fa68529a1f26c9044131f6ac9ea080cac33"
+    }
+  },
+  "generated_at_utc": "2026-11-28T08:30:00+00:00",
+  "ground_truth": {
+    "cointegrated_pairs": [
+      {
+        "expected_feasible": true,
+        "pair_id": "BANK_ALPHA__BANK_BETA",
+        "true_beta": 1.25,
+        "true_half_life_days": 3.8,
+        "true_intercept": 220.0
+      },
+      {
+        "expected_feasible": true,
+        "pair_id": "IT_ALPHA__IT_BETA",
+        "true_beta": 0.85,
+        "true_half_life_days": 4.0,
+        "true_intercept": 180.0
+      },
+      {
+        "expected_feasible": false,
+        "infeasible_reason": "MISSING_BORROW_ASSUMPTION",
+        "pair_id": "BANK_NOBORR__BANK_NOBORR_X",
+        "true_beta": 1.1,
+        "true_half_life_days": 4.0,
+        "true_intercept": 150.0
+      },
+      {
+        "expected_feasible": false,
+        "infeasible_reason": "BORROW_COST_EXCESSIVE",
+        "pair_id": "IT_EXPENSIVE__IT_EXPENSIVE_X",
+        "true_beta": 1.0,
+        "true_half_life_days": 4.2,
+        "true_intercept": 100.0
+      }
+    ],
+    "excluded_universe_cases": {
+      "ENERGY_DELIST": "DELISTED_MID_SAMPLE",
+      "ENERGY_FO_ONLY": "UNSUPPORTED_SEGMENT",
+      "ENERGY_ILLIQ": "LOW_LIQUIDITY_ADV",
+      "ENERGY_MISSING": "MISSING_DATA_EXCEEDED",
+      "ENERGY_NEWIPO": "NOT_YET_LISTED_OR_SHORT_HISTORY"
+    },
+    "unrelated_symbols": [
+      "BANK_GAMMA",
+      "IT_GAMMA",
+      "PHARMA_A",
+      "PHARMA_B",
+      "PHARMA_C"
+    ]
+  },
+  "mode": "fixture",
+  "schema_version": "1.0.0",
+  "seed": 20261128,
+  "source": "synthetic_fixture_v1"
+}

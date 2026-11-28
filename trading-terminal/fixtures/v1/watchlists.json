@@ -1,0 +1,50 @@
+{
+  "schema_version": "v1",
+  "source": "synthetic_fixture",
+  "watchlists": [
+    {
+      "watchlist_id": "wl-zerodha-core",
+      "account_id": "acc-zerodha-01",
+      "name": "NSE/BSE Core Watch",
+      "as_of": "2026-11-27T04:44:55Z",
+      "instrument_ids": [
+        "NSE:CASH:FIXCO",
+        "BSE:CASH:FIXCO",
+        "NSE:CASH:SYNTHBANK",
+        "NSE:CASH:STALECO",
+        "BSE:CASH:NOQUOTE"
+      ]
+    },
+    {
+      "watchlist_id": "wl-upstox-sandbox",
+      "account_id": "acc-upstox-01",
+      "name": "Upstox Sandbox Watch",
+      "as_of": "2026-11-27T04:44:55Z",
+      "instrument_ids": [
+        "NSE:CASH:FIXCO",
+        "NSE:CASH:INDTECH",
+        "NSE:CASH:STALECO"
+      ]
+    },
+    {
+      "watchlist_id": "wl-groww-equity",
+      "account_id": "acc-groww-01",
+      "name": "Groww Delivery Watch",
+      "as_of": "2026-11-27T04:44:55Z",
+      "instrument_ids": [
+        "NSE:CASH:SYNTHBANK",
+        "BSE:CASH:FIXCO"
+      ]
+    },
+    {
+      "watchlist_id": "wl-dhan-equity",
+      "account_id": "acc-dhan-01",
+      "name": "DhanHQ Cash Watch",
+      "as_of": "2026-11-27T04:44:55Z",
+      "instrument_ids": [
+        "NSE:CASH:INDTECH",
+        "NSE:CASH:FIXCO"
+      ]
+    }
+  ]
+}

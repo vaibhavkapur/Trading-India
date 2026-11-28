@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "golden-2024-01",
+  "source": "golden-fixture",
+  "content_hash": "sha256:1f7ec1273e39bddc2890646d610637fbd076e6c036262271c66599327661d2e5",
+  "metadata": {
+    "description": "Hand-written dataset whose backtest result is worked out by hand in fixtures/README.md"
+  },
+  "files": [
+    "bars.csv",
+    "benchmark.csv",
+    "benchmark.json",
+    "calendar.json",
+    "corporate_actions.json",
+    "fee_schedules.json",
+    "instruments.json"
+  ]
+}

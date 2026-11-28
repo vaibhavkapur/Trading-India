@@ -1,0 +1,183 @@
+{
+  "$defs": {
+    "PeriodRef": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "quarter",
+            "half_year",
+            "nine_months",
+            "year"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "end",
+        "key",
+        "label"
+      ],
+      "title": "PeriodRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A single reported table cell, normalised to base units (rupees) without rounding.",
+  "properties": {
+    "audit_status": {
+      "default": "unknown",
+      "enum": [
+        "audited",
+        "unaudited",
+        "reviewed",
+        "unknown"
+      ],
+      "title": "Audit Status",
+      "type": "string"
+    },
+    "basis": {
+      "enum": [
+        "standalone",
+        "consolidated",
+        "unknown"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "evidence_id": {
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "fact_id": {
+      "title": "Fact Id",
+      "type": "string"
+    },
+    "issuer_id": {
+      "title": "Issuer Id",
+      "type": "string"
+    },
+    "metric": {
+      "title": "Metric",
+      "type": "string"
+    },
+    "missing_reason": {
+      "anyOf": [
+        {
+          "enum": [
+            "not_reported",
+            "unparseable"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Missing Reason"
+    },
+    "period": {
+      "$ref": "#/$defs/PeriodRef"
+    },
+    "precision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Precision"
+    },
+    "reported_scale": {
+      "enum": [
+        "unit",
+        "thousand",
+        "lakh",
+        "million",
+        "crore",
+        "billion"
+      ],
+      "title": "Reported Scale",
+      "type": "string"
+    },
+    "reported_text": {
+      "title": "Reported Text",
+      "type": "string"
+    },
+    "reported_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reported Value"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "unit": {
+      "enum": [
+        "INR",
+        "INR_per_share",
+        "percent"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value"
+    },
+    "version_id": {
+      "title": "Version Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "fact_id",
+    "issuer_id",
+    "version_id",
+    "metric",
+    "basis",
+    "period",
+    "unit",
+    "reported_text",
+    "reported_scale",
+    "evidence_id"
+  ],
+  "title": "FinancialFact",
+  "type": "object"
+}

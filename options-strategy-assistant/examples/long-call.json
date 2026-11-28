@@ -1,0 +1,7 @@
+{
+  "schema_version":"1.0",
+  "strategy":{
+    "schema_version":"1.0","underlying":"NIFTY",
+    "legs":[{"expiry":"2026-12-15","strike_paise":2500000,"right":"CE","signed_lots":1}]
+  }
+}

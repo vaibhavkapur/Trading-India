@@ -1,0 +1,301 @@
+{
+  "$defs": {
+    "DerivedInput": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "period": {
+          "$ref": "#/$defs/PeriodRef"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric",
+        "period",
+        "value",
+        "evidence_ids"
+      ],
+      "title": "DerivedInput",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "fact_id": {
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "reported_scale": {
+          "enum": [
+            "unit",
+            "thousand",
+            "lakh",
+            "million",
+            "crore",
+            "billion"
+          ],
+          "title": "Reported Scale",
+          "type": "string"
+        },
+        "reported_text": {
+          "title": "Reported Text",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "INR",
+            "INR_per_share",
+            "percent"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "version_id": {
+          "title": "Version Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "reported_text",
+        "reported_scale",
+        "version_id",
+        "fact_id",
+        "evidence_id"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "PeriodRef": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "quarter",
+            "half_year",
+            "nine_months",
+            "year"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "end",
+        "key",
+        "label"
+      ],
+      "title": "PeriodRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One statement in a brief. A claim that carries a number must cite evidence.",
+  "properties": {
+    "basis": {
+      "anyOf": [
+        {
+          "enum": [
+            "standalone",
+            "consolidated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Basis"
+    },
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "formula": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Formula"
+    },
+    "inputs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/DerivedInput"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "kind": {
+      "enum": [
+        "reported",
+        "derived",
+        "passage"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Label"
+    },
+    "metric": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metric"
+    },
+    "observations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Observation"
+      },
+      "title": "Observations",
+      "type": "array"
+    },
+    "period": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PeriodRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "statement": {
+      "title": "Statement",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "supported",
+        "contradiction",
+        "missing",
+        "not_meaningful"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "enum": [
+            "INR",
+            "INR_per_share",
+            "percent"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value"
+    }
+  },
+  "required": [
+    "claim_id",
+    "kind",
+    "status",
+    "statement"
+  ],
+  "title": "ResearchClaim",
+  "type": "object"
+}

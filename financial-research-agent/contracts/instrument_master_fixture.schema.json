@@ -1,0 +1,162 @@
+{
+  "$defs": {
+    "InstrumentRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "exchange": {
+          "enum": [
+            "NSE",
+            "BSE"
+          ],
+          "title": "Exchange",
+          "type": "string"
+        },
+        "instrument_id": {
+          "title": "Instrument Id",
+          "type": "string"
+        },
+        "isin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isin"
+        },
+        "issuer_id": {
+          "title": "Issuer Id",
+          "type": "string"
+        },
+        "segment": {
+          "const": "CASH",
+          "title": "Segment",
+          "type": "string"
+        },
+        "series": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Series"
+        },
+        "symbol": {
+          "pattern": "^[A-Z0-9&-]{1,20}$",
+          "title": "Symbol",
+          "type": "string"
+        },
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "instrument_id",
+        "issuer_id",
+        "exchange",
+        "segment",
+        "symbol",
+        "valid_from"
+      ],
+      "title": "InstrumentRecord",
+      "type": "object"
+    },
+    "IssuerRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "isin": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isin"
+        },
+        "issuer_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{1,79}$",
+          "title": "Issuer Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issuer_id",
+        "name"
+      ],
+      "title": "IssuerRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "instrument-master.cash-equity.v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "instruments": {
+      "items": {
+        "$ref": "#/$defs/InstrumentRecord"
+      },
+      "title": "Instruments",
+      "type": "array"
+    },
+    "issuers": {
+      "items": {
+        "$ref": "#/$defs/IssuerRecord"
+      },
+      "minItems": 1,
+      "title": "Issuers",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract",
+    "synthetic",
+    "issuers",
+    "instruments"
+  ],
+  "title": "InstrumentMasterFixture",
+  "type": "object"
+}

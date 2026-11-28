@@ -1,0 +1,416 @@
+{
+  "aggregate_gross_pnl_inr": "660707.70",
+  "aggregate_max_drawdown_pct": 3.0212,
+  "aggregate_net_pnl_inr": "477639.18",
+  "aggregate_net_return_pct": 4.8522,
+  "aggregate_sharpe_net": 1.6976,
+  "aggregate_total_costs_inr": "183068.52",
+  "assumptions": [
+    "All inputs are offline synthetic Indian equity fixtures; no live broker or exchange feeds were accessed.",
+    "Hedge ratios, Engle-Granger/ADF tests, residual mean/std, and multiple-testing p-values are strictly fit on trade_date <= train_end.",
+    "Multiple-testing control uses benjamini_hochberg at alpha=0.05.",
+    "Short borrow policy is 'strict_block': missing borrow data either blocks short simulation or flags hypothetical unverified shorts.",
+    "Transaction costs include illustrative NSE cash equity statutory charges (brokerage, STT, exchange txn, SEBI fee, stamp duty, 18% GST), 5 bps slippage, and SLBM borrow carry in exact Decimal INR.",
+    "Broker APIs (Zerodha/Upstox/Groww/Dhan) are unverified in offline mode; write/order placement is disabled at the transport boundary.",
+    "Block-bootstrap intervals quantify sampling uncertainty on synthetic OOS returns and do not imply live profitability."
+  ],
+  "baselines": [
+    {
+      "annualized_sharpe": -1.4016,
+      "baseline_name": "equal_weight_liquid_universe",
+      "description": "Equal-weight buy-and-hold across the point-in-time liquid universe over identical OOS dates",
+      "excess_return_vs_baseline_pct": 21.7998,
+      "max_drawdown_pct": 24.4816,
+      "schema_version": "1.0.0",
+      "total_net_return_pct": -16.9476
+    },
+    {
+      "annualized_sharpe": -0.6967,
+      "baseline_name": "naive_correlation_1to1_pairs",
+      "description": "Top-2 correlated pairs with naive 1:1 ratio and no cointegration/FDR filter",
+      "excess_return_vs_baseline_pct": 10.491,
+      "max_drawdown_pct": 7.3986,
+      "schema_version": "1.0.0",
+      "total_net_return_pct": -5.6388
+    },
+    {
+      "annualized_sharpe": null,
+      "baseline_name": "cash_zero_benchmark",
+      "description": "Flat cash benchmark (0.0% return, 0.0% drawdown)",
+      "excess_return_vs_baseline_pct": 4.8522,
+      "max_drawdown_pct": 0.0,
+      "schema_version": "1.0.0",
+      "total_net_return_pct": 0.0
+    }
+  ],
+  "bootstrap_intervals": [
+    {
+      "block_size": 10,
+      "ci_lower_95": -0.6346,
+      "ci_upper_95": 11.4304,
+      "metric_name": "oos_cumulative_net_return_pct",
+      "num_samples": 200,
+      "point_estimate": 4.8522,
+      "schema_version": "1.0.0",
+      "seed": 20261128
+    },
+    {
+      "block_size": 10,
+      "ci_lower_95": -0.2161,
+      "ci_upper_95": 3.9061,
+      "metric_name": "oos_annualized_net_sharpe",
+      "num_samples": 200,
+      "point_estimate": 1.6976,
+      "schema_version": "1.0.0",
+      "seed": 20261128
+    }
+  ],
+  "config": {
+    "backtest": {
+      "allow_short_selling": true,
+      "borrow_policy": "strict_block",
+      "entry_zscore": 2.0,
+      "exit_zscore": 0.5,
+      "initial_capital_inr": "10000000",
+      "max_concurrent_pairs": 4,
+      "max_gross_exposure_ratio": "1.00",
+      "max_holding_days": 25,
+      "max_net_exposure_ratio": "0.20",
+      "max_pair_allocation_ratio": "0.25",
+      "min_expected_net_edge_bps": "5.0",
+      "stop_loss_zscore": 4.0
+    },
+    "cointegration": {
+      "alpha": 0.05,
+      "max_half_life_days": 45.0,
+      "max_hedge_ratio": 5.0,
+      "min_correlation": 0.5,
+      "min_half_life_days": 1.5,
+      "min_hedge_ratio": 0.2,
+      "min_train_observations": 100,
+      "multiple_testing": "benjamini_hochberg",
+      "use_log_prices": false
+    },
+    "config_version": "1.0.0",
+    "costs": {
+      "brokerage_bps": "3.0",
+      "default_hypothetical_borrow_bps_annual": "450.0",
+      "effective_date": "2026-11-28",
+      "exchange_txn_bps": "0.325",
+      "gst_rate": "0.18",
+      "max_feasible_borrow_bps_annual": "1200.0",
+      "sebi_fee_bps": "0.01",
+      "slippage_bps": "5.0",
+      "stamp_duty_buy_bps": "1.5",
+      "stt_buy_bps": "10.0",
+      "stt_sell_bps": "10.0"
+    },
+    "explicit_live_consent": false,
+    "mode": "fixture",
+    "seed": 20261128,
+    "universe": {
+      "allowed_sectors": null,
+      "allowed_segments": [
+        "NSE_EQ",
+        "BSE_EQ"
+      ],
+      "max_missing_ratio": 0.05,
+      "max_suspended_ratio": 0.02,
+      "min_adv_inr": "50000000",
+      "min_history_days": 120,
+      "same_sector_only": true
+    },
+    "walk_forward": {
+      "bootstrap_block_size": 10,
+      "bootstrap_samples": 200,
+      "purge_days": 1,
+      "rolling_stability_window": 60,
+      "step_days": 60,
+      "test_window_days": 60,
+      "train_window_days": 180
+    }
+  },
+  "contains_hypothetical_shorts": false,
+  "disclaimer": "RESEARCH SIMULATION ONLY: Synthetic offline Indian equity fixtures. Results are not investment advice, do not imply future profitability, and do not represent live broker execution or verified SLBM inventory.",
+  "execution_mode": "fixture",
+  "folds": [
+    {
+      "annualized_sharpe_net": 1.2087,
+      "avg_holding_days": 9.58,
+      "candidate_pairs_tested": 23,
+      "contains_hypothetical_shorts": false,
+      "feasible_pairs": [
+        "BANK_ALPHA__BANK_BETA",
+        "IT_ALPHA__IT_BETA",
+        "IT_ALPHA__IT_GAMMA"
+      ],
+      "fold_id": "fold_00_2024-12-13",
+      "fold_index": 0,
+      "gross_pnl_inr": "316152.45",
+      "gross_return_pct": 3.1615,
+      "infeasible_pairs": {
+        "BANK_NOBORR__BANK_NOBORR_X": "INFEASIBLE_MISSING_BORROW: Blocked under strict_block policy: missing borrow assumption for leg(s) Y, X"
+      },
+      "max_drawdown_pct": 3.0212,
+      "max_gross_exposure_ratio": 0.7627,
+      "max_net_exposure_ratio": 0.1647,
+      "net_pnl_inr": "185091.58",
+      "net_return_pct": 1.8509,
+      "schema_version": "1.0.0",
+      "selected_pairs": [
+        "BANK_ALPHA__BANK_BETA",
+        "IT_ALPHA__IT_BETA",
+        "BANK_NOBORR__BANK_NOBORR_X",
+        "IT_ALPHA__IT_GAMMA"
+      ],
+      "test_end": "2025-03-11",
+      "test_start": "2024-12-17",
+      "total_costs_inr": "131060.87",
+      "trades_executed": 12,
+      "train_end": "2024-12-13",
+      "train_start": "2024-04-01",
+      "universe_size": 14,
+      "warnings": [
+        "MISSING_BORROW_ASSUMPTION:Y,X"
+      ],
+      "win_rate": 0.6667
+    },
+    {
+      "annualized_sharpe_net": 3.6162,
+      "avg_holding_days": 4.0,
+      "candidate_pairs_tested": 23,
+      "contains_hypothetical_shorts": false,
+      "feasible_pairs": [
+        "BANK_ALPHA__BANK_BETA"
+      ],
+      "fold_id": "fold_01_2025-03-10",
+      "fold_index": 1,
+      "gross_pnl_inr": "165267.55",
+      "gross_return_pct": 1.6527,
+      "infeasible_pairs": {},
+      "max_drawdown_pct": 0.178,
+      "max_gross_exposure_ratio": 0.2506,
+      "max_net_exposure_ratio": 0.037,
+      "net_pnl_inr": "135288.72",
+      "net_return_pct": 1.3529,
+      "schema_version": "1.0.0",
+      "selected_pairs": [
+        "BANK_ALPHA__BANK_BETA"
+      ],
+      "test_end": "2025-06-06",
+      "test_start": "2025-03-12",
+      "total_costs_inr": "29978.83",
+      "trades_executed": 3,
+      "train_end": "2025-03-10",
+      "train_start": "2024-06-26",
+      "universe_size": 14,
+      "warnings": [],
+      "win_rate": 1.0
+    },
+    {
+      "annualized_sharpe_net": 4.5431,
+      "avg_holding_days": 13.5,
+      "candidate_pairs_tested": 23,
+      "contains_hypothetical_shorts": false,
+      "feasible_pairs": [
+        "BANK_ALPHA__BANK_BETA"
+      ],
+      "fold_id": "fold_02_2025-06-05",
+      "fold_index": 2,
+      "gross_pnl_inr": "179287.70",
+      "gross_return_pct": 1.7929,
+      "infeasible_pairs": {},
+      "max_drawdown_pct": 0.2193,
+      "max_gross_exposure_ratio": 0.263,
+      "max_net_exposure_ratio": 0.0331,
+      "net_pnl_inr": "157258.88",
+      "net_return_pct": 1.5726,
+      "schema_version": "1.0.0",
+      "selected_pairs": [
+        "BANK_ALPHA__BANK_BETA"
+      ],
+      "test_end": "2025-09-01",
+      "test_start": "2025-06-09",
+      "total_costs_inr": "22028.82",
+      "trades_executed": 2,
+      "train_end": "2025-06-05",
+      "train_start": "2024-09-19",
+      "universe_size": 13,
+      "warnings": [],
+      "win_rate": 1.0
+    }
+  ],
+  "generated_at_utc": "2026-11-28T09:01:01.947607+00:00",
+  "observability": {
+    "correlation_id": "statarb-e59fc5a941fd",
+    "counts": {
+      "candidate_pairs_tested": 69,
+      "folds_processed": 3,
+      "infeasible_pair_folds": 1,
+      "pairs_selected": 6,
+      "trades_executed": 17
+    },
+    "failures_by_code": {},
+    "freshness": {
+      "max_trade_date": "2025-11-25",
+      "min_trade_date": "2024-04-01",
+      "source": "synthetic_fixture_v1",
+      "trading_days": 420
+    },
+    "started_at_utc": "2026-11-28T09:01:00.824787+00:00",
+    "timings_ms": {
+      "m1_universe": 200.151,
+      "m2_cointegration": 789.484,
+      "m3_m4_backtest": 44.711,
+      "m5_robustness": 87.996,
+      "total_pipeline": 1122.784
+    },
+    "warnings": [
+      "MISSING_BORROW_ASSUMPTION:Y,X"
+    ]
+  },
+  "regime_sensitivity": [
+    {
+      "annualized_volatility_pct": 2.6691,
+      "cumulative_return_pct": 0.5101,
+      "mean_daily_return_bps": 0.5857,
+      "regime_name": "LOW_VOL_REGIME",
+      "schema_version": "1.0.0",
+      "trading_days": 89
+    },
+    {
+      "annualized_volatility_pct": 4.89,
+      "cumulative_return_pct": 4.3201,
+      "mean_daily_return_bps": 4.6956,
+      "regime_name": "HIGH_VOL_REGIME",
+      "schema_version": "1.0.0",
+      "trading_days": 91
+    },
+    {
+      "annualized_volatility_pct": 3.7781,
+      "cumulative_return_pct": 2.3012,
+      "mean_daily_return_bps": 3.4755,
+      "regime_name": "UPTREND_REGIME",
+      "schema_version": "1.0.0",
+      "trading_days": 66
+    },
+    {
+      "annualized_volatility_pct": 4.0665,
+      "cumulative_return_pct": 2.4937,
+      "mean_daily_return_bps": 2.1934,
+      "regime_name": "DOWNTREND_REGIME",
+      "schema_version": "1.0.0",
+      "trading_days": 114
+    }
+  ],
+  "report_id": "rep_statarb-e59fc5a941fd",
+  "rolling_stability": [
+    {
+      "as_of_date": "2025-03-11",
+      "beta_drift_pct": -5.812,
+      "is_stable": true,
+      "pair_id": "BANK_ALPHA__BANK_BETA",
+      "rolling_adf_pvalue": 0.01736,
+      "rolling_beta": 1.100126,
+      "schema_version": "1.0.0"
+    },
+    {
+      "as_of_date": "2025-03-11",
+      "beta_drift_pct": -23.0232,
+      "is_stable": false,
+      "pair_id": "IT_ALPHA__IT_BETA",
+      "rolling_adf_pvalue": 0.174791,
+      "rolling_beta": 0.664288,
+      "schema_version": "1.0.0"
+    },
+    {
+      "as_of_date": "2025-03-11",
+      "beta_drift_pct": -138.9853,
+      "is_stable": false,
+      "pair_id": "IT_ALPHA__IT_GAMMA",
+      "rolling_adf_pvalue": 0.000975,
+      "rolling_beta": -0.138741,
+      "schema_version": "1.0.0"
+    },
+    {
+      "as_of_date": "2025-06-06",
+      "beta_drift_pct": -2.589,
+      "is_stable": true,
+      "pair_id": "BANK_ALPHA__BANK_BETA",
+      "rolling_adf_pvalue": 0.014611,
+      "rolling_beta": 1.102524,
+      "schema_version": "1.0.0"
+    },
+    {
+      "as_of_date": "2025-09-01",
+      "beta_drift_pct": -12.1659,
+      "is_stable": true,
+      "pair_id": "BANK_ALPHA__BANK_BETA",
+      "rolling_adf_pvalue": 0.066458,
+      "rolling_beta": 0.984224,
+      "schema_version": "1.0.0"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "source_metadata": {
+    "date_range": {
+      "end_date": "2025-11-25",
+      "start_date": "2024-04-01",
+      "trading_days": 420
+    },
+    "fixture_dir": "fixtures/synthetic_v1",
+    "ground_truth": {
+      "cointegrated_pairs": [
+        {
+          "expected_feasible": true,
+          "pair_id": "BANK_ALPHA__BANK_BETA",
+          "true_beta": 1.25,
+          "true_half_life_days": 3.8,
+          "true_intercept": 220.0
+        },
+        {
+          "expected_feasible": true,
+          "pair_id": "IT_ALPHA__IT_BETA",
+          "true_beta": 0.85,
+          "true_half_life_days": 4.0,
+          "true_intercept": 180.0
+        },
+        {
+          "expected_feasible": false,
+          "infeasible_reason": "MISSING_BORROW_ASSUMPTION",
+          "pair_id": "BANK_NOBORR__BANK_NOBORR_X",
+          "true_beta": 1.1,
+          "true_half_life_days": 4.0,
+          "true_intercept": 150.0
+        },
+        {
+          "expected_feasible": false,
+          "infeasible_reason": "BORROW_COST_EXCESSIVE",
+          "pair_id": "IT_EXPENSIVE__IT_EXPENSIVE_X",
+          "true_beta": 1.0,
+          "true_half_life_days": 4.2,
+          "true_intercept": 100.0
+        }
+      ],
+      "excluded_universe_cases": {
+        "ENERGY_DELIST": "DELISTED_MID_SAMPLE",
+        "ENERGY_FO_ONLY": "UNSUPPORTED_SEGMENT",
+        "ENERGY_ILLIQ": "LOW_LIQUIDITY_ADV",
+        "ENERGY_MISSING": "MISSING_DATA_EXCEEDED",
+        "ENERGY_NEWIPO": "NOT_YET_LISTED_OR_SHORT_HISTORY"
+      },
+      "unrelated_symbols": [
+        "BANK_GAMMA",
+        "IT_GAMMA",
+        "PHARMA_A",
+        "PHARMA_B",
+        "PHARMA_C"
+      ]
+    },
+    "mode": "fixture",
+    "schema_version": "1.0.0",
+    "seed": 20261128,
+    "source": "synthetic_fixture_v1"
+  },
+  "total_trades": 17
+}

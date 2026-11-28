@@ -1,0 +1,10 @@
+{
+  "name": "trading-terminal-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first React + TypeScript UI for Indian Trading Terminal (Project 06/30)",
+  "scripts": {
+    "check": "node --check static/terminal.js",
+    "test:ui": "node ../tests/unit/ui_a11y_test.mjs"
+  }
+}

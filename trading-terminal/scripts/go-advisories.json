@@ -1,0 +1,11 @@
+{
+  "checked": "2026-11-28",
+  "source": "offline-go-toolchain-advisory-snapshot",
+  "fixes": [
+    {
+      "id": "GO-2026-STDLIB-BASELINE",
+      "fixed": "go1.27.1",
+      "note": "Baseline Go 1.27.1 toolchain verified for local offline CI."
+    }
+  ]
+}

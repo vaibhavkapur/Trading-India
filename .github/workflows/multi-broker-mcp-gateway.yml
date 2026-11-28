@@ -1,0 +1,22 @@
+name: Multi-broker MCP gateway
+on:
+  push:
+    paths: ['multi-broker-mcp-gateway/**', '.github/workflows/multi-broker-mcp-gateway.yml']
+  pull_request:
+    paths: ['multi-broker-mcp-gateway/**', '.github/workflows/multi-broker-mcp-gateway.yml']
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multi-broker-mcp-gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: make setup
+      - name: Run verification without a network interface
+        run: sudo unshare --net -- sudo -u "$(id -un)" -- make ci

@@ -1,0 +1,13 @@
+{
+  "scenario": "unavailable_broker",
+  "description": "Degraded scenario where Dhan is unavailable; portfolio must be marked PARTIAL with explicit data gap.",
+  "reference_now": "2026-11-27T09:30:00Z",
+  "instruments_file": "reference/instruments.v1.json",
+  "quotes_file": "market/quotes_baseline.v1.json",
+  "snapshot_files": [
+    "brokers/zerodha_zr-demo.v1.json",
+    "brokers/groww_gr-demo.v1.json",
+    "brokers/upstox_ux-demo.v1.json",
+    "brokers/dhan_dh-demo.unavailable.v1.json"
+  ]
+}

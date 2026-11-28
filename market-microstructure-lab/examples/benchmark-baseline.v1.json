@@ -1,0 +1,18 @@
+{
+  "architecture": "arm64",
+  "elapsed_ns": [
+    102054666,
+    96192125,
+    98790750
+  ],
+  "median_snapshots_per_second": 50612.0,
+  "python": "3.9.6",
+  "release": "25.5.0",
+  "runs": 3,
+  "schema_version": "microstructure.v1",
+  "scope": "One warmup, then validate snapshots, compute features, summarize and materialize report in memory. Excludes fixture generation, disk and JSON encoding.",
+  "seed": 25,
+  "snapshots_per_run": 5000,
+  "system": "Darwin",
+  "workload_sha256": "e3144ab941932afeab3d61bcda11e7a55b12f9db3070501a874f37b6562a1c3f"
+}

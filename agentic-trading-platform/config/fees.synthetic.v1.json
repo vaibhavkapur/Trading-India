@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "schedule_id": "synthetic-equity-cm",
+  "version": "2026.11.0",
+  "synthetic": true,
+  "effective_from": "2026-11-02",
+  "effective_to": null,
+  "scope": {
+    "exchanges": ["NSE", "BSE"],
+    "products": ["CNC", "MIS"]
+  },
+  "note": "Illustrative charge schedule for fixture mode. These are not statutory, exchange or broker rates and must not be used to estimate real costs. rate_e7 is parts per ten million of the basis (10000 = 0.1%). Each component is rounded half-up to a whole paisa. Outside the stated scope the schedule gives no estimate: charges are reported as unknown, not as zero.",
+  "components": [
+    {
+      "code": "BROKERAGE",
+      "basis": "TURNOVER",
+      "rate_e7": 3000,
+      "cap_paise": 2000,
+      "products": ["MIS"]
+    },
+    {
+      "code": "EXCHANGE_TXN",
+      "basis": "TURNOVER",
+      "rate_e7": 300
+    },
+    {
+      "code": "SECURITIES_TXN_TAX",
+      "basis": "TURNOVER",
+      "rate_e7": 10000,
+      "products": ["CNC"]
+    },
+    {
+      "code": "SECURITIES_TXN_TAX",
+      "basis": "TURNOVER",
+      "rate_e7": 2500,
+      "products": ["MIS"],
+      "sides": ["SELL"]
+    },
+    {
+      "code": "STAMP_DUTY",
+      "basis": "TURNOVER",
+      "rate_e7": 1500,
+      "products": ["CNC"],
+      "sides": ["BUY"]
+    },
+    {
+      "code": "STAMP_DUTY",
+      "basis": "TURNOVER",
+      "rate_e7": 300,
+      "products": ["MIS"],
+      "sides": ["BUY"]
+    },
+    {
+      "code": "REGULATORY_FEE",
+      "basis": "TURNOVER",
+      "rate_e7": 10
+    },
+    {
+      "code": "GST",
+      "basis": "COMPONENTS",
+      "of": ["BROKERAGE", "EXCHANGE_TXN", "REGULATORY_FEE"],
+      "rate_e7": 1800000
+    }
+  ]
+}

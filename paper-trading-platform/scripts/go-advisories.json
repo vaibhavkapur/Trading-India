@@ -1,0 +1,6 @@
+{
+  "checked": "2026-11-28",
+  "series": "go1.27",
+  "notes": "Offline advisory snapshot for zero-third-party-dependency Go stdlib build.",
+  "fixes": []
+}

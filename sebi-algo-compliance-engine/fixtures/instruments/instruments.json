@@ -1,0 +1,65 @@
+[
+  {
+    "schema_version": "ims.instrument/v1",
+    "instrument_id": "im1:NSE:CASH:EQ:isin-INE000A01001:::",
+    "exchange": "NSE",
+    "segment": "CASH",
+    "symbol": "FIXEQA",
+    "series": "EQ",
+    "isin": "INE000A01001",
+    "tick_size_paise": 5,
+    "lot_units": 1,
+    "active": "true",
+    "effective_date": "2026-11-28"
+  },
+  {
+    "schema_version": "ims.instrument/v1",
+    "instrument_id": "im1:BSE:CASH:A:isin-INE000A01002:::",
+    "exchange": "BSE",
+    "segment": "CASH",
+    "symbol": "FIXEQB",
+    "series": "A",
+    "isin": "INE000A01002",
+    "tick_size_paise": 5,
+    "lot_units": 1,
+    "active": "true",
+    "effective_date": "2026-11-28"
+  },
+  {
+    "schema_version": "ims.instrument/v1",
+    "instrument_id": "im1:NSE:OPT:OPTIDX:sym-FIXINDEX:2026-12-31:24000:CE",
+    "exchange": "NSE",
+    "segment": "OPT",
+    "symbol": "FIXINDEX",
+    "series": "OPTIDX",
+    "tick_size_paise": 5,
+    "lot_units": 75,
+    "active": "true",
+    "effective_date": "2026-11-28"
+  },
+  {
+    "schema_version": "ims.instrument/v1",
+    "instrument_id": "im1:NSE:FUT:FUTIDX:sym-FIXINDEX:2026-12-31::",
+    "exchange": "NSE",
+    "segment": "FUT",
+    "symbol": "FIXINDEX",
+    "series": "FUTIDX",
+    "tick_size_paise": 5,
+    "lot_units": 75,
+    "active": "true",
+    "effective_date": "2026-11-28"
+  },
+  {
+    "schema_version": "ims.instrument/v1",
+    "instrument_id": "im1:NSE:CASH:EQ:isin-INE000A01099:::",
+    "exchange": "NSE",
+    "segment": "CASH",
+    "symbol": "FIXSUSP",
+    "series": "EQ",
+    "isin": "INE000A01099",
+    "tick_size_paise": 5,
+    "lot_units": 1,
+    "active": "false",
+    "effective_date": "2026-11-28"
+  }
+]

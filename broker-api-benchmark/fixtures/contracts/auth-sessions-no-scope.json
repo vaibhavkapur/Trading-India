@@ -1,0 +1,42 @@
+{
+  "schema_version": "auth_sessions/v1",
+  "source": "synthetic fixture: sessions that lack the market-data read scope, for rejection tests",
+  "sessions": [
+    {
+      "broker": "dhan",
+      "session_id": "fixture-session-dhan",
+      "issued_at": "2026-01-01T00:00:00Z",
+      "expires_at": "2036-01-01T00:00:00Z",
+      "scopes": [
+        "profile:read"
+      ]
+    },
+    {
+      "broker": "groww",
+      "session_id": "fixture-session-groww",
+      "issued_at": "2026-01-01T00:00:00Z",
+      "expires_at": "2036-01-01T00:00:00Z",
+      "scopes": [
+        "profile:read"
+      ]
+    },
+    {
+      "broker": "upstox",
+      "session_id": "fixture-session-upstox",
+      "issued_at": "2026-01-01T00:00:00Z",
+      "expires_at": "2036-01-01T00:00:00Z",
+      "scopes": [
+        "profile:read"
+      ]
+    },
+    {
+      "broker": "zerodha",
+      "session_id": "fixture-session-zerodha",
+      "issued_at": "2026-01-01T00:00:00Z",
+      "expires_at": "2036-01-01T00:00:00Z",
+      "scopes": [
+        "profile:read"
+      ]
+    }
+  ]
+}

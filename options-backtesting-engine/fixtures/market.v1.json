@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "mode": "fixture",
+  "capabilities": [
+    "contract_versions",
+    "top_of_book",
+    "expiry_fixings"
+  ],
+  "contracts": [
+    {
+      "id": "W1-lower.v1",
+      "contract_id": "W1-lower",
+      "underlying": "NIFTY-SYN",
+      "segment": "index",
+      "right": "CE",
+      "strike": 2300000,
+      "lot": 25,
+      "tick": 5,
+      "effective_at": "2025-02-02T04:30:00Z",
+      "expiry": "2025-02-06T10:00:00Z",
+      "observed_at": "2025-02-02T04:30:00Z",
+      "ingested_at": "2025-02-02T04:30:00Z"
+    },
+    {
+      "id": "W1-upper.v1",
+      "contract_id": "W1-upper",
+      "underlying": "NIFTY-SYN",
+      "segment": "index",
+      "right": "CE",
+      "strike": 2310000,
+      "lot": 25,
+      "tick": 5,
+      "effective_at": "2025-02-02T04:30:00Z",
+      "expiry": "2025-02-06T10:00:00Z",
+      "observed_at": "2025-02-02T04:30:00Z",
+      "ingested_at": "2025-02-02T04:30:00Z"
+    },
+    {
+      "id": "W2-lower.v1",
+      "contract_id": "W2-lower",
+      "underlying": "NIFTY-SYN",
+      "segment": "index",
+      "right": "CE",
+      "strike": 2300000,
+      "lot": 25,
+      "tick": 5,
+      "effective_at": "2025-02-09T04:30:00Z",
+      "expiry": "2025-02-13T10:00:00Z",
+      "observed_at": "2025-02-09T04:30:00Z",
+      "ingested_at": "2025-02-09T04:30:00Z"
+    },
+    {
+      "id": "W2-upper.v1",
+      "contract_id": "W2-upper",
+      "underlying": "NIFTY-SYN",
+      "segment": "index",
+      "right": "CE",
+      "strike": 2310000,
+      "lot": 25,
+      "tick": 5,
+      "effective_at": "2025-02-09T04:30:00Z",
+      "expiry": "2025-02-13T10:00:00Z",
+      "observed_at": "2025-02-09T04:30:00Z",
+      "ingested_at": "2025-02-09T04:30:00Z"
+    },
+    {
+      "id": "W3-lower.v1",
+      "contract_id": "W3-lower",
+      "underlying": "NIFTY-SYN",
+      "segment": "index",
+      "right": "CE",
+      "strike": 2300000,
+      "lot": 30,
+      "tick": 5,
+      "effective_at": "2025-02-16T04:30:00Z",
+      "expiry": "2025-02-20T10:00:00Z",
+      "observed_at": "2025-02-16T04:30:00Z",
+      "ingested_at": "2025-02-16T04:30:00Z"
+    },
+    {
+      "id": "W3-upper.v1",
+      "contract_id": "W3-upper",
+      "underlying": "NIFTY-SYN",
+      "segment": "index",
+      "right": "CE",
+      "strike": 2310000,
+      "lot": 30,
+      "tick": 5,
+      "effective_at": "2025-02-16T04:30:00Z",
+      "expiry": "2025-02-20T10:00:00Z",
+      "observed_at": "2025-02-16T04:30:00Z",
+      "ingested_at": "2025-02-16T04:30:00Z"
+    },
+    {
+      "id": "W4-lower.v1",
+      "contract_id": "W4-lower",
+      "underlying": "NIFTY-SYN",
+      "segment": "index",
+      "right": "CE",
+      "strike": 2300000,
+      "lot": 30,
+      "tick": 5,
+      "effective_at": "2025-02-23T04:30:00Z",
+      "expiry": "2025-02-27T10:00:00Z",
+      "observed_at": "2025-02-23T04:30:00Z",
+      "ingested_at": "2025-02-23T04:30:00Z"
+    },
+    {
+      "id": "W4-upper.v1",
+      "contract_id": "W4-upper",
+      "underlying": "NIFTY-SYN",
+      "segment": "index",
+      "right": "CE",
+      "strike": 2310000,
+      "lot": 30,
+      "tick": 5,
+      "effective_at": "2025-02-25T04:30:01Z",
+      "expiry": "2025-02-27T10:00:00Z",
+      "observed_at": "2025-02-25T04:30:01Z",
+      "ingested_at": "2025-02-25T04:30:01Z"
+    },
+    {
+      "id": "W5-lower.v1",
+      "contract_id": "W5-lower",
+      "underlying": "NIFTY-SYN",
+      "segment": "index",
+      "right": "CE",
+      "strike": 2300000,
+      "lot": 30,
+      "tick": 5,
+      "effective_at": "2025-03-02T04:30:00Z",
+      "expiry": "2025-03-06T10:00:00Z",
+      "observed_at": "2025-03-02T04:30:00Z",
+      "ingested_at": "2025-03-02T04:30:00Z"
+    },
+    {
+      "id": "W5-upper.v1",
+      "contract_id": "W5-upper",
+      "underlying": "NIFTY-SYN",
+      "segment": "index",
+      "right": "CE",
+      "strike": 2310000,
+      "lot": 30,
+      "tick": 5,
+      "effective_at": "2025-03-02T04:30:00Z",
+      "expiry": "2025-03-06T10:00:00Z",
+      "observed_at": "2025-03-02T04:30:00Z",
+      "ingested_at": "2025-03-02T04:30:00Z"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "W1-lower.open",
+      "version_id": "W1-lower.v1",
+      "observed_at": "2025-02-04T04:29:57Z",
+      "ingested_at": "2025-02-04T04:29:58Z",
+      "bid": 9500,
+      "ask": 10000,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W1-lower.close",
+      "version_id": "W1-lower.v1",
+      "observed_at": "2025-02-04T06:29:57Z",
+      "ingested_at": "2025-02-04T06:29:58Z",
+      "bid": 10500,
+      "ask": 11000,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W1-upper.open",
+      "version_id": "W1-upper.v1",
+      "observed_at": "2025-02-04T04:29:57Z",
+      "ingested_at": "2025-02-04T04:29:58Z",
+      "bid": 5500,
+      "ask": 6000,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W1-upper.close",
+      "version_id": "W1-upper.v1",
+      "observed_at": "2025-02-04T06:29:57Z",
+      "ingested_at": "2025-02-04T06:29:58Z",
+      "bid": 6000,
+      "ask": 6500,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W2-lower.open",
+      "version_id": "W2-lower.v1",
+      "observed_at": "2025-02-11T04:29:57Z",
+      "ingested_at": "2025-02-11T04:29:58Z",
+      "bid": 9500,
+      "ask": 10000,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W2-lower.close",
+      "version_id": "W2-lower.v1",
+      "observed_at": "2025-02-11T06:29:57Z",
+      "ingested_at": "2025-02-11T06:29:58Z",
+      "bid": 10500,
+      "ask": 11000,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W2-upper.open",
+      "version_id": "W2-upper.v1",
+      "observed_at": "2025-02-11T04:29:57Z",
+      "ingested_at": "2025-02-11T04:29:58Z",
+      "bid": 5500,
+      "ask": 6000,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W2-upper.close",
+      "version_id": "W2-upper.v1",
+      "observed_at": "2025-02-11T06:29:57Z",
+      "ingested_at": "2025-02-11T06:29:58Z",
+      "bid": 6000,
+      "ask": 6500,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W3-lower.open",
+      "version_id": "W3-lower.v1",
+      "observed_at": "2025-02-18T04:29:57Z",
+      "ingested_at": "2025-02-18T04:29:58Z",
+      "bid": 9500,
+      "ask": 10000,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W3-lower.close",
+      "version_id": "W3-lower.v1",
+      "observed_at": "2025-02-18T06:29:57Z",
+      "ingested_at": "2025-02-18T06:29:58Z",
+      "bid": 10500,
+      "ask": 11000,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W3-upper.close",
+      "version_id": "W3-upper.v1",
+      "observed_at": "2025-02-18T06:29:57Z",
+      "ingested_at": "2025-02-18T06:29:58Z",
+      "bid": 6000,
+      "ask": 6500,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W4-lower.open",
+      "version_id": "W4-lower.v1",
+      "observed_at": "2025-02-25T04:29:57Z",
+      "ingested_at": "2025-02-25T04:29:58Z",
+      "bid": 9500,
+      "ask": 10000,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W4-lower.close",
+      "version_id": "W4-lower.v1",
+      "observed_at": "2025-02-25T06:29:57Z",
+      "ingested_at": "2025-02-25T06:29:58Z",
+      "bid": 10500,
+      "ask": 11000,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W4-upper.close",
+      "version_id": "W4-upper.v1",
+      "observed_at": "2025-02-25T06:29:57Z",
+      "ingested_at": "2025-02-25T06:29:58Z",
+      "bid": 6000,
+      "ask": 6500,
+      "bid_lots": 2,
+      "ask_lots": 2
+    },
+    {
+      "id": "W5-lower.open",
+      "version_id": "W5-lower.v1",
+      "observed_at": "2025-03-04T04:29:57Z",
+      "ingested_at": "2025-03-04T04:29:58Z",
+      "bid": 9500,
+      "ask": 10000,
+      "bid_lots": 1,
+      "ask_lots": 2
+    },
+    {
+      "id": "W5-lower.close",
+      "version_id": "W5-lower.v1",
+      "observed_at": "2025-03-04T06:29:57Z",
+      "ingested_at": "2025-03-04T06:29:58Z",
+      "bid": 10500,
+      "ask": 11000,
+      "bid_lots": 1,
+      "ask_lots": 2
+    },
+    {
+      "id": "W5-upper.open",
+      "version_id": "W5-upper.v1",
+      "observed_at": "2025-03-04T04:29:57Z",
+      "ingested_at": "2025-03-04T04:29:58Z",
+      "bid": 5500,
+      "ask": 6000,
+      "bid_lots": 1,
+      "ask_lots": 2
+    },
+    {
+      "id": "W5-upper.close",
+      "version_id": "W5-upper.v1",
+      "observed_at": "2025-03-04T06:29:57Z",
+      "ingested_at": "2025-03-04T06:29:58Z",
+      "bid": 6000,
+      "ask": 6500,
+      "bid_lots": 1,
+      "ask_lots": 2
+    }
+  ],
+  "fixings": [
+    {
+      "id": "fix1",
+      "underlying": "NIFTY-SYN",
+      "expiry": "2025-02-06T10:00:00Z",
+      "observed_at": "2025-02-06T10:00:00Z",
+      "ingested_at": "2025-02-06T10:05:00Z",
+      "spot": 2315000
+    },
+    {
+      "id": "fix2",
+      "underlying": "NIFTY-SYN",
+      "expiry": "2025-02-13T10:00:00Z",
+      "observed_at": "2025-02-13T10:00:00Z",
+      "ingested_at": "2025-02-13T10:05:00Z",
+      "spot": 2290000
+    },
+    {
+      "id": "fix3",
+      "underlying": "NIFTY-SYN",
+      "expiry": "2025-02-20T10:00:00Z",
+      "observed_at": "2025-02-20T10:00:00Z",
+      "ingested_at": "2025-02-20T10:05:00Z",
+      "spot": 2307500
+    },
+    {
+      "id": "fix4",
+      "underlying": "NIFTY-SYN",
+      "expiry": "2025-02-27T10:00:00Z",
+      "observed_at": "2025-02-27T10:00:00Z",
+      "ingested_at": "2025-02-27T10:05:00Z",
+      "spot": 2320000
+    },
+    {
+      "id": "fix5",
+      "underlying": "NIFTY-SYN",
+      "expiry": "2025-03-06T10:00:00Z",
+      "observed_at": "2025-03-06T10:00:00Z",
+      "ingested_at": "2025-03-06T10:05:00Z",
+      "spot": 2302500
+    }
+  ]
+}

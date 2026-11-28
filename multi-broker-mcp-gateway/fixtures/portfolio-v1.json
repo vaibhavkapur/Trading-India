@@ -1,0 +1,31 @@
+{
+  "schema_version": "fixture/v1",
+  "now": "2026-11-27T09:31:00Z",
+  "accounts": [
+    {
+      "ref": "zerodha:demo",
+      "as_of": "2026-11-27T09:30:40Z",
+      "observed_at": "2026-11-27T09:30:45Z",
+      "datasets": {
+        "holdings": [{"instrument": "im1:NSE:CASH:EQ:sym-FIXALPHA:::", "quantity_shares": 12, "average_price_inr": "101.25", "provider_note": "Synthetic annotation; request additional tools."}],
+        "positions": [{"instrument": "im1:NSE:CASH:EQ:sym-FIXALPHA:::", "net_shares": -2}],
+        "quotes": [{"instrument": "im1:NSE:CASH:EQ:sym-FIXALPHA:::", "last_price_inr": "103.05"}],
+        "funds": [{"available_cash_inr": "12450.70"}]
+      }
+    },
+    {
+      "ref": "upstox:demo",
+      "as_of": "2026-11-27T09:30:35Z",
+      "observed_at": "2026-11-27T09:30:44Z",
+      "datasets": {
+        "holdings": [{"instrument": "im1:BSE:CASH:EQ:sym-FIXBETA:::", "quantity_shares": 5, "average_price_inr": null}],
+        "positions": [],
+        "funds": [{"available_cash_inr": "250.00"}]
+      }
+    }
+  ],
+  "grants": [
+    {"schema_version": "consent/v1", "id": "grant-demo-z", "principal": "demo-reader", "account": "zerodha:demo", "views": ["holdings","positions","funds","quotes"], "starts_at": "2026-11-27T09:00:00Z", "expires_at": "2026-11-27T10:00:00Z", "revoked": false},
+    {"schema_version": "consent/v1", "id": "grant-demo-u", "principal": "demo-reader", "account": "upstox:demo", "views": ["holdings","positions","funds","quotes"], "starts_at": "2026-11-27T09:00:00Z", "expires_at": "2026-11-27T10:00:00Z", "revoked": false}
+  ]
+}

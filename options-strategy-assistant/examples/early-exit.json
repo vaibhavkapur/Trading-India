@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "text": "Long 1 lot NIFTY 25000 call expiring 2026-12-15 and short 1 lot NIFTY 25200 call expiring 2026-12-15",
+  "early_exit": {
+    "minutes_forward": 4320,
+    "spot_paise": 2510000
+  }
+}

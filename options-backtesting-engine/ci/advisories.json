@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-11-28",
+  "source": "PyPI version-specific JSON API, vulnerabilities field",
+  "packages": {
+    "duckdb": {
+      "version": "1.4.5",
+      "url": "https://pypi.org/pypi/duckdb/1.4.5/json",
+      "vulnerabilities": []
+    },
+    "ruff": {
+      "version": "0.17.6",
+      "url": "https://pypi.org/pypi/ruff/0.17.6/json",
+      "vulnerabilities": []
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": "fault_script/v1",
+  "id": "ws-reconnect",
+  "description": "Stream drops (dhan), a 20 s stall (groww), a drop followed by refused handshakes (upstox) and an outage that outlasts the window (zerodha).",
+  "brokers": {
+    "dhan": {
+      "rest": {
+        "latency": {
+          "base": "30ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "15ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms",
+        "faults": [
+          {
+            "kind": "drop",
+            "at": "1m0s"
+          },
+          {
+            "kind": "drop",
+            "at": "3m0s"
+          }
+        ]
+      }
+    },
+    "groww": {
+      "rest": {
+        "latency": {
+          "base": "40ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "20ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms",
+        "faults": [
+          {
+            "kind": "stall",
+            "at": "2m0s",
+            "duration": "20s"
+          }
+        ]
+      }
+    },
+    "upstox": {
+      "rest": {
+        "latency": {
+          "base": "50ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "25ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms",
+        "faults": [
+          {
+            "kind": "drop",
+            "at": "4m0s"
+          },
+          {
+            "kind": "reject_handshake",
+            "at": "4m0s",
+            "duration": "6s",
+            "status": 503
+          }
+        ]
+      }
+    },
+    "zerodha": {
+      "rest": {
+        "latency": {
+          "base": "60ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "30ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms",
+        "faults": [
+          {
+            "kind": "drop",
+            "at": "9m30s"
+          },
+          {
+            "kind": "reject_handshake",
+            "at": "9m30s",
+            "duration": "1h0m0s",
+            "status": 503
+          }
+        ]
+      }
+    }
+  }
+}

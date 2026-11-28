@@ -1,0 +1,28 @@
+{
+  "order": {
+    "schema_version": "sace.order_context/v1",
+    "id": "example-upstox-cash-01",
+    "correlation_id": "corr-example-01",
+    "mode": "sandbox",
+    "broker": "upstox",
+    "account_ref_id": "acct_fix_upstox_01",
+    "investor_entity_id": "entity-example-01",
+    "action": "place",
+    "exchange": "NSE",
+    "segment": "CASH",
+    "instrument_id": "im1:NSE:CASH:EQ:isin-INE000A01001:::",
+    "symbol": "FIXEQA",
+    "order_type": "LIMIT",
+    "product": "CNC",
+    "quantity": 10,
+    "price_paise": 245050,
+    "algo_tag": "ALGO-WHITEBOX-01",
+    "algo_registration_id": "NSE-ALGO-REG-2026-0001",
+    "algo_category": "white_box",
+    "source_ip": "198.51.100.11",
+    "static_ip_verified": "true",
+    "observed_at": "2026-11-28T04:59:58Z",
+    "ingested_at": "2026-11-28T04:59:59Z"
+  },
+  "dispatch": true
+}

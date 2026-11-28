@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "source_id": "desk",
+  "checks": [
+    {
+      "at": "2026-11-26T16:50:00+05:30",
+      "status": "ok"
+    },
+    {
+      "at": "2026-11-27T16:50:00+05:30",
+      "status": "ok"
+    }
+  ],
+  "events": [
+    {
+      "schema_version": 1,
+      "kind": "fact",
+      "event_time": "2026-11-26T10:20:00+05:30",
+      "observed_at": "2026-11-26T10:20:00+05:30",
+      "ingested_at": "2026-11-26T10:20:02+05:30",
+      "tags": [
+        "earnings"
+      ],
+      "instruments": [
+        "saffron-motors"
+      ],
+      "origin_story": "saffron-q2-results",
+      "scheduled_for": null,
+      "evidence": {
+        "schema_version": 1,
+        "kind": "passage",
+        "evidence_id": "ev-desk-earnings-copy",
+        "document_id": "desk-earnings-copy",
+        "version_id": "desk-earnings-copy@1",
+        "revision": 1,
+        "source_id": "desk",
+        "source_url": "fixture://desk/earnings-copy",
+        "title": "Results roundup",
+        "published_at": "2026-11-26T10:20:00+05:30",
+        "hash": "sha256:226d20117420559c079b220e992d242ad68b3571ce62bdfc1f623b8b420030fd",
+        "start": 0,
+        "end": 55,
+        "quote": "Quarterly profit at Saffron Motors was INR 12.40 crore.",
+        "locator": null
+      }
+    },
+    {
+      "schema_version": 1,
+      "kind": "opinion",
+      "event_time": "2026-11-26T12:00:00+05:30",
+      "observed_at": "2026-11-26T12:00:00+05:30",
+      "ingested_at": "2026-11-26T12:00:02+05:30",
+      "tags": [],
+      "instruments": [],
+      "origin_story": null,
+      "scheduled_for": null,
+      "evidence": {
+        "schema_version": 1,
+        "kind": "passage",
+        "evidence_id": "ev-desk-sector-view",
+        "document_id": "desk-sector-view",
+        "version_id": "desk-sector-view@1",
+        "revision": 1,
+        "source_id": "desk",
+        "source_url": "fixture://desk/sector-view",
+        "title": "Industrial sector outlook",
+        "published_at": "2026-11-26T12:00:00+05:30",
+        "hash": "sha256:c89aa0108a6c3f7a692e4a5b66b02560396e31e39eef3aee62396f8b86978b19",
+        "start": 0,
+        "end": 62,
+        "quote": "The fixture analyst expects stronger orders for manufacturers.",
+        "locator": null
+      }
+    },
+    {
+      "schema_version": 1,
+      "kind": "unverified",
+      "event_time": "2026-11-26T13:00:00+05:30",
+      "observed_at": "2026-11-26T13:00:00+05:30",
+      "ingested_at": "2026-11-26T13:00:02+05:30",
+      "tags": [
+        "sector"
+      ],
+      "instruments": [
+        "saffron-motors"
+      ],
+      "origin_story": null,
+      "scheduled_for": null,
+      "evidence": {
+        "schema_version": 1,
+        "kind": "passage",
+        "evidence_id": "ev-desk-plant-rumor",
+        "document_id": "desk-plant-rumor",
+        "version_id": "desk-plant-rumor@1",
+        "revision": 1,
+        "source_id": "desk",
+        "source_url": "fixture://desk/plant-rumor",
+        "title": "Unconfirmed plant report",
+        "published_at": "2026-11-26T13:00:00+05:30",
+        "hash": "sha256:7f6adf744a0f992eb1ed5fc1ef588294f5833fb71738bf5e6180ee20dab0640f",
+        "start": 0,
+        "end": 63,
+        "quote": "A desk correspondent heard that Saffron Motors may add a plant.",
+        "locator": null
+      }
+    },
+    {
+      "schema_version": 1,
+      "kind": "fact",
+      "event_time": "2026-11-26T15:00:00+05:30",
+      "observed_at": "2026-11-26T17:15:00+05:30",
+      "ingested_at": "2026-11-26T17:15:02+05:30",
+      "tags": [
+        "sector"
+      ],
+      "instruments": [],
+      "origin_story": null,
+      "scheduled_for": null,
+      "evidence": {
+        "schema_version": 1,
+        "kind": "passage",
+        "evidence_id": "ev-desk-late-arrival",
+        "document_id": "desk-late-arrival",
+        "version_id": "desk-late-arrival@1",
+        "revision": 1,
+        "source_id": "desk",
+        "source_url": "fixture://desk/late-arrival",
+        "title": "Late filing summary",
+        "published_at": "2026-11-26T15:00:00+05:30",
+        "hash": "sha256:07de21231862ba187019ac5484f1ac7146ed5e51e34d809135aa5978617d6ba4",
+        "start": 0,
+        "end": 54,
+        "quote": "The fixture industry survey counted eight respondents.",
+        "locator": null
+      }
+    }
+  ]
+}

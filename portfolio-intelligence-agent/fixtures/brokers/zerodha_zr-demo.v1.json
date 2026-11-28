@@ -1,0 +1,58 @@
+{
+  "schema_version": "pia.account_snapshot.v1",
+  "snapshot_id": "snap-zerodha-zr-demo-20261127T0929Z",
+  "broker": "zerodha",
+  "account_alias": "zr-demo",
+  "available": true,
+  "status": "OK",
+  "source": "fixture:multi-broker-mcp-gateway",
+  "effective_date": "2026-11-27",
+  "as_of": "2026-11-27T09:29:00Z",
+  "observed_at": "2026-11-27T09:29:05Z",
+  "execution_mode": "fixture",
+  "holdings": [
+    {
+      "holding_id": "zr-h-001",
+      "raw_instrument_id": "NSE:EQ:SYNBANK",
+      "symbol": "SYNBANK",
+      "venue": "NSE",
+      "isin": "INE901SYN016",
+      "free_quantity": "100",
+      "pledged_quantity": "50",
+      "quantity_unit": "SHARES",
+      "average_cost_inr": "1400.00"
+    },
+    {
+      "holding_id": "zr-h-002",
+      "raw_instrument_id": "NSE:EQ:SYNTECH",
+      "symbol": "SYNTECH",
+      "venue": "NSE",
+      "isin": "INE902SYN014",
+      "free_quantity": "40",
+      "pledged_quantity": "0",
+      "quantity_unit": "SHARES",
+      "average_cost_inr": "3100.00"
+    }
+  ],
+  "positions": [
+    {
+      "position_id": "zr-p-001",
+      "raw_instrument_id": "NFO:FUT:SYN50:2026-12-29",
+      "symbol": "SYN5026DECFUT",
+      "venue": "NFO",
+      "instrument_type": "FUTURE",
+      "quantity": "1",
+      "quantity_unit": "LOTS",
+      "lot_size": 50,
+      "average_price_inr": "23800.00",
+      "underlying_symbol": "SYN50",
+      "expiry": "2026-12-29"
+    }
+  ],
+  "cash": {
+    "cash_id": "zr-demo:cash",
+    "available_cash_inr": "125000.00",
+    "utilized_margin_inr": "140000.00",
+    "collateral_credit_inr": "68000.00"
+  }
+}

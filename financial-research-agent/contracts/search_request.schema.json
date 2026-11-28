@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "channel": {
+      "default": "hybrid",
+      "enum": [
+        "hybrid",
+        "lexical",
+        "vector"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "issuer": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Issuer"
+    },
+    "k": {
+      "default": 5,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "K",
+      "type": "integer"
+    },
+    "query": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query",
+    "as_of"
+  ],
+  "title": "SearchRequest",
+  "type": "object"
+}

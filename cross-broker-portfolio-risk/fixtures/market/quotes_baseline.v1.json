@@ -1,0 +1,102 @@
+{
+  "schema_version": "cbpr.quote_set.v1",
+  "source": "fixture:market-data-aggregator",
+  "ingested_at": "2026-11-27T09:29:59Z",
+  "quotes": [
+    {
+      "instrument_id": "NSE:EQ:SYNBANK",
+      "last": "1500.00",
+      "bid": "1499.50",
+      "ask": "1500.50",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    },
+    {
+      "instrument_id": "BSE:EQ:SYNBANK",
+      "last": "1499.00",
+      "bid": "1498.00",
+      "ask": "1500.00",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    },
+    {
+      "instrument_id": "NSE:EQ:SYNENRG",
+      "last": "2400.00",
+      "bid": "2399.00",
+      "ask": "2401.00",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    },
+    {
+      "instrument_id": "NSE:EQ:SYNTECH",
+      "last": "3200.00",
+      "bid": "3199.00",
+      "ask": "3201.00",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    },
+    {
+      "instrument_id": "NSE:EQ:SYNPHAR",
+      "last": "800.00",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    },
+    {
+      "instrument_id": "NSE:IDX:SYN50",
+      "last": "24000.00",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    },
+    {
+      "instrument_id": "NSE:FUT:SYN50:2026-12-29",
+      "last": "24100.00",
+      "bid": "24099.00",
+      "ask": "24101.00",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    },
+    {
+      "instrument_id": "NSE:FUT:SYN50:2027-01-28",
+      "last": "24220.00",
+      "bid": "24218.00",
+      "ask": "24222.00",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    },
+    {
+      "instrument_id": "NSE:FUT:SYNBANK:2026-12-29",
+      "last": "1508.00",
+      "bid": "1507.50",
+      "ask": "1508.50",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    },
+    {
+      "instrument_id": "NSE:OPT:SYN50:2026-12-29:24500:CE",
+      "last": "210.00",
+      "bid": "209.00",
+      "ask": "211.00",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    },
+    {
+      "instrument_id": "NSE:OPT:SYN50:2026-12-29:23500:PE",
+      "last": "150.00",
+      "bid": "149.00",
+      "ask": "151.00",
+      "exchange_ts": "2026-11-27T09:29:55Z",
+      "receive_ts": "2026-11-27T09:29:56Z",
+      "source": "fixture:market-data-aggregator"
+    }
+  ]
+}

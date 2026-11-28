@@ -1,0 +1,36 @@
+{
+  "approval_id": "apr_000001",
+  "avg_fill_price_paise": 245050,
+  "charges_paise": 2909,
+  "client_order_id": "ATP-apr_000001",
+  "correlation_id": "cor-00000000000000000000000000000005",
+  "decision_id": "dec_000004",
+  "environment": "PAPER_SIMULATED",
+  "execution_id": "exe_000001",
+  "filled_quantity": 10,
+  "fills": [
+    {
+      "exchange_ts": "2026-11-27T04:59:59.600Z",
+      "fill_id": "PF00000001",
+      "price_paise": 245050,
+      "quantity": 10,
+      "received_at": "2026-11-27T05:00:00.000Z"
+    }
+  ],
+  "instrument_key": "NSE:MERUBANK",
+  "limit_price_paise": 245050,
+  "mode": "fixture",
+  "order_type": "LIMIT",
+  "outcome": "ACKED",
+  "product": "CNC",
+  "proposal_id": "prop-00000000000000000000000000000007",
+  "quantity": 10,
+  "reject_reason": "",
+  "schema_version": "1.0",
+  "side": "BUY",
+  "status": "COMPLETE",
+  "submitted_at": "2026-11-27T05:00:00.000Z",
+  "terms_hash": "sha256:8d436a59640daeb87b2182b956055a4894c6821d2b506efc09b6bb0025b0edc5",
+  "updated_at": "2026-11-27T05:00:00.000Z",
+  "venue_order_id": "PV00000001"
+}

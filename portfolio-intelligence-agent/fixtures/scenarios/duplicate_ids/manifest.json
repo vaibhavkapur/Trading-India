@@ -1,0 +1,13 @@
+{
+  "scenario": "duplicate_ids",
+  "description": "Zerodha snapshot emits duplicate holding_id and a same-account BSE mirror row; must deduplicate without double counting.",
+  "reference_now": "2026-11-27T09:30:00Z",
+  "instruments_file": "reference/instruments.v1.json",
+  "quotes_file": "market/quotes_baseline.v1.json",
+  "snapshot_files": [
+    "brokers/zerodha_zr-demo.duplicate_ids.v1.json",
+    "brokers/groww_gr-demo.v1.json",
+    "brokers/upstox_ux-demo.v1.json",
+    "brokers/dhan_dh-demo.v1.json"
+  ]
+}

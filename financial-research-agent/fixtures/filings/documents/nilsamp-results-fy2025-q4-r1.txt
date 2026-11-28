@@ -1,0 +1,27 @@
+# Nilgiri Sample Finance Limited: results for the quarter and year ended 31 March 2025
+
+SYNTHETIC FIXTURE: fictional company and figures generated for software testing. Not a real filing.
+
+Consolidated financial results
+
+| Particulars | Quarter ended 31.03.2025 | Year ended 31.03.2025 |
+|---|---|---|
+| Revenue from operations | 4,512.30 | 17,820.45 |
+| Net profit for the period | 512.10 | 1,930.25 |
+
+Summary of results for the period (₹ in Lakhs)
+
+| Particulars | Quarter ended 31.03.2025 | Year ended 31.03.2025 |
+|---|---|---|
+| Revenue from operations | 4,628.75 | 18,153.90 |
+| Net profit for the period | 523.40 | 1,987.65 |
+
+Standalone financial results (₹ in Lakhs)
+
+| Particulars | Quarter ended 31.03.2025 (Audited) | Year ended 31.03.2025 (Audited) |
+|---|---|---|
+| Revenue from operations | 3,980.75 | 15,640.20 |
+| Total income | 1,23,45 | 15,905.60 |
+| Net profit for the period | 455.90 | 1,712.35 |
+
+The Company is a fictional non-banking finance company used only in test fixtures.

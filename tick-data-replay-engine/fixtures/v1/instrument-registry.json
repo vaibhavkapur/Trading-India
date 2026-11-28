@@ -1,0 +1,41 @@
+{
+  "schema_version": "mda.instrument_map/v1",
+  "mappings": [
+    {
+      "source": "zerodha",
+      "key": "768001",
+      "instrument": "NSE:CASH:SYNTHREL",
+      "valid_from": "2026-11-01",
+      "valid_until": "2026-12-01",
+      "tick_paise": 5,
+      "lot_shares": 1
+    },
+    {
+      "source": "upstox",
+      "key": "NSE_EQ|SYNTHTCS0001",
+      "instrument": "NSE:CASH:SYNTHTCS",
+      "valid_from": "2026-11-01",
+      "valid_until": "2026-12-01",
+      "tick_paise": 5,
+      "lot_shares": 1
+    },
+    {
+      "source": "groww",
+      "key": "NSE:3002",
+      "instrument": "NSE:CASH:SYNTHHDFC",
+      "valid_from": "2026-11-01",
+      "valid_until": "2026-12-01",
+      "tick_paise": 5,
+      "lot_shares": 1
+    },
+    {
+      "source": "dhan",
+      "key": "BSE:8001",
+      "instrument": "BSE:CASH:SYNTHREL",
+      "valid_from": "2026-11-01",
+      "valid_until": "2026-12-01",
+      "tick_paise": 5,
+      "lot_shares": 1
+    }
+  ]
+}

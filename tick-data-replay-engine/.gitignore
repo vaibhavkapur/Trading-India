@@ -1,0 +1,9 @@
+.cache/
+.local/
+out/
+.env
+*.private.jsonl
+*.private.trec
+*.private.parquet
+captures/private/
+__pycache__/

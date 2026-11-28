@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "basket_id": "PAIR-01",
+  "legs": [
+    {
+      "leg_id": "nse",
+      "order": {
+        "instrument": "NSE:CASH:FIXCO",
+        "broker": "zerodha",
+        "product": "DELIVERY",
+        "side": "BUY",
+        "quantity": 20,
+        "price_paise": 12500
+      }
+    },
+    {
+      "leg_id": "bse",
+      "order": {
+        "instrument": "BSE:CASH:FIXCO",
+        "broker": "zerodha",
+        "product": "DELIVERY",
+        "side": "SELL",
+        "quantity": 20,
+        "price_paise": 12500
+      }
+    }
+  ]
+}

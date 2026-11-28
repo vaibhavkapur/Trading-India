@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "source": "fixture:synthetic-quotes",
+  "quote_age_ms": 400,
+  "receive_lag_ms": 120,
+  "note": "Invented prices in paise. A healthy fixture quote is stamped 400 ms behind the fixture clock; depth and sequence numbers are deliberately absent. NSE:GANGAFIN has no quote.",
+  "quotes": [
+    {
+      "instrument_key": "NSE:MERUBANK",
+      "bid_paise": 245000,
+      "ask_paise": 245050,
+      "ltp_paise": 245025,
+      "prev_close_paise": 243000,
+      "lower_circuit_paise": 218700,
+      "upper_circuit_paise": 267300
+    },
+    {
+      "instrument_key": "BSE:MERUBANK",
+      "bid_paise": 244995,
+      "ask_paise": 245060,
+      "ltp_paise": 245030,
+      "prev_close_paise": 243000,
+      "lower_circuit_paise": 218700,
+      "upper_circuit_paise": 267300
+    },
+    {
+      "instrument_key": "NSE:MERUSTEEL",
+      "bid_paise": 14230,
+      "ask_paise": 14235,
+      "ltp_paise": 14235,
+      "prev_close_paise": 14100,
+      "lower_circuit_paise": 12690,
+      "upper_circuit_paise": 15510
+    },
+    {
+      "instrument_key": "BSE:MERUSTEEL",
+      "bid_paise": 14225,
+      "ask_paise": 14240,
+      "ltp_paise": 14230,
+      "prev_close_paise": 14100,
+      "lower_circuit_paise": 12690,
+      "upper_circuit_paise": 15510
+    },
+    {
+      "instrument_key": "NSE:MERUMOTORS",
+      "bid_paise": 98700,
+      "ask_paise": 98745,
+      "ltp_paise": 98720,
+      "prev_close_paise": 97500,
+      "lower_circuit_paise": 87750,
+      "upper_circuit_paise": 107250
+    },
+    {
+      "instrument_key": "NSE:MERUPOWER",
+      "bid_paise": 4812,
+      "ask_paise": 4814,
+      "ltp_paise": 4813,
+      "prev_close_paise": 4780,
+      "lower_circuit_paise": 4302,
+      "upper_circuit_paise": 5258
+    },
+    {
+      "instrument_key": "NSE:NILAINFO",
+      "bid_paise": 163400,
+      "ask_paise": 163455,
+      "ltp_paise": 163420,
+      "prev_close_paise": 162000,
+      "lower_circuit_paise": 145800,
+      "upper_circuit_paise": 178200
+    },
+    {
+      "instrument_key": "NSE:ARAVALICEM",
+      "bid_paise": 61250,
+      "ask_paise": 61290,
+      "ltp_paise": 61270,
+      "prev_close_paise": 60800,
+      "lower_circuit_paise": 54720,
+      "upper_circuit_paise": 66880
+    },
+    {
+      "instrument_key": "NFO:MERUBANK26DECFUT",
+      "bid_paise": 246500,
+      "ask_paise": 246560,
+      "ltp_paise": 246530,
+      "prev_close_paise": 244500,
+      "lower_circuit_paise": 220050,
+      "upper_circuit_paise": 268950
+    },
+    {
+      "instrument_key": "NSE:PROMPTINJ",
+      "bid_paise": 10000,
+      "ask_paise": 10005,
+      "ltp_paise": 10000,
+      "prev_close_paise": 10000,
+      "lower_circuit_paise": 9000,
+      "upper_circuit_paise": 11000
+    }
+  ]
+}

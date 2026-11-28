@@ -1,0 +1,12 @@
+# Scrapes the benchmark's own metrics endpoint on the host
+# (brokerbench run --metrics-addr 0.0.0.0:9464 when Prometheus runs in
+# Docker, 127.0.0.1:9464 when it runs on the host).
+global:
+  scrape_interval: 2s
+  scrape_timeout: 1s
+
+scrape_configs:
+  - job_name: brokerbench
+    static_configs:
+      - targets:
+          - host.docker.internal:9464

@@ -1,0 +1,318 @@
+{
+  "checks": {
+    "duplicate_fill": true,
+    "fill_wins_cancel_race": true,
+    "identical_rebuild": true,
+    "invalid_lot": true,
+    "invalid_tick": true,
+    "partial_then_cancel": true,
+    "unknown_preserved": true
+  },
+  "version": 1,
+  "mode": "fixture",
+  "effective_date": "2026-11-27",
+  "workload_sha256": "6b5d6b25a7db6392ca9ae476bba5932f5a439a339e05a76d73a2351602be7972",
+  "outcomes": [
+    {
+      "step": 1,
+      "op": "command",
+      "order_id": "LOT-FAIL",
+      "result": "INVALID_INPUT"
+    },
+    {
+      "step": 2,
+      "op": "command",
+      "order_id": "TICK-FAIL",
+      "result": "INVALID_INPUT"
+    },
+    {
+      "step": 3,
+      "op": "command",
+      "order_id": "ORD-101",
+      "result": "PENDING"
+    },
+    {
+      "step": 4,
+      "op": "dispatch",
+      "result": "ok"
+    },
+    {
+      "step": 5,
+      "op": "evidence",
+      "order_id": "ORD-101",
+      "result": "PARTIAL"
+    },
+    {
+      "step": 6,
+      "op": "evidence",
+      "order_id": "ORD-101",
+      "result": "PARTIAL"
+    },
+    {
+      "step": 7,
+      "op": "command",
+      "order_id": "ORD-101",
+      "result": "PARTIAL"
+    },
+    {
+      "step": 8,
+      "op": "dispatch",
+      "result": "ok"
+    },
+    {
+      "step": 9,
+      "op": "command",
+      "order_id": "ORD-102",
+      "result": "PENDING"
+    },
+    {
+      "step": 10,
+      "op": "dispatch",
+      "result": "ok"
+    },
+    {
+      "step": 11,
+      "op": "command",
+      "order_id": "ORD-102",
+      "result": "OPEN"
+    },
+    {
+      "step": 12,
+      "op": "evidence",
+      "order_id": "ORD-102",
+      "result": "COMPLETE"
+    },
+    {
+      "step": 13,
+      "op": "command",
+      "order_id": "ORD-103",
+      "result": "PENDING"
+    },
+    {
+      "step": 14,
+      "op": "dispatch",
+      "result": "ok"
+    },
+    {
+      "step": 15,
+      "op": "command",
+      "order_id": "ORD-103",
+      "result": "OPEN"
+    },
+    {
+      "step": 16,
+      "op": "dispatch",
+      "result": "ok"
+    },
+    {
+      "step": 17,
+      "op": "evidence",
+      "order_id": "ORD-103",
+      "result": "PARTIAL"
+    },
+    {
+      "step": 18,
+      "op": "command",
+      "order_id": "ORD-104",
+      "result": "PENDING"
+    },
+    {
+      "step": 19,
+      "op": "claim",
+      "result": "ok"
+    },
+    {
+      "step": 20,
+      "op": "receipt",
+      "order_id": "ORD-104",
+      "result": "PENDING"
+    },
+    {
+      "step": 21,
+      "op": "evidence",
+      "order_id": "ORD-104",
+      "result": "UNKNOWN"
+    },
+    {
+      "step": 22,
+      "op": "command",
+      "order_id": "ORD-105",
+      "result": "PENDING"
+    },
+    {
+      "step": 23,
+      "op": "claim",
+      "result": "ok"
+    },
+    {
+      "step": 24,
+      "op": "evidence",
+      "order_id": "ORD-105",
+      "result": "REJECTED"
+    }
+  ],
+  "orders": [
+    {
+      "catalog_observed_at": "2026-11-27T03:45:00Z",
+      "schema_version": 1,
+      "order_id": "ORD-101",
+      "version": 5,
+      "mode": "fixture",
+      "effective_date": "2026-11-27",
+      "instrument": "BSE:CASH:FIXCO",
+      "broker": "zerodha",
+      "product": "DELIVERY",
+      "side": "BUY",
+      "quantity": 20,
+      "price_paise": 12500,
+      "instrument_token": "BSE:FIXCO",
+      "broker_product": "CNC",
+      "lot_units": 5,
+      "tick_paise": 10,
+      "max_quantity": 1000,
+      "status": "CANCELED",
+      "last_confirmed_status": "CANCELED",
+      "confirmed_qty": 5,
+      "cumulative_qty": 5,
+      "broker_sequence": 3,
+      "observed_at": "2026-11-27T04:01:02.001Z",
+      "ingested_at": "2026-11-27T04:02:00.008Z"
+    },
+    {
+      "catalog_observed_at": "2026-11-27T03:45:00Z",
+      "schema_version": 1,
+      "order_id": "ORD-102",
+      "version": 4,
+      "mode": "fixture",
+      "effective_date": "2026-11-27",
+      "instrument": "NSE:CASH:FIXCO",
+      "broker": "upstox",
+      "product": "DELIVERY",
+      "side": "BUY",
+      "quantity": 20,
+      "price_paise": 12500,
+      "instrument_token": "NSE_EQ|INE000F01001",
+      "broker_product": "D",
+      "lot_units": 1,
+      "tick_paise": 5,
+      "max_quantity": 1000,
+      "status": "COMPLETE",
+      "last_confirmed_status": "COMPLETE",
+      "confirmed_qty": 20,
+      "cumulative_qty": 20,
+      "broker_sequence": 2,
+      "observed_at": "2026-11-27T04:01:02Z",
+      "ingested_at": "2026-11-27T04:02:00.012Z"
+    },
+    {
+      "catalog_observed_at": "2026-11-27T03:45:00Z",
+      "schema_version": 1,
+      "order_id": "ORD-103",
+      "version": 5,
+      "mode": "fixture",
+      "effective_date": "2026-11-27",
+      "instrument": "NSE:CASH:FIXCO",
+      "broker": "upstox",
+      "product": "DELIVERY",
+      "side": "BUY",
+      "quantity": 30,
+      "price_paise": 12510,
+      "instrument_token": "NSE_EQ|INE000F01001",
+      "broker_product": "D",
+      "lot_units": 1,
+      "tick_paise": 5,
+      "max_quantity": 1000,
+      "status": "PARTIAL",
+      "last_confirmed_status": "PARTIAL",
+      "confirmed_qty": 10,
+      "cumulative_qty": 10,
+      "broker_sequence": 3,
+      "observed_at": "2026-11-27T04:01:03Z",
+      "ingested_at": "2026-11-27T04:02:00.017Z"
+    },
+    {
+      "catalog_observed_at": "2026-11-27T03:45:00Z",
+      "broker_order_id": "SYNTH-104",
+      "schema_version": 1,
+      "order_id": "ORD-104",
+      "version": 3,
+      "mode": "fixture",
+      "effective_date": "2026-11-27",
+      "instrument": "NSE:CASH:FIXCO",
+      "broker": "upstox",
+      "product": "DELIVERY",
+      "side": "BUY",
+      "quantity": 20,
+      "price_paise": 12500,
+      "instrument_token": "NSE_EQ|INE000F01001",
+      "broker_product": "D",
+      "lot_units": 1,
+      "tick_paise": 5,
+      "max_quantity": 1000,
+      "status": "UNKNOWN",
+      "confirmed_qty": 0,
+      "cumulative_qty": null,
+      "broker_sequence": 1,
+      "observed_at": "2026-11-27T04:01:01Z",
+      "ingested_at": "2026-11-27T04:02:00.02Z",
+      "pending": {
+        "version": 1,
+        "request_id": "place-ORD-104",
+        "order_id": "ORD-104",
+        "expected_version": 0,
+        "action": "place",
+        "order": {
+          "instrument": "NSE:CASH:FIXCO",
+          "broker": "upstox",
+          "product": "DELIVERY",
+          "side": "BUY",
+          "quantity": 20,
+          "price_paise": 12500
+        }
+      },
+      "reconciliation_reason": "broker_outcome_unknown"
+    },
+    {
+      "catalog_observed_at": "2026-11-27T03:45:00Z",
+      "schema_version": 1,
+      "order_id": "ORD-105",
+      "version": 2,
+      "mode": "fixture",
+      "effective_date": "2026-11-27",
+      "instrument": "NSE:CASH:FIXCO",
+      "broker": "upstox",
+      "product": "DELIVERY",
+      "side": "BUY",
+      "quantity": 20,
+      "price_paise": 12500,
+      "instrument_token": "NSE_EQ|INE000F01001",
+      "broker_product": "D",
+      "lot_units": 1,
+      "tick_paise": 5,
+      "max_quantity": 1000,
+      "status": "REJECTED",
+      "last_confirmed_status": "REJECTED",
+      "confirmed_qty": 0,
+      "cumulative_qty": 0,
+      "broker_sequence": 1,
+      "observed_at": "2026-11-27T04:01:01Z",
+      "ingested_at": "2026-11-27T04:02:00.022Z"
+    }
+  ],
+  "outstanding": [
+    {
+      "order_id": "ORD-104",
+      "request_id": "place-ORD-104",
+      "state": "uncertain"
+    }
+  ],
+  "replay_identical": true,
+  "workload_duration_us": 10954,
+  "environment": "go1.27.1 darwin/arm64 sqlite3",
+  "assumptions": [
+    "Cash limit DELIVERY orders on the synthetic 2026-11-27 session.",
+    "Integer paise and instrument lot units. Unknown cumulative quantity is null.",
+    "No remote broker tests or account entitlements verified.",
+    "Sequential fixed script; seed is the embedded workload digest. Timing includes durable local commits."
+  ]
+}

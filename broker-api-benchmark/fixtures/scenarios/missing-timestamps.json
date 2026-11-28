@@ -1,0 +1,112 @@
+{
+  "schema_version": "fault_script/v1",
+  "id": "missing-timestamps",
+  "description": "Source timestamps always missing (dhan), missing on every fourth response (groww), invalid for two minutes (upstox REST) and absent from every tick (upstox stream).",
+  "brokers": {
+    "dhan": {
+      "rest": {
+        "latency": {
+          "base": "30ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms",
+        "faults": [
+          {
+            "kind": "omit_source_ts",
+            "from": "0s"
+          }
+        ]
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "15ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "groww": {
+      "rest": {
+        "latency": {
+          "base": "40ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms",
+        "faults": [
+          {
+            "kind": "omit_source_ts",
+            "from": "0s",
+            "every": 4
+          }
+        ]
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "20ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    },
+    "upstox": {
+      "rest": {
+        "latency": {
+          "base": "50ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms",
+        "faults": [
+          {
+            "kind": "bad_source_ts",
+            "from": "1m0s",
+            "to": "3m0s"
+          }
+        ]
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "25ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms",
+        "omit_source_ts": true
+      }
+    },
+    "zerodha": {
+      "rest": {
+        "latency": {
+          "base": "60ms",
+          "jitter": "5ms",
+          "tail_every": 50,
+          "tail_extra": "120ms"
+        },
+        "connect": "4ms",
+        "tls": "9ms",
+        "source_lag": "250ms"
+      },
+      "stream": {
+        "tick_interval": "500ms",
+        "delivery": {
+          "base": "30ms",
+          "jitter": "3ms"
+        },
+        "connect": "20ms"
+      }
+    }
+  }
+}

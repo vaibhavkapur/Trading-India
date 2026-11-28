@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "mode": "fixture",
+  "daily_cutoff_ist": "17:00",
+  "sources": [
+    {
+      "source_id": "rbi",
+      "name": "RBI fixture desk",
+      "priority": 1,
+      "freshness_minutes": 120,
+      "format": "api-json",
+      "capability": "fixture-read",
+      "rights": "synthetic-only"
+    },
+    {
+      "source_id": "nse",
+      "name": "NSE fixture disclosures",
+      "priority": 1,
+      "freshness_minutes": 120,
+      "format": "api-json",
+      "capability": "fixture-read",
+      "rights": "synthetic-only"
+    },
+    {
+      "source_id": "bse",
+      "name": "BSE fixture disclosures",
+      "priority": 1,
+      "freshness_minutes": 120,
+      "format": "api-json",
+      "capability": "fixture-read",
+      "rights": "synthetic-only"
+    },
+    {
+      "source_id": "issuer",
+      "name": "Saffron Motors fixture releases",
+      "priority": 1,
+      "freshness_minutes": 120,
+      "format": "api-json",
+      "capability": "fixture-read",
+      "rights": "synthetic-only"
+    },
+    {
+      "source_id": "desk",
+      "name": "Synthetic market desk",
+      "priority": 10,
+      "freshness_minutes": 120,
+      "format": "api-json",
+      "capability": "fixture-read",
+      "rights": "synthetic-only"
+    },
+    {
+      "source_id": "statistics",
+      "name": "Synthetic statistics office",
+      "priority": 1,
+      "freshness_minutes": 120,
+      "format": "rss",
+      "capability": "fixture-read",
+      "rights": "synthetic-only"
+    }
+  ]
+}

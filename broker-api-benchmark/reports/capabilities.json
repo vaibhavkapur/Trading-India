@@ -1,0 +1,479 @@
+{
+  "schema_version": "capability_matrix/v1",
+  "docs_checked_on": "2026-11-28",
+  "brokers": [
+    {
+      "broker": "dhan",
+      "live_base_url": "https://api.dhan.co",
+      "credential_fields": [
+        "client_id",
+        "access_token"
+      ],
+      "instrument_keys": [
+        "exchange_segment",
+        "security_id"
+      ],
+      "endpoints": [
+        {
+          "operation": "quote_ltp",
+          "method": "POST",
+          "path": "/v2/marketfeed/ltp",
+          "rate_group": "quote",
+          "source_ts": "none",
+          "verification": {
+            "status": "unverified",
+            "source_url": "https://dhanhq.co/docs/v2/market-quote/",
+            "notes": "Recalled from earlier documentation; the reference page could not be retrieved on 2026-11-28."
+          }
+        },
+        {
+          "operation": "quote_full",
+          "method": "POST",
+          "path": "/v2/marketfeed/quote",
+          "rate_group": "quote",
+          "source_ts": "last_trade_time",
+          "source_ts_field": "last_trade_time",
+          "source_ts_resolution": "1s",
+          "verification": {
+            "status": "unverified",
+            "source_url": "https://dhanhq.co/docs/v2/market-quote/",
+            "notes": "Recalled from earlier documentation; the reference page could not be retrieved on 2026-11-28. last_trade_time is assumed to be Asia/Kolkata."
+          }
+        }
+      ],
+      "rate_groups": [
+        {
+          "name": "quote",
+          "budgets": [
+            {
+              "max_requests": 1,
+              "window": "1s"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "source_url": "https://dhanhq.co/docs/v2/market-quote/",
+            "notes": "Recalled from earlier documentation; the reference page could not be retrieved on 2026-11-28. Quote APIs are recalled as 1 request per second."
+          }
+        },
+        {
+          "name": "stream_connect",
+          "budgets": [
+            {
+              "max_requests": 1,
+              "window": "1s"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "notes": "No broker documents a websocket reconnect rate. This conservative budget applies to the fixture feed only."
+          }
+        }
+      ],
+      "live_stream_unsupported": "The Dhan live market feed is a binary websocket protocol; no decoder is implemented.",
+      "operations": [
+        {
+          "operation": "quote_ltp",
+          "endpoint": "POST /v2/marketfeed/ltp",
+          "rate_group": "quote",
+          "fixture": true,
+          "live_read_only": false,
+          "reason": "endpoint not verified against official documentation",
+          "source_ts": "none",
+          "verification": {
+            "status": "unverified",
+            "source_url": "https://dhanhq.co/docs/v2/market-quote/",
+            "notes": "Recalled from earlier documentation; the reference page could not be retrieved on 2026-11-28."
+          }
+        },
+        {
+          "operation": "quote_full",
+          "endpoint": "POST /v2/marketfeed/quote",
+          "rate_group": "quote",
+          "fixture": true,
+          "live_read_only": false,
+          "reason": "endpoint not verified against official documentation",
+          "source_ts": "last_trade_time",
+          "verification": {
+            "status": "unverified",
+            "source_url": "https://dhanhq.co/docs/v2/market-quote/",
+            "notes": "Recalled from earlier documentation; the reference page could not be retrieved on 2026-11-28. last_trade_time is assumed to be Asia/Kolkata."
+          }
+        },
+        {
+          "operation": "ws_ticks",
+          "rate_group": "stream_connect",
+          "fixture": true,
+          "live_read_only": false,
+          "reason": "The Dhan live market feed is a binary websocket protocol; no decoder is implemented.",
+          "source_ts": "quote_time"
+        }
+      ]
+    },
+    {
+      "broker": "groww",
+      "live_base_url": "https://api.groww.in",
+      "credential_fields": [
+        "access_token"
+      ],
+      "instrument_keys": [
+        "exchange",
+        "segment",
+        "trading_symbol"
+      ],
+      "endpoints": [
+        {
+          "operation": "quote_ltp",
+          "method": "GET",
+          "path": "/v1/live-data/ltp",
+          "rate_group": "live_data",
+          "source_ts": "none",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://groww.in/trade-api/docs/curl/live-data",
+            "notes": "Payload maps EXCHANGE_SYMBOL to a price only."
+          }
+        },
+        {
+          "operation": "quote_full",
+          "method": "GET",
+          "path": "/v1/live-data/quote",
+          "rate_group": "live_data",
+          "source_ts": "last_trade_time",
+          "source_ts_field": "last_trade_time",
+          "source_ts_resolution": "1ms",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://groww.in/trade-api/docs/curl/live-data",
+            "notes": "last_trade_time is epoch milliseconds. The quote carries no quote-packet timestamp."
+          }
+        }
+      ],
+      "rate_groups": [
+        {
+          "name": "live_data",
+          "budgets": [
+            {
+              "max_requests": 10,
+              "window": "1s"
+            },
+            {
+              "max_requests": 300,
+              "window": "1m0s"
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://groww.in/trade-api/docs/curl",
+            "notes": "Live Data (Market Quote, LTP, OHLC): 10 per second and 300 per minute, shared by the type."
+          }
+        },
+        {
+          "name": "stream_connect",
+          "budgets": [
+            {
+              "max_requests": 1,
+              "window": "1s"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "notes": "No broker documents a websocket reconnect rate. This conservative budget applies to the fixture feed only."
+          }
+        }
+      ],
+      "live_stream_unsupported": "The Groww feed is consumed through the vendor SDK; no client is implemented.",
+      "operations": [
+        {
+          "operation": "quote_ltp",
+          "endpoint": "GET /v1/live-data/ltp",
+          "rate_group": "live_data",
+          "fixture": true,
+          "live_read_only": true,
+          "source_ts": "none",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://groww.in/trade-api/docs/curl/live-data",
+            "notes": "Payload maps EXCHANGE_SYMBOL to a price only."
+          }
+        },
+        {
+          "operation": "quote_full",
+          "endpoint": "GET /v1/live-data/quote",
+          "rate_group": "live_data",
+          "fixture": true,
+          "live_read_only": true,
+          "source_ts": "last_trade_time",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://groww.in/trade-api/docs/curl/live-data",
+            "notes": "last_trade_time is epoch milliseconds. The quote carries no quote-packet timestamp."
+          }
+        },
+        {
+          "operation": "ws_ticks",
+          "rate_group": "stream_connect",
+          "fixture": true,
+          "live_read_only": false,
+          "reason": "The Groww feed is consumed through the vendor SDK; no client is implemented.",
+          "source_ts": "quote_time"
+        }
+      ]
+    },
+    {
+      "broker": "upstox",
+      "live_base_url": "https://api.upstox.com",
+      "credential_fields": [
+        "access_token"
+      ],
+      "instrument_keys": [
+        "instrument_key"
+      ],
+      "endpoints": [
+        {
+          "operation": "quote_ltp",
+          "method": "GET",
+          "path": "/v2/market-quote/ltp",
+          "rate_group": "market_quote_ltp",
+          "source_ts": "none",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://upstox.com/developer/api-documentation/ltp/",
+            "notes": "Documented as deprecated in favour of LTP Quotes V3, whose reference page could not be retrieved. Response carries last_price and instrument_token only."
+          }
+        },
+        {
+          "operation": "quote_full",
+          "method": "GET",
+          "path": "/v2/market-quote/quotes",
+          "rate_group": "market_quote_full",
+          "source_ts": "quote_time",
+          "source_ts_field": "timestamp",
+          "source_ts_resolution": "1ms",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://upstox.com/developer/api-documentation/get-full-market-quote/",
+            "notes": "timestamp is the time \"at which the feeds was updated\", RFC 3339 with milliseconds and offset. Response keys differ from the requested instrument_key; entries are matched on instrument_token."
+          }
+        }
+      ],
+      "rate_groups": [
+        {
+          "name": "market_quote_ltp",
+          "budgets": [
+            {
+              "max_requests": 50,
+              "window": "1s"
+            },
+            {
+              "max_requests": 500,
+              "window": "1m0s"
+            },
+            {
+              "max_requests": 2000,
+              "window": "30m0s"
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://upstox.com/developer/api-documentation/rate-limiting/",
+            "notes": "Standard APIs: 50 per second, 500 per minute, 2,000 per 30 minutes, applied per API."
+          }
+        },
+        {
+          "name": "market_quote_full",
+          "budgets": [
+            {
+              "max_requests": 50,
+              "window": "1s"
+            },
+            {
+              "max_requests": 500,
+              "window": "1m0s"
+            },
+            {
+              "max_requests": 2000,
+              "window": "30m0s"
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://upstox.com/developer/api-documentation/rate-limiting/",
+            "notes": "Standard APIs: 50 per second, 500 per minute, 2,000 per 30 minutes, applied per API."
+          }
+        },
+        {
+          "name": "stream_connect",
+          "budgets": [
+            {
+              "max_requests": 1,
+              "window": "1s"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "notes": "No broker documents a websocket reconnect rate. This conservative budget applies to the fixture feed only."
+          }
+        }
+      ],
+      "live_stream_unsupported": "Market Data Feed V3 is protobuf over an authorised websocket URL; no decoder is implemented.",
+      "operations": [
+        {
+          "operation": "quote_ltp",
+          "endpoint": "GET /v2/market-quote/ltp",
+          "rate_group": "market_quote_ltp",
+          "fixture": true,
+          "live_read_only": true,
+          "source_ts": "none",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://upstox.com/developer/api-documentation/ltp/",
+            "notes": "Documented as deprecated in favour of LTP Quotes V3, whose reference page could not be retrieved. Response carries last_price and instrument_token only."
+          }
+        },
+        {
+          "operation": "quote_full",
+          "endpoint": "GET /v2/market-quote/quotes",
+          "rate_group": "market_quote_full",
+          "fixture": true,
+          "live_read_only": true,
+          "source_ts": "quote_time",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://upstox.com/developer/api-documentation/get-full-market-quote/",
+            "notes": "timestamp is the time \"at which the feeds was updated\", RFC 3339 with milliseconds and offset. Response keys differ from the requested instrument_key; entries are matched on instrument_token."
+          }
+        },
+        {
+          "operation": "ws_ticks",
+          "rate_group": "stream_connect",
+          "fixture": true,
+          "live_read_only": false,
+          "reason": "Market Data Feed V3 is protobuf over an authorised websocket URL; no decoder is implemented.",
+          "source_ts": "quote_time"
+        }
+      ]
+    },
+    {
+      "broker": "zerodha",
+      "live_base_url": "https://api.kite.trade",
+      "credential_fields": [
+        "api_key",
+        "access_token"
+      ],
+      "instrument_keys": [
+        "exchange_tradingsymbol"
+      ],
+      "endpoints": [
+        {
+          "operation": "quote_ltp",
+          "method": "GET",
+          "path": "/quote/ltp",
+          "rate_group": "quote",
+          "source_ts": "none",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://kite.trade/docs/connect/v3/market-quotes/",
+            "notes": "Response carries instrument_token and last_price only."
+          }
+        },
+        {
+          "operation": "quote_full",
+          "method": "GET",
+          "path": "/quote",
+          "rate_group": "quote",
+          "source_ts": "quote_time",
+          "source_ts_field": "timestamp",
+          "source_ts_resolution": "1s",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://kite.trade/docs/connect/v3/market-quotes/",
+            "notes": "timestamp is \"the exchange timestamp of the quote packet\". The documentation does not state its time zone; Asia/Kolkata is assumed."
+          }
+        }
+      ],
+      "rate_groups": [
+        {
+          "name": "quote",
+          "budgets": [
+            {
+              "max_requests": 1,
+              "window": "1s"
+            }
+          ],
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://kite.trade/docs/connect/v3/exceptions/",
+            "notes": "Quote: 1 request per second."
+          }
+        },
+        {
+          "name": "stream_connect",
+          "budgets": [
+            {
+              "max_requests": 1,
+              "window": "1s"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "notes": "No broker documents a websocket reconnect rate. This conservative budget applies to the fixture feed only."
+          }
+        }
+      ],
+      "live_stream_unsupported": "Kite streams binary quote packets over wss://ws.kite.trade; no decoder is implemented.",
+      "operations": [
+        {
+          "operation": "quote_ltp",
+          "endpoint": "GET /quote/ltp",
+          "rate_group": "quote",
+          "fixture": true,
+          "live_read_only": true,
+          "source_ts": "none",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://kite.trade/docs/connect/v3/market-quotes/",
+            "notes": "Response carries instrument_token and last_price only."
+          }
+        },
+        {
+          "operation": "quote_full",
+          "endpoint": "GET /quote",
+          "rate_group": "quote",
+          "fixture": true,
+          "live_read_only": true,
+          "source_ts": "quote_time",
+          "verification": {
+            "status": "verified",
+            "checked_on": "2026-11-28",
+            "source_url": "https://kite.trade/docs/connect/v3/market-quotes/",
+            "notes": "timestamp is \"the exchange timestamp of the quote packet\". The documentation does not state its time zone; Asia/Kolkata is assumed."
+          }
+        },
+        {
+          "operation": "ws_ticks",
+          "rate_group": "stream_connect",
+          "fixture": true,
+          "live_read_only": false,
+          "reason": "Kite streams binary quote packets over wss://ws.kite.trade; no decoder is implemented.",
+          "source_ts": "quote_time"
+        }
+      ]
+    }
+  ]
+}

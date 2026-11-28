@@ -1,0 +1,31 @@
+{
+  "schema_version": "cbpr.stress_library.v1",
+  "library_id": "fixture-stress-v1",
+  "scenarios": [
+    {
+      "scenario_id": "SCN-EQ-DOWN-10",
+      "version": "1",
+      "name": "Broad equity -10%, volatility +5 points",
+      "description": "Hypothetical instantaneous fall of 10% in every underlying with implied volatility 5 points higher. Not a forecast.",
+      "default_spot_shock": "-0.10",
+      "iv_shift": "0.05"
+    },
+    {
+      "scenario_id": "SCN-EQ-UP-10",
+      "version": "1",
+      "name": "Broad equity +10%, volatility -2 points",
+      "description": "Hypothetical instantaneous rise of 10% in every underlying with implied volatility 2 points lower. Not a forecast.",
+      "default_spot_shock": "0.10",
+      "iv_shift": "-0.02"
+    },
+    {
+      "scenario_id": "SCN-FIN-DOWN-15",
+      "version": "1",
+      "name": "Financials -15%, everything else unchanged",
+      "description": "Hypothetical sector-specific fall of 15% in underlyings classified FINANCIALS. Not a forecast.",
+      "default_spot_shock": "0",
+      "sector_spot_shocks": {"FINANCIALS": "-0.15"},
+      "iv_shift": "0"
+    }
+  ]
+}

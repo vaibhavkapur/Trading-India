@@ -1,0 +1,47 @@
+{
+  "schema_version": "sor.health.v1",
+  "generated_at_utc": "2026-11-28T03:45:00Z",
+  "synthetic": true,
+  "brokers": [
+    {
+      "broker": "zerodha",
+      "status": "HEALTHY",
+      "success_rate_bps": 9940,
+      "error_rate_bps": 60,
+      "p95_latency_ms": 88,
+      "observed_at_utc": "2026-11-28T03:44:59.500Z",
+      "ingested_at_utc": "2026-11-28T03:44:59.520Z",
+      "source": "fixture-broker-health-v1"
+    },
+    {
+      "broker": "upstox",
+      "status": "HEALTHY",
+      "success_rate_bps": 9910,
+      "error_rate_bps": 90,
+      "p95_latency_ms": 74,
+      "observed_at_utc": "2026-11-28T03:44:59.600Z",
+      "ingested_at_utc": "2026-11-28T03:44:59.620Z",
+      "source": "fixture-broker-health-v1"
+    },
+    {
+      "broker": "dhan",
+      "status": "HEALTHY",
+      "success_rate_bps": 9890,
+      "error_rate_bps": 110,
+      "p95_latency_ms": 62,
+      "observed_at_utc": "2026-11-28T03:44:59.700Z",
+      "ingested_at_utc": "2026-11-28T03:44:59.715Z",
+      "source": "fixture-broker-health-v1"
+    },
+    {
+      "broker": "groww",
+      "status": "HEALTHY",
+      "success_rate_bps": 9820,
+      "error_rate_bps": 180,
+      "p95_latency_ms": 124,
+      "observed_at_utc": "2026-11-28T03:44:59.400Z",
+      "ingested_at_utc": "2026-11-28T03:44:59.440Z",
+      "source": "fixture-broker-health-v1"
+    }
+  ]
+}

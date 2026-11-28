@@ -1,0 +1,111 @@
+{
+  "schema_version": "sor.accounts.v1",
+  "generated_at_utc": "2026-11-28T03:45:00Z",
+  "synthetic": true,
+  "entity_rate_limit": {
+    "entity_id": "retail-entity-synthetic-01",
+    "window_seconds": 1,
+    "max_orders_per_window": 10,
+    "current_count": 2,
+    "effective_date": "2026-10-01",
+    "source": "sebi-retail-algo-policy-fixture-v1"
+  },
+  "accounts": [
+    {
+      "account_id": "SYNTH-ZRD-001",
+      "account_alias": "zrd-main",
+      "broker": "zerodha",
+      "status": "ACTIVE",
+      "entitlement_verified": true,
+      "static_ip_configured": true,
+      "algo_id": "ALGO-SYNTH-ZRD-01",
+      "supported_modes": ["fixture", "paper", "live_read_only"],
+      "supported_segments": ["EQ_CASH", "FO_OPT"],
+      "supported_venues": ["NSE", "BSE"],
+      "supported_products": ["CNC", "MIS", "NRML"],
+      "supported_order_types": ["LIMIT", "MARKET"],
+      "available_margin_paise": 25000000,
+      "margin_observed_at_utc": "2026-11-28T03:44:59.500Z",
+      "margin_ingested_at_utc": "2026-11-28T03:44:59.540Z",
+      "margin_source": "fixture-margin-engine-v1",
+      "effective_date": "2026-11-28",
+      "rate_limit": {
+        "window_seconds": 1,
+        "max_orders_per_window": 5,
+        "current_count": 1
+      }
+    },
+    {
+      "account_id": "SYNTH-UPX-001",
+      "account_alias": "upx-main",
+      "broker": "upstox",
+      "status": "ACTIVE",
+      "entitlement_verified": true,
+      "static_ip_configured": true,
+      "algo_id": "ALGO-SYNTH-UPX-01",
+      "supported_modes": ["fixture", "paper", "sandbox", "live_read_only"],
+      "supported_segments": ["EQ_CASH", "FO_OPT"],
+      "supported_venues": ["NSE", "BSE"],
+      "supported_products": ["CNC", "MIS", "NRML"],
+      "supported_order_types": ["LIMIT", "MARKET"],
+      "available_margin_paise": 30000000,
+      "margin_observed_at_utc": "2026-11-28T03:44:59.600Z",
+      "margin_ingested_at_utc": "2026-11-28T03:44:59.635Z",
+      "margin_source": "fixture-margin-engine-v1",
+      "effective_date": "2026-11-28",
+      "rate_limit": {
+        "window_seconds": 1,
+        "max_orders_per_window": 5,
+        "current_count": 1
+      }
+    },
+    {
+      "account_id": "SYNTH-DHN-001",
+      "account_alias": "dhn-main",
+      "broker": "dhan",
+      "status": "ACTIVE",
+      "entitlement_verified": true,
+      "static_ip_configured": true,
+      "algo_id": "ALGO-SYNTH-DHN-01",
+      "supported_modes": ["fixture", "paper", "live_read_only"],
+      "supported_segments": ["EQ_CASH", "FO_OPT"],
+      "supported_venues": ["NSE", "BSE"],
+      "supported_products": ["CNC", "MIS", "NRML"],
+      "supported_order_types": ["LIMIT", "MARKET"],
+      "available_margin_paise": 18000000,
+      "margin_observed_at_utc": "2026-11-28T03:44:59.700Z",
+      "margin_ingested_at_utc": "2026-11-28T03:44:59.728Z",
+      "margin_source": "fixture-margin-engine-v1",
+      "effective_date": "2026-11-28",
+      "rate_limit": {
+        "window_seconds": 1,
+        "max_orders_per_window": 5,
+        "current_count": 0
+      }
+    },
+    {
+      "account_id": "SYNTH-GRW-001",
+      "account_alias": "grw-cash",
+      "broker": "groww",
+      "status": "ACTIVE",
+      "entitlement_verified": true,
+      "static_ip_configured": true,
+      "algo_id": "ALGO-SYNTH-GRW-01",
+      "supported_modes": ["fixture", "paper", "live_read_only"],
+      "supported_segments": ["EQ_CASH"],
+      "supported_venues": ["NSE"],
+      "supported_products": ["CNC", "MIS"],
+      "supported_order_types": ["LIMIT"],
+      "available_margin_paise": 12000000,
+      "margin_observed_at_utc": "2026-11-28T03:44:59.400Z",
+      "margin_ingested_at_utc": "2026-11-28T03:44:59.470Z",
+      "margin_source": "fixture-margin-engine-v1",
+      "effective_date": "2026-11-28",
+      "rate_limit": {
+        "window_seconds": 1,
+        "max_orders_per_window": 3,
+        "current_count": 0
+      }
+    }
+  ]
+}

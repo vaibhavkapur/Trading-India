@@ -1,0 +1,3 @@
+contract_note_no,line_no,exchange_order_id,broker,account_ref,exchange,segment,symbol,isin,side,quantity,instrument_unit,currency,price,brokerage,stt,exchange_txn_fee,sebi_charge,stamp_duty,gst,total_charges,trade_date,settlement_no,settlement_date
+CN-2026-1120-001,1,EXORD-9001,ZERODHA,SYNTH_ACCT_01,BSE,EQ,SBIN,INE062A01020,BUY,40,SHARES,INR,835.0000,20.0000,33.4000,1.0900,0.0300,5.0100,3.8000,63.3300,2026-11-20,2026220,2026-11-23
+CN-2026-1126-001,1,EXORD-2001,ZERODHA,SYNTH_ACCT_01,NSE,EQ,ITC,INE154A01025,BUY,150,SHARES,INR,475.0000,20.0000,71.2500,2.3200,0.0700,10.6900,4.0300,108.3600,2026-11-26,2026223,2026-11-30

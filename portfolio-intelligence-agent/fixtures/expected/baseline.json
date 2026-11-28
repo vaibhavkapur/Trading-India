@@ -1,0 +1,74 @@
+{
+  "scenario": "baseline",
+  "hand_calculated_totals": {
+    "coverage_status": "COMPLETE",
+    "expected_accounts": 4,
+    "available_accounts": 4,
+    "total_free_equity_inr": "810000.00",
+    "total_pledged_equity_inr": "130000.00",
+    "total_equity_holdings_inr": "940000.00",
+    "total_available_cash_inr": "250000.00",
+    "total_utilized_margin_inr": "215000.00",
+    "total_cash_and_equity_inr": "1190000.00",
+    "total_derivatives_gross_notional_inr": "1209000.00",
+    "total_derivatives_net_notional_inr": "1191000.00",
+    "known_cost_basis_inr": "835500.00",
+    "known_unrealized_pnl_inr": "104500.00",
+    "known_unrealized_pnl_pct": "12.5075",
+    "overlap_isins": ["INE901SYN016", "INE902SYN014"],
+    "top_1_isin": "INE901SYN016",
+    "top_1_weight_pct": "42.5532",
+    "holdings_by_isin": {
+      "INE901SYN016": {
+        "free_quantity": "200",
+        "pledged_quantity": "50",
+        "total_quantity": "250",
+        "market_value_inr": "400000.00",
+        "total_cost_basis_inr": "357500.00",
+        "weighted_average_cost_inr": "1430.00",
+        "unrealized_pnl_inr": "42500.00",
+        "accounts": ["dhan:dh-demo", "groww:gr-demo", "zerodha:zr-demo"]
+      },
+      "INE903SYN012": {
+        "free_quantity": "60",
+        "pledged_quantity": "20",
+        "total_quantity": "80",
+        "market_value_inr": "200000.00",
+        "total_cost_basis_inr": "176000.00",
+        "weighted_average_cost_inr": "2200.00",
+        "unrealized_pnl_inr": "24000.00",
+        "accounts": ["upstox:ux-demo"]
+      },
+      "INE902SYN014": {
+        "free_quantity": "50",
+        "pledged_quantity": "0",
+        "total_quantity": "50",
+        "market_value_inr": "170000.00",
+        "total_cost_basis_inr": "156000.00",
+        "weighted_average_cost_inr": "3120.00",
+        "unrealized_pnl_inr": "14000.00",
+        "accounts": ["upstox:ux-demo", "zerodha:zr-demo"]
+      },
+      "INE904SYN010": {
+        "free_quantity": "100",
+        "pledged_quantity": "0",
+        "total_quantity": "100",
+        "market_value_inr": "120000.00",
+        "total_cost_basis_inr": "100000.00",
+        "weighted_average_cost_inr": "1000.00",
+        "unrealized_pnl_inr": "20000.00",
+        "accounts": ["groww:gr-demo"]
+      },
+      "INF905SYN016": {
+        "free_quantity": "200",
+        "pledged_quantity": "0",
+        "total_quantity": "200",
+        "market_value_inr": "50000.00",
+        "total_cost_basis_inr": "46000.00",
+        "weighted_average_cost_inr": "230.00",
+        "unrealized_pnl_inr": "4000.00",
+        "accounts": ["dhan:dh-demo"]
+      }
+    }
+  }
+}

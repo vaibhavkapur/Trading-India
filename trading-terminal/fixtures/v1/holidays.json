@@ -1,0 +1,12 @@
+{
+  "schema_version": "v1",
+  "exchange": "NSE_BSE_EQ",
+  "timezone": "Asia/Kolkata",
+  "holidays": [
+    "2026-01-26",
+    "2026-08-15",
+    "2026-10-02",
+    "2026-11-24",
+    "2026-12-25"
+  ]
+}

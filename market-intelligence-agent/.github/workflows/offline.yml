@@ -1,0 +1,13 @@
+name: Fixture checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Provision pinned development tools
+        run: make setup-dev
+      - name: Run all gates without network access
+        run: sudo unshare --net -- make ci PYTHON=.venv/bin/python RUFF=.venv/bin/ruff

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Paper Trading Platform — Simulated Execution &amp; Ledger</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="banner">
+    <div class="banner-left">
+      <span class="badge badge-safe">PAPER SIMULATION ONLY</span>
+      <h1>Indian Paper Trading Platform</h1>
+      <span id="mode-pill" class="badge">MODE: fixture</span>
+      <span id="guard-pill" class="badge badge-ok">LIVE CREDENTIALS: ISOLATED</span>
+    </div>
+    <div class="banner-right">
+      <span id="session-pill" class="badge">IST: --</span>
+      <span id="ws-pill" class="badge">WS: connecting...</span>
+      <button id="btn-replay" class="btn btn-primary">Run Deterministic Replay</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <label for="account-select">Account:</label>
+      <select id="account-select"></select>
+      <span class="hash-box">Ledger Hash: <code id="ledger-hash">--</code></span>
+    </section>
+
+    <section class="kpis" id="kpi-grid"></section>
+
+    <section class="grid-two">
+      <div class="card">
+        <h2>Paper Order Ticket</h2>
+        <form id="order-form" class="form-grid">
+          <label>Instrument
+            <select id="ord-instrument"></select>
+          </label>
+          <label>Side
+            <select id="ord-side">
+              <option value="BUY">BUY</option>
+              <option value="SELL">SELL</option>
+            </select>
+          </label>
+          <label>Type
+            <select id="ord-type">
+              <option value="LIMIT">LIMIT</option>
+              <option value="MARKET">MARKET</option>
+            </select>
+          </label>
+          <label>Product
+            <select id="ord-product">
+              <option value="CNC">CNC (Delivery)</option>
+              <option value="MIS">MIS (Intraday)</option>
+            </select>
+          </label>
+          <label>Quantity
+            <input id="ord-qty" type="number" min="1" value="10" required />
+          </label>
+          <label>Limit Price (INR)
+            <input id="ord-price" type="number" step="0.05" value="2540.50" />
+          </label>
+          <button type="submit" class="btn btn-primary full-width">Submit Paper Order</button>
+        </form>
+        <div id="order-feedback" class="feedback"></div>
+      </div>
+
+      <div class="card">
+        <h2>Market Quotes &amp; Stale Feed Guard</h2>
+        <div id="quotes-table-wrap"></div>
+        <div class="inline-actions">
+          <button id="btn-fresh-tick" class="btn">Inject Fresh Tick (+₹1.00)</button>
+          <button id="btn-stale-tick" class="btn btn-warn">Inject Stale Tick (Pause Matching)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Positions &amp; Mark-to-Market P&amp;L</h2>
+      <div id="positions-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Simulated Orders</h2>
+      <div id="orders-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Simulated Fills &amp; Indian Charges Breakdown</h2>
+      <div id="fills-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Immutable Double-Entry Ledger (SHA-256 Hash Chain)</h2>
+      <div id="ledger-wrap"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

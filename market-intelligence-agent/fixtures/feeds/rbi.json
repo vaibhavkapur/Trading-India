@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "source_id": "rbi",
+  "checks": [
+    {
+      "at": "2026-11-26T16:50:00+05:30",
+      "status": "ok"
+    },
+    {
+      "at": "2026-11-27T16:50:00+05:30",
+      "status": "ok"
+    }
+  ],
+  "events": [
+    {
+      "schema_version": 1,
+      "kind": "fact",
+      "event_time": "2026-11-26T09:00:00+05:30",
+      "observed_at": "2026-11-26T09:00:00+05:30",
+      "ingested_at": "2026-11-26T09:00:02+05:30",
+      "tags": [
+        "macro"
+      ],
+      "instruments": [],
+      "origin_story": null,
+      "scheduled_for": null,
+      "evidence": {
+        "schema_version": 1,
+        "kind": "passage",
+        "evidence_id": "ev-rbi-liquidity",
+        "document_id": "rbi-liquidity",
+        "version_id": "rbi-liquidity@1",
+        "revision": 1,
+        "source_id": "rbi",
+        "source_url": "fixture://rbi/liquidity",
+        "title": "Liquidity bulletin",
+        "published_at": "2026-11-26T09:00:00+05:30",
+        "hash": "sha256:df3c07eb79c59409433be198a2ff061ea122c7aaf53684e89772390b7324e2cf",
+        "start": 0,
+        "end": 54,
+        "quote": "The fixture RBI bulletin announced a liquidity review.",
+        "locator": null
+      }
+    }
+  ]
+}

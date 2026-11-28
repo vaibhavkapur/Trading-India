@@ -1,0 +1,42 @@
+{
+  "schema_version": "v1.0.0",
+  "calendar_version": "NSE-BSE-CAL-2026.1",
+  "timezone": "Asia/Kolkata",
+  "effective_from": "2026-01-01",
+  "effective_to": "2026-12-31",
+  "source": "Synthetic NSE/BSE 2026 settlement calendar fixture (verify against official NSE/BSE circulars before live use)",
+  "segment_rules": {
+    "EQ": {
+      "cycle_name": "T+1",
+      "offset_days": 1,
+      "gross_settlement": false
+    },
+    "EQT0": {
+      "cycle_name": "T+0",
+      "offset_days": 0,
+      "gross_settlement": false
+    },
+    "T2T": {
+      "cycle_name": "T+1_GROSS",
+      "offset_days": 1,
+      "gross_settlement": true
+    },
+    "FO": {
+      "cycle_name": "T+1",
+      "offset_days": 1,
+      "gross_settlement": false
+    }
+  },
+  "holidays": [
+    { "date": "2026-01-26", "name": "Republic Day", "type": "TRADING_AND_SETTLEMENT", "exchange": "ALL" },
+    { "date": "2026-03-03", "name": "Holi", "type": "TRADING_AND_SETTLEMENT", "exchange": "ALL" },
+    { "date": "2026-04-03", "name": "Good Friday", "type": "TRADING_AND_SETTLEMENT", "exchange": "ALL" },
+    { "date": "2026-05-01", "name": "Maharashtra Day", "type": "TRADING_AND_SETTLEMENT", "exchange": "ALL" },
+    { "date": "2026-08-15", "name": "Independence Day", "type": "TRADING_AND_SETTLEMENT", "exchange": "ALL" },
+    { "date": "2026-10-02", "name": "Mahatma Gandhi Jayanti", "type": "TRADING_AND_SETTLEMENT", "exchange": "ALL" },
+    { "date": "2026-11-10", "name": "Diwali Balipratipada", "type": "TRADING_AND_SETTLEMENT", "exchange": "ALL" },
+    { "date": "2026-11-24", "name": "Guru Nanak Jayanti", "type": "TRADING_AND_SETTLEMENT", "exchange": "ALL" },
+    { "date": "2026-11-27", "name": "Clearing Bank Holiday (Synthetic)", "type": "SETTLEMENT_ONLY", "exchange": "ALL" },
+    { "date": "2026-12-25", "name": "Christmas", "type": "TRADING_AND_SETTLEMENT", "exchange": "ALL" }
+  ]
+}

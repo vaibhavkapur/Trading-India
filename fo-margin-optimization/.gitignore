@@ -1,0 +1,6 @@
+.venv/
+.wheelhouse/
+.ruff_cache/
+__pycache__/
+.env
+reports/

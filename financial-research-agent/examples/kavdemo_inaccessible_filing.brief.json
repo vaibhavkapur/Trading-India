@@ -1,0 +1,896 @@
+{
+  "schema_version": 1,
+  "brief_id": "brf_016c1b84208849b4278f7d77",
+  "mode": "fixture",
+  "request": {
+    "issuer_id": "iss-kavdemo",
+    "as_of": "2025-09-01T12:30:00Z",
+    "periods": [
+      {
+        "kind": "quarter",
+        "end": "2025-06-30",
+        "key": "quarter:2025-06-30",
+        "label": "Q1 FY2025-26"
+      },
+      {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      }
+    ],
+    "basis": "consolidated",
+    "metrics": [
+      "revenue_from_operations",
+      "total_income",
+      "profit_before_tax",
+      "net_profit",
+      "eps_basic",
+      "eps_diluted"
+    ],
+    "topics": []
+  },
+  "issuer": {
+    "issuer_id": "iss-kavdemo",
+    "name": "Kaveri Demo Foods Limited",
+    "instruments": [
+      {
+        "exchange": "NSE",
+        "symbol": "KAVDEMO",
+        "series": "EQ",
+        "isin": "ZZSYN0000029"
+      }
+    ]
+  },
+  "claims": [
+    {
+      "schema_version": 1,
+      "claim_id": "clm_57f5839b5aa470c77887",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Revenue from operations (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "label": "Revenue from operations",
+      "metric": "revenue_from_operations",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-06-30",
+        "key": "quarter:2025-06-30",
+        "label": "Q1 FY2025-26"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "document_inaccessible:kavdemo-results-fy2026-q1@1"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_e556976ba32b03ef8aa4",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Total income (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "label": "Total income",
+      "metric": "total_income",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-06-30",
+        "key": "quarter:2025-06-30",
+        "label": "Q1 FY2025-26"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "document_inaccessible:kavdemo-results-fy2026-q1@1"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_b36f744473fc865f7e93",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Profit before tax (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "label": "Profit before tax",
+      "metric": "profit_before_tax",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-06-30",
+        "key": "quarter:2025-06-30",
+        "label": "Q1 FY2025-26"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "document_inaccessible:kavdemo-results-fy2026-q1@1"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_10633f9299a730dda731",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Net profit (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "label": "Net profit",
+      "metric": "net_profit",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-06-30",
+        "key": "quarter:2025-06-30",
+        "label": "Q1 FY2025-26"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "document_inaccessible:kavdemo-results-fy2026-q1@1"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_1402774d757661c69381",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Basic EPS (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "label": "Basic EPS",
+      "metric": "eps_basic",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-06-30",
+        "key": "quarter:2025-06-30",
+        "label": "Q1 FY2025-26"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "document_inaccessible:kavdemo-results-fy2026-q1@1"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_e343ed95a76ca1c82ffe",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Diluted EPS (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "label": "Diluted EPS",
+      "metric": "eps_diluted",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-06-30",
+        "key": "quarter:2025-06-30",
+        "label": "Q1 FY2025-26"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "document_inaccessible:kavdemo-results-fy2026-q1@1"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_d0c4ef8b8be93c80df7c",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Revenue from operations (consolidated, Q4 FY2024-25): ₹9,93,68,00,000 (reported as 993.68 in ₹ crore)",
+      "label": "Revenue from operations",
+      "metric": "revenue_from_operations",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "9936800000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_c0c2f17c2769ab97fc08"
+      ],
+      "observations": [
+        {
+          "value": "9936800000",
+          "unit": "INR",
+          "reported_text": "993.68",
+          "reported_scale": "crore",
+          "version_id": "kavdemo-results-fy2025-q4@1",
+          "fact_id": "fact_c0c2f17c2769ab97fc08",
+          "evidence_id": "ev_c0c2f17c2769ab97fc08"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_78667f35b3f9414d73d4",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Total income (consolidated, Q4 FY2024-25): ₹10,05,84,00,000 (reported as 1,005.84 in ₹ crore)",
+      "label": "Total income",
+      "metric": "total_income",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "10058400000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_1c897dcecb6f4955c497"
+      ],
+      "observations": [
+        {
+          "value": "10058400000",
+          "unit": "INR",
+          "reported_text": "1,005.84",
+          "reported_scale": "crore",
+          "version_id": "kavdemo-results-fy2025-q4@1",
+          "fact_id": "fact_1c897dcecb6f4955c497",
+          "evidence_id": "ev_1c897dcecb6f4955c497"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_af22d78fb59ec5d78384",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Profit before tax (consolidated, Q4 FY2024-25): ₹1,26,76,00,000 (reported as 126.76 in ₹ crore)",
+      "label": "Profit before tax",
+      "metric": "profit_before_tax",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "1267600000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_2c8c98ce15dfef840dd5"
+      ],
+      "observations": [
+        {
+          "value": "1267600000",
+          "unit": "INR",
+          "reported_text": "126.76",
+          "reported_scale": "crore",
+          "version_id": "kavdemo-results-fy2025-q4@1",
+          "fact_id": "fact_2c8c98ce15dfef840dd5",
+          "evidence_id": "ev_2c8c98ce15dfef840dd5"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_13abb075de46b00c844a",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Net profit (consolidated, Q4 FY2024-25): ₹94,86,00,000 (reported as 94.86 in ₹ crore)",
+      "label": "Net profit",
+      "metric": "net_profit",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "948600000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_2fc48671eed9f951670d"
+      ],
+      "observations": [
+        {
+          "value": "948600000",
+          "unit": "INR",
+          "reported_text": "94.86",
+          "reported_scale": "crore",
+          "version_id": "kavdemo-results-fy2025-q4@1",
+          "fact_id": "fact_2fc48671eed9f951670d",
+          "evidence_id": "ev_2fc48671eed9f951670d"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_9fce38186463b8aa91f2",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Basic EPS (consolidated, Q4 FY2024-25): ₹4.74 per share (reported as 4.74)",
+      "label": "Basic EPS",
+      "metric": "eps_basic",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "4.74",
+      "unit": "INR_per_share",
+      "evidence_ids": [
+        "ev_a521ee9b699c870e35b8"
+      ],
+      "observations": [
+        {
+          "value": "4.74",
+          "unit": "INR_per_share",
+          "reported_text": "4.74",
+          "reported_scale": "unit",
+          "version_id": "kavdemo-results-fy2025-q4@1",
+          "fact_id": "fact_a521ee9b699c870e35b8",
+          "evidence_id": "ev_a521ee9b699c870e35b8"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_0ac65da0e7689d67e1ca",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Diluted EPS (consolidated, Q4 FY2024-25): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "label": "Diluted EPS",
+      "metric": "eps_diluted",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "document_inaccessible:kavdemo-results-fy2026-q1@1"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_487fb91dd91366b89e97",
+      "kind": "derived",
+      "status": "missing",
+      "statement": "Year-on-year growth in revenue from operations (consolidated, Q1 FY2025-26): not computed (input_unavailable:revenue_from_operations@quarter:2025-06-30:missing,revenue_from_operations@quarter:2024-06-30:missing)",
+      "label": "Year-on-year growth in revenue from operations",
+      "metric": "yoy_growth:revenue_from_operations",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-06-30",
+        "key": "quarter:2025-06-30",
+        "label": "Q1 FY2025-26"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": "(current - prior year) / prior year x 100, rounded half-even to 2 decimal places",
+      "reason": "input_unavailable:revenue_from_operations@quarter:2025-06-30:missing,revenue_from_operations@quarter:2024-06-30:missing"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_43aa2d3495aea7d0da52",
+      "kind": "derived",
+      "status": "missing",
+      "statement": "Year-on-year growth in net profit (consolidated, Q1 FY2025-26): not computed (input_unavailable:net_profit@quarter:2025-06-30:missing,net_profit@quarter:2024-06-30:missing)",
+      "label": "Year-on-year growth in net profit",
+      "metric": "yoy_growth:net_profit",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-06-30",
+        "key": "quarter:2025-06-30",
+        "label": "Q1 FY2025-26"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": "(current - prior year) / prior year x 100, rounded half-even to 2 decimal places",
+      "reason": "input_unavailable:net_profit@quarter:2025-06-30:missing,net_profit@quarter:2024-06-30:missing"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_3f827e7b9f2d5a737503",
+      "kind": "derived",
+      "status": "missing",
+      "statement": "Net profit margin on revenue from operations (consolidated, Q1 FY2025-26): not computed (input_unavailable:net_profit@quarter:2025-06-30:missing,revenue_from_operations@quarter:2025-06-30:missing)",
+      "label": "Net profit margin on revenue from operations",
+      "metric": "net_profit_margin",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-06-30",
+        "key": "quarter:2025-06-30",
+        "label": "Q1 FY2025-26"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": "net profit / revenue from operations x 100, rounded half-even to 2 decimal places",
+      "reason": "input_unavailable:net_profit@quarter:2025-06-30:missing,revenue_from_operations@quarter:2025-06-30:missing"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_0dae6d18e0bda148d116",
+      "kind": "derived",
+      "status": "supported",
+      "statement": "Year-on-year growth in revenue from operations (consolidated, Q4 FY2024-25): 11.55%",
+      "label": "Year-on-year growth in revenue from operations",
+      "metric": "yoy_growth:revenue_from_operations",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "11.55",
+      "unit": "percent",
+      "evidence_ids": [
+        "ev_c0c2f17c2769ab97fc08",
+        "ev_e17107bc4099a8be50e5"
+      ],
+      "observations": [],
+      "inputs": [
+        {
+          "metric": "revenue_from_operations",
+          "period": {
+            "kind": "quarter",
+            "end": "2025-03-31",
+            "key": "quarter:2025-03-31",
+            "label": "Q4 FY2024-25"
+          },
+          "value": "9936800000",
+          "evidence_ids": [
+            "ev_c0c2f17c2769ab97fc08"
+          ]
+        },
+        {
+          "metric": "revenue_from_operations",
+          "period": {
+            "kind": "quarter",
+            "end": "2024-03-31",
+            "key": "quarter:2024-03-31",
+            "label": "Q4 FY2023-24"
+          },
+          "value": "8907600000",
+          "evidence_ids": [
+            "ev_e17107bc4099a8be50e5"
+          ]
+        }
+      ],
+      "formula": "(current - prior year) / prior year x 100, rounded half-even to 2 decimal places",
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_9cf0cf58398aa949ba3b",
+      "kind": "derived",
+      "status": "supported",
+      "statement": "Year-on-year growth in net profit (consolidated, Q4 FY2024-25): 8.56%",
+      "label": "Year-on-year growth in net profit",
+      "metric": "yoy_growth:net_profit",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "8.56",
+      "unit": "percent",
+      "evidence_ids": [
+        "ev_2fc48671eed9f951670d",
+        "ev_7c1b36de3ed2e7f13d13"
+      ],
+      "observations": [],
+      "inputs": [
+        {
+          "metric": "net_profit",
+          "period": {
+            "kind": "quarter",
+            "end": "2025-03-31",
+            "key": "quarter:2025-03-31",
+            "label": "Q4 FY2024-25"
+          },
+          "value": "948600000",
+          "evidence_ids": [
+            "ev_2fc48671eed9f951670d"
+          ]
+        },
+        {
+          "metric": "net_profit",
+          "period": {
+            "kind": "quarter",
+            "end": "2024-03-31",
+            "key": "quarter:2024-03-31",
+            "label": "Q4 FY2023-24"
+          },
+          "value": "873800000",
+          "evidence_ids": [
+            "ev_7c1b36de3ed2e7f13d13"
+          ]
+        }
+      ],
+      "formula": "(current - prior year) / prior year x 100, rounded half-even to 2 decimal places",
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_29687496455943b76df6",
+      "kind": "derived",
+      "status": "supported",
+      "statement": "Net profit margin on revenue from operations (consolidated, Q4 FY2024-25): 9.55%",
+      "label": "Net profit margin on revenue from operations",
+      "metric": "net_profit_margin",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "9.55",
+      "unit": "percent",
+      "evidence_ids": [
+        "ev_2fc48671eed9f951670d",
+        "ev_c0c2f17c2769ab97fc08"
+      ],
+      "observations": [],
+      "inputs": [
+        {
+          "metric": "net_profit",
+          "period": {
+            "kind": "quarter",
+            "end": "2025-03-31",
+            "key": "quarter:2025-03-31",
+            "label": "Q4 FY2024-25"
+          },
+          "value": "948600000",
+          "evidence_ids": [
+            "ev_2fc48671eed9f951670d"
+          ]
+        },
+        {
+          "metric": "revenue_from_operations",
+          "period": {
+            "kind": "quarter",
+            "end": "2025-03-31",
+            "key": "quarter:2025-03-31",
+            "label": "Q4 FY2024-25"
+          },
+          "value": "9936800000",
+          "evidence_ids": [
+            "ev_c0c2f17c2769ab97fc08"
+          ]
+        }
+      ],
+      "formula": "net profit / revenue from operations x 100, rounded half-even to 2 decimal places",
+      "reason": null
+    }
+  ],
+  "flags": [
+    {
+      "code": "inaccessible_document",
+      "severity": "critical",
+      "message": "Kaveri Demo Foods Limited: Unaudited Financial Results for the Quarter ended June 30, 2025 (kavdemo-results-fy2026-q1@1, published 08 Aug 2025 19:00 IST) could not be read: http_403. Nothing from it is used and no figures were inferred in its place.",
+      "metric": null,
+      "period": null,
+      "version_ids": [
+        "kavdemo-results-fy2026-q1@1"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Diluted EPS (consolidated, Q4 FY2024-25): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "metric": "eps_diluted",
+      "period": "quarter:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Basic EPS (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "metric": "eps_basic",
+      "period": "quarter:2025-06-30",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Diluted EPS (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "metric": "eps_diluted",
+      "period": "quarter:2025-06-30",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Net profit (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "metric": "net_profit",
+      "period": "quarter:2025-06-30",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Profit before tax (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "metric": "profit_before_tax",
+      "period": "quarter:2025-06-30",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Revenue from operations (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "metric": "revenue_from_operations",
+      "period": "quarter:2025-06-30",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Total income (consolidated, Q1 FY2025-26): not available (document_inaccessible:kavdemo-results-fy2026-q1@1)",
+      "metric": "total_income",
+      "period": "quarter:2025-06-30",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "info",
+      "message": "Net profit margin on revenue from operations (consolidated, Q1 FY2025-26): not computed (input_unavailable:net_profit@quarter:2025-06-30:missing,revenue_from_operations@quarter:2025-06-30:missing)",
+      "metric": "net_profit_margin",
+      "period": "quarter:2025-06-30",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "info",
+      "message": "Year-on-year growth in net profit (consolidated, Q1 FY2025-26): not computed (input_unavailable:net_profit@quarter:2025-06-30:missing,net_profit@quarter:2024-06-30:missing)",
+      "metric": "yoy_growth:net_profit",
+      "period": "quarter:2025-06-30",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "info",
+      "message": "Year-on-year growth in revenue from operations (consolidated, Q1 FY2025-26): not computed (input_unavailable:revenue_from_operations@quarter:2025-06-30:missing,revenue_from_operations@quarter:2024-06-30:missing)",
+      "metric": "yoy_growth:revenue_from_operations",
+      "period": "quarter:2025-06-30",
+      "version_ids": [],
+      "evidence_ids": []
+    }
+  ],
+  "evidence": {
+    "ev_1c897dcecb6f4955c497": {
+      "schema_version": 1,
+      "evidence_id": "ev_1c897dcecb6f4955c497",
+      "kind": "table_cell",
+      "version_id": "kavdemo-results-fy2025-q4@1",
+      "document_id": "kavdemo-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/KAVDEMO/results-fy2025-q4.html",
+      "title": "Kaveri Demo Foods Limited: Audited Consolidated Financial Results for the Quarter and Year ended March 31, 2025",
+      "published_at": "2025-05-28T14:30:00Z",
+      "hash": "sha256:25227fdc73518d5800a8789d1f4bc967583896dd963316bffeace2c935c5d7e7",
+      "start": 766,
+      "end": 834,
+      "quote": "| Total revenue | 1,005.84 | 990.92 | 903.32 | 3,865.91 | 3,467.70 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 2,
+        "column_index": 1,
+        "row_label": "Total revenue",
+        "column_label": "Quarter ended March 31, 2025 (Audited)",
+        "caption": "Consolidated Audited Financial Results for the Quarter and Year ended March 31, 2025 (Rs. in Crores)"
+      }
+    },
+    "ev_2c8c98ce15dfef840dd5": {
+      "schema_version": 1,
+      "evidence_id": "ev_2c8c98ce15dfef840dd5",
+      "kind": "table_cell",
+      "version_id": "kavdemo-results-fy2025-q4@1",
+      "document_id": "kavdemo-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/KAVDEMO/results-fy2025-q4.html",
+      "title": "Kaveri Demo Foods Limited: Audited Consolidated Financial Results for the Quarter and Year ended March 31, 2025",
+      "published_at": "2025-05-28T14:30:00Z",
+      "hash": "sha256:25227fdc73518d5800a8789d1f4bc967583896dd963316bffeace2c935c5d7e7",
+      "start": 905,
+      "end": 981,
+      "quote": "| Profit / (Loss) before tax | 126.76 | (12.34) | 116.76 | 384.86 | 464.43 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 4,
+        "column_index": 1,
+        "row_label": "Profit / (Loss) before tax",
+        "column_label": "Quarter ended March 31, 2025 (Audited)",
+        "caption": "Consolidated Audited Financial Results for the Quarter and Year ended March 31, 2025 (Rs. in Crores)"
+      }
+    },
+    "ev_2fc48671eed9f951670d": {
+      "schema_version": 1,
+      "evidence_id": "ev_2fc48671eed9f951670d",
+      "kind": "table_cell",
+      "version_id": "kavdemo-results-fy2025-q4@1",
+      "document_id": "kavdemo-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/KAVDEMO/results-fy2025-q4.html",
+      "title": "Kaveri Demo Foods Limited: Audited Consolidated Financial Results for the Quarter and Year ended March 31, 2025",
+      "published_at": "2025-05-28T14:30:00Z",
+      "hash": "sha256:25227fdc73518d5800a8789d1f4bc967583896dd963316bffeace2c935c5d7e7",
+      "start": 1046,
+      "end": 1109,
+      "quote": "| Profit after tax | 94.86 | (9.24) | 87.38 | 288.00 | 347.56 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 1,
+        "row_label": "Profit after tax",
+        "column_label": "Quarter ended March 31, 2025 (Audited)",
+        "caption": "Consolidated Audited Financial Results for the Quarter and Year ended March 31, 2025 (Rs. in Crores)"
+      }
+    },
+    "ev_7c1b36de3ed2e7f13d13": {
+      "schema_version": 1,
+      "evidence_id": "ev_7c1b36de3ed2e7f13d13",
+      "kind": "table_cell",
+      "version_id": "kavdemo-results-fy2025-q4@1",
+      "document_id": "kavdemo-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/KAVDEMO/results-fy2025-q4.html",
+      "title": "Kaveri Demo Foods Limited: Audited Consolidated Financial Results for the Quarter and Year ended March 31, 2025",
+      "published_at": "2025-05-28T14:30:00Z",
+      "hash": "sha256:25227fdc73518d5800a8789d1f4bc967583896dd963316bffeace2c935c5d7e7",
+      "start": 1046,
+      "end": 1109,
+      "quote": "| Profit after tax | 94.86 | (9.24) | 87.38 | 288.00 | 347.56 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 3,
+        "row_label": "Profit after tax",
+        "column_label": "Quarter ended March 31, 2024 (Audited)",
+        "caption": "Consolidated Audited Financial Results for the Quarter and Year ended March 31, 2025 (Rs. in Crores)"
+      }
+    },
+    "ev_a521ee9b699c870e35b8": {
+      "schema_version": 1,
+      "evidence_id": "ev_a521ee9b699c870e35b8",
+      "kind": "table_cell",
+      "version_id": "kavdemo-results-fy2025-q4@1",
+      "document_id": "kavdemo-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/KAVDEMO/results-fy2025-q4.html",
+      "title": "Kaveri Demo Foods Limited: Audited Consolidated Financial Results for the Quarter and Year ended March 31, 2025",
+      "published_at": "2025-05-28T14:30:00Z",
+      "hash": "sha256:25227fdc73518d5800a8789d1f4bc967583896dd963316bffeace2c935c5d7e7",
+      "start": 1204,
+      "end": 1260,
+      "quote": "| Basic EPS (₹) | 4.74 | (0.46) | 4.37 | 14.40 | 17.38 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 8,
+        "column_index": 1,
+        "row_label": "Basic EPS (₹)",
+        "column_label": "Quarter ended March 31, 2025 (Audited)",
+        "caption": "Consolidated Audited Financial Results for the Quarter and Year ended March 31, 2025 (Rs. in Crores)"
+      }
+    },
+    "ev_c0c2f17c2769ab97fc08": {
+      "schema_version": 1,
+      "evidence_id": "ev_c0c2f17c2769ab97fc08",
+      "kind": "table_cell",
+      "version_id": "kavdemo-results-fy2025-q4@1",
+      "document_id": "kavdemo-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/KAVDEMO/results-fy2025-q4.html",
+      "title": "Kaveri Demo Foods Limited: Audited Consolidated Financial Results for the Quarter and Year ended March 31, 2025",
+      "published_at": "2025-05-28T14:30:00Z",
+      "hash": "sha256:25227fdc73518d5800a8789d1f4bc967583896dd963316bffeace2c935c5d7e7",
+      "start": 637,
+      "end": 712,
+      "quote": "| Income from operations | 993.68 | 971.90 | 890.76 | 3,806.07 | 3,417.20 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 1,
+        "row_label": "Income from operations",
+        "column_label": "Quarter ended March 31, 2025 (Audited)",
+        "caption": "Consolidated Audited Financial Results for the Quarter and Year ended March 31, 2025 (Rs. in Crores)"
+      }
+    },
+    "ev_e17107bc4099a8be50e5": {
+      "schema_version": 1,
+      "evidence_id": "ev_e17107bc4099a8be50e5",
+      "kind": "table_cell",
+      "version_id": "kavdemo-results-fy2025-q4@1",
+      "document_id": "kavdemo-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/KAVDEMO/results-fy2025-q4.html",
+      "title": "Kaveri Demo Foods Limited: Audited Consolidated Financial Results for the Quarter and Year ended March 31, 2025",
+      "published_at": "2025-05-28T14:30:00Z",
+      "hash": "sha256:25227fdc73518d5800a8789d1f4bc967583896dd963316bffeace2c935c5d7e7",
+      "start": 637,
+      "end": 712,
+      "quote": "| Income from operations | 993.68 | 971.90 | 890.76 | 3,806.07 | 3,417.20 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 3,
+        "row_label": "Income from operations",
+        "column_label": "Quarter ended March 31, 2024 (Audited)",
+        "caption": "Consolidated Audited Financial Results for the Quarter and Year ended March 31, 2025 (Rs. in Crores)"
+      }
+    }
+  },
+  "documents": [
+    {
+      "version_id": "kavdemo-results-fy2025-q4@1",
+      "role": "current",
+      "kind": "financial_results",
+      "title": "Kaveri Demo Foods Limited: Audited Consolidated Financial Results for the Quarter and Year ended March 31, 2025",
+      "source_url": "https://nse-filings.example/corporate/KAVDEMO/results-fy2025-q4.html",
+      "published_at": "2025-05-28T14:30:00Z",
+      "hash": "sha256:25227fdc73518d5800a8789d1f4bc967583896dd963316bffeace2c935c5d7e7"
+    }
+  ],
+  "disclaimer": "Built in fixture mode from synthetic documents. Research output only: not investment advice, not a recommendation to trade, and not evidence about any real company."
+}

@@ -1,0 +1,269 @@
+{
+  "schema_version": "mda.validation_report/v1",
+  "broker_checks": "unverified",
+  "assumptions": [
+    "Embedded synthetic fixture v1 only; trusted mock gateway handles.",
+    "NSE and BSE cash equity; integer INR paise and whole shares.",
+    "One connection per source, one instrument per subscription batch.",
+    "Retention uses simulated receive time; exported synthetic reports require explicit deletion.",
+    "Load timings use the local monotonic wall clock; result digests exclude timings."
+  ],
+  "environment": {
+    "arch": "arm64",
+    "go": "go1.27.4",
+    "os": "darwin"
+  },
+  "replay": {
+    "schema_version": "mda.replay_result/v1",
+    "mode": "fixture",
+    "synthetic": true,
+    "health": "degraded",
+    "as_of": "2026-11-27T03:45:00.1Z",
+    "sources": {
+      "dhan": {
+        "connected": true,
+        "open_attempts": 1,
+        "subscription_batches": 1,
+        "subscriptions_sent": 1,
+        "expected_instruments": 1,
+        "covered_instruments": 1
+      },
+      "groww": {
+        "connected": true,
+        "open_attempts": 1,
+        "subscription_batches": 1,
+        "subscriptions_sent": 1,
+        "expected_instruments": 1,
+        "covered_instruments": 1
+      },
+      "upstox": {
+        "connected": true,
+        "open_attempts": 2,
+        "subscription_batches": 2,
+        "subscriptions_sent": 2,
+        "expected_instruments": 1,
+        "covered_instruments": 1
+      },
+      "zerodha": {
+        "connected": true,
+        "open_attempts": 1,
+        "subscription_batches": 1,
+        "subscriptions_sent": 1,
+        "expected_instruments": 1,
+        "covered_instruments": 1
+      }
+    },
+    "metrics": {
+      "dhan": {
+        "frames": 1,
+        "enqueued": 1,
+        "snapshots_applied": 1,
+        "dropped": 0,
+        "out_of_order": 0,
+        "expired_queued": 0,
+        "gaps": 0,
+        "errors": {}
+      },
+      "groww": {
+        "frames": 2,
+        "enqueued": 2,
+        "snapshots_applied": 1,
+        "dropped": 0,
+        "out_of_order": 1,
+        "expired_queued": 0,
+        "gaps": 0,
+        "errors": {}
+      },
+      "upstox": {
+        "frames": 2,
+        "enqueued": 1,
+        "snapshots_applied": 1,
+        "dropped": 1,
+        "out_of_order": 0,
+        "expired_queued": 0,
+        "gaps": 2,
+        "errors": {}
+      },
+      "zerodha": {
+        "frames": 2,
+        "enqueued": 1,
+        "snapshots_applied": 1,
+        "dropped": 0,
+        "out_of_order": 0,
+        "expired_queued": 0,
+        "gaps": 0,
+        "errors": {
+          "invalid_input": 1
+        }
+      }
+    },
+    "queue_high_watermark": 2,
+    "snapshots": {
+      "dhan/BSE:CASH:SYNTH": {
+        "event": {
+          "schema_version": "mda.market_event/v1",
+          "id": "40131598b2cc05f46b603b0342027079",
+          "mode": "fixture",
+          "source": "dhan",
+          "instrument": "BSE:CASH:SYNTH",
+          "mapping_effective_date": "2026-11-01",
+          "receive_ts": "2026-11-27T03:45:00.065Z",
+          "ingest_ts": "2026-11-27T03:45:00.065Z",
+          "sequence": null,
+          "bid_paise": null,
+          "ask_paise": null,
+          "provider_key": "BSE:8001",
+          "product": "ticker",
+          "last_paise": 12525,
+          "exchange_ts": null,
+          "last_trade_ts": "2026-11-27T03:44:55Z",
+          "provider_ts": null,
+          "depth": null
+        },
+        "receipt_age_ms": 35,
+        "observation_age_ms": 5100,
+        "state": "stale_input"
+      },
+      "groww/NSE:CASH:SYNTH": {
+        "event": {
+          "schema_version": "mda.market_event/v1",
+          "id": "787e00e9e1d5b5738b28f48d973b1b32",
+          "mode": "fixture",
+          "source": "groww",
+          "instrument": "NSE:CASH:SYNTH",
+          "mapping_effective_date": "2026-11-01",
+          "receive_ts": "2026-11-27T03:45:00.02Z",
+          "ingest_ts": "2026-11-27T03:45:00.02Z",
+          "sequence": null,
+          "bid_paise": null,
+          "ask_paise": null,
+          "provider_key": "NSE:3000",
+          "product": "ltp",
+          "last_paise": 12510,
+          "exchange_ts": null,
+          "last_trade_ts": null,
+          "provider_ts": "2026-11-27T03:45:00Z",
+          "depth": null
+        },
+        "receipt_age_ms": 80,
+        "observation_age_ms": 100,
+        "state": "fresh"
+      },
+      "upstox/NSE:CASH:SYNTH": {
+        "event": {
+          "schema_version": "mda.market_event/v1",
+          "id": "cf64039ae63f154f3409b559c1761810",
+          "mode": "fixture",
+          "source": "upstox",
+          "instrument": "NSE:CASH:SYNTH",
+          "mapping_effective_date": "2026-11-01",
+          "receive_ts": "2026-11-27T03:45:00.06Z",
+          "ingest_ts": "2026-11-27T03:45:00.06Z",
+          "sequence": null,
+          "bid_paise": null,
+          "ask_paise": null,
+          "provider_key": "NSE_EQ|SYNTH0000001",
+          "product": "ltpc",
+          "last_paise": 12515,
+          "exchange_ts": null,
+          "last_trade_ts": "2026-11-27T03:44:59.9Z",
+          "provider_ts": "2026-11-27T03:45:00Z",
+          "depth": null
+        },
+        "receipt_age_ms": 40,
+        "observation_age_ms": 100,
+        "state": "fresh"
+      },
+      "zerodha/NSE:CASH:SYNTH": {
+        "event": {
+          "schema_version": "mda.market_event/v1",
+          "id": "dc315851d9f0da8d5f4272b31293f8ba",
+          "mode": "fixture",
+          "source": "zerodha",
+          "instrument": "NSE:CASH:SYNTH",
+          "mapping_effective_date": "2026-11-01",
+          "receive_ts": "2026-11-27T03:45:00.01Z",
+          "ingest_ts": "2026-11-27T03:45:00.01Z",
+          "sequence": null,
+          "bid_paise": 12500,
+          "ask_paise": 12510,
+          "provider_key": "768001",
+          "product": "full",
+          "last_paise": 12505,
+          "exchange_ts": "2026-11-27T03:45:00Z",
+          "last_trade_ts": "2026-11-27T03:44:59Z",
+          "provider_ts": null,
+          "depth": {
+            "bids": [
+              {
+                "price_paise": 12500,
+                "quantity_shares": 10
+              }
+            ],
+            "asks": [
+              {
+                "price_paise": 12510,
+                "quantity_shares": 20
+              }
+            ]
+          }
+        },
+        "receipt_age_ms": 90,
+        "observation_age_ms": 100,
+        "state": "fresh"
+      }
+    },
+    "recent_gaps": [
+      {
+        "schema_version": "mda.feed_gap/v1",
+        "id": "2793f51a8f401bffc4b13618e132780a",
+        "source": "upstox",
+        "instrument": "NSE:CASH:SYNTH",
+        "at": "2026-11-27T03:45:00.03Z",
+        "reason": "queue_full"
+      },
+      {
+        "schema_version": "mda.feed_gap/v1",
+        "id": "6d3e46b5ff45276e0f6e5d15e34127f1",
+        "source": "upstox",
+        "at": "2026-11-27T03:45:00.04Z",
+        "reason": "disconnect"
+      }
+    ],
+    "recent_rejections": [
+      {
+        "correlation_id": "8dd175db68d21dbf2fde408fcda7ac96",
+        "source": "zerodha",
+        "at": "2026-11-27T03:45:00.07Z",
+        "code": "invalid_input"
+      }
+    ]
+  },
+  "replay_duration_ns": 179542,
+  "load": [
+    {
+      "seed": 24,
+      "frames": 4096,
+      "drain_every_frames": 1,
+      "queue_capacity": 2,
+      "enqueued": 4096,
+      "dropped": 0,
+      "rejected": 0,
+      "result_sha256": "6c312f62d42bbb3605a0fd47300bb30c2d2f6b16c7991067c1ca9fe0d7c5d5c3",
+      "duration_ns": 11400292,
+      "frames_per_second": 359289.0427718869
+    },
+    {
+      "seed": 24,
+      "frames": 4096,
+      "drain_every_frames": 8,
+      "queue_capacity": 2,
+      "enqueued": 1024,
+      "dropped": 3072,
+      "rejected": 0,
+      "result_sha256": "a0f68aecda3d6ea8fd19e4b5692ab74500e44f9f41b0d92d1986b30864114a8f",
+      "duration_ns": 11049250,
+      "frames_per_second": 370703.8939294522
+    }
+  ]
+}

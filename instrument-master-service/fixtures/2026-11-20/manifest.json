@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "mode": "fixture",
+  "effective_date": "2026-11-20",
+  "sources": [
+    {
+      "broker": "zerodha",
+      "source_version": "fixture-2026-11-20",
+      "observed_at": "2026-11-20T03:00:00Z",
+      "file": "zerodha.csv",
+      "sha256": "f45057c9e78105659c2fbfbbc5ed9828f955f2717504e6130a305e8045484f3e"
+    },
+    {
+      "broker": "groww",
+      "source_version": "fixture-2026-11-20",
+      "observed_at": "2026-11-20T03:00:00Z",
+      "file": "groww.csv",
+      "sha256": "677189a35547dafa375dc224b1da800085bf6c38bef18fff441f47d0f337bd07"
+    },
+    {
+      "broker": "dhan",
+      "source_version": "fixture-2026-11-20",
+      "observed_at": "2026-11-20T03:00:00Z",
+      "file": "dhan.csv",
+      "sha256": "41bfa2ad75de05d04b9c8a57df781eb0f50ac3f260c87885096deffc174d51fb"
+    },
+    {
+      "broker": "upstox",
+      "source_version": "fixture-2026-11-20",
+      "observed_at": "2026-11-20T03:00:00Z",
+      "file": "upstox.json",
+      "sha256": "2dba617f2354ef47e6855d5f7288df5b975836cd8e0707fa8efc40fbb22f7fc2"
+    }
+  ]
+}

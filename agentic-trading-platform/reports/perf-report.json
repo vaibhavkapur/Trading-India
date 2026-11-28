@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "report": "atp-india-performance",
+  "measured_at_utc": "2026-11-28T10:45:21Z",
+  "environment": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "python": "3.12.16",
+    "go": "go version go1.27.1 darwin/arm64",
+    "gate": "one bin/policy-gate process, fixture mode, frozen fixture clock, loopback HTTP, state on local disk",
+    "client": "this Python process; httpx with keep-alive; one sequential client unless stated"
+  },
+  "parameters": {
+    "lifecycles": 48,
+    "reads": 300,
+    "benchtime": "1s"
+  },
+  "workload": {
+    "read.quote": "GET /sandbox/v1/quotes/NSE:MERUBANK with the agent credential, parsed into the strict contract",
+    "read.instrument_search": "GET /sandbox/v1/instruments?query=MERUBANK (three candidates)",
+    "agent.clarification": "Agent.handle('Buy 10 shares of MERUBANK'): planner, one instrument search, three audit events, no proposal",
+    "agent.proposal": "Agent.handle('Buy|Sell 10 NSE:MERUBANK CNC'): planner, instrument search, quote, funds, holdings, audit events, evidence and terms hashing, POST /v1/proposals with the gate's 34-check policy evaluation",
+    "owner.approval": "POST /v1/approvals by terms hash (policy state check, token minting, audit append)",
+    "owner.execution": "POST /v1/executions (token verification, second full policy evaluation, one-use consumption, simulated venue fill, audit appends)",
+    "owner.audit_reconstruct": "GET /v1/audit/reconstruct (chain verification plus replay of each recorded decision)",
+    "between_lifecycles": "untimed: the fixture clock is advanced 61 s to clear the duplicate-proposal window and the order-rate limits; the fixture is reset every 16 lifecycles to stay under the daily notional limit, which also empties the audit log, so the log never holds more than about 300 events",
+    "sides": "buys and sells alternate so the position limit is not reached"
+  },
+  "method": "wall-clock time.perf_counter around each call in the client; nearest-rank percentiles; five warm-up rounds discarded; targets are reported, not asserted",
+  "limits": "single machine, loopback, simulated venue, synthetic data: not a capacity or broker-latency figure",
+  "seed": "none: the workload has no random inputs; fixtures and the frozen fixture clock fix every value except the approval nonce, which does not affect timing",
+  "end_to_end": {
+    "operations": {
+      "agent.clarification": {
+        "samples": 100,
+        "min_ms": 12.953,
+        "p50_ms": 18.928,
+        "p95_ms": 21.926,
+        "p99_ms": 28.324,
+        "max_ms": 68.749,
+        "mean_ms": 19.352
+      },
+      "agent.proposal": {
+        "samples": 48,
+        "min_ms": 49.316,
+        "p50_ms": 59.857,
+        "p95_ms": 75.859,
+        "p99_ms": 79.639,
+        "max_ms": 79.639,
+        "mean_ms": 60.845
+      },
+      "owner.approval": {
+        "samples": 48,
+        "min_ms": 17.877,
+        "p50_ms": 22.556,
+        "p95_ms": 29.618,
+        "p99_ms": 38.352,
+        "max_ms": 38.352,
+        "mean_ms": 23.499
+      },
+      "owner.execution": {
+        "samples": 48,
+        "min_ms": 40.518,
+        "p50_ms": 49.266,
+        "p95_ms": 61.74,
+        "p99_ms": 71.868,
+        "max_ms": 71.868,
+        "mean_ms": 50.124
+      },
+      "owner.audit_reconstruct": {
+        "samples": 48,
+        "min_ms": 3.04,
+        "p50_ms": 5.98,
+        "p95_ms": 10.276,
+        "p99_ms": 30.861,
+        "max_ms": 30.861,
+        "mean_ms": 6.936
+      },
+      "read.quote": {
+        "samples": 300,
+        "min_ms": 0.158,
+        "p50_ms": 0.201,
+        "p95_ms": 0.28,
+        "p99_ms": 0.365,
+        "max_ms": 0.395,
+        "mean_ms": 0.212
+      },
+      "read.instrument_search": {
+        "samples": 300,
+        "min_ms": 0.175,
+        "p50_ms": 0.219,
+        "p95_ms": 0.313,
+        "p99_ms": 0.383,
+        "max_ms": 0.645,
+        "mean_ms": 0.233
+      }
+    },
+    "concurrent_quote_reads": {
+      "threads": 8,
+      "requests": 296,
+      "elapsed_s": 0.079,
+      "requests_per_second": 3740.9,
+      "samples": 296,
+      "min_ms": 0.419,
+      "p50_ms": 1.821,
+      "p95_ms": 3.603,
+      "p99_ms": 6.0,
+      "max_ms": 6.669,
+      "mean_ms": 2.04
+    },
+    "audit_events_written": 2514
+  },
+  "targets": {
+    "basis": "about 3x the baseline machine's p95; informational, not asserted",
+    "operations": {
+      "agent.clarification": {
+        "p95_target_ms": 60.0,
+        "p95_observed_ms": 21.926,
+        "met": true
+      },
+      "agent.proposal": {
+        "p95_target_ms": 200.0,
+        "p95_observed_ms": 75.859,
+        "met": true
+      },
+      "owner.approval": {
+        "p95_target_ms": 90.0,
+        "p95_observed_ms": 29.618,
+        "met": true
+      },
+      "owner.execution": {
+        "p95_target_ms": 180.0,
+        "p95_observed_ms": 61.74,
+        "met": true
+      },
+      "owner.audit_reconstruct": {
+        "p95_target_ms": 35.0,
+        "p95_observed_ms": 10.276,
+        "met": true
+      },
+      "read.quote": {
+        "p95_target_ms": 1.0,
+        "p95_observed_ms": 0.28,
+        "met": true
+      },
+      "read.instrument_search": {
+        "p95_target_ms": 1.0,
+        "p95_observed_ms": 0.313,
+        "met": true
+      }
+    }
+  },
+  "go_benchmarks": {
+    "status": "ok",
+    "command": "go test -run ^$ -bench . -benchmem -benchtime 1s -count 1 ./internal/policy/",
+    "benchmarks": {
+      "BenchmarkEvaluateAllow": {
+        "iterations": 260054,
+        "ns_per_op": 4644.0,
+        "bytes_per_op": 9573,
+        "allocs_per_op": 175
+      },
+      "BenchmarkEvaluateDeny": {
+        "iterations": 331266,
+        "ns_per_op": 3665.0,
+        "bytes_per_op": 9229,
+        "allocs_per_op": 126
+      },
+      "BenchmarkTermsHash": {
+        "iterations": 1378900,
+        "ns_per_op": 876.4,
+        "bytes_per_op": 2040,
+        "allocs_per_op": 35
+      }
+    }
+  }
+}

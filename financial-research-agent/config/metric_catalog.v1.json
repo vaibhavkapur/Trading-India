@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "catalog_version": "2026-11-28",
+  "metrics": [
+    {
+      "metric": "revenue_from_operations",
+      "label": "Revenue from operations",
+      "unit_kind": "money",
+      "aliases": ["Revenue from operations", "Income from operations", "Revenue from operations (net)"]
+    },
+    {
+      "metric": "other_income",
+      "label": "Other income",
+      "unit_kind": "money",
+      "aliases": ["Other income"]
+    },
+    {
+      "metric": "total_income",
+      "label": "Total income",
+      "unit_kind": "money",
+      "aliases": ["Total income", "Total revenue"]
+    },
+    {
+      "metric": "total_expenses",
+      "label": "Total expenses",
+      "unit_kind": "money",
+      "aliases": ["Total expenses"]
+    },
+    {
+      "metric": "profit_before_tax",
+      "label": "Profit before tax",
+      "unit_kind": "money",
+      "aliases": ["Profit before tax", "Profit / (Loss) before tax", "Profit/(loss) before tax"]
+    },
+    {
+      "metric": "tax_expense",
+      "label": "Tax expense",
+      "unit_kind": "money",
+      "aliases": ["Tax expense", "Total tax expense"]
+    },
+    {
+      "metric": "net_profit",
+      "label": "Net profit",
+      "unit_kind": "money",
+      "aliases": [
+        "Net profit for the period",
+        "Net profit / (loss) for the period",
+        "Profit for the period",
+        "Profit after tax",
+        "Net profit after tax"
+      ]
+    },
+    {
+      "metric": "paid_up_equity_capital",
+      "label": "Paid-up equity share capital",
+      "unit_kind": "money",
+      "aliases": ["Paid-up equity share capital", "Paid up equity share capital"]
+    },
+    {
+      "metric": "eps_basic",
+      "label": "Basic EPS",
+      "unit_kind": "per_share",
+      "aliases": ["Basic EPS", "Basic", "Basic earnings per share", "Earnings per share - basic"]
+    },
+    {
+      "metric": "eps_diluted",
+      "label": "Diluted EPS",
+      "unit_kind": "per_share",
+      "aliases": ["Diluted EPS", "Diluted", "Diluted earnings per share", "Earnings per share - diluted"]
+    }
+  ],
+  "brief_defaults": [
+    "revenue_from_operations",
+    "total_income",
+    "profit_before_tax",
+    "net_profit",
+    "eps_basic",
+    "eps_diluted"
+  ],
+  "growth_metrics": ["revenue_from_operations", "net_profit"]
+}

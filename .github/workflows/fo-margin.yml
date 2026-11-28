@@ -1,0 +1,20 @@
+name: F&O margin fixture checks
+on:
+  push:
+    paths: ['fo-margin-optimization/**', '.github/workflows/fo-margin.yml']
+  pull_request:
+    paths: ['fo-margin-optimization/**', '.github/workflows/fo-margin.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fo-margin-optimization
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Python and locked wheels
+        run: docker run --rm -v "$PWD:/work" -w /work python:3.12 make wheels
+      - name: Verify without network access
+        run: docker run --rm --network none -e PIP_NO_INDEX=1 -v "$PWD:/work" -w /work python:3.12 make setup check demo

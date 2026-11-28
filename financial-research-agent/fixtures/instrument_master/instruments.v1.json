@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "contract": "instrument-master.cash-equity.v1",
+  "synthetic": true,
+  "issuers": [
+    {"issuer_id": "iss-zenfix", "name": "Zentara Fixture Industries Limited", "isin": "ZZSYN0000011"},
+    {"issuer_id": "iss-kavdemo", "name": "Kaveri Demo Foods Limited", "isin": "ZZSYN0000029"},
+    {"issuer_id": "iss-nilsamp", "name": "Nilgiri Sample Finance Limited", "isin": "ZZSYN0000037"},
+    {"issuer_id": "iss-nilsamp-traders", "name": "Nilsamp Demo Traders Limited", "isin": "ZZSYN0000045"}
+  ],
+  "instruments": [
+    {
+      "instrument_id": "nse-cash-zenfix",
+      "issuer_id": "iss-zenfix",
+      "exchange": "NSE",
+      "segment": "CASH",
+      "symbol": "ZENFIX",
+      "series": "EQ",
+      "isin": "ZZSYN0000011",
+      "valid_from": "2019-04-01",
+      "valid_to": null
+    },
+    {
+      "instrument_id": "bse-cash-599001",
+      "issuer_id": "iss-zenfix",
+      "exchange": "BSE",
+      "segment": "CASH",
+      "symbol": "599001",
+      "series": "A",
+      "isin": "ZZSYN0000011",
+      "valid_from": "2019-04-01",
+      "valid_to": null
+    },
+    {
+      "instrument_id": "nse-cash-kavsmpl",
+      "issuer_id": "iss-kavdemo",
+      "exchange": "NSE",
+      "segment": "CASH",
+      "symbol": "KAVSMPL",
+      "series": "EQ",
+      "isin": "ZZSYN0000029",
+      "valid_from": "2020-06-01",
+      "valid_to": "2024-06-30"
+    },
+    {
+      "instrument_id": "nse-cash-kavdemo",
+      "issuer_id": "iss-kavdemo",
+      "exchange": "NSE",
+      "segment": "CASH",
+      "symbol": "KAVDEMO",
+      "series": "EQ",
+      "isin": "ZZSYN0000029",
+      "valid_from": "2024-07-01",
+      "valid_to": null
+    },
+    {
+      "instrument_id": "nse-cash-nilsamp",
+      "issuer_id": "iss-nilsamp",
+      "exchange": "NSE",
+      "segment": "CASH",
+      "symbol": "NILSAMP",
+      "series": "EQ",
+      "isin": "ZZSYN0000037",
+      "valid_from": "2021-01-01",
+      "valid_to": null
+    },
+    {
+      "instrument_id": "bse-cash-nilsamp",
+      "issuer_id": "iss-nilsamp-traders",
+      "exchange": "BSE",
+      "segment": "CASH",
+      "symbol": "NILSAMP",
+      "series": "B",
+      "isin": "ZZSYN0000045",
+      "valid_from": "2022-01-01",
+      "valid_to": null
+    }
+  ]
+}

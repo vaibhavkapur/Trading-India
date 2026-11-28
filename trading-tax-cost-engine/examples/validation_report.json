@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0",
+  "project": "trading-tax-cost-engine",
+  "execution_mode": "fixture",
+  "generated_at_utc": "2026-11-28T09:04:51.509807+00:00",
+  "live_broker_tests_performed": false,
+  "live_broker_status": "UNVERIFIED (offline synthetic fixtures only)",
+  "fixtures_provenance": {
+    "source_register": {
+      "file": "source_register.v1.json",
+      "sha256": "76029d993bf0f3af2e48acafcabb868b2a9b2e848c064cf2ea38108ac199d651",
+      "entry_count": 13,
+      "max_verification_age_days": 0,
+      "stale_source_ids": [],
+      "as_of_ist": "2026-11-28"
+    },
+    "fee_schedules_sha256": "5e4e482ccb53bee1fc3d54ae3c9f38ad6fa25d0664628b94eb4d4d75c1598c8b",
+    "golden_charges_sha256": "37c6014711930b391804909d82e69b1275358ee4d4ba3b454dd993d70b5e3f0b",
+    "trades_fy2025_26_sha256": "667351994280c9d479ae3b5279514153a5f877d9279dbbf221a4bb3591a3109a",
+    "contract_notes_sha256": "4a658ccf7bf9bcd1b381bfb9e4e5a5f342c080a2ee97ad65159bb50dd476cef0",
+    "instrument_master": {
+      "upstream_available": true,
+      "source": "instrument-master-service",
+      "effective_date": "2026-11-27",
+      "schema_version": 1,
+      "zerodha_rows_read": 4
+    }
+  },
+  "required_scenarios": {
+    "golden_fixtures_match": {
+      "passed": true,
+      "cases_verified": 9,
+      "cases": [
+        {
+          "case_id": "G1-zerodha-nse-eq-del-buy",
+          "schedule_id": "fs-zerodha-nse-eq-del-buy-2024-10",
+          "total_charges_inr": "118.74",
+          "matched": true
+        },
+        {
+          "case_id": "G2-zerodha-nse-eq-del-sell",
+          "schedule_id": "fs-zerodha-nse-eq-del-sell-2024-10",
+          "total_charges_inr": "119.67",
+          "matched": true
+        },
+        {
+          "case_id": "G3-zerodha-nse-eq-intraday-buy",
+          "schedule_id": "fs-zerodha-nse-eq-intraday-buy-2024-10",
+          "total_charges_inr": "30.34",
+          "matched": true
+        },
+        {
+          "case_id": "G4-zerodha-nse-eq-intraday-sell",
+          "schedule_id": "fs-zerodha-nse-eq-intraday-sell-2024-10",
+          "total_charges_inr": "52.34",
+          "matched": true
+        },
+        {
+          "case_id": "G5a-options-sell-pre-oct2024",
+          "schedule_id": "fs-zerodha-nse-fno-opt-sell-2024-04",
+          "total_charges_inr": "48.54",
+          "matched": true
+        },
+        {
+          "case_id": "G5b-options-sell-oct2024-regime",
+          "schedule_id": "fs-zerodha-nse-fno-opt-sell-2024-10",
+          "total_charges_inr": "52.01",
+          "matched": true
+        },
+        {
+          "case_id": "G5c-options-sell-apr2026-regime",
+          "schedule_id": "fs-zerodha-nse-fno-opt-sell-2026-04",
+          "total_charges_inr": "62.01",
+          "matched": true
+        },
+        {
+          "case_id": "G6-groww-bse-eq-del-buy",
+          "schedule_id": "fs-groww-bse-eq-del-buy-2024-10",
+          "total_charges_inr": "47.51",
+          "matched": true
+        },
+        {
+          "case_id": "G7-zerodha-nse-fno-fut-sell",
+          "schedule_id": "fs-zerodha-nse-fno-fut-sell-2024-10",
+          "total_charges_inr": "246.37",
+          "matched": true
+        }
+      ]
+    },
+    "historical_rate_change_selection": {
+      "passed": true,
+      "regimes": [
+        {
+          "case_id": "G5a-options-sell-pre-oct2024",
+          "schedule_id": "fs-zerodha-nse-fno-opt-sell-2024-04",
+          "total_charges_inr": "48.54",
+          "matched": true
+        },
+        {
+          "case_id": "G5b-options-sell-oct2024-regime",
+          "schedule_id": "fs-zerodha-nse-fno-opt-sell-2024-10",
+          "total_charges_inr": "52.01",
+          "matched": true
+        },
+        {
+          "case_id": "G5c-options-sell-apr2026-regime",
+          "schedule_id": "fs-zerodha-nse-fno-opt-sell-2026-04",
+          "total_charges_inr": "62.01",
+          "matched": true
+        }
+      ]
+    },
+    "buy_sell_asymmetry": {
+      "passed": true,
+      "cases": [
+        {
+          "case_id": "G1-zerodha-nse-eq-del-buy",
+          "schedule_id": "fs-zerodha-nse-eq-del-buy-2024-10",
+          "total_charges_inr": "118.74",
+          "matched": true
+        },
+        {
+          "case_id": "G2-zerodha-nse-eq-del-sell",
+          "schedule_id": "fs-zerodha-nse-eq-del-sell-2024-10",
+          "total_charges_inr": "119.67",
+          "matched": true
+        },
+        {
+          "case_id": "G3-zerodha-nse-eq-intraday-buy",
+          "schedule_id": "fs-zerodha-nse-eq-intraday-buy-2024-10",
+          "total_charges_inr": "30.34",
+          "matched": true
+        },
+        {
+          "case_id": "G4-zerodha-nse-eq-intraday-sell",
+          "schedule_id": "fs-zerodha-nse-eq-intraday-sell-2024-10",
+          "total_charges_inr": "52.34",
+          "matched": true
+        }
+      ]
+    },
+    "gst_base_and_rounding_configurable": {
+      "passed": true,
+      "default_gst_base_inr": "16.67",
+      "default_gst_inr": "3.00",
+      "custom_gst_base_inr": "3.07",
+      "custom_gst_inr": "0.56"
+    },
+    "missing_rate_blocks_authoritative_total": {
+      "passed": true,
+      "missing_components": [
+        "exchange_txn",
+        "gst"
+      ],
+      "strict_error_code": "MISSING_RATE"
+    },
+    "report_distinguishes_estimated_liability_from_tax_inputs": {
+      "passed": true,
+      "fy_report_id": "fyrep-c1182e7f8bf3d2d3",
+      "tax_input_buckets": [
+        "LTCG_EQUITY_CANDIDATE",
+        "STCG_EQUITY_CANDIDATE",
+        "SPECULATIVE_BUSINESS_INCOME_CANDIDATE",
+        "NON_SPECULATIVE_BUSINESS_INCOME_CANDIDATE"
+      ],
+      "professional_review_flags_count": 3
+    }
+  },
+  "reconciliation_summary": {
+    "reconciliation_id": "rec-bcbd30f3d94ab98f",
+    "total_lines_compared": 3,
+    "matched_count": 2,
+    "within_tolerance_count": 0,
+    "discrepancy_count": 1,
+    "missing_count": 0,
+    "blocked_count": 0
+  },
+  "benchmark": {
+    "workload": "5000 synthetic NSE cash delivery & intraday trades (exact Decimal)",
+    "seed": 42,
+    "environment": {
+      "python_version": "3.12.15",
+      "platform": "macOS-26.5.1-arm64-arm-64bit",
+      "machine": "arm64"
+    },
+    "elapsed_seconds": 0.2964,
+    "trades_per_second": 16871.1,
+    "avg_ms_per_trade": 0.0593,
+    "numerical_accuracy": {
+      "exact_decimal_component_sum_violations": 0,
+      "max_rounding_drift_inr": "0.00"
+    }
+  },
+  "assumptions": [
+    "Indian Financial Year boundary applied in Asia/Kolkata: 2025-04-01 to 2026-03-31.",
+    "Lot matching methodology: FIFO.",
+    "Capital gains tax inputs exclude STT per Section 48 proviso; business income (intraday/F&O) deducts STT per Section 36(1)(xv).",
+    "Illustrative liability estimates exclude surcharge, 4% health & education cess, set-off/carry-forward of prior losses, grandfathering (Sec 112A pre-31-Jan-2018), and basic exemption limits.",
+    "Broker tariff sheets and statutory schedules are synthetic fixtures modeled from public schedules verified on 2026-11-28; live broker APIs were not called."
+  ],
+  "not_tax_advice_notice": "Outputs represent deterministic fee calculations and tax-reporting inputs derived from effective-dated fixtures. They are NOT tax advice or a statutory tax filing. Confirm applicable slabs, exemptions, surcharges, cess, turnover rules, and audit obligations with a qualified Chartered Accountant (CA)."
+}

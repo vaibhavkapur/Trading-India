@@ -1,0 +1,13 @@
+{
+  "scenario": "baseline",
+  "description": "Four-broker synthetic Indian portfolio with cross-venue ISIN overlap, pledged equity, open NFO derivatives, and cash.",
+  "reference_now": "2026-11-27T09:30:00Z",
+  "instruments_file": "reference/instruments.v1.json",
+  "quotes_file": "market/quotes_baseline.v1.json",
+  "snapshot_files": [
+    "brokers/zerodha_zr-demo.v1.json",
+    "brokers/groww_gr-demo.v1.json",
+    "brokers/upstox_ux-demo.v1.json",
+    "brokers/dhan_dh-demo.v1.json"
+  ]
+}

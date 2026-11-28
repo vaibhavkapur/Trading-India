@@ -1,0 +1,18 @@
+{
+  "schema_version": "bag.token_metadata/v1",
+  "id": "tok_0123456789abcdef",
+  "account_ref_id": "acct_6d1f12073d0025c47d35",
+  "broker": "upstox",
+  "mode": "fixture",
+  "generation": 1,
+  "scopes": [
+    "portfolio.read",
+    "profile.read"
+  ],
+  "status": "active",
+  "source": "redirect_callback",
+  "issued_at": "2026-11-30T04:00:00Z",
+  "ingested_at": "2026-11-30T04:00:00Z",
+  "expires_at": "2026-11-30T22:00:00Z",
+  "expiry_basis": "documented_policy"
+}

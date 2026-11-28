@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source_id": "issuer",
+  "checks": [
+    {
+      "at": "2026-11-26T16:50:00+05:30",
+      "status": "ok"
+    },
+    {
+      "at": "2026-11-27T16:50:00+05:30",
+      "status": "ok"
+    }
+  ],
+  "events": [
+    {
+      "schema_version": 1,
+      "kind": "fact",
+      "event_time": "2026-11-26T10:00:00+05:30",
+      "observed_at": "2026-11-26T10:00:00+05:30",
+      "ingested_at": "2026-11-26T10:00:02+05:30",
+      "tags": [
+        "earnings"
+      ],
+      "instruments": [
+        "saffron-motors"
+      ],
+      "origin_story": "saffron-q2-results",
+      "scheduled_for": null,
+      "evidence": {
+        "schema_version": 1,
+        "kind": "passage",
+        "evidence_id": "ev-issuer-results",
+        "document_id": "issuer-results",
+        "version_id": "issuer-results@1",
+        "revision": 1,
+        "source_id": "issuer",
+        "source_url": "fixture://issuer/results",
+        "title": "Quarterly earnings",
+        "published_at": "2026-11-26T10:00:00+05:30",
+        "hash": "sha256:9f013c8d1f7a2efc938af97a8a451c70a243196510c3139e767b17fbe4d0559e",
+        "start": 0,
+        "end": 60,
+        "quote": "Saffron Motors reported quarterly profit of INR 12.40 crore.",
+        "locator": null
+      }
+    }
+  ]
+}

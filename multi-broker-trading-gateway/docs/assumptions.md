@@ -1,0 +1,24 @@
+# Assumptions and source checks
+
+Documentation and SDK sources were reviewed on 28 November 2026. The capability matrix records the interface implemented here. Entitlement, subscription, token validity, broker acceptance and redistribution rights are account-specific. All verification in this project used synthetic inputs. No broker account was accessed.
+
+## Provider contracts
+
+- Zerodha profile uses Kite Connect v3, GET /user/profile, token authentication and the Kite version header. Presence of NSE or BSE in the reported exchange list supplies the normalized cash flag. [Kite user contract](https://kite.trade/docs/connect/v3/user/)
+- Groww profile uses GET /v1/user/detail, bearer authentication and X-API-VERSION 1.0. The adapter reads the CASH value from payload.active_segments. [Groww user contract](https://groww.in/trade-api/docs/curl/user)
+- Dhan profile uses GET /v2/profile with the access-token header. The adapter accepts the Equity entry in activeSegment and omits all personal fields. [DhanHQ authentication](https://dhanhq.co/docs/v2/authentication/) and [official Python profile implementation](https://github.com/dhan-oss/DhanHQ-py/blob/main/src/dhanhq/auth.py)
+- Upstox profile uses GET /v2/user/profile with a bearer token. The adapter interprets its supported exchange list. A reported cash flag is an observation only. It never grants a write permission. [Upstox profile contract](https://upstox.com/developer/api-documentation/get-profile/)
+- Upstox documents single-order sandbox place, modify and cancel. The gateway uses the official SDK's sandbox host and v2 paths. It supports delivery LIMIT/DAY, integer shares and decimal INR. Sandbox status lookup is unavailable in this implementation. Bulk, V3 and other order types remain outside the single-order MVP. [Sandbox API list](https://upstox.com/developer/api-documentation/sandbox/), [official sandbox host and paths](https://github.com/upstox/upstox-python/blob/master/upstox_client/configuration.py), [place](https://upstox.com/developer/api-documentation/place-order/), [modify](https://upstox.com/developer/api-documentation/modify-order/) and [cancel](https://upstox.com/developer/api-documentation/cancel-order/)
+- The process-local one-request-per-second cap sits below the documented regular Upstox order windows for a single continuous caller. Requests across other clients or changed account limits remain external to the gateway. HTTP 429 triggers a local cooldown. [Upstox rate limits](https://upstox.com/developer/api-documentation/rate-limiting/)
+
+## Prerequisites and reuse
+
+The instrument master and authentication projects were inspected in the sibling workspace. This project uses a self-contained v1 catalog projection and an explicit mode/account grant. It does not depend on their in-progress internal Go packages. The catalog sets synthetic exchange IDs, broker tokens, effective dates and a size cap. A credentialed run requires an operator-verified account entitlement. The local policy is a prototype, with no certification or production market-hours rules. [Instrument master plan](../../instrument-master-service/plan.md), [authentication plan](../../broker-authentication-gateway/plan.md), [compliance plan](../../sebi-algo-compliance-engine/plan.md) and [shared source register](../../PLAN.md#provider-integration-references)
+
+The referenced Trading-Software prototype was inspected at commit 43b743c0e461fb93f512ba4d56e4aba695cc7f42, including its broker interface, failure scenarios and IP audit. Its public contracts use floating-point quantities/prices and different broker and currency conventions. The checkout had no repository license grant, and its audit records unresolved reuse terms. The gateway is independently implemented. [Reviewed foundation](https://github.com/vaibhavkapur/Trading-Software/tree/43b743c0e461fb93f512ba4d56e4aba695cc7f42/projects/17-multi-broker-trading-gateway)
+
+The fixture instrument exists on both exchanges under separate IDs. NSE uses one-share lots and five-paise ticks. The deliberately different BSE five-share lot and ten-paise tick exercise conversion boundaries. The fixture catalog applies during November 2026 with a fixed test session on 27 November. Its generated symbols, instrument identifiers, sizes and prices describe only the example. No market feed, private portfolio, employer asset or brokerage login participates in the demo.
+
+## Reproducibility
+
+The report records the Go version, OS, architecture, sample count, integer amounts and runtime. Sequential client IDs drive the workload without a random seed. Public scenario results are deterministic. Filesystem latency varies. The checked-in dependency manifest, vendored sources and license files support offline builds. The Go advisory snapshot carries the upstream modification timestamp. [Go vulnerability database](https://vuln.go.dev/) and [vendored module inventory](../vendor/modules.txt)

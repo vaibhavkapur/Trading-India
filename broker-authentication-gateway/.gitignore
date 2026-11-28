@@ -1,0 +1,12 @@
+# Runtime data: encrypted vaults, metadata, audit trail. Never commit.
+.authgw/
+.env
+*.key
+*.pem
+vault-*.json
+
+# Build and report scratch output.
+bin/
+reports/raw/
+*.test
+*.out

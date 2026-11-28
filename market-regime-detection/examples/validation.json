@@ -1,0 +1,131 @@
+{
+  "clean_copy": {
+    "command": "make ci",
+    "lint_format": "passed",
+    "offline_security_and_secret_scan": "passed",
+    "replay_with_report_write_ms": 437.75,
+    "report_matches_workspace_bytes": true,
+    "setup_tools": "offline wheelhouse, pip --require-hashes --no-index (PIP_NO_INDEX=1)",
+    "tests_passed": 21
+  },
+  "diagnostics": {
+    "decision_reason_counts": {
+      "classified": 247,
+      "low_confidence": 12,
+      "training_warmup": 96,
+      "warmup": 5
+    },
+    "failed_refits": 0,
+    "feature_status_counts": {
+      "ready": 355,
+      "warmup": 5
+    },
+    "max_probability_sum_error": 2.220446049250313e-16,
+    "max_receive_lag_seconds": 30.0,
+    "ready_fraction": 0.9861111111111112,
+    "received_bars": 360,
+    "scheduled_sessions": 360
+  },
+  "drift_event_count": 2,
+  "environment": {
+    "implementation": "CPython",
+    "machine": "arm64",
+    "python": "3.9.6",
+    "system": "Darwin"
+  },
+  "example_abstention": {
+    "available_at": "2024-06-10T10:05:00Z",
+    "baseline": "range",
+    "feature_id": "feature-cecda1a3c99343f053b42de3",
+    "id": "estimate-eba5d9c8b7cdf3b83e355fe7",
+    "label": "unknown",
+    "model_id": "model-0b0252cbbda9dddf7ec65980",
+    "probabilities": {
+      "bear": 0.558209986124185,
+      "bull": 0.07045764135557728,
+      "range": 0.3713323725202376
+    },
+    "reason": "low_confidence",
+    "schema_version": "probability.v1",
+    "session": "2024-06-10"
+  },
+  "first_drift": {
+    "available_at": "2025-04-23T10:05:00Z",
+    "id": "drift-ad9ab01b891d1cd4cae8381a",
+    "mean_shift_z": {
+      "advancing_fraction": -0.8937475062883387,
+      "index_return": -0.9653836162669348,
+      "realized_vol": 1.5266269592692845,
+      "trend": -0.3790573723071748
+    },
+    "model_id": "model-dbd92555f95779f3ed86706d",
+    "schema_version": "drift.v1",
+    "threshold": 1.5,
+    "window_start": "2025-04-14T10:05:00Z"
+  },
+  "fixture": {
+    "block_sessions": 16,
+    "schema_version": "generator.v1",
+    "seed": 1807,
+    "sessions": 360,
+    "start": "2024-01-01"
+  },
+  "holdout_sessions": 259,
+  "interpretation": "One local wall-clock sample. Synthetic holdout accuracy counts abstentions as misses. Paper results use next-session open/close and per-side costs. Broker access unverified.",
+  "models": 22,
+  "paper_sensitivity": {
+    "always_exposed": {
+      "compounded_return_by_one_way_bps": {
+        "0": "-0.05836547920236883422802504713",
+        "10": "-0.4379352565518028140779847672",
+        "5": "-0.2724976744857606993819319406"
+      },
+      "exposed_sessions": 258,
+      "marked_sessions": 258,
+      "missing_marks": 0
+    },
+    "model": {
+      "compounded_return_by_one_way_bps": {
+        "0": "0.5188172405343258992291197515",
+        "10": "0.2942506090693836475124350048",
+        "5": "0.4020450125641109209326638753"
+      },
+      "exposed_sessions": 80,
+      "marked_sessions": 258,
+      "missing_marks": 0
+    },
+    "threshold": {
+      "compounded_return_by_one_way_bps": {
+        "0": "0.4702836037836529144131650392",
+        "10": "0.2680182651365375438461275390",
+        "5": "0.3654107563328026292317315608"
+      },
+      "exposed_sessions": 74,
+      "marked_sessions": 258,
+      "missing_marks": 0
+    }
+  },
+  "recovery": {
+    "model": {
+      "accuracy_including_unknown": 0.9227799227799228,
+      "correct": 239,
+      "recall": {
+        "bear": 0.989010989010989,
+        "bull": 1.0,
+        "range": 0.7840909090909091
+      }
+    },
+    "threshold": {
+      "accuracy_including_unknown": 0.9111969111969112,
+      "correct": 236,
+      "recall": {
+        "bear": 0.8461538461538461,
+        "bull": 0.925,
+        "range": 0.9659090909090909
+      }
+    }
+  },
+  "run_id": "run-1550216f064fc92360319933",
+  "schema_version": "validation.v1",
+  "verified_on": "2026-11-28"
+}

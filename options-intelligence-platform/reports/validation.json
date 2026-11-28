@@ -1,0 +1,1947 @@
+{
+  "schema_version": "options-intelligence/v1",
+  "chain": {
+    "schema_version": "options-intelligence/v1",
+    "snapshot_id": "fixture-nse/NIFTY/2026-11-26T05:30:00Z",
+    "source": "fixture-nse",
+    "mode": "fixture",
+    "universe": "NSE:NIFTY",
+    "as_of": "2026-11-26T05:30:00Z",
+    "spot_inr": "24500.00",
+    "spot_observed_at": "2026-11-26T05:30:00Z",
+    "oi_unit": "contracts",
+    "previous_snapshot_id": "fixture-nse/NIFTY/2026-11-26T05:25:00Z",
+    "settings": {
+      "rate": "0.0600",
+      "dividend_yield": "0.0120",
+      "max_age_seconds": 30,
+      "parity_tolerance_inr": "0.05"
+    },
+    "rows": [
+      {
+        "contract_id": "OPT:NIFTY:20261124:C:24500.0000",
+        "provider_key": "FX-2026-11-24-24500-CE",
+        "expiry": "2026-11-24",
+        "expiry_at": "2026-11-24T10:00:00Z",
+        "strike_inr": "24500.00",
+        "right": "C",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "24.90",
+        "ask_inr": "25.10",
+        "mid_inr": null,
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1790,
+        "oi_delta": -50,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [
+            "expired"
+          ],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "expired",
+          "iv": null,
+          "delta": null,
+          "gamma": null,
+          "vega": null,
+          "theta": null,
+          "rho": null
+        },
+        "vendor": {
+          "iv_pct": "19.15",
+          "delta": "0.513"
+        },
+        "parity_status": "unavailable"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261124:P:24500.0000",
+        "provider_key": "FX-2026-11-24-24500-PE",
+        "expiry": "2026-11-24",
+        "expiry_at": "2026-11-24T10:00:00Z",
+        "strike_inr": "24500.00",
+        "right": "P",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "24.90",
+        "ask_inr": "25.10",
+        "mid_inr": null,
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1832,
+        "oi_delta": -25,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [
+            "expired"
+          ],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "expired",
+          "iv": null,
+          "delta": null,
+          "gamma": null,
+          "vega": null,
+          "theta": null,
+          "rho": null
+        },
+        "vendor": {},
+        "parity_status": "unavailable"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:C:24200.0000",
+        "provider_key": "FX-2026-12-01-24200-CE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24200.00",
+        "right": "C",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "1.00",
+        "ask_inr": "1.20",
+        "mid_inr": "1.10",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1450,
+        "oi_delta": -50,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "outside_price_bounds",
+          "iv": null,
+          "delta": null,
+          "gamma": null,
+          "vega": null,
+          "theta": null,
+          "rho": null
+        },
+        "vendor": {},
+        "parity_status": "discrepancy"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:P:24200.0000",
+        "provider_key": "FX-2026-12-01-24200-PE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24200.00",
+        "right": "P",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "102.78",
+        "ask_inr": "102.98",
+        "mid_inr": "102.88",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1492,
+        "oi_delta": -25,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.19599575961620985,
+          "delta": -0.2849119060622571,
+          "gamma": 0.0005929148035851723,
+          "vega": 9.913713939541312,
+          "theta": -17.793278672353566,
+          "rho": -1.0066907550986428
+        },
+        "vendor": {},
+        "parity_status": "discrepancy"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:C:24300.0000",
+        "provider_key": "FX-2026-12-01-24300-CE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24300.00",
+        "right": "C",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "349.56",
+        "ask_inr": "349.76",
+        "mid_inr": "349.66",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1534,
+        "oi_delta": 0,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.1940018007023525,
+          "delta": 0.6536400854642824,
+          "gamma": 0.0006509844918207634,
+          "vega": 10.773921766770162,
+          "theta": -22.194618910343785,
+          "rho": 2.2262933797801723
+        },
+        "vendor": {},
+        "parity_status": "unavailable"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:P:24300.0000",
+        "provider_key": "FX-2026-12-01-24300-PE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24300.00",
+        "right": "P",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "133.02",
+        "ask_inr": "133.22",
+        "mid_inr": null,
+        "observed_at": "2026-11-26T05:28:30Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1576,
+        "oi_delta": null,
+        "oi_status": "stale_oi",
+        "quality": {
+          "flags": [
+            "stale_input"
+          ],
+          "age_seconds": 90.0
+        },
+        "model": {
+          "status": "stale_input",
+          "iv": null,
+          "delta": null,
+          "gamma": null,
+          "vega": null,
+          "theta": null,
+          "rho": null
+        },
+        "vendor": {},
+        "parity_status": "unavailable"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:C:24400.0000",
+        "provider_key": "FX-2026-12-01-24400-CE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24400.00",
+        "right": "C",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "286.19",
+        "ask_inr": "286.39",
+        "mid_inr": "286.29",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1618,
+        "oi_delta": 50,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.19200064509320214,
+          "delta": 0.5869381474502064,
+          "gamma": 0.0006942743099389718,
+          "vega": 11.371851959013984,
+          "theta": -22.8888524446464,
+          "rho": 2.003042213767111
+        },
+        "vendor": {},
+        "parity_status": "unavailable"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:P:24400.0000",
+        "provider_key": "FX-2026-12-01-24400-PE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24400.00",
+        "right": "P",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": null,
+        "ask_inr": "169.77",
+        "mid_inr": null,
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1535,
+        "oi_delta": -50,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [
+            "missing_quote"
+          ],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "missing_quote",
+          "iv": null,
+          "delta": null,
+          "gamma": null,
+          "vega": null,
+          "theta": null,
+          "rho": null
+        },
+        "vendor": {},
+        "parity_status": "unavailable"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:C:24500.0000",
+        "provider_key": "FX-2026-12-01-24500-CE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24500.00",
+        "right": "C",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "229.63",
+        "ask_inr": "229.83",
+        "mid_inr": "229.73",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1577,
+        "oi_delta": -25,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.19000241787651362,
+          "delta": 0.5164404777354442,
+          "gamma": 0.0007181335407924241,
+          "vega": 11.640235121800304,
+          "theta": -22.94349330075614,
+          "rho": 1.7656063723887416
+        },
+        "vendor": {
+          "iv_pct": "19.15",
+          "delta": "0.513"
+        },
+        "parity_status": "ok"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:P:24500.0000",
+        "provider_key": "FX-2026-12-01-24500-PE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24500.00",
+        "right": "P",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "212.92",
+        "ask_inr": "213.12",
+        "mid_inr": "213.02",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1619,
+        "oi_delta": 0,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.18999825101943202,
+          "delta": -0.4833888246170941,
+          "gamma": 0.0007181492779338983,
+          "vega": 11.640234922988736,
+          "theta": -19.72440445087114,
+          "rho": -1.7134449227035242
+        },
+        "vendor": {},
+        "parity_status": "ok"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:C:24600.0000",
+        "provider_key": "FX-2026-12-01-24600-CE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24600.00",
+        "right": "C",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "189.81",
+        "ask_inr": "190.01",
+        "mid_inr": "189.91",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1661,
+        "oi_delta": 25,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.19633176681097098,
+          "delta": 0.4469486747695248,
+          "gamma": 0.0006894378233865634,
+          "vega": 11.547370341137437,
+          "theta": -23.260530642250195,
+          "rho": 1.5292938358627117
+        },
+        "vendor": {},
+        "parity_status": "discrepancy"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:P:24600.0000",
+        "provider_key": "FX-2026-12-01-24600-PE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24600.00",
+        "right": "P",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "268.02",
+        "ask_inr": "268.22",
+        "mid_inr": "268.12",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1703,
+        "oi_delta": 50,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.19200109347792704,
+          "delta": -0.5542745046003108,
+          "gamma": 0.0007046530406295102,
+          "vega": 11.541877121589275,
+          "theta": -19.529645841551805,
+          "rho": -1.9681013101108338
+        },
+        "vendor": {},
+        "parity_status": "discrepancy"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:C:24700.0000",
+        "provider_key": "FX-2026-12-01-24700-CE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24700.00",
+        "right": "C",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "147.05",
+        "ask_inr": "146.85",
+        "mid_inr": null,
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1620,
+        "oi_delta": -50,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [
+            "crossed_quote"
+          ],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "crossed_quote",
+          "iv": null,
+          "delta": null,
+          "gamma": null,
+          "vega": null,
+          "theta": null,
+          "rho": null
+        },
+        "vendor": {},
+        "parity_status": "unavailable"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:P:24700.0000",
+        "provider_key": "FX-2026-12-01-24700-PE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24700.00",
+        "right": "P",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "329.98",
+        "ask_inr": "330.18",
+        "mid_inr": "330.08",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1662,
+        "oi_delta": -25,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.19400147232488507,
+          "delta": -0.6217911679606336,
+          "gamma": 0.000670812956933565,
+          "vega": 11.102067984209064,
+          "theta": -18.702067319216244,
+          "rho": -2.2120016781643
+        },
+        "vendor": {},
+        "parity_status": "unavailable"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:C:24800.0000",
+        "provider_key": "FX-2026-12-01-24800-CE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24800.00",
+        "right": "C",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "115.25",
+        "ask_inr": "115.45",
+        "mid_inr": "115.35",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1704,
+        "oi_delta": 0,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.19600037371176882,
+          "delta": 0.3155668810628083,
+          "gamma": 0.0006209459177024568,
+          "vega": 10.382647023461434,
+          "theta": -20.61225273371182,
+          "rho": 1.0824164428788055
+        },
+        "vendor": {},
+        "parity_status": "ok"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261201:P:24800.0000",
+        "provider_key": "FX-2026-12-01-24800-PE",
+        "expiry": "2026-12-01",
+        "expiry_at": "2026-12-01T10:00:00Z",
+        "strike_inr": "24800.00",
+        "right": "P",
+        "listed": "2026-10-12",
+        "lot": 50,
+        "lot_effective_from": "2026-10-01",
+        "bid_inr": "398.29",
+        "ask_inr": "398.49",
+        "mid_inr": "398.39",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": null,
+        "oi_delta": null,
+        "oi_status": "missing_oi",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.19600120447691438,
+          "delta": -0.6842618271380232,
+          "gamma": 0.0006209439216383635,
+          "vega": 10.382657655521646,
+          "theta": -17.34446291380068,
+          "rho": -2.439234238844473
+        },
+        "vendor": {},
+        "parity_status": "ok"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261208:C:24400.0000",
+        "provider_key": "FX-2026-12-08-24400-CE",
+        "expiry": "2026-12-08",
+        "expiry_at": "2026-12-08T10:00:00Z",
+        "strike_inr": "24400.00",
+        "right": "C",
+        "listed": "2026-11-02",
+        "lot": 65,
+        "lot_effective_from": "2026-11-01",
+        "bid_inr": "442.06",
+        "ask_inr": "442.26",
+        "mid_inr": "442.16",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1788,
+        "oi_delta": 50,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.20699856856083443,
+          "delta": 0.5670373895630215,
+          "gamma": 0.0004241889483455,
+          "vega": 17.598701480521804,
+          "theta": -16.699519473886177,
+          "rho": 4.491095768214636
+        },
+        "vendor": {},
+        "parity_status": "ok"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261208:P:24400.0000",
+        "provider_key": "FX-2026-12-08-24400-PE",
+        "expiry": "2026-12-08",
+        "expiry_at": "2026-12-08T10:00:00Z",
+        "strike_inr": "24400.00",
+        "right": "P",
+        "listed": "2026-11-02",
+        "lot": 65,
+        "lot_effective_from": "2026-11-01",
+        "bid_inr": "303.04",
+        "ask_inr": "303.24",
+        "mid_inr": "303.14",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1705,
+        "oi_delta": -50,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.20699846212991702,
+          "delta": -0.4325619791724039,
+          "gamma": 0.0004241891615855083,
+          "vega": 17.59870127880008,
+          "theta": -13.501737213814502,
+          "rho": -3.639858142972876
+        },
+        "vendor": {},
+        "parity_status": "ok"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261208:C:24500.0000",
+        "provider_key": "FX-2026-12-08-24500-CE",
+        "expiry": "2026-12-08",
+        "expiry_at": "2026-12-08T10:00:00Z",
+        "strike_inr": "24500.00",
+        "right": "C",
+        "listed": "2026-11-02",
+        "lot": 65,
+        "lot_effective_from": "2026-11-01",
+        "bid_inr": "385.52",
+        "ask_inr": "385.72",
+        "mid_inr": "385.62",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1747,
+        "oi_delta": -25,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.20500102119612507,
+          "delta": 0.5243155021561758,
+          "gamma": 0.0004336919317605203,
+          "vega": 17.81932710804553,
+          "theta": -16.61249752264386,
+          "rho": 4.160481869094428
+        },
+        "vendor": {
+          "iv_pct": "19.15",
+          "delta": "0.513"
+        },
+        "parity_status": "ok"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261208:P:24500.0000",
+        "provider_key": "FX-2026-12-08-24500-PE",
+        "expiry": "2026-12-08",
+        "expiry_at": "2026-12-08T10:00:00Z",
+        "strike_inr": "24500.00",
+        "right": "P",
+        "listed": "2026-11-02",
+        "lot": 65,
+        "lot_effective_from": "2026-11-01",
+        "bid_inr": "346.30",
+        "ask_inr": "346.50",
+        "mid_inr": "346.40",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1789,
+        "oi_delta": 0,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.20500099572359431,
+          "delta": -0.4752838919860843,
+          "gamma": 0.000433691985569447,
+          "vega": 17.81932710476907,
+          "theta": -13.398315691936237,
+          "rho": -4.003795880074534
+        },
+        "vendor": {},
+        "parity_status": "ok"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261208:C:24600.0000",
+        "provider_key": "FX-2026-12-08-24600-CE",
+        "expiry": "2026-12-08",
+        "expiry_at": "2026-12-08T10:00:00Z",
+        "strike_inr": "24600.00",
+        "right": "C",
+        "listed": "2026-11-02",
+        "lot": 65,
+        "lot_effective_from": "2026-11-01",
+        "bid_inr": "340.39",
+        "ask_inr": "340.59",
+        "mid_inr": "340.49",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1831,
+        "oi_delta": 25,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.2069985633148974,
+          "delta": 0.48130129485594525,
+          "gamma": 0.00042985716087463275,
+          "vega": 17.833863167077954,
+          "theta": -16.639702475401904,
+          "rho": 3.823666757147768
+        },
+        "vendor": {},
+        "parity_status": "ok"
+      },
+      {
+        "contract_id": "OPT:NIFTY:20261208:P:24600.0000",
+        "provider_key": "FX-2026-12-08-24600-PE",
+        "expiry": "2026-12-08",
+        "expiry_at": "2026-12-08T10:00:00Z",
+        "strike_inr": "24600.00",
+        "right": "P",
+        "listed": "2026-11-02",
+        "lot": 65,
+        "lot_effective_from": "2026-11-01",
+        "bid_inr": "400.97",
+        "ask_inr": "401.17",
+        "mid_inr": "401.07",
+        "observed_at": "2026-11-26T05:29:58Z",
+        "ingested_at": "2026-11-26T05:29:59Z",
+        "oi": 1873,
+        "oi_delta": 50,
+        "oi_status": "ok",
+        "quality": {
+          "flags": [],
+          "age_seconds": 2.0
+        },
+        "model": {
+          "status": "ok",
+          "iv": 0.206998617438785,
+          "delta": -0.5182980917029851,
+          "gamma": 0.0004298570489192647,
+          "vega": 17.833863185303535,
+          "theta": -13.409121030026736,
+          "rho": -4.373934560121594
+        },
+        "vendor": {},
+        "parity_status": "ok"
+      }
+    ],
+    "parity": [
+      {
+        "expiry": "2026-11-24",
+        "strike_inr": "24500.00",
+        "status": "unavailable"
+      },
+      {
+        "expiry": "2026-12-01",
+        "strike_inr": "24200.00",
+        "status": "discrepancy",
+        "low_inr": "-101.98",
+        "high_inr": "-101.58",
+        "theoretical_inr": "316.449437",
+        "outside_interval_inr": "418.029437"
+      },
+      {
+        "expiry": "2026-12-01",
+        "strike_inr": "24300.00",
+        "status": "unavailable"
+      },
+      {
+        "expiry": "2026-12-01",
+        "strike_inr": "24400.00",
+        "status": "unavailable"
+      },
+      {
+        "expiry": "2026-12-01",
+        "strike_inr": "24500.00",
+        "status": "ok",
+        "low_inr": "16.51",
+        "high_inr": "16.91",
+        "theoretical_inr": "16.705150",
+        "outside_interval_inr": "0.000000"
+      },
+      {
+        "expiry": "2026-12-01",
+        "strike_inr": "24600.00",
+        "status": "discrepancy",
+        "low_inr": "-78.41",
+        "high_inr": "-78.01",
+        "theoretical_inr": "-83.209613",
+        "outside_interval_inr": "4.799613"
+      },
+      {
+        "expiry": "2026-12-01",
+        "strike_inr": "24700.00",
+        "status": "unavailable"
+      },
+      {
+        "expiry": "2026-12-01",
+        "strike_inr": "24800.00",
+        "status": "ok",
+        "low_inr": "-283.24",
+        "high_inr": "-282.84",
+        "theoretical_inr": "-283.039137",
+        "outside_interval_inr": "0.000000"
+      },
+      {
+        "expiry": "2026-12-08",
+        "strike_inr": "24400.00",
+        "status": "ok",
+        "low_inr": "138.82",
+        "high_inr": "139.22",
+        "theoretical_inr": "139.019813",
+        "outside_interval_inr": "0.000000"
+      },
+      {
+        "expiry": "2026-12-08",
+        "strike_inr": "24500.00",
+        "status": "ok",
+        "low_inr": "39.02",
+        "high_inr": "39.42",
+        "theoretical_inr": "39.219955",
+        "outside_interval_inr": "0.000000"
+      },
+      {
+        "expiry": "2026-12-08",
+        "strike_inr": "24600.00",
+        "status": "ok",
+        "low_inr": "-60.78",
+        "high_inr": "-60.38",
+        "theoretical_inr": "-60.579903",
+        "outside_interval_inr": "0.000000"
+      }
+    ],
+    "term_structure": [
+      {
+        "expiry": "2026-12-01",
+        "forward_inr": "24516.7194",
+        "atm_strike_inr": "24500.00",
+        "atm_iv": 0.19000033444797282
+      },
+      {
+        "expiry": "2026-12-08",
+        "forward_inr": "24539.2986",
+        "atm_strike_inr": "24500.00",
+        "atm_iv": 0.2050010084598597
+      }
+    ],
+    "alerts": [
+      {
+        "code": "expired",
+        "contracts": [
+          "OPT:NIFTY:20261124:C:24500.0000"
+        ]
+      },
+      {
+        "code": "expired",
+        "contracts": [
+          "OPT:NIFTY:20261124:P:24500.0000"
+        ]
+      },
+      {
+        "code": "parity_discrepancy",
+        "contracts": [
+          "OPT:NIFTY:20261201:C:24200.0000",
+          "OPT:NIFTY:20261201:P:24200.0000"
+        ]
+      },
+      {
+        "code": "outside_price_bounds",
+        "contracts": [
+          "OPT:NIFTY:20261201:C:24200.0000"
+        ]
+      },
+      {
+        "code": "stale_input",
+        "contracts": [
+          "OPT:NIFTY:20261201:P:24300.0000"
+        ]
+      },
+      {
+        "code": "missing_quote",
+        "contracts": [
+          "OPT:NIFTY:20261201:P:24400.0000"
+        ]
+      },
+      {
+        "code": "parity_discrepancy",
+        "contracts": [
+          "OPT:NIFTY:20261201:C:24600.0000",
+          "OPT:NIFTY:20261201:P:24600.0000"
+        ]
+      },
+      {
+        "code": "crossed_quote",
+        "contracts": [
+          "OPT:NIFTY:20261201:C:24700.0000"
+        ]
+      }
+    ],
+    "summary": {
+      "contracts": 22,
+      "priced": 16,
+      "alerts": 8,
+      "oldest_observation_seconds": 90.0,
+      "model_status": {
+        "expired": 2,
+        "outside_price_bounds": 1,
+        "ok": 16,
+        "stale_input": 1,
+        "missing_quote": 1,
+        "crossed_quote": 1
+      }
+    }
+  },
+  "providers": {
+    "schema_version": "options-intelligence/v1",
+    "reviewed_on": "2026-11-28",
+    "runtime_provider": "fixture-nse",
+    "live_checks": "unverified",
+    "providers": [
+      {
+        "name": "Upstox",
+        "endpoint": "GET /v2/option/chain",
+        "depth": "Best bid and ask on each leg",
+        "access": "Bearer token and eligible instrument/expiry. Standard and Plus live-feed capacities differ.",
+        "sources": [
+          "https://upstox.com/developer/api-documentation/get-pc-option-chain/",
+          "https://upstox.com/developer/api-documentation/rate-limiting/"
+        ]
+      },
+      {
+        "name": "Dhan",
+        "endpoint": "POST /v2/optionchain (read)",
+        "depth": "Top bid/ask, OI and Greeks. Depth feeds are separate.",
+        "access": "Data API entitlement. Respect the documented three-second interval for repeated identical chain requests.",
+        "sources": [
+          "https://dhanhq.co/docs/v2/option-chain/",
+          "https://dhanhq.co/docs/v2/releases/",
+          "https://dhan.co/support/platforms/dhanhq-api/how-to-use-algo-in-dhan/"
+        ]
+      },
+      {
+        "name": "Groww",
+        "endpoint": "GET /v1/option-chain/exchange/{exchange}/underlying/{underlying}",
+        "depth": "Chain includes LTP, OI and Greeks. Bid/ask depth requires a separate quote read.",
+        "access": "Active Trading API subscription and access token. Expiry date required.",
+        "sources": [
+          "https://groww.in/trade-api/docs/curl/live-data",
+          "https://groww.in/trade-api/docs/curl"
+        ]
+      },
+      {
+        "name": "Zerodha",
+        "endpoint": "GET /instruments then GET /quote",
+        "depth": "Compose by expiry/strike from instrument master and full quotes. Up to five bid/offer levels and 500 instruments per quote request.",
+        "access": "Market-data-enabled Kite Connect subscription. Missing quote keys must stay missing.",
+        "sources": [
+          "https://kite.trade/docs/connect/v3/market-quotes/",
+          "https://zerodha.com/products/api/"
+        ]
+      }
+    ]
+  },
+  "fixture_sha256": "333396690bad672a9efa2db2900dd5b2770080dbe4fbda17176d6f35c63da82c",
+  "assumptions": {
+    "exercise": "European",
+    "currency": "INR per underlying unit",
+    "day_count": "ACT/365F",
+    "forward": "S exp((r-q)T); continuous carry",
+    "premium": "fresh two-sided midpoint",
+    "oi_comparison": "same source, contract, unit and IST session with increasing fresh observations",
+    "settlement": "synthetic expiry 15:30 IST",
+    "lot_rule": "effective on listing date",
+    "rates_and_lots": "synthetic",
+    "broker_checks": "unverified"
+  },
+  "accuracy": {
+    "workload": "Two European ATM options, spot=strike=100, T=1 ACT/365F year, r=0.05, q=0, vol=0.20",
+    "seed": null,
+    "generation": "fixed inputs, no randomness",
+    "environment": {
+      "python": "3.9.6",
+      "platform": "Darwin",
+      "machine": "arm64"
+    },
+    "regression_tolerances": {
+      "price_abs_error_inr": 1e-10,
+      "iv_abs_error": 1e-09
+    },
+    "comparisons": [
+      {
+        "right": "C",
+        "reference_premium": 10.450583572185565,
+        "model_premium": 10.45058357218555,
+        "price_abs_error_inr": 1.4210854715202004e-14,
+        "recovered_iv": 0.1999999999998181,
+        "iv_abs_error": 1.819100425848319e-13
+      },
+      {
+        "right": "P",
+        "reference_premium": 5.573526022256971,
+        "model_premium": 5.573526022256964,
+        "price_abs_error_inr": 7.105427357601002e-15,
+        "recovered_iv": 0.1999999999998181,
+        "iv_abs_error": 1.819100425848319e-13
+      }
+    ]
+  },
+  "payoff_examples": [
+    {
+      "contract_id": "OPT:NIFTY:20261201:P:24200.0000",
+      "premium_inr": "102.88",
+      "lots": 1,
+      "lot": 50,
+      "points": [
+        {
+          "settlement_inr": "23700.00",
+          "pnl_inr": "19856.00"
+        },
+        {
+          "settlement_inr": "23800.00",
+          "pnl_inr": "14856.00"
+        },
+        {
+          "settlement_inr": "23900.00",
+          "pnl_inr": "9856.00"
+        },
+        {
+          "settlement_inr": "24000.00",
+          "pnl_inr": "4856.00"
+        },
+        {
+          "settlement_inr": "24097.12",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24100.00",
+          "pnl_inr": "-144.00"
+        },
+        {
+          "settlement_inr": "24200.00",
+          "pnl_inr": "-5144.00"
+        },
+        {
+          "settlement_inr": "24300.00",
+          "pnl_inr": "-5144.00"
+        },
+        {
+          "settlement_inr": "24400.00",
+          "pnl_inr": "-5144.00"
+        },
+        {
+          "settlement_inr": "24500.00",
+          "pnl_inr": "-5144.00"
+        },
+        {
+          "settlement_inr": "24600.00",
+          "pnl_inr": "-5144.00"
+        },
+        {
+          "settlement_inr": "24700.00",
+          "pnl_inr": "-5144.00"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261201:C:24300.0000",
+      "premium_inr": "349.66",
+      "lots": 1,
+      "lot": 50,
+      "points": [
+        {
+          "settlement_inr": "23425.00",
+          "pnl_inr": "-17483.00"
+        },
+        {
+          "settlement_inr": "23600.00",
+          "pnl_inr": "-17483.00"
+        },
+        {
+          "settlement_inr": "23775.00",
+          "pnl_inr": "-17483.00"
+        },
+        {
+          "settlement_inr": "23950.00",
+          "pnl_inr": "-17483.00"
+        },
+        {
+          "settlement_inr": "24125.00",
+          "pnl_inr": "-17483.00"
+        },
+        {
+          "settlement_inr": "24300.00",
+          "pnl_inr": "-17483.00"
+        },
+        {
+          "settlement_inr": "24475.00",
+          "pnl_inr": "-8733.00"
+        },
+        {
+          "settlement_inr": "24649.66",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24650.00",
+          "pnl_inr": "17.00"
+        },
+        {
+          "settlement_inr": "24825.00",
+          "pnl_inr": "8767.00"
+        },
+        {
+          "settlement_inr": "25000.00",
+          "pnl_inr": "17517.00"
+        },
+        {
+          "settlement_inr": "25175.00",
+          "pnl_inr": "26267.00"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261201:C:24400.0000",
+      "premium_inr": "286.29",
+      "lots": 1,
+      "lot": 50,
+      "points": [
+        {
+          "settlement_inr": "23685.00",
+          "pnl_inr": "-14314.50"
+        },
+        {
+          "settlement_inr": "23828.00",
+          "pnl_inr": "-14314.50"
+        },
+        {
+          "settlement_inr": "23971.00",
+          "pnl_inr": "-14314.50"
+        },
+        {
+          "settlement_inr": "24114.00",
+          "pnl_inr": "-14314.50"
+        },
+        {
+          "settlement_inr": "24257.00",
+          "pnl_inr": "-14314.50"
+        },
+        {
+          "settlement_inr": "24400.00",
+          "pnl_inr": "-14314.50"
+        },
+        {
+          "settlement_inr": "24543.00",
+          "pnl_inr": "-7164.50"
+        },
+        {
+          "settlement_inr": "24686.00",
+          "pnl_inr": "-14.50"
+        },
+        {
+          "settlement_inr": "24686.29",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24829.00",
+          "pnl_inr": "7135.50"
+        },
+        {
+          "settlement_inr": "24972.00",
+          "pnl_inr": "14285.50"
+        },
+        {
+          "settlement_inr": "25115.00",
+          "pnl_inr": "21435.50"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261201:C:24500.0000",
+      "premium_inr": "229.73",
+      "lots": 1,
+      "lot": 50,
+      "points": [
+        {
+          "settlement_inr": "23925.00",
+          "pnl_inr": "-11486.50"
+        },
+        {
+          "settlement_inr": "24040.00",
+          "pnl_inr": "-11486.50"
+        },
+        {
+          "settlement_inr": "24155.00",
+          "pnl_inr": "-11486.50"
+        },
+        {
+          "settlement_inr": "24270.00",
+          "pnl_inr": "-11486.50"
+        },
+        {
+          "settlement_inr": "24385.00",
+          "pnl_inr": "-11486.50"
+        },
+        {
+          "settlement_inr": "24500.00",
+          "pnl_inr": "-11486.50"
+        },
+        {
+          "settlement_inr": "24615.00",
+          "pnl_inr": "-5736.50"
+        },
+        {
+          "settlement_inr": "24729.73",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24730.00",
+          "pnl_inr": "13.50"
+        },
+        {
+          "settlement_inr": "24845.00",
+          "pnl_inr": "5763.50"
+        },
+        {
+          "settlement_inr": "24960.00",
+          "pnl_inr": "11513.50"
+        },
+        {
+          "settlement_inr": "25075.00",
+          "pnl_inr": "17263.50"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261201:P:24500.0000",
+      "premium_inr": "213.02",
+      "lots": 1,
+      "lot": 50,
+      "points": [
+        {
+          "settlement_inr": "23965.00",
+          "pnl_inr": "16099.00"
+        },
+        {
+          "settlement_inr": "24072.00",
+          "pnl_inr": "10749.00"
+        },
+        {
+          "settlement_inr": "24179.00",
+          "pnl_inr": "5399.00"
+        },
+        {
+          "settlement_inr": "24286.00",
+          "pnl_inr": "49.00"
+        },
+        {
+          "settlement_inr": "24286.98",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24393.00",
+          "pnl_inr": "-5301.00"
+        },
+        {
+          "settlement_inr": "24500.00",
+          "pnl_inr": "-10651.00"
+        },
+        {
+          "settlement_inr": "24607.00",
+          "pnl_inr": "-10651.00"
+        },
+        {
+          "settlement_inr": "24714.00",
+          "pnl_inr": "-10651.00"
+        },
+        {
+          "settlement_inr": "24821.00",
+          "pnl_inr": "-10651.00"
+        },
+        {
+          "settlement_inr": "24928.00",
+          "pnl_inr": "-10651.00"
+        },
+        {
+          "settlement_inr": "25035.00",
+          "pnl_inr": "-10651.00"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261201:C:24600.0000",
+      "premium_inr": "189.91",
+      "lots": 1,
+      "lot": 50,
+      "points": [
+        {
+          "settlement_inr": "24100.00",
+          "pnl_inr": "-9495.50"
+        },
+        {
+          "settlement_inr": "24200.00",
+          "pnl_inr": "-9495.50"
+        },
+        {
+          "settlement_inr": "24300.00",
+          "pnl_inr": "-9495.50"
+        },
+        {
+          "settlement_inr": "24400.00",
+          "pnl_inr": "-9495.50"
+        },
+        {
+          "settlement_inr": "24500.00",
+          "pnl_inr": "-9495.50"
+        },
+        {
+          "settlement_inr": "24600.00",
+          "pnl_inr": "-9495.50"
+        },
+        {
+          "settlement_inr": "24700.00",
+          "pnl_inr": "-4495.50"
+        },
+        {
+          "settlement_inr": "24789.91",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24800.00",
+          "pnl_inr": "504.50"
+        },
+        {
+          "settlement_inr": "24900.00",
+          "pnl_inr": "5504.50"
+        },
+        {
+          "settlement_inr": "25000.00",
+          "pnl_inr": "10504.50"
+        },
+        {
+          "settlement_inr": "25100.00",
+          "pnl_inr": "15504.50"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261201:P:24600.0000",
+      "premium_inr": "268.12",
+      "lots": 1,
+      "lot": 50,
+      "points": [
+        {
+          "settlement_inr": "23930.00",
+          "pnl_inr": "20094.00"
+        },
+        {
+          "settlement_inr": "24064.00",
+          "pnl_inr": "13394.00"
+        },
+        {
+          "settlement_inr": "24198.00",
+          "pnl_inr": "6694.00"
+        },
+        {
+          "settlement_inr": "24331.88",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24332.00",
+          "pnl_inr": "-6.00"
+        },
+        {
+          "settlement_inr": "24466.00",
+          "pnl_inr": "-6706.00"
+        },
+        {
+          "settlement_inr": "24600.00",
+          "pnl_inr": "-13406.00"
+        },
+        {
+          "settlement_inr": "24734.00",
+          "pnl_inr": "-13406.00"
+        },
+        {
+          "settlement_inr": "24868.00",
+          "pnl_inr": "-13406.00"
+        },
+        {
+          "settlement_inr": "25002.00",
+          "pnl_inr": "-13406.00"
+        },
+        {
+          "settlement_inr": "25136.00",
+          "pnl_inr": "-13406.00"
+        },
+        {
+          "settlement_inr": "25270.00",
+          "pnl_inr": "-13406.00"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261201:P:24700.0000",
+      "premium_inr": "330.08",
+      "lots": 1,
+      "lot": 50,
+      "points": [
+        {
+          "settlement_inr": "23875.00",
+          "pnl_inr": "24746.00"
+        },
+        {
+          "settlement_inr": "24040.00",
+          "pnl_inr": "16496.00"
+        },
+        {
+          "settlement_inr": "24205.00",
+          "pnl_inr": "8246.00"
+        },
+        {
+          "settlement_inr": "24369.92",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24370.00",
+          "pnl_inr": "-4.00"
+        },
+        {
+          "settlement_inr": "24535.00",
+          "pnl_inr": "-8254.00"
+        },
+        {
+          "settlement_inr": "24700.00",
+          "pnl_inr": "-16504.00"
+        },
+        {
+          "settlement_inr": "24865.00",
+          "pnl_inr": "-16504.00"
+        },
+        {
+          "settlement_inr": "25030.00",
+          "pnl_inr": "-16504.00"
+        },
+        {
+          "settlement_inr": "25195.00",
+          "pnl_inr": "-16504.00"
+        },
+        {
+          "settlement_inr": "25360.00",
+          "pnl_inr": "-16504.00"
+        },
+        {
+          "settlement_inr": "25525.00",
+          "pnl_inr": "-16504.00"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261201:C:24800.0000",
+      "premium_inr": "115.35",
+      "lots": 1,
+      "lot": 50,
+      "points": [
+        {
+          "settlement_inr": "24300.00",
+          "pnl_inr": "-5767.50"
+        },
+        {
+          "settlement_inr": "24400.00",
+          "pnl_inr": "-5767.50"
+        },
+        {
+          "settlement_inr": "24500.00",
+          "pnl_inr": "-5767.50"
+        },
+        {
+          "settlement_inr": "24600.00",
+          "pnl_inr": "-5767.50"
+        },
+        {
+          "settlement_inr": "24700.00",
+          "pnl_inr": "-5767.50"
+        },
+        {
+          "settlement_inr": "24800.00",
+          "pnl_inr": "-5767.50"
+        },
+        {
+          "settlement_inr": "24900.00",
+          "pnl_inr": "-767.50"
+        },
+        {
+          "settlement_inr": "24915.35",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "25000.00",
+          "pnl_inr": "4232.50"
+        },
+        {
+          "settlement_inr": "25100.00",
+          "pnl_inr": "9232.50"
+        },
+        {
+          "settlement_inr": "25200.00",
+          "pnl_inr": "14232.50"
+        },
+        {
+          "settlement_inr": "25300.00",
+          "pnl_inr": "19232.50"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261201:P:24800.0000",
+      "premium_inr": "398.39",
+      "lots": 1,
+      "lot": 50,
+      "points": [
+        {
+          "settlement_inr": "23805.00",
+          "pnl_inr": "29830.50"
+        },
+        {
+          "settlement_inr": "24004.00",
+          "pnl_inr": "19880.50"
+        },
+        {
+          "settlement_inr": "24203.00",
+          "pnl_inr": "9930.50"
+        },
+        {
+          "settlement_inr": "24401.61",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24402.00",
+          "pnl_inr": "-19.50"
+        },
+        {
+          "settlement_inr": "24601.00",
+          "pnl_inr": "-9969.50"
+        },
+        {
+          "settlement_inr": "24800.00",
+          "pnl_inr": "-19919.50"
+        },
+        {
+          "settlement_inr": "24999.00",
+          "pnl_inr": "-19919.50"
+        },
+        {
+          "settlement_inr": "25198.00",
+          "pnl_inr": "-19919.50"
+        },
+        {
+          "settlement_inr": "25397.00",
+          "pnl_inr": "-19919.50"
+        },
+        {
+          "settlement_inr": "25596.00",
+          "pnl_inr": "-19919.50"
+        },
+        {
+          "settlement_inr": "25795.00",
+          "pnl_inr": "-19919.50"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261208:C:24400.0000",
+      "premium_inr": "442.16",
+      "lots": 1,
+      "lot": 65,
+      "points": [
+        {
+          "settlement_inr": "23295.00",
+          "pnl_inr": "-28740.40"
+        },
+        {
+          "settlement_inr": "23516.00",
+          "pnl_inr": "-28740.40"
+        },
+        {
+          "settlement_inr": "23737.00",
+          "pnl_inr": "-28740.40"
+        },
+        {
+          "settlement_inr": "23958.00",
+          "pnl_inr": "-28740.40"
+        },
+        {
+          "settlement_inr": "24179.00",
+          "pnl_inr": "-28740.40"
+        },
+        {
+          "settlement_inr": "24400.00",
+          "pnl_inr": "-28740.40"
+        },
+        {
+          "settlement_inr": "24621.00",
+          "pnl_inr": "-14375.40"
+        },
+        {
+          "settlement_inr": "24842.00",
+          "pnl_inr": "-10.40"
+        },
+        {
+          "settlement_inr": "24842.16",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "25063.00",
+          "pnl_inr": "14354.60"
+        },
+        {
+          "settlement_inr": "25284.00",
+          "pnl_inr": "28719.60"
+        },
+        {
+          "settlement_inr": "25505.00",
+          "pnl_inr": "43084.60"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261208:P:24400.0000",
+      "premium_inr": "303.14",
+      "lots": 1,
+      "lot": 65,
+      "points": [
+        {
+          "settlement_inr": "23640.00",
+          "pnl_inr": "29695.90"
+        },
+        {
+          "settlement_inr": "23792.00",
+          "pnl_inr": "19815.90"
+        },
+        {
+          "settlement_inr": "23944.00",
+          "pnl_inr": "9935.90"
+        },
+        {
+          "settlement_inr": "24096.00",
+          "pnl_inr": "55.90"
+        },
+        {
+          "settlement_inr": "24096.86",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24248.00",
+          "pnl_inr": "-9824.10"
+        },
+        {
+          "settlement_inr": "24400.00",
+          "pnl_inr": "-19704.10"
+        },
+        {
+          "settlement_inr": "24552.00",
+          "pnl_inr": "-19704.10"
+        },
+        {
+          "settlement_inr": "24704.00",
+          "pnl_inr": "-19704.10"
+        },
+        {
+          "settlement_inr": "24856.00",
+          "pnl_inr": "-19704.10"
+        },
+        {
+          "settlement_inr": "25008.00",
+          "pnl_inr": "-19704.10"
+        },
+        {
+          "settlement_inr": "25160.00",
+          "pnl_inr": "-19704.10"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261208:C:24500.0000",
+      "premium_inr": "385.62",
+      "lots": 1,
+      "lot": 65,
+      "points": [
+        {
+          "settlement_inr": "23535.00",
+          "pnl_inr": "-25065.30"
+        },
+        {
+          "settlement_inr": "23728.00",
+          "pnl_inr": "-25065.30"
+        },
+        {
+          "settlement_inr": "23921.00",
+          "pnl_inr": "-25065.30"
+        },
+        {
+          "settlement_inr": "24114.00",
+          "pnl_inr": "-25065.30"
+        },
+        {
+          "settlement_inr": "24307.00",
+          "pnl_inr": "-25065.30"
+        },
+        {
+          "settlement_inr": "24500.00",
+          "pnl_inr": "-25065.30"
+        },
+        {
+          "settlement_inr": "24693.00",
+          "pnl_inr": "-12520.30"
+        },
+        {
+          "settlement_inr": "24885.62",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24886.00",
+          "pnl_inr": "24.70"
+        },
+        {
+          "settlement_inr": "25079.00",
+          "pnl_inr": "12569.70"
+        },
+        {
+          "settlement_inr": "25272.00",
+          "pnl_inr": "25114.70"
+        },
+        {
+          "settlement_inr": "25465.00",
+          "pnl_inr": "37659.70"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261208:P:24500.0000",
+      "premium_inr": "346.40",
+      "lots": 1,
+      "lot": 65,
+      "points": [
+        {
+          "settlement_inr": "23635.00",
+          "pnl_inr": "33709.00"
+        },
+        {
+          "settlement_inr": "23808.00",
+          "pnl_inr": "22464.00"
+        },
+        {
+          "settlement_inr": "23981.00",
+          "pnl_inr": "11219.00"
+        },
+        {
+          "settlement_inr": "24153.60",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24154.00",
+          "pnl_inr": "-26.00"
+        },
+        {
+          "settlement_inr": "24327.00",
+          "pnl_inr": "-11271.00"
+        },
+        {
+          "settlement_inr": "24500.00",
+          "pnl_inr": "-22516.00"
+        },
+        {
+          "settlement_inr": "24673.00",
+          "pnl_inr": "-22516.00"
+        },
+        {
+          "settlement_inr": "24846.00",
+          "pnl_inr": "-22516.00"
+        },
+        {
+          "settlement_inr": "25019.00",
+          "pnl_inr": "-22516.00"
+        },
+        {
+          "settlement_inr": "25192.00",
+          "pnl_inr": "-22516.00"
+        },
+        {
+          "settlement_inr": "25365.00",
+          "pnl_inr": "-22516.00"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261208:C:24600.0000",
+      "premium_inr": "340.49",
+      "lots": 1,
+      "lot": 65,
+      "points": [
+        {
+          "settlement_inr": "23750.00",
+          "pnl_inr": "-22131.85"
+        },
+        {
+          "settlement_inr": "23920.00",
+          "pnl_inr": "-22131.85"
+        },
+        {
+          "settlement_inr": "24090.00",
+          "pnl_inr": "-22131.85"
+        },
+        {
+          "settlement_inr": "24260.00",
+          "pnl_inr": "-22131.85"
+        },
+        {
+          "settlement_inr": "24430.00",
+          "pnl_inr": "-22131.85"
+        },
+        {
+          "settlement_inr": "24600.00",
+          "pnl_inr": "-22131.85"
+        },
+        {
+          "settlement_inr": "24770.00",
+          "pnl_inr": "-11081.85"
+        },
+        {
+          "settlement_inr": "24940.00",
+          "pnl_inr": "-31.85"
+        },
+        {
+          "settlement_inr": "24940.49",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "25110.00",
+          "pnl_inr": "11018.15"
+        },
+        {
+          "settlement_inr": "25280.00",
+          "pnl_inr": "22068.15"
+        },
+        {
+          "settlement_inr": "25450.00",
+          "pnl_inr": "33118.15"
+        }
+      ]
+    },
+    {
+      "contract_id": "OPT:NIFTY:20261208:P:24600.0000",
+      "premium_inr": "401.07",
+      "lots": 1,
+      "lot": 65,
+      "points": [
+        {
+          "settlement_inr": "23595.00",
+          "pnl_inr": "39255.45"
+        },
+        {
+          "settlement_inr": "23796.00",
+          "pnl_inr": "26190.45"
+        },
+        {
+          "settlement_inr": "23997.00",
+          "pnl_inr": "13125.45"
+        },
+        {
+          "settlement_inr": "24198.00",
+          "pnl_inr": "60.45"
+        },
+        {
+          "settlement_inr": "24198.93",
+          "pnl_inr": "0.00"
+        },
+        {
+          "settlement_inr": "24399.00",
+          "pnl_inr": "-13004.55"
+        },
+        {
+          "settlement_inr": "24600.00",
+          "pnl_inr": "-26069.55"
+        },
+        {
+          "settlement_inr": "24801.00",
+          "pnl_inr": "-26069.55"
+        },
+        {
+          "settlement_inr": "25002.00",
+          "pnl_inr": "-26069.55"
+        },
+        {
+          "settlement_inr": "25203.00",
+          "pnl_inr": "-26069.55"
+        },
+        {
+          "settlement_inr": "25404.00",
+          "pnl_inr": "-26069.55"
+        },
+        {
+          "settlement_inr": "25605.00",
+          "pnl_inr": "-26069.55"
+        }
+      ]
+    }
+  ]
+}

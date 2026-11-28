@@ -1,0 +1,37 @@
+{
+  "clarification": null,
+  "correlation_id": "cor-0000000000000000000000000000000b",
+  "intent": {
+    "account_id": "PAPER-0001",
+    "correlation_id": "cor-0000000000000000000000000000000b",
+    "draft": {
+      "action": "BUY",
+      "amount_paise": null,
+      "exchange": null,
+      "limit_price_paise": null,
+      "product": "CNC",
+      "quantity": 10,
+      "rationale": "the request gives an instrument key",
+      "symbol_query": "NSE:GANGAFIN"
+    },
+    "intent_id": "int-0000000000000000000000000000000c",
+    "planner": "rule-based-v1",
+    "principal_id": "demo-user",
+    "received_at": "2026-11-27T05:00:00.000Z",
+    "schema_version": "1.0",
+    "selections": {
+      "instrument_key": null,
+      "product": null
+    },
+    "text": "Buy 10 NSE:GANGAFIN CNC"
+  },
+  "proposal": null,
+  "refusal": {
+    "code": "INSTRUMENT_NOT_TRADABLE",
+    "message": "NSE:GANGAFIN is not available for trading"
+  },
+  "schema_version": "1.0",
+  "status": "REFUSED",
+  "summary": "Nothing was proposed: NSE:GANGAFIN is not available for trading.",
+  "warnings": []
+}

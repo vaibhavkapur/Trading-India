@@ -1,0 +1,31 @@
+name: Factor investing engine fixture checks
+# Not yet executed on GitHub. Locally `make ci` was run on CPython 3.9.6, macOS arm64 only;
+# see factor-investing-engine/docs/validation-report.md.
+on:
+  push:
+    paths:
+      - "factor-investing-engine/**"
+      - ".github/workflows/factor-investing-engine.yml"
+  pull_request:
+    paths:
+      - "factor-investing-engine/**"
+      - ".github/workflows/factor-investing-engine.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: factor-investing-engine
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      # The only step with network access: install the pinned wheels into .venv.
+      - name: Install pinned dependencies
+        run: docker run --rm -v "$PWD:/work" -w /work python:3.9 make setup
+      # Lint, types, all test suites, fixture regeneration check, secret scan, demo, report.
+      - name: Verify without network access
+        run: docker run --rm --network none -v "$PWD:/work" -w /work python:3.9 make ci

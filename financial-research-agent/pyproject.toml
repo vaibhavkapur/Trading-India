@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "financial-research-agent"
+version = "0.1.0"
+description = "Source-grounded Indian company research over synthetic NSE/BSE-style filings (fixture mode only)."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "pydantic>=2.7,<3",
+    "uvicorn>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27,<1",
+    "pytest>=8,<9",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+ignore = [
+    "UP006", # pydantic evaluates annotations at runtime on Python 3.9: keep typing.List/Dict
+    "UP007", # ... and typing.Optional/Union
+    "UP035",
+    "UP045",
+    "RUF001", # the rupee sign and typographic dashes are part of the domain
+    "RUF002",
+    "RUF003",
+    "E501",   # code is wrapped by the formatter; what remains are message strings and fixture prose
+    "SIM905", # space-separated word lists are easier to review than long list literals
+    "C408",   # dict(...) is used for keyword-argument bundles
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"scripts/**" = ["S311"] # seeded, non-cryptographic fixture generation

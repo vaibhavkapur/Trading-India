@@ -1,0 +1,48 @@
+{
+  "schema_version": "validation/v1",
+  "mode": "fixture",
+  "live_verification": "unverified",
+  "fixture_sha256": "1a6581af6790865ccb787efccaff0c0683a345df4f258e3514a04bb346f86717",
+  "assumptions": [
+    "Deterministic hand-authored synthetic inputs, no random generator or seed.",
+    "Frozen fixture clock, INR decimal strings, NSE/BSE cash equity shares.",
+    "One trusted local MCP client per server process."
+  ],
+  "health": "ready",
+  "checks": {
+    "ungranted_account_denied": true,
+    "tools_read_only": true,
+    "funds_exact": true,
+    "missing_price_preserved": true,
+    "quote_partial": true
+  },
+  "coverage": {
+    "get_holdings": {
+      "complete": 2,
+      "requested": 2
+    },
+    "get_funds": {
+      "complete": 2,
+      "requested": 2
+    },
+    "get_quotes": {
+      "complete": 1,
+      "requested": 2
+    },
+    "get_positions": {
+      "complete": 2,
+      "requested": 2
+    }
+  },
+  "benchmark": {
+    "workload": "warm gateway.query(get_holdings), two accounts, one row each, sequential, trace sink disabled",
+    "samples": 200,
+    "warmup_calls": 1,
+    "unit": "microseconds",
+    "median": 216.31,
+    "p95": 420.42,
+    "python": "3.12.15",
+    "os": "Darwin",
+    "machine": "arm64"
+  }
+}

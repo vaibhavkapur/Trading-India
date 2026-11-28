@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "corporate_actions": [
+    {
+      "schema_version": "1.0.0",
+      "action_id": "GLD-CA-0002-DIVIDEND",
+      "instrument_id": "GLD-EQ-0002",
+      "action_type": "DIVIDEND",
+      "ex_date": "2024-01-24",
+      "available_at": "2024-01-10T10:30:00Z",
+      "ratio_num": null,
+      "ratio_den": null,
+      "cash_amount": "4.00",
+      "pay_date": "2024-01-30",
+      "terminal_value": null,
+      "reason": null,
+      "source": "golden-fixture"
+    },
+    {
+      "schema_version": "1.0.0",
+      "action_id": "GLD-CA-0001-SPLIT",
+      "instrument_id": "GLD-EQ-0001",
+      "action_type": "SPLIT",
+      "ex_date": "2024-01-29",
+      "available_at": "2024-01-15T10:30:00Z",
+      "ratio_num": 2,
+      "ratio_den": 1,
+      "cash_amount": null,
+      "pay_date": null,
+      "terminal_value": null,
+      "reason": null,
+      "source": "golden-fixture"
+    },
+    {
+      "schema_version": "1.0.0",
+      "action_id": "GLD-CA-0003-DELISTING",
+      "instrument_id": "GLD-EQ-0003",
+      "action_type": "DELISTING",
+      "ex_date": "2024-01-30",
+      "available_at": "2024-01-12T10:30:00Z",
+      "ratio_num": null,
+      "ratio_den": null,
+      "cash_amount": null,
+      "pay_date": null,
+      "terminal_value": "40.00",
+      "reason": "fixture delisting with a recorded exit price",
+      "source": "golden-fixture"
+    }
+  ]
+}

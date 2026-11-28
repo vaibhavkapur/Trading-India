@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-28",
+  "mode": "fixture",
+  "source": "synthetic",
+  "broker_checks": "unverified",
+  "workload": {
+    "seed": null,
+    "generator": "fixed five-episode schedule without random sampling",
+    "records": {
+      "contracts": 10,
+      "fixings": 5,
+      "quotes": 18
+    },
+    "episodes": 5,
+    "simulations_per_episode": 3,
+    "money_unit": "INR paise"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "os": "Darwin",
+    "release": "25.5.0",
+    "architecture": "arm64",
+    "duckdb": "1.4.5",
+    "ruff": "0.17.6"
+  },
+  "report_sha256": "338279ac690fdb7428d8e17e6d1054933e33de8b41eac0ca38b9dbbf4f268b80",
+  "run_id": "f271e4a09be5e36a31e0bc709f7e0c5097283e48723f3994ebe4e51bb4c759ad",
+  "baseline": {
+    "first_spread_cashflows_paise": [
+      -250075,
+      137425,
+      375000,
+      -125000
+    ],
+    "first_spread_net_paise": 137350,
+    "first_spread_observed_paise": 137350,
+    "allowed_absolute_error_paise": 0,
+    "missing_leg_atomic_fills": 0,
+    "missing_leg_partial_net_paise": -75380,
+    "held_out": {
+      "entry_counts": {
+        "blocked": 2,
+        "full": 2
+      },
+      "fees": 310,
+      "filled_lots": 4,
+      "issue_counts": {
+        "MISSING_QUOTE": 1,
+        "NO_ELIGIBLE_CONTRACT": 1
+      },
+      "known_net_pnl": -172810,
+      "net_pnl": -172810,
+      "profitable_trades": 0,
+      "quoted_legs": 6,
+      "requested_legs": 8,
+      "requested_lots": 8,
+      "resolved_trades": 2,
+      "scheduled": 4,
+      "unresolved": 0
+    }
+  },
+  "verification": {
+    "clean_source_copy": true,
+    "fresh_environment": "hash-locked local wheelhouse, pip index disabled",
+    "tests_passed": 33,
+    "lint": "passed",
+    "format": "passed",
+    "security_and_secret_scan_findings": 0,
+    "clean_report_matches_workspace_bytes": true,
+    "hosted_ci_run": "unverified",
+    "observed_clean_replay_duration_ms": 229.51
+  }
+}

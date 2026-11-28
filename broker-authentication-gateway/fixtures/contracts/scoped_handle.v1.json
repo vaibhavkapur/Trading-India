@@ -1,0 +1,14 @@
+{
+  "schema_version": "bag.scoped_handle/v1",
+  "id": "hnd_0123456789abcdef",
+  "account_ref_id": "acct_6d1f12073d0025c47d35",
+  "broker": "upstox",
+  "mode": "fixture",
+  "consumer": "portfolio-reader",
+  "scopes": [
+    "profile.read"
+  ],
+  "status": "active",
+  "created_at": "2026-11-30T04:00:00Z",
+  "expires_at": null
+}

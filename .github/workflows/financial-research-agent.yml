@@ -1,0 +1,26 @@
+name: Financial research agent fixture verification
+on:
+  push:
+    paths:
+      - "financial-research-agent/**"
+      - ".github/workflows/financial-research-agent.yml"
+  pull_request:
+    paths:
+      - "financial-research-agent/**"
+      - ".github/workflows/financial-research-agent.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: financial-research-agent
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned dependencies
+        run: make setup
+      - name: Verify in an isolated network namespace
+        run: sudo unshare --net -- sudo -u "$(id -un)" -- make ci

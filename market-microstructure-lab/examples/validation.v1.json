@@ -1,0 +1,80 @@
+{
+  "benchmark_file": "benchmark-baseline.v1.json",
+  "broker_validation": "unverified",
+  "fixture": "fixtures/hand-book.v1.json",
+  "fixture_sha256_canonical_json": "14ddcb8caaf50bba70a1432bd71726cac44930f4cecc78351ee54ef7abfa4e76",
+  "mode": "fixture",
+  "opening_book": {
+    "apparent_age_us": 1000,
+    "arrival_gap_us": null,
+    "ask_shares": 40,
+    "bid_shares": 120,
+    "flags": [],
+    "id": "hand-book-v1/opening-book",
+    "imbalance_ppm": 500000,
+    "mid_milli_inr": 100025,
+    "receive_us": 1795751100000000,
+    "sequence": 1,
+    "session": "continuous",
+    "snapshot_id": "opening-book",
+    "source_gap_us": null,
+    "source_us": 1795751099999000,
+    "spread_paise": 5
+  },
+  "schema_version": "microstructure.v1",
+  "summary": {
+    "apparent_age_us": {
+      "count": 6,
+      "max": 500000,
+      "mean": "84166.666667",
+      "min": 1000
+    },
+    "arrival_gap_us": {
+      "count": 5,
+      "max": 2000000,
+      "mean": "800000.000000",
+      "min": -500000
+    },
+    "continuous_arrivals": 7,
+    "excluded_snapshots": 4,
+    "imbalance_coverage": "0.428571",
+    "imbalance_ppm": {
+      "count": 3,
+      "max": 500000,
+      "mean": "500000.000000",
+      "min": 500000
+    },
+    "input_snapshots": 11,
+    "mid_milli_inr": {
+      "count": 4,
+      "max": 100025,
+      "mean": "100025.000000",
+      "min": 100025
+    },
+    "observed_updates_per_second": "0.700000",
+    "quality_counts": {
+      "AUCTION": 2,
+      "CLOSED": 1,
+      "CROSSED_QUOTE": 1,
+      "LONG_ARRIVAL_GAP": 1,
+      "MISSING_DEPTH": 2,
+      "MISSING_SIZE": 1,
+      "MISSING_SOURCE_TIME": 1,
+      "NEGATIVE_ARRIVAL_GAP": 1,
+      "NEGATIVE_SOURCE_GAP": 1,
+      "OUTSIDE_WINDOW": 2,
+      "SEQUENCE_GAP": 1,
+      "STALE_INPUT": 1
+    },
+    "received_snapshots_per_second": "0.700000",
+    "spread_coverage": "0.571429",
+    "spread_paise": {
+      "count": 4,
+      "max": 5,
+      "mean": "5.000000",
+      "min": 5
+    }
+  },
+  "verification_command": "make ci",
+  "window_id": "hand-book-v1"
+}

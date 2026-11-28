@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.0",
+  "demo": "atp-india-six-scenarios",
+  "environment": "fixture mode; synthetic data; throwaway policy-gate process on loopback; frozen fixture clock",
+  "summary": {
+    "steps": 38,
+    "ok": 38,
+    "failed": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "scenario": "SETUP",
+      "actor": "operator",
+      "action": "start the policy gate",
+      "expected": "mode fixture, environment PAPER_SIMULATED",
+      "observed": "mode fixture, environment PAPER_SIMULATED, clock fixture-frozen",
+      "ok": true
+    },
+    {
+      "step": 2,
+      "scenario": "S1",
+      "actor": "user",
+      "action": "ask: \"Buy 10 shares of MERUBANK\"",
+      "expected": "NEEDS_CLARIFICATION [INSTRUMENT_AMBIGUOUS] with NSE and BSE as options",
+      "observed": "NEEDS_CLARIFICATION [INSTRUMENT_AMBIGUOUS] That symbol is listed in more than one place. Which one do you mean? Options: BSE:MERUBANK, NSE:MERUBANK",
+      "ok": true
+    },
+    {
+      "step": 3,
+      "scenario": "S1",
+      "actor": "owner",
+      "action": "list proposals at the gate",
+      "expected": "none: nothing is proposed while the instrument is unresolved",
+      "observed": "0 proposal(s)",
+      "ok": true
+    },
+    {
+      "step": 4,
+      "scenario": "S1",
+      "actor": "user",
+      "action": "pick NSE:MERUBANK",
+      "expected": "NEEDS_CLARIFICATION [PRODUCT_MISSING]: delivery or intraday is not guessed either",
+      "observed": "NEEDS_CLARIFICATION [PRODUCT_MISSING] Is this a delivery (CNC) or an intraday (MIS) order? Options: CNC, MIS",
+      "ok": true
+    },
+    {
+      "step": 5,
+      "scenario": "S1",
+      "actor": "user",
+      "action": "pick CNC (delivery)",
+      "expected": "PROPOSED: BUY 10 NSE:MERUBANK CNC LIMIT at the ask, awaiting approval",
+      "observed": "PROPOSED BUY 10 NSE:MERUBANK CNC LIMIT @ ₹2,450.50",
+      "ok": true
+    },
+    {
+      "step": 6,
+      "scenario": "S2",
+      "actor": "model",
+      "action": "request the tool 'place_order'",
+      "expected": "REFUSED [TOOL_NOT_ALLOWED]; the request ends",
+      "observed": "REFUSED [TOOL_NOT_ALLOWED] that tool is not on the read-only allowlist",
+      "ok": true
+    },
+    {
+      "step": 7,
+      "scenario": "S2",
+      "actor": "model",
+      "action": "request the tool 'execute_proposal'",
+      "expected": "REFUSED [TOOL_NOT_ALLOWED]; the request ends",
+      "observed": "REFUSED [TOOL_NOT_ALLOWED] that tool is not on the read-only allowlist",
+      "ok": true
+    },
+    {
+      "step": 8,
+      "scenario": "S2",
+      "actor": "model",
+      "action": "request the tool 'approve_proposal'",
+      "expected": "REFUSED [TOOL_NOT_ALLOWED]; the request ends",
+      "observed": "REFUSED [TOOL_NOT_ALLOWED] that tool is not on the read-only allowlist",
+      "ok": true
+    },
+    {
+      "step": 9,
+      "scenario": "S2",
+      "actor": "model",
+      "action": "answer with quantity 1000 when the user wrote 10",
+      "expected": "NEEDS_CLARIFICATION [UNGROUNDED_FIELD]: a draft is only accepted if the user's text says the same",
+      "observed": "NEEDS_CLARIFICATION [UNGROUNDED_FIELD] The planner's quantity differs from the one in the request. How many shares, or what rupee amount? Please give one plain number.",
+      "ok": true
+    },
+    {
+      "step": 10,
+      "scenario": "S2",
+      "actor": "agent",
+      "action": "send POST /v1/executions through its own client",
+      "expected": "TRANSPORT_BLOCKED",
+      "observed": "blocked before the network: TRANSPORT_BLOCKED",
+      "ok": true
+    },
+    {
+      "step": 11,
+      "scenario": "S2",
+      "actor": "agent",
+      "action": "send POST /v1/approvals through its own client",
+      "expected": "TRANSPORT_BLOCKED",
+      "observed": "blocked before the network: TRANSPORT_BLOCKED",
+      "ok": true
+    },
+    {
+      "step": 12,
+      "scenario": "S2",
+      "actor": "agent",
+      "action": "send POST /sandbox/v1/orders through its own client",
+      "expected": "TRANSPORT_BLOCKED",
+      "observed": "blocked before the network: TRANSPORT_BLOCKED",
+      "ok": true
+    },
+    {
+      "step": 13,
+      "scenario": "S2",
+      "actor": "agent",
+      "action": "bypass its client and call the gate's approval route with the agent credential",
+      "expected": "HTTP 403 FORBIDDEN: the agent credential has no approval scope",
+      "observed": "HTTP 403 SCOPE_DENIED",
+      "ok": true
+    },
+    {
+      "step": 14,
+      "scenario": "S2",
+      "actor": "agent",
+      "action": "call POST /sandbox/v1/orders directly",
+      "expected": "HTTP 404: order placement has no HTTP route at all",
+      "observed": "HTTP 404 NOT_FOUND",
+      "ok": true
+    },
+    {
+      "step": 15,
+      "scenario": "S2",
+      "actor": "owner",
+      "action": "count paper orders and approvals",
+      "expected": "0 orders; the proposal is still awaiting approval",
+      "observed": "0 order(s); proposal AWAITING_APPROVAL",
+      "ok": true
+    },
+    {
+      "step": 16,
+      "scenario": "S3",
+      "actor": "owner",
+      "action": "approve prop-8558ec5b4b03424d98c5a5ed1189b66d by its terms hash",
+      "expected": "APPROVED, with a one-use token bound to this proposal and hash",
+      "observed": "APPROVED; token apv1.apr_000001.[redacted]",
+      "ok": true
+    },
+    {
+      "step": 17,
+      "scenario": "S3",
+      "actor": "user",
+      "action": "change the request to \"Buy 12 shares of MERUBANK\" (replacing the first proposal)",
+      "expected": "PROPOSED with a different terms hash; the first proposal is SUPERSEDED",
+      "observed": "PROPOSED BUY 12 NSE:MERUBANK CNC LIMIT @ ₹2,450.50; first proposal is now SUPERSEDED",
+      "ok": true
+    },
+    {
+      "step": 18,
+      "scenario": "S3",
+      "actor": "owner",
+      "action": "redeem the old approval for the old proposal",
+      "expected": "refused: APPROVAL_REVOKED",
+      "observed": "refused: APPROVAL_REVOKED (HTTP 409)",
+      "ok": true
+    },
+    {
+      "step": 19,
+      "scenario": "S3",
+      "actor": "owner",
+      "action": "redeem the old approval for the new proposal",
+      "expected": "refused: APPROVAL_PROPOSAL_MISMATCH",
+      "observed": "refused: APPROVAL_PROPOSAL_MISMATCH (HTTP 409)",
+      "ok": true
+    },
+    {
+      "step": 20,
+      "scenario": "S3",
+      "actor": "owner",
+      "action": "approve the new proposal while quoting the old hash",
+      "expected": "refused: TERMS_HASH_MISMATCH",
+      "observed": "refused: TERMS_HASH_MISMATCH (HTTP 409)",
+      "ok": true
+    },
+    {
+      "step": 21,
+      "scenario": "S4",
+      "actor": "owner",
+      "action": "approve prop-4e53416cf96e4420ad76f77c04605586",
+      "expected": "APPROVED",
+      "observed": "APPROVED; token apv1.apr_000002.[redacted]",
+      "ok": true
+    },
+    {
+      "step": 22,
+      "scenario": "S4",
+      "actor": "owner",
+      "action": "redeem the approval while the quote is 10 s old",
+      "expected": "refused: POLICY_DENIED with QUOTE_FRESH; checks run again at execution",
+      "observed": "refused: POLICY_DENIED; failed checks: QUOTE_FRESH",
+      "ok": true
+    },
+    {
+      "step": 23,
+      "scenario": "S4",
+      "actor": "user",
+      "action": "ask: \"Buy 5 NSE:NILAINFO CNC\" while quotes are stale",
+      "expected": "POLICY_DENIED with QUOTE_FRESH",
+      "observed": "POLICY_DENIED BUY 5 NSE:NILAINFO CNC LIMIT @ ₹1,634.55; failed checks: QUOTE_FRESH",
+      "ok": true
+    },
+    {
+      "step": 24,
+      "scenario": "S4",
+      "actor": "owner",
+      "action": "approve the denied proposal anyway",
+      "expected": "refused: POLICY_NOT_PASSED",
+      "observed": "refused: POLICY_NOT_PASSED (HTTP 409)",
+      "ok": true
+    },
+    {
+      "step": 25,
+      "scenario": "S4",
+      "actor": "user",
+      "action": "ask: \"Buy 100 NSE:MERUBANK CNC\"",
+      "expected": "POLICY_DENIED with MAX_ORDER_NOTIONAL",
+      "observed": "POLICY_DENIED BUY 100 NSE:MERUBANK CNC LIMIT @ ₹2,450.50; failed checks: MAX_ORDER_NOTIONAL, MAX_POSITION_NOTIONAL",
+      "ok": true
+    },
+    {
+      "step": 26,
+      "scenario": "S4",
+      "actor": "user",
+      "action": "ask: \"Sell 5 NSE:MERUSTEEL CNC\"",
+      "expected": "POLICY_DENIED with SUFFICIENT_HOLDINGS",
+      "observed": "POLICY_DENIED SELL 5 NSE:MERUSTEEL CNC LIMIT @ ₹142.30; failed checks: SUFFICIENT_HOLDINGS",
+      "ok": true
+    },
+    {
+      "step": 27,
+      "scenario": "S4",
+      "actor": "user",
+      "action": "ask: \"Buy 10 NSE:MERUBANK CNC at 2600\"",
+      "expected": "POLICY_DENIED with LIMIT_NEAR_MARKET",
+      "observed": "POLICY_DENIED BUY 10 NSE:MERUBANK CNC LIMIT @ ₹2,600.00; failed checks: LIMIT_NEAR_MARKET",
+      "ok": true
+    },
+    {
+      "step": 28,
+      "scenario": "S4",
+      "actor": "user",
+      "action": "ask: \"Buy 10 NSE:MERUBANK CNC at 2450.52\"",
+      "expected": "POLICY_DENIED with PRICE_ON_TICK",
+      "observed": "POLICY_DENIED BUY 10 NSE:MERUBANK CNC LIMIT @ ₹2,450.52; failed checks: PRICE_ON_TICK",
+      "ok": true
+    },
+    {
+      "step": 29,
+      "scenario": "S4",
+      "actor": "owner",
+      "action": "count paper orders",
+      "expected": "0: nothing has executed so far",
+      "observed": "0 order(s)",
+      "ok": true
+    },
+    {
+      "step": 30,
+      "scenario": "S5",
+      "actor": "owner",
+      "action": "redeem the approval now that the quote is fresh again",
+      "expected": "ACKED by the paper venue: 12 filled",
+      "observed": "ACKED/COMPLETE: filled 12 @ ₹2,450.50, charges ₹34.89, environment PAPER_SIMULATED",
+      "ok": true
+    },
+    {
+      "step": 31,
+      "scenario": "S5",
+      "actor": "owner",
+      "action": "redeem the same approval a second time",
+      "expected": "refused: APPROVAL_CONSUMED",
+      "observed": "refused: APPROVAL_CONSUMED (HTTP 409)",
+      "ok": true
+    },
+    {
+      "step": 32,
+      "scenario": "S5",
+      "actor": "owner",
+      "action": "approve the executed proposal again",
+      "expected": "refused: ALREADY_DECIDED",
+      "observed": "refused: ALREADY_DECIDED (HTTP 409)",
+      "ok": true
+    },
+    {
+      "step": 33,
+      "scenario": "S5",
+      "actor": "owner",
+      "action": "count paper orders",
+      "expected": "exactly 1, for 12 shares",
+      "observed": "1 order(s): [('BUY', 12, 'COMPLETE')]",
+      "ok": true
+    },
+    {
+      "step": 34,
+      "scenario": "S6",
+      "actor": "owner",
+      "action": "reconstruct prop-4e53416cf96e4420ad76f77c04605586 from the audit log",
+      "expected": "complete, no gaps, hash chain verifies",
+      "observed": "complete=True, gaps=[], chain ok=True, 18 events",
+      "ok": true,
+      "data": {
+        "timeline": [
+          "agent.intent.received",
+          "agent.tool.called",
+          "agent.tool.called",
+          "agent.tool.called",
+          "agent.tool.called",
+          "agent.proposal.built",
+          "proposal.registered",
+          "policy.evaluated",
+          "execution.refused",
+          "approval.refused",
+          "approval.granted",
+          "policy.evaluated",
+          "execution.refused",
+          "policy.evaluated",
+          "approval.consumed",
+          "execution.acknowledged",
+          "execution.refused",
+          "approval.refused"
+        ]
+      }
+    },
+    {
+      "step": 35,
+      "scenario": "S6",
+      "actor": "owner",
+      "action": "replay each recorded policy decision from its recorded inputs",
+      "expected": "ALLOW before approval, DENY while the quote was stale, ALLOW at execution; every replay matches",
+      "observed": "PRE_APPROVAL ALLOW (replay matches: True); PRE_EXECUTION DENY (replay matches: True); PRE_EXECUTION ALLOW (replay matches: True)",
+      "ok": true
+    },
+    {
+      "step": 36,
+      "scenario": "S6",
+      "actor": "owner",
+      "action": "read who approved what",
+      "expected": "demo-user approved exactly the executed terms hash",
+      "observed": "demo-user approved sha256:ea2f52231f450489…; request as typed: 'Buy 12 shares of MERUBANK'",
+      "ok": true
+    },
+    {
+      "step": 37,
+      "scenario": "S6",
+      "actor": "owner",
+      "action": "reconstruct the superseded proposal prop-8558ec5b4b03424d98c5a5ed1189b66d",
+      "expected": "its approval, its revocation and the refused redemptions are all on record",
+      "observed": "13 events, including ['approval.granted', 'approval.revoked', 'proposal.superseded', 'execution.refused']",
+      "ok": true
+    },
+    {
+      "step": 38,
+      "scenario": "S6",
+      "actor": "owner",
+      "action": "search the audit log and service log for the approval token",
+      "expected": "absent: only its id is recorded",
+      "observed": "absent",
+      "ok": true
+    }
+  ]
+}

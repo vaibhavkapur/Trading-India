@@ -1,0 +1,18 @@
+# Exact versions the test suite and the demo were run with (CPython 3.9, macOS arm64).
+# Written from `pip freeze` in a clean virtual environment; `make setup` installs it and
+# `make deps-check` fails if the environment has drifted from it.
+#
+# Runtime
+duckdb==1.4.5
+polars==1.36.1
+polars-runtime-32==1.36.1
+# Development: tests and lint
+exceptiongroup==1.3.2
+iniconfig==2.1.0
+packaging==26.3
+pluggy==1.6.0
+Pygments==2.21.0
+pytest==8.4.2
+ruff==0.17.6
+tomli==2.5.0
+typing_extensions==4.16.0

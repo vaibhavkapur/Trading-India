@@ -1,0 +1,34 @@
+{
+  "checked_on": "2026-11-28",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "packages": [
+    {
+      "ecosystem": "Go",
+      "name": "github.com/lib/pq",
+      "version": "1.12.3",
+      "osv_result": {}
+    },
+    {
+      "ecosystem": "Go",
+      "name": "github.com/mattn/go-sqlite3",
+      "version": "1.14.53",
+      "osv_result": {}
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "version": "18.3.1",
+      "osv_result": {}
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "version": "18.3.1",
+      "osv_result": {}
+    }
+  ],
+  "sha256_trees": {
+    "vendor": "f989f56f1955eea880c2a8f506026288d2a358a9829d4d5b4eb628e4bd9e5022",
+    "web/vendor": "3491f94cea293d98d478e60ec859271d4ea2fe6c68180d277ad5413119e1873d"
+  }
+}

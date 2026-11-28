@@ -1,0 +1,2236 @@
+{
+  "assumptions": [
+    {
+      "area": "scope",
+      "id": "A-01",
+      "statement": "Only TRADING_MODE=fixture is implemented. The engine makes no network calls, reads no credentials and places no orders. The paper, sandbox and live_read_only modes named in the repository contract fail closed with MISSING_CAPABILITY.",
+      "status": "design_choice"
+    },
+    {
+      "area": "data",
+      "id": "A-02",
+      "statement": "All inputs are generated from a seed: instruments, sectors, exchange holidays, prices, volumes, fundamentals, restatements and the benchmark are synthetic. Returns contain deliberately planted factor premia, so every performance figure describes the generator and is not evidence about real markets or of profitability.",
+      "status": "fixture_property"
+    },
+    {
+      "area": "data rights",
+      "id": "A-03",
+      "statement": "No exchange, broker or vendor data is used. The fixture provider refuses any dataset whose manifest does not declare synthetic=true. Using real data requires the rights checks in the repository README first; that work has not been done.",
+      "status": "design_choice"
+    },
+    {
+      "area": "timing",
+      "id": "A-04",
+      "statement": "A session's closing price is treated as public at 15:30 IST, taken as the NSE cash market close. Decisions are made at 15:30 IST on the signal date and filled at the next session's close. The close time was not checked against current exchange circulars; special sessions and changed hours are not modelled.",
+      "status": "unverified_external"
+    },
+    {
+      "area": "publication lag",
+      "id": "A-05",
+      "statement": "A fundamentals row is usable from its published_at_utc. When that is null, it is usable from 00:00 UTC on fiscal_period_end + 60 days + 1 day. Sixty days was chosen to be no shorter than the result-filing deadlines commonly cited for Indian listed companies (45 days for quarterly, 60 days for annual audited results under SEBI LODR Regulation 33). Those deadlines were not verified against the current regulation, and companies can file late, so the fallback is a heuristic, not a guarantee.",
+      "status": "unverified_external"
+    },
+    {
+      "area": "restatements",
+      "id": "A-06",
+      "statement": "For each fiscal period the most recently released revision known at decision time is used. A restated row with no release timestamp is never used, because nothing establishes when it became public; the original figures stay in force.",
+      "status": "design_choice"
+    },
+    {
+      "area": "ingestion time",
+      "id": "A-07",
+      "statement": "ingested_at_utc is kept for lineage but does not gate availability, because backfilled history would otherwise be unusable in research. A live deployment should gate on the later of release and ingestion time.",
+      "status": "design_choice"
+    },
+    {
+      "area": "fundamentals",
+      "id": "A-08",
+      "statement": "Trailing-twelve-month figures need four consecutive fiscal quarters. Fundamentals whose latest known period ended more than 200 days before the signal date are treated as stale and every descriptor that reads them is reported missing.",
+      "status": "design_choice"
+    },
+    {
+      "area": "corporate actions",
+      "id": "A-09",
+      "statement": "Fixture closes behave as total-return adjusted prices and shares outstanding never change. Splits, bonuses, dividends, buybacks and rights issues are not modelled; real data would need an adjustment layer first.",
+      "status": "fixture_property"
+    },
+    {
+      "area": "delistings",
+      "id": "A-10",
+      "statement": "Delistings, mergers and symbol changes are not modelled and the fixture has none. A held instrument with no price is carried at its last close, counted as stale and frozen until it trades again. On real data this would understate losses.",
+      "status": "design_choice"
+    },
+    {
+      "area": "eligibility",
+      "id": "A-11",
+      "statement": "Eligibility defaults (EQ series only, 252 sessions of listing history, median daily traded value of at least INR 1 crore over 63 sessions, close of at least INR 20) are illustrative research thresholds, not exchange or index rules.",
+      "status": "design_choice"
+    },
+    {
+      "area": "sectors",
+      "id": "A-12",
+      "statement": "Sector labels are the fixture's eight synthetic sectors, fixed through time. Real use needs a point-in-time classification the user is entitled to.",
+      "status": "fixture_property"
+    },
+    {
+      "area": "ranking",
+      "id": "A-13",
+      "statement": "Descriptors are winsorised by replacing the lowest and highest 5% of cross-sectional values (rounded down to a whole count) with the nearest remaining value, z-scored within sector (ddof=1) with a universe-wide fallback for sectors with fewer than four values or no dispersion, averaged within factor group, and re-standardised. Groups are equally weighted. An instrument needs three of five group scores; a missing group is imputed at the neutral score 0 and flagged; otherwise the instrument is unranked.",
+      "status": "design_choice"
+    },
+    {
+      "area": "portfolio",
+      "id": "A-14",
+      "statement": "Defaults: 20 names, retention buffer to rank 30, rank-linear preference, 8% name cap, 20% sector cap, 15% one-way turnover cap per monthly rebalance. The limits were chosen so that each binds on some rebalances of the fixture, not tuned for return. The initial funding is exempt from the turnover cap. Hard caps outrank the turnover cap. If the selected names cannot be fully invested under the caps the run stops with INFEASIBLE_CONSTRAINTS instead of holding the remainder in cash. Weights are integer parts-per-million.",
+      "status": "design_choice"
+    },
+    {
+      "area": "costs",
+      "id": "A-15",
+      "statement": "Costs are itemised as brokerage, STT, exchange transaction charge, SEBI fee, stamp duty on buys, GST on fees, and a modelled slippage charge. The rates in the fixture schedule are illustrative and were not verified against current statutory, exchange or broker schedules. Each component is rounded half-up to a paisa per fill, which is simpler than contract-note rounding. Capital gains tax is out of scope.",
+      "status": "unverified_external"
+    },
+    {
+      "area": "execution",
+      "id": "A-16",
+      "statement": "Simulated fills happen at the execution session's close in whole shares, in any size, with no partial fills, price bands, circuit limits or impact beyond the slippage rate. An instrument with no price on the execution date is not traded and the skip is recorded.",
+      "status": "design_choice"
+    },
+    {
+      "area": "cash",
+      "id": "A-17",
+      "statement": "Uninvested cash earns no interest. There are no subscriptions, redemptions or dividends.",
+      "status": "design_choice"
+    },
+    {
+      "area": "benchmarks",
+      "id": "A-18",
+      "statement": "SYNCAP_TR is a synthetic cap-weighted total-return index over the fixture's EQ-series instruments. No licensed index is used or approximated. The equal-weight universe reference is gross of costs.",
+      "status": "fixture_property"
+    },
+    {
+      "area": "statistics",
+      "id": "A-19",
+      "statement": "Annualisation uses 252 sessions. The risk-free rate is zero. Standard deviations use ddof=1. One-way turnover is half the traded notional over pre-trade NAV.",
+      "status": "design_choice"
+    },
+    {
+      "area": "walk-forward",
+      "id": "A-20",
+      "statement": "Walk-forward folds are rolling windows of whole calendar months. Variants are continuous simulations, so a test window inherits earlier positions, and stitched out-of-sample returns ignore the cost of switching variants.",
+      "status": "design_choice"
+    },
+    {
+      "area": "reuse",
+      "id": "A-21",
+      "statement": "The plan asks for the existing Trading-Quantitative repositories (multi-factor-asset-pricing-engine, cross-asset-factor-investing-engine) to be inspected before reuse. They were not inspected while building this project and no code, interface or licence from them was used. Whether an adapter or shared package should replace parts of this implementation is still open.",
+      "status": "not_performed"
+    },
+    {
+      "area": "prerequisites",
+      "id": "A-22",
+      "statement": "The prerequisite projects (instrument master, equity backtesting platform, financial research agent) exist only as plans. This project defines its own versioned input tables (input schema 1.0.0) in their place; they are a proposal, not an agreed shared contract.",
+      "status": "design_choice"
+    },
+    {
+      "area": "provider checks",
+      "id": "A-23",
+      "statement": "No broker, exchange or vendor endpoint, entitlement, rate limit or data-usage term was checked, because nothing in this project connects to one. There are therefore no source URLs or check dates to record yet.",
+      "status": "not_performed"
+    },
+    {
+      "area": "reproducibility",
+      "id": "A-24",
+      "statement": "The committed fixture files are the reference dataset. Regenerating them reproduces the same content hashes in the pinned environment; a different platform or library version could differ in the last floating-point digit before rounding, which `make verify-fixtures` would report.",
+      "status": "fixture_property"
+    },
+    {
+      "area": "use",
+      "id": "A-25",
+      "statement": "Outputs are research artefacts on synthetic data. Nothing here is investment advice or a recommendation to trade.",
+      "status": "design_choice"
+    }
+  ],
+  "config": {
+    "config_version": 1,
+    "data": {
+      "benchmark_id": "SYNCAP_TR",
+      "cost_schedule_file": "cost_schedule.json",
+      "fixtures_dir": "fixtures/synthetic_v1"
+    },
+    "factors": {
+      "group_weights": {
+        "momentum": 1.0,
+        "quality": 1.0,
+        "size": 1.0,
+        "value": 1.0,
+        "volatility": 1.0
+      },
+      "momentum_lookback_sessions": 252,
+      "momentum_skip_sessions": 21,
+      "volatility_min_observations": 200,
+      "volatility_window_sessions": 252
+    },
+    "lags": {
+      "decision_time_ist": "15:30",
+      "execution_lag_sessions": 1,
+      "fundamentals_fallback_lag_days": 60,
+      "max_fundamental_age_days": 200
+    },
+    "portfolio": {
+      "buffer_rank": 30,
+      "name_cap": "0.08",
+      "sector_cap": "0.20",
+      "top_n": 20,
+      "turnover_cap": "0.15",
+      "weighting": "rank_linear"
+    },
+    "ranking": {
+      "min_factors_present": 3,
+      "min_sector_size": 4,
+      "neutralization": "sector",
+      "winsor_lower_quantile": 0.05,
+      "winsor_upper_quantile": 0.95
+    },
+    "report": {
+      "demo_signal_date": "2021-06-30"
+    },
+    "sensitivity": {
+      "variants": [
+        {
+          "name": "top_15",
+          "overrides": {
+            "portfolio.buffer_rank": 22,
+            "portfolio.top_n": 15
+          }
+        },
+        {
+          "name": "top_30",
+          "overrides": {
+            "portfolio.buffer_rank": 45,
+            "portfolio.top_n": 30
+          }
+        },
+        {
+          "name": "equal_weighted",
+          "overrides": {
+            "portfolio.weighting": "equal"
+          }
+        },
+        {
+          "name": "turnover_cap_10pct",
+          "overrides": {
+            "portfolio.turnover_cap": "0.10"
+          }
+        },
+        {
+          "name": "turnover_uncapped",
+          "overrides": {
+            "portfolio.turnover_cap": "1"
+          }
+        },
+        {
+          "name": "no_retention_buffer",
+          "overrides": {
+            "portfolio.buffer_rank": 20
+          }
+        },
+        {
+          "name": "costs_doubled",
+          "overrides": {
+            "simulation.cost_multiplier": "2"
+          }
+        },
+        {
+          "name": "universe_wide_zscores",
+          "overrides": {
+            "ranking.neutralization": "universe"
+          }
+        },
+        {
+          "name": "no_winsorisation",
+          "overrides": {
+            "ranking.winsor_lower_quantile": 0.0,
+            "ranking.winsor_upper_quantile": 1.0
+          }
+        }
+      ]
+    },
+    "simulation": {
+      "cost_multiplier": "1",
+      "end_date": null,
+      "initial_capital_inr": "100000000",
+      "start_date": null
+    },
+    "universe": {
+      "eligible_series": [
+        "EQ"
+      ],
+      "liquidity_window_sessions": 63,
+      "min_listing_sessions": 252,
+      "min_median_traded_value_inr": "10000000",
+      "min_price_inr": "20"
+    },
+    "walk_forward": {
+      "selection_metric": "information_ratio",
+      "step_months": 12,
+      "test_months": 12,
+      "train_months": 24
+    }
+  },
+  "config_sha256": "e75d7769d70db2bfeaf311c2d5dcddf07934d0c549ee31b0c7897ff9c874bf4b",
+  "contract_schema_version": "1.0.0",
+  "costs_and_turnover": {
+    "cost_bps_of_traded_notional": 24.65632457580599,
+    "cost_by_component_paise": {
+      "brokerage": 74024861,
+      "exchange_txn": 7452565,
+      "gst": 14710383,
+      "sebi_fee": 246758,
+      "slippage": 246749529,
+      "stamp_duty": 18460007,
+      "stt": 246749529
+    },
+    "mean_one_way_turnover_after_funding": 0.13240338983050848,
+    "rebalances": 60,
+    "total_cost_paise": 608393632,
+    "traded_notional_paise": 246749522675,
+    "trades": 1285,
+    "trades_skipped_no_price": 0
+  },
+  "data_quality": {
+    "instruments": 80,
+    "last_benchmark_date": "2024-12-31",
+    "last_price_date": "2024-12-31",
+    "last_session": "2024-12-31",
+    "price_cell_coverage": 0.9718398411647915,
+    "price_rows": 117476,
+    "sessions": 1511
+  },
+  "dataset": {
+    "benchmarks": {
+      "SYNCAP_TR": "Synthetic cap-weighted total-return index over the fixture's EQ-series instruments. Not affiliated with, or a proxy for, any licensed index."
+    },
+    "coverage": {
+      "first_session": "2018-12-17",
+      "instruments": 80,
+      "last_session": "2024-12-31",
+      "sessions": 1511
+    },
+    "data_rights": "Generated by factor_engine.adapters.fixture_generator from a seed. Contains no exchange, broker or vendor data and no real instruments.",
+    "dataset_id": "syn-in-eq-3deb5199f0ad",
+    "generator": {
+      "numpy": "2.0.2",
+      "polars": "1.36.1",
+      "python": "3.9.6",
+      "seed": 20261128,
+      "version": "1.0.0"
+    },
+    "market": {
+      "country": "IN",
+      "exchange": "NSE",
+      "segment": "cash-equity"
+    },
+    "special_cases": {
+      "fundamentals_gap": {
+        "instrument_id": "SYN-EQ-0079",
+        "missing_quarter": "2021-09-30"
+      },
+      "illiquid": "SYN-EQ-0076",
+      "late_listings": {
+        "SYN-EQ-0061": "2020-09-15",
+        "SYN-EQ-0062": "2021-06-10",
+        "SYN-EQ-0063": "2022-11-21",
+        "SYN-EQ-0064": "2024-03-11"
+      },
+      "march_2021_released_after_close_on": {
+        "instrument_id": "SYN-EQ-0002",
+        "released_at_utc": "2021-06-30T10:30:00Z",
+        "session": "2021-06-30"
+      },
+      "negative_book_equity": "SYN-EQ-0077",
+      "no_fundamentals": "SYN-EQ-0078",
+      "non_eq_series": "SYN-EQ-0073",
+      "null_published_at": [
+        "SYN-EQ-0059",
+        "SYN-EQ-0080"
+      ],
+      "null_total_debt": "SYN-EQ-0058",
+      "penny_stock": "SYN-EQ-0075",
+      "restated_march_2021_released_2021_09_20": "SYN-EQ-0001",
+      "suspended": {
+        "from": "2022-03-01",
+        "instrument_id": "SYN-EQ-0074",
+        "to": "2022-05-13"
+      }
+    },
+    "synthetic": true,
+    "tables": {
+      "benchmarks": {
+        "content_sha256": "0689ad8a167454fda89cefde903efdbc6c6c2d2629a21580ca8a0215a26c4e14",
+        "rows": 1511
+      },
+      "fundamentals": {
+        "content_sha256": "44d082ec9170d3455bc87c95e6ad8cab2caef049ac9f444b7bc08eb5e66d32c8",
+        "rows": 2551
+      },
+      "instruments": {
+        "content_sha256": "9b34e70f638a55c992adc17c88ecb1ef8e9b1782d934834e48ca3b3b1b0b019f",
+        "rows": 80
+      },
+      "prices": {
+        "content_sha256": "fce541fe3fcc1e86ffdd416869bb5f3b5c8f1b9dd0f35a73bbc4284d8330aedb",
+        "rows": 117476
+      },
+      "sessions": {
+        "content_sha256": "20ca0c90c2985324b3c98f6be963527331af6343e466b4658c012185ae0ce75c",
+        "rows": 1511
+      }
+    }
+  },
+  "disclaimer": "Research output on a synthetic dataset with planted factor premia. Simulated fills only; no orders were placed and no broker was contacted. Not investment advice and not evidence of profitability.",
+  "drawdown": {
+    "benchmark": {
+      "depth": -0.3289065147508614,
+      "peak_date": "2020-02-17",
+      "recovery_date": "2020-11-18",
+      "sessions_peak_to_trough": 35,
+      "sessions_trough_to_recovery": 153,
+      "trough_date": "2020-04-07"
+    },
+    "by_test_window": [
+      {
+        "fold": 1,
+        "strategy_max_drawdown": -0.1412697279166254,
+        "test_window": {
+          "end": "2022-12-30",
+          "start": "2022-01-03"
+        }
+      },
+      {
+        "fold": 2,
+        "strategy_max_drawdown": -0.10929057340605652,
+        "test_window": {
+          "end": "2023-12-29",
+          "start": "2023-01-02"
+        }
+      },
+      {
+        "fold": 3,
+        "strategy_max_drawdown": -0.08251561494784776,
+        "test_window": {
+          "end": "2024-12-31",
+          "start": "2024-01-01"
+        }
+      }
+    ],
+    "strategy_net_of_costs": {
+      "depth": -0.2853552440212078,
+      "peak_date": "2020-02-17",
+      "recovery_date": "2020-08-13",
+      "sessions_peak_to_trough": 30,
+      "sessions_trough_to_recovery": 94,
+      "trough_date": "2020-03-31"
+    }
+  },
+  "engine_version": "0.1.0",
+  "exposure": {
+    "at_demo_date": {
+      "factor_exposure": {
+        "momentum": {
+          "active": 0.5759986983313279,
+          "portfolio": 0.5759986983313279,
+          "universe": -1.0945860806163514e-17,
+          "unscored_weight": -2.220446049250313e-16
+        },
+        "quality": {
+          "active": 0.5306102392883725,
+          "portfolio": 0.5306102392883725,
+          "universe": -6.3441315692866086e-18,
+          "unscored_weight": -2.220446049250313e-16
+        },
+        "size": {
+          "active": 0.8369130039775592,
+          "portfolio": 0.8369130039775592,
+          "universe": 5.233908544661452e-17,
+          "unscored_weight": -2.220446049250313e-16
+        },
+        "value": {
+          "active": 0.22177653517596993,
+          "portfolio": 0.22177653517596996,
+          "universe": 3.013462495411139e-17,
+          "unscored_weight": -2.220446049250313e-16
+        },
+        "volatility": {
+          "active": 0.32459814079160687,
+          "portfolio": 0.32459814079160687,
+          "universe": 2.0230296311391498e-17,
+          "unscored_weight": -2.220446049250313e-16
+        }
+      },
+      "portfolio_id": "pf_7df004806260c801",
+      "sector_active_weight": {
+        "AUTO": -0.0315225633802817,
+        "ENERGY": 0.006572436619718319,
+        "FINANCIALS": -0.007712563380281687,
+        "FMCG": 0.025418943661971824,
+        "INFRA": 0.06847743661971831,
+        "IT": -0.06941707042253521,
+        "METALS": -0.03648505633802816,
+        "PHARMA": 0.04466843661971831
+      },
+      "signal_date": "2021-06-30"
+    },
+    "by_test_window": [
+      {
+        "active_factor_score": {
+          "momentum": {
+            "max": 0.7706733933013579,
+            "mean": 0.5530943659731081,
+            "min": 0.34234981551083193
+          },
+          "quality": {
+            "max": 0.6063821715466617,
+            "mean": 0.4997727601605501,
+            "min": 0.39132730948691086
+          },
+          "size": {
+            "max": 0.7672460468408817,
+            "mean": 0.6911230768247242,
+            "min": 0.6199254327296196
+          },
+          "value": {
+            "max": 0.2237849154191558,
+            "mean": 0.09077943075065976,
+            "min": 0.0022273284636623015
+          },
+          "volatility": {
+            "max": 0.7824354589652925,
+            "mean": 0.7126693929679265,
+            "min": 0.6129344226598005
+          }
+        },
+        "active_sector_weight": {
+          "AUTO": {
+            "max": 0.006572436619718319,
+            "mean": -0.022602318832431367,
+            "min": -0.06099498685483859
+          },
+          "ENERGY": {
+            "max": 0.07345176852515864,
+            "mean": 0.009045966920323953,
+            "min": -0.03260567123287671
+          },
+          "FINANCIALS": {
+            "max": 0.07837737837837838,
+            "mean": 0.035951714175586985,
+            "min": 0.011334436619718308
+          },
+          "FMCG": {
+            "max": 0.017459888888888886,
+            "mean": -0.0011625957426736205,
+            "min": -0.03259444356726551
+          },
+          "INFRA": {
+            "max": 0.06762132876712329,
+            "mean": 0.04134470457284139,
+            "min": 0.003464628550878729
+          },
+          "IT": {
+            "max": -0.04104656338028169,
+            "mean": -0.07736918235080131,
+            "min": -0.10900313513513514
+          },
+          "METALS": {
+            "max": 0.06454923720658251,
+            "mean": -0.001593775044624178,
+            "min": -0.05077205633802817
+          },
+          "PHARMA": {
+            "max": 0.061111111111111116,
+            "mean": 0.01638548630177815,
+            "min": -0.036539937944740766
+          }
+        },
+        "fold": 1,
+        "rebalances": 12,
+        "test_window": {
+          "end": "2022-12-30",
+          "start": "2022-01-03"
+        }
+      },
+      {
+        "active_factor_score": {
+          "momentum": {
+            "max": 0.6311514000282958,
+            "mean": 0.4666850376956169,
+            "min": 0.2677080053871409
+          },
+          "quality": {
+            "max": 0.5069007330020212,
+            "mean": 0.3406582505511355,
+            "min": 0.17033037536805634
+          },
+          "size": {
+            "max": 0.8351001624002472,
+            "mean": 0.6971430183011971,
+            "min": 0.5796319882525092
+          },
+          "value": {
+            "max": 0.5129007488894893,
+            "mean": 0.3304282270377081,
+            "min": 0.026416355349264873
+          },
+          "volatility": {
+            "max": 0.7618587740762042,
+            "mean": 0.6754453782016872,
+            "min": 0.589329159482511
+          }
+        },
+        "active_sector_weight": {
+          "AUTO": {
+            "max": 0.02161871868087778,
+            "mean": -0.025915387592272687,
+            "min": -0.07659490059864509
+          },
+          "ENERGY": {
+            "max": 0.07837837837837838,
+            "mean": 0.05014859777419938,
+            "min": 0.021857378378378395
+          },
+          "FINANCIALS": {
+            "max": 0.0441509717310333,
+            "mean": 0.00689659127803569,
+            "min": -0.04900962162162163
+          },
+          "FMCG": {
+            "max": 0.007711693041535045,
+            "mean": -0.04199140852066707,
+            "min": -0.07717062162162162
+          },
+          "INFRA": {
+            "max": 0.01984037837837835,
+            "mean": -0.0032151441921350423,
+            "min": -0.02506962162162163
+          },
+          "IT": {
+            "max": 0.004623864864864852,
+            "mean": -0.04548966777412582,
+            "min": -0.08300633492069483
+          },
+          "METALS": {
+            "max": 0.0918918918918919,
+            "mean": 0.040257283410725216,
+            "min": -0.00024126302681146128
+          },
+          "PHARMA": {
+            "max": 0.024877985940793074,
+            "mean": 0.019309135616240286,
+            "min": -0.013132587035568327
+          }
+        },
+        "fold": 2,
+        "rebalances": 12,
+        "test_window": {
+          "end": "2023-12-29",
+          "start": "2023-01-02"
+        }
+      },
+      {
+        "active_factor_score": {
+          "momentum": {
+            "max": 0.510677486604298,
+            "mean": 0.2516292733899637,
+            "min": 0.08290570343273745
+          },
+          "quality": {
+            "max": 0.43724401399958696,
+            "mean": 0.2723300278287396,
+            "min": 0.1289788922810434
+          },
+          "size": {
+            "max": 0.8210516454289247,
+            "mean": 0.6840969800721491,
+            "min": 0.5251760174953527
+          },
+          "value": {
+            "max": 0.5382331849249279,
+            "mean": 0.39383041861413687,
+            "min": 0.21215963606031757
+          },
+          "volatility": {
+            "max": 0.7616180154655913,
+            "mean": 0.6318588548524352,
+            "min": 0.5279795913444559
+          }
+        },
+        "active_sector_weight": {
+          "AUTO": {
+            "max": 0.05422448743503652,
+            "mean": 0.007429911406151265,
+            "min": -0.048081130650928866
+          },
+          "ENERGY": {
+            "max": 0.07450277062716287,
+            "mean": 0.04195238780212813,
+            "min": 0.011849378378378378
+          },
+          "FINANCIALS": {
+            "max": 0.07734777631717424,
+            "mean": 0.03957915896932476,
+            "min": -0.014812708411613973
+          },
+          "FMCG": {
+            "max": 0.023033891891891894,
+            "mean": -0.012304124554503084,
+            "min": -0.039481485852476905
+          },
+          "INFRA": {
+            "max": 0.014499639956410959,
+            "mean": -0.058910275435342,
+            "min": -0.10705062162162163
+          },
+          "IT": {
+            "max": 0.0030232201492079447,
+            "mean": -0.04959020291156375,
+            "min": -0.09876006238498965
+          },
+          "METALS": {
+            "max": 0.07525100000000001,
+            "mean": 0.045321642867856914,
+            "min": 0.014366650354922322
+          },
+          "PHARMA": {
+            "max": 0.012636864864864872,
+            "mean": -0.013478498144052276,
+            "min": -0.03513513513513514
+          }
+        },
+        "fold": 3,
+        "rebalances": 12,
+        "test_window": {
+          "end": "2024-12-31",
+          "start": "2024-01-01"
+        }
+      }
+    ],
+    "definition": "active = weight-averaged group score of holdings minus the equal-weighted universe mean; sector active = portfolio sector weight minus the sector's share of eligible names",
+    "full_period": {
+      "active_factor_score": {
+        "momentum": {
+          "max": 0.7915012812923099,
+          "mean": 0.47078082809160354,
+          "min": 0.08290570343273745
+        },
+        "quality": {
+          "max": 0.7173212880427097,
+          "mean": 0.44973481042752067,
+          "min": 0.1289788922810434
+        },
+        "size": {
+          "max": 0.9572621999866325,
+          "mean": 0.7529384925880803,
+          "min": 0.5251760174953527
+        },
+        "value": {
+          "max": 0.6183599038557682,
+          "mean": 0.2751943769291037,
+          "min": 0.0022273284636623015
+        },
+        "volatility": {
+          "max": 0.7824354589652925,
+          "mean": 0.5963101498039296,
+          "min": 0.32459814079160687
+        }
+      },
+      "active_sector_weight": {
+        "AUTO": {
+          "max": 0.05422448743503652,
+          "mean": -0.008813808352737658,
+          "min": -0.07659490059864509
+        },
+        "ENERGY": {
+          "max": 0.07837837837837838,
+          "mean": 0.00837550197418652,
+          "min": -0.08666599999999999
+        },
+        "FINANCIALS": {
+          "max": 0.07837737837837838,
+          "mean": 0.013325519989651402,
+          "min": -0.063095
+        },
+        "FMCG": {
+          "max": 0.07500000000000001,
+          "mean": 0.000932011748728558,
+          "min": -0.07717062162162162
+        },
+        "INFRA": {
+          "max": 0.07348029817997809,
+          "mean": 0.011333151044093447,
+          "min": -0.10705062162162163
+        },
+        "IT": {
+          "max": 0.004623864864864852,
+          "mean": -0.05769740232676666,
+          "min": -0.10900313513513514
+        },
+        "METALS": {
+          "max": 0.0918918918918919,
+          "mean": 0.02129629767876031,
+          "min": -0.05077205633802817
+        },
+        "PHARMA": {
+          "max": 0.061111111111111116,
+          "mean": 0.011248728244084065,
+          "min": -0.036539937944740766
+        }
+      },
+      "rebalances": 60
+    }
+  },
+  "factor_definitions": [
+    {
+      "availability": "max(release time of every fundamental row used, close of the as-of session); a row's release time is published_at_utc, or 00:00 UTC on fiscal_period_end + fallback lag + 1 day when published_at_utc is null",
+      "factor_id": "earnings_yield",
+      "formula": "TTM net profit / market cap, where market cap = close * shares_outstanding. TTM net profit = sum of net_profit over the four most recent fiscal quarters known at decision time, which must be consecutive quarters. Negative earnings give a negative yield (kept, not dropped).",
+      "group": "value",
+      "inputs": [
+        "fundamentals.net_profit_paise",
+        "fundamentals.shares_outstanding",
+        "close_paise"
+      ],
+      "missing_when": [
+        "NO_FUNDAMENTALS_AVAILABLE",
+        "INCOMPLETE_TTM",
+        "STALE_FUNDAMENTALS",
+        "NULL_INPUT",
+        "NO_PRICE_ON_AS_OF",
+        "NON_POSITIVE_MARKET_CAP"
+      ],
+      "unit": "ratio",
+      "version": "1.0.0"
+    },
+    {
+      "availability": "max(release time of every fundamental row used, close of the as-of session); a row's release time is published_at_utc, or 00:00 UTC on fiscal_period_end + fallback lag + 1 day when published_at_utc is null",
+      "factor_id": "book_to_price",
+      "formula": "book equity of the latest known fiscal quarter / market cap",
+      "group": "value",
+      "inputs": [
+        "fundamentals.book_equity_paise",
+        "fundamentals.shares_outstanding",
+        "close_paise"
+      ],
+      "missing_when": [
+        "NO_FUNDAMENTALS_AVAILABLE",
+        "STALE_FUNDAMENTALS",
+        "NULL_INPUT",
+        "NON_POSITIVE_BOOK_EQUITY",
+        "NO_PRICE_ON_AS_OF",
+        "NON_POSITIVE_MARKET_CAP"
+      ],
+      "unit": "ratio",
+      "version": "1.0.0"
+    },
+    {
+      "availability": "close of session t - skip",
+      "factor_id": "momentum_12_1",
+      "formula": "close[t - skip] / close[t - lookback] - 1 in exchange sessions (default lookback 252, skip 21); both closes must exist on exactly those sessions",
+      "group": "momentum",
+      "inputs": [
+        "close_paise"
+      ],
+      "missing_when": [
+        "INSUFFICIENT_PRICE_HISTORY"
+      ],
+      "unit": "ratio",
+      "version": "1.0.0"
+    },
+    {
+      "availability": "max(release time of every fundamental row used, close of the as-of session); a row's release time is published_at_utc, or 00:00 UTC on fiscal_period_end + fallback lag + 1 day when published_at_utc is null",
+      "factor_id": "return_on_equity",
+      "formula": "TTM net profit / mean book equity over the same four quarters. TTM net profit = sum of net_profit over the four most recent fiscal quarters known at decision time, which must be consecutive quarters",
+      "group": "quality",
+      "inputs": [
+        "fundamentals.net_profit_paise",
+        "fundamentals.book_equity_paise"
+      ],
+      "missing_when": [
+        "NO_FUNDAMENTALS_AVAILABLE",
+        "INCOMPLETE_TTM",
+        "STALE_FUNDAMENTALS",
+        "NULL_INPUT",
+        "NON_POSITIVE_BOOK_EQUITY"
+      ],
+      "unit": "ratio",
+      "version": "1.0.0"
+    },
+    {
+      "availability": "max(release time of every fundamental row used, close of the as-of session); a row's release time is published_at_utc, or 00:00 UTC on fiscal_period_end + fallback lag + 1 day when published_at_utc is null",
+      "factor_id": "low_leverage",
+      "formula": "-(total debt / book equity) of the latest known fiscal quarter",
+      "group": "quality",
+      "inputs": [
+        "fundamentals.total_debt_paise",
+        "fundamentals.book_equity_paise"
+      ],
+      "missing_when": [
+        "NO_FUNDAMENTALS_AVAILABLE",
+        "STALE_FUNDAMENTALS",
+        "NULL_INPUT",
+        "NON_POSITIVE_BOOK_EQUITY"
+      ],
+      "unit": "ratio",
+      "version": "1.0.0"
+    },
+    {
+      "availability": "max(release time of every fundamental row used, close of the as-of session); a row's release time is published_at_utc, or 00:00 UTC on fiscal_period_end + fallback lag + 1 day when published_at_utc is null",
+      "factor_id": "small_size",
+      "formula": "-ln(market cap in INR), where market cap = close * shares_outstanding",
+      "group": "size",
+      "inputs": [
+        "fundamentals.shares_outstanding",
+        "close_paise"
+      ],
+      "missing_when": [
+        "NO_FUNDAMENTALS_AVAILABLE",
+        "STALE_FUNDAMENTALS",
+        "NULL_INPUT",
+        "NO_PRICE_ON_AS_OF",
+        "NON_POSITIVE_MARKET_CAP"
+      ],
+      "unit": "neg_ln_inr",
+      "version": "1.0.0"
+    },
+    {
+      "availability": "close of the last session whose close is used",
+      "factor_id": "low_volatility",
+      "formula": "-stdev(daily log returns, ddof=1) * sqrt(252) over the trailing window (default 252 sessions); a return counts only when both adjacent sessions have a close; needs at least the configured minimum number of returns (default 200)",
+      "group": "volatility",
+      "inputs": [
+        "close_paise"
+      ],
+      "missing_when": [
+        "INSUFFICIENT_PRICE_HISTORY"
+      ],
+      "unit": "neg_annualised_volatility",
+      "version": "1.0.0"
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "expected_code": "LOOKAHEAD_VIOLATION",
+      "message": "factor observation uses an input that was not yet available at decision time",
+      "observed_code": "LOOKAHEAD_VIOLATION",
+      "passed": true,
+      "scenario": "Decision time moved to 09:15 IST, before the close whose price the signal reads"
+    },
+    {
+      "expected_code": "INFEASIBLE_CONSTRAINTS",
+      "message": "top_n names at the name cap cannot reach 100% invested",
+      "observed_code": "INFEASIBLE_CONSTRAINTS",
+      "passed": true,
+      "scenario": "Ten names under an 8% name cap cannot be fully invested"
+    },
+    {
+      "expected_code": "MISSING_CAPABILITY",
+      "message": "TRADING_MODE=live_read_only is not implemented by this project; only 'fixture' is available",
+      "observed_code": "MISSING_CAPABILITY",
+      "passed": true,
+      "scenario": "TRADING_MODE=live_read_only requested (not implemented)"
+    },
+    {
+      "expected_code": "PERMISSION_DENIED",
+      "message": "dataset is not declared synthetic; rights to use non-synthetic data have not been established for this project",
+      "observed_code": "PERMISSION_DENIED",
+      "passed": true,
+      "scenario": "Dataset manifest does not declare the data synthetic"
+    },
+    {
+      "expected_code": "INVALID_INPUT",
+      "message": "fixture table 'prices' does not match its manifest (rows or content hash); regenerate with `make fixtures`",
+      "observed_code": "INVALID_INPUT",
+      "passed": true,
+      "scenario": "One closing price altered after the manifest was written"
+    }
+  ],
+  "milestones": {
+    "M1_factor_formulas_lags_eligibility": {
+      "baseline": "naive: final reported figures for every fiscal period that had ended, ignoring when they were released (look-ahead biased)",
+      "decision_time": "2021-06-30T10:00:00Z",
+      "earnings_yield_vs_baseline": {
+        "instruments_with_a_different_value": 76,
+        "largest_differences": [
+          {
+            "instrument_id": "SYN-EQ-0011",
+            "lookahead_baseline": 0.10379392236788942,
+            "point_in_time": 0.08493973642396324
+          },
+          {
+            "instrument_id": "SYN-EQ-0014",
+            "lookahead_baseline": 0.07568203724113193,
+            "point_in_time": 0.057140111292931846
+          },
+          {
+            "instrument_id": "SYN-EQ-0068",
+            "lookahead_baseline": 0.09365785462945457,
+            "point_in_time": 0.0758561056180556
+          },
+          {
+            "instrument_id": "SYN-EQ-0006",
+            "lookahead_baseline": 0.054669525854437864,
+            "point_in_time": 0.037761096574212775
+          },
+          {
+            "instrument_id": "SYN-EQ-0080",
+            "lookahead_baseline": 0.043793679311265064,
+            "point_in_time": 0.060572470948435216
+          }
+        ]
+      },
+      "fundamentals_withheld_by_point_in_time_rule": {
+        "not_yet_released": 91,
+        "release_time_estimated": 36,
+        "restatements_without_release_time": 0,
+        "total_rows": 1485
+      },
+      "observation_coverage": {
+        "book_to_price": {
+          "missing_by_reason": {
+            "NO_FUNDAMENTALS_AVAILABLE": 1,
+            "NO_PRICE_ON_AS_OF": 2
+          },
+          "ok": 77
+        },
+        "earnings_yield": {
+          "missing_by_reason": {
+            "NO_FUNDAMENTALS_AVAILABLE": 1,
+            "NO_PRICE_ON_AS_OF": 2
+          },
+          "ok": 77
+        },
+        "low_leverage": {
+          "missing_by_reason": {
+            "NO_FUNDAMENTALS_AVAILABLE": 1,
+            "NULL_INPUT": 1
+          },
+          "ok": 78
+        },
+        "low_volatility": {
+          "missing_by_reason": {
+            "INSUFFICIENT_PRICE_HISTORY": 4
+          },
+          "ok": 76
+        },
+        "momentum_12_1": {
+          "missing_by_reason": {
+            "INSUFFICIENT_PRICE_HISTORY": 4
+          },
+          "ok": 76
+        },
+        "return_on_equity": {
+          "missing_by_reason": {
+            "NO_FUNDAMENTALS_AVAILABLE": 1
+          },
+          "ok": 79
+        },
+        "small_size": {
+          "missing_by_reason": {
+            "NO_FUNDAMENTALS_AVAILABLE": 1,
+            "NO_PRICE_ON_AS_OF": 2
+          },
+          "ok": 77
+        }
+      },
+      "signal_date": "2021-06-30",
+      "universe": {
+        "eligible": 71,
+        "excluded_by_reason": {
+          "INSUFFICIENT_LISTING_HISTORY": 4,
+          "LOW_LIQUIDITY": 6,
+          "NO_PRICE_ON_AS_OF": 2,
+          "PRICE_BELOW_MINIMUM": 1,
+          "SERIES_NOT_ELIGIBLE": 1
+        },
+        "instruments": 80
+      }
+    },
+    "M2_winsorisation_missing_values_sector_ranking": {
+      "baseline": "M1 observations ranked with no winsorisation and universe-wide z-scores",
+      "max_abs_z_score": {
+        "baseline": {
+          "book_to_price": 2.533571268741079,
+          "earnings_yield": 6.909795455532511,
+          "low_leverage": 3.9806239624593407,
+          "low_volatility": 2.9332719856044536,
+          "momentum_12_1": 4.030234869865963,
+          "return_on_equity": 6.442762890902825,
+          "small_size": 2.2039601187344298
+        },
+        "this_milestone": {
+          "book_to_price": 2.0093632602922002,
+          "earnings_yield": 1.977807588028563,
+          "low_leverage": 2.2678764692469287,
+          "low_volatility": 2.148531838409827,
+          "momentum_12_1": 2.4353974232205124,
+          "return_on_equity": 2.038189772088405,
+          "small_size": 1.7045373771002854
+        }
+      },
+      "missing_value_policy": {
+        "imputed_by_group": {
+          "momentum": 0,
+          "quality": 0,
+          "size": 0,
+          "value": 0,
+          "volatility": 0
+        },
+        "min_factors_present": 3,
+        "ranked": 70,
+        "ranked_with_an_imputed_group": 0,
+        "unranked_insufficient_coverage": 1
+      },
+      "rank_correlation_with_baseline": 0.8450179336890911,
+      "signal_date": "2021-06-30",
+      "top_n": 20,
+      "top_n_overlap": 14,
+      "top_n_sector_counts": {
+        "baseline": {
+          "AUTO": 3,
+          "ENERGY": 3,
+          "FMCG": 2,
+          "INFRA": 4,
+          "IT": 1,
+          "METALS": 4,
+          "PHARMA": 3
+        },
+        "this_milestone": {
+          "AUTO": 2,
+          "ENERGY": 3,
+          "FINANCIALS": 2,
+          "FMCG": 2,
+          "INFRA": 4,
+          "IT": 2,
+          "METALS": 2,
+          "PHARMA": 3
+        }
+      }
+    },
+    "M3_constrained_portfolio_turnover_control": {
+      "across_all_rebalances": {
+        "cap_cure_applied": 57,
+        "max_planned_turnover_after_funding": 0.14999051866056867,
+        "max_unconstrained_turnover_after_funding": 0.2258554684874693,
+        "rebalances": 60,
+        "turnover_cap_binding": 25,
+        "turnover_cap_relaxed_for_hard_caps": 0,
+        "with_a_name_at_cap": 60,
+        "with_a_sector_at_cap": 18
+      },
+      "baseline": "M2 ranks as a top-N rank-weighted portfolio with no name cap, no sector cap, no retention buffer and no turnover cap",
+      "baseline_portfolio": {
+        "cash_ppm": 0,
+        "max_name_weight_ppm": 95238,
+        "max_sector_weight_ppm": 214285,
+        "names": 20,
+        "planned_turnover": 0.21008869708174643,
+        "sector_weights_ppm": {
+          "AUTO": 95238,
+          "ENERGY": 123809,
+          "FINANCIALS": 119048,
+          "FMCG": 119048,
+          "INFRA": 214285,
+          "IT": 80953,
+          "METALS": 66667,
+          "PHARMA": 180952
+        },
+        "total_ppm": 1000000
+      },
+      "constraints": {
+        "name_cap_ppm": 80000,
+        "sector_cap_ppm": 200000,
+        "turnover_cap_ppm": 150000
+      },
+      "names_at_cap_in_target": [
+        "SYN-EQ-0020",
+        "SYN-EQ-0032",
+        "SYN-EQ-0037",
+        "SYN-EQ-0040",
+        "SYN-EQ-0053"
+      ],
+      "sectors_at_cap_in_target": [],
+      "signal_date": "2021-06-30",
+      "this_milestone_portfolio": {
+        "cash_ppm": 0,
+        "max_name_weight_ppm": 80000,
+        "max_sector_weight_ppm": 195238,
+        "names": 20,
+        "planned_turnover": 0.13799884717537247,
+        "sector_weights_ppm": {
+          "AUTO": 95238,
+          "ENERGY": 133333,
+          "FINANCIALS": 119048,
+          "FMCG": 138095,
+          "INFRA": 195238,
+          "IT": 71428,
+          "METALS": 76191,
+          "PHARMA": 171429
+        },
+        "total_ppm": 1000000
+      }
+    },
+    "M4_rebalance_costs_benchmarks": {
+      "baseline": "M3 portfolios simulated with every cost rate multiplied by zero",
+      "costs": {
+        "cost_bps_of_traded_notional": 24.65632457580599,
+        "cost_by_component_paise": {
+          "brokerage": 74024861,
+          "exchange_txn": 7452565,
+          "gst": 14710383,
+          "sebi_fee": 246758,
+          "slippage": 246749529,
+          "stamp_duty": 18460007,
+          "stt": 246749529
+        },
+        "mean_one_way_turnover_after_funding": 0.13240338983050848,
+        "rebalances": 60,
+        "total_cost_paise": 608393632,
+        "traded_notional_paise": 246749522675,
+        "trades": 1285,
+        "trades_skipped_no_price": 0
+      },
+      "final_nav_paise": {
+        "gross_of_costs": 20389219030,
+        "net_of_costs": 19568936803
+      },
+      "initial_capital_paise": 10000000000,
+      "return_given_up_to_costs": 0.0820282227,
+      "total_return": {
+        "gross_of_costs": 1.0389219029999999,
+        "net_of_costs": 0.9568936803000001
+      }
+    },
+    "M5_exposure_drawdown_sensitivity_walk_forward": {
+      "baseline": "M4 full-period result, re-examined per walk-forward window and per configuration variant",
+      "see": [
+        "exposure",
+        "drawdown",
+        "walk_forward",
+        "sensitivity"
+      ]
+    }
+  },
+  "performance": {
+    "benchmark": {
+      "annualised_return": 0.130130120111706,
+      "annualised_volatility": 0.185670300546082,
+      "benchmark_id": "SYNCAP_TR",
+      "end_date": "2024-12-31",
+      "max_drawdown": {
+        "depth": -0.3289065147508614,
+        "peak_date": "2020-02-17",
+        "recovery_date": "2020-11-18",
+        "sessions_peak_to_trough": 35,
+        "sessions_trough_to_recovery": 153,
+        "trough_date": "2020-04-07"
+      },
+      "sessions": 1249,
+      "sharpe_ratio_rf0": 0.7519350602574054,
+      "start_date": "2020-01-01",
+      "total_return": 0.8336783199605706
+    },
+    "equal_weight_universe_gross": {
+      "annualised_return": 0.12603241700170953,
+      "annualised_volatility": 0.1744743319294773,
+      "end_date": "2024-12-31",
+      "max_drawdown": {
+        "depth": -0.31455353855558943,
+        "peak_date": "2020-02-18",
+        "recovery_date": "2020-08-21",
+        "sessions_peak_to_trough": 34,
+        "sessions_trough_to_recovery": 95,
+        "trough_date": "2020-04-07"
+      },
+      "sessions": 1249,
+      "sharpe_ratio_rf0": 0.7677731746988634,
+      "start_date": "2020-01-01",
+      "total_return": 0.800960675248596
+    },
+    "relative_to_benchmark": {
+      "active_annualised_return": 0.014926640711595551,
+      "active_total_return": 0.12321536033942948,
+      "benchmark_total_return": 0.8336783199605706,
+      "beta": 0.8533586054328951,
+      "correlation": 0.936546387998283,
+      "information_ratio": 0.1561276953390579,
+      "tracking_error": 0.06525578614946205
+    },
+    "relative_to_equal_weight_universe": {
+      "active_annualised_return": 0.019024343821592016,
+      "active_total_return": 0.15593300505140406,
+      "benchmark_total_return": 0.800960675248596,
+      "beta": 0.9348847207028009,
+      "correlation": 0.9641506236177365,
+      "information_ratio": 0.3421363098110791,
+      "tracking_error": 0.04630766143462851
+    },
+    "strategy_gross_of_costs": {
+      "annualised_return": 0.15458284206554973,
+      "annualised_volatility": 0.16915960350355502,
+      "end_date": "2024-12-31",
+      "max_drawdown": {
+        "depth": -0.2850163429034158,
+        "peak_date": "2020-02-17",
+        "recovery_date": "2020-08-12",
+        "sessions_peak_to_trough": 30,
+        "sessions_trough_to_recovery": 93,
+        "trough_date": "2020-03-31"
+      },
+      "sessions": 1249,
+      "sharpe_ratio_rf0": 0.9345402099888653,
+      "start_date": "2020-01-01",
+      "total_return": 1.0389219029999999
+    },
+    "strategy_net_of_costs": {
+      "annualised_return": 0.14505676082330154,
+      "annualised_volatility": 0.169178324506657,
+      "end_date": "2024-12-31",
+      "max_drawdown": {
+        "depth": -0.2853552440212078,
+        "peak_date": "2020-02-17",
+        "recovery_date": "2020-08-13",
+        "sessions_peak_to_trough": 30,
+        "sessions_trough_to_recovery": 94,
+        "trough_date": "2020-03-31"
+      },
+      "sessions": 1249,
+      "sharpe_ratio_rf0": 0.88545766465661,
+      "start_date": "2020-01-01",
+      "total_return": 0.9568936803000001
+    }
+  },
+  "report_id": "rpt_e2f459ba6c3587c8",
+  "scenario_checks": [
+    {
+      "evidence": {
+        "example": {
+          "fiscal_period_end": "2019-09-30",
+          "instrument_id": "SYN-EQ-0004",
+          "later_revision_not_used": 1,
+          "net_profit_paise_later_restated_to": 1002946177467,
+          "net_profit_paise_used": 829700668465,
+          "revision_used": 0,
+          "signal_date": "2019-12-31"
+        },
+        "fundamental_rows_used_before_release": 0,
+        "observations_available_after_decision_time": 0,
+        "observations_checked": 32510,
+        "restatement_instances_withheld_until_release": 357,
+        "signal_dates": 60
+      },
+      "id": "restated_fundamental_not_used_before_release",
+      "passed": true,
+      "requirement": "A restated fundamental is not used before its release time."
+    },
+    {
+      "evidence": {
+        "cap_exempt_frozen_holdings": 0,
+        "largest_name_weight_ppm": 80000,
+        "largest_sector_weight_ppm": 200000,
+        "name_cap_ppm": 80000,
+        "portfolios": 60,
+        "sector_cap_ppm": 200000,
+        "summing_to_exactly_1000000_ppm": 60,
+        "with_a_cap_breach": 0,
+        "with_a_holding_exactly_at_the_name_cap": 57
+      },
+      "id": "weights_sum_correctly_with_caps",
+      "passed": true,
+      "requirement": "Long-only weights plus cash sum to exactly 100% and respect name and sector caps."
+    },
+    {
+      "evidence": {
+        "instruments_ranked": 70,
+        "instruments_whose_rank_changed": 0,
+        "rescaling": "ratios and volatility as percentages (x100); market cap in crore rupees, shifting -ln(cap) by ln(1e7)",
+        "signal_date": "2021-06-30"
+      },
+      "id": "rank_invariant_to_valid_unit_rescaling",
+      "passed": true,
+      "requirement": "Ranks do not change when descriptors are expressed in different valid units."
+    },
+    {
+      "evidence": {
+        "attribution_periods": 60,
+        "attribution_residual_paise": 0,
+        "cost_by_component_paise": {
+          "brokerage": 74024861,
+          "exchange_txn": 7452565,
+          "gst": 14710383,
+          "sebi_fee": 246758,
+          "slippage": 246749529,
+          "stamp_duty": 18460007,
+          "stt": 246749529
+        },
+        "final_nav_paise": 19568936803,
+        "initial_capital_paise": 10000000000,
+        "price_pnl_paise": 10177330435,
+        "rebalance_ledger_breaks": 0,
+        "total_cost_paise": 608393632,
+        "traded_notional_paise": 246749522675,
+        "unexplained_paise": 0
+      },
+      "id": "costs_and_turnover_reconciled",
+      "passed": true,
+      "requirement": "Costs and turnover reconcile to the paisa: initial capital + price P&L - costs = final NAV, and every rebalance ledger balances."
+    },
+    {
+      "evidence": {
+        "missing_observations_by_reason": {
+          "INCOMPLETE_TTM": 18,
+          "INSUFFICIENT_PRICE_HISTORY": 324,
+          "NON_POSITIVE_BOOK_EQUITY": 43,
+          "NO_FUNDAMENTALS_AVAILABLE": 300,
+          "NO_PRICE_ON_AS_OF": 345,
+          "NULL_INPUT": 60
+        },
+        "missing_observations_carrying_a_value": 0,
+        "ranked_instrument_dates_with_an_imputed_group": 22,
+        "unranked_instrument_dates": 60,
+        "unranked_instruments_entering_a_portfolio": 0
+      },
+      "id": "missing_values_handled_by_documented_policy",
+      "passed": true,
+      "requirement": "Missing values stay missing with a reason code; instruments below the coverage minimum are unranked and never enter the portfolio; imputation is flagged."
+    }
+  ],
+  "schema_version": "1.0.0",
+  "sensitivity": {
+    "baseline": {
+      "active_total_return": 0.12321536033942948,
+      "annualised_return": 0.14505676082330154,
+      "annualised_volatility": 0.169178324506657,
+      "information_ratio": 0.1561276953390579,
+      "max_drawdown": -0.2853552440212078,
+      "mean_one_way_turnover": 0.13240338983050848,
+      "overrides": {},
+      "total_cost_paise": 608393632,
+      "total_return": 0.9568936803000001,
+      "tracking_error": 0.06525578614946205
+    },
+    "costs_doubled": {
+      "active_total_return": 0.043874923539429345,
+      "annualised_return": 0.13553456968104283,
+      "annualised_volatility": 0.16918542358771127,
+      "information_ratio": 0.028050576882476617,
+      "max_drawdown": -0.2858143573970039,
+      "mean_one_way_turnover": 0.13232566101694915,
+      "overrides": {
+        "simulation.cost_multiplier": "2"
+      },
+      "total_cost_paise": 1188833365,
+      "total_return": 0.8775532435,
+      "tracking_error": 0.06540086781671886
+    },
+    "equal_weighted": {
+      "active_total_return": 0.2970976532394294,
+      "annualised_return": 0.1648935689752411,
+      "annualised_volatility": 0.1720863126736468,
+      "information_ratio": 0.44845016752382216,
+      "max_drawdown": -0.30134265065866983,
+      "mean_one_way_turnover": 0.07099901694915255,
+      "overrides": {
+        "portfolio.weighting": "equal"
+      },
+      "total_cost_paise": 346597278,
+      "total_return": 1.1307759732,
+      "tracking_error": 0.06215058410446777
+    },
+    "no_retention_buffer": {
+      "active_total_return": 0.1467238079394293,
+      "annualised_return": 0.14781892487437576,
+      "annualised_volatility": 0.16781687597385883,
+      "information_ratio": 0.1924966152320997,
+      "max_drawdown": -0.28789578685491546,
+      "mean_one_way_turnover": 0.14696289830508477,
+      "overrides": {
+        "portfolio.buffer_rank": 20
+      },
+      "total_cost_paise": 666517546,
+      "total_return": 0.9804021278999999,
+      "tracking_error": 0.0642625142044399
+    },
+    "no_winsorisation": {
+      "active_total_return": 0.19845529893942948,
+      "annualised_return": 0.1538062365262205,
+      "annualised_volatility": 0.1692189465458352,
+      "information_ratio": 0.2732086461174145,
+      "max_drawdown": -0.2878904493932549,
+      "mean_one_way_turnover": 0.13795749152542375,
+      "overrides": {
+        "ranking.winsor_lower_quantile": 0.0,
+        "ranking.winsor_upper_quantile": 1.0
+      },
+      "total_cost_paise": 637088991,
+      "total_return": 1.0321336189,
+      "tracking_error": 0.06518829681873523
+    },
+    "top_15": {
+      "active_total_return": 0.17078812393942955,
+      "annualised_return": 0.1506194246740662,
+      "annualised_volatility": 0.16939918002972093,
+      "information_ratio": 0.22060619976527135,
+      "max_drawdown": -0.28172392669122515,
+      "mean_one_way_turnover": 0.1219512372881356,
+      "overrides": {
+        "portfolio.buffer_rank": 22,
+        "portfolio.top_n": 15
+      },
+      "total_cost_paise": 564648866,
+      "total_return": 1.0044664439000002,
+      "tracking_error": 0.06833750022184838
+    },
+    "top_30": {
+      "active_total_return": 0.15594383223942931,
+      "annualised_return": 0.1488951042814608,
+      "annualised_volatility": 0.16841256802847465,
+      "information_ratio": 0.2286426617216264,
+      "max_drawdown": -0.2945655666477499,
+      "mean_one_way_turnover": 0.1312119322033898,
+      "overrides": {
+        "portfolio.buffer_rank": 45,
+        "portfolio.top_n": 30
+      },
+      "total_cost_paise": 601505523,
+      "total_return": 0.9896221521999999,
+      "tracking_error": 0.058643680718359854
+    },
+    "turnover_cap_10pct": {
+      "active_total_return": 0.12457917583942946,
+      "annualised_return": 0.14521772630007068,
+      "annualised_volatility": 0.16901071012642208,
+      "information_ratio": 0.1598377270667757,
+      "max_drawdown": -0.2852459937231975,
+      "mean_one_way_turnover": 0.09722093220338983,
+      "overrides": {
+        "portfolio.turnover_cap": "0.10"
+      },
+      "total_cost_paise": 450683702,
+      "total_return": 0.9582574958000001,
+      "tracking_error": 0.06444138533553224
+    },
+    "turnover_uncapped": {
+      "active_total_return": 0.1823584214394296,
+      "annualised_return": 0.1519563812598348,
+      "annualised_volatility": 0.1693617581078808,
+      "information_ratio": 0.24729569087248368,
+      "max_drawdown": -0.2853552440212078,
+      "mean_one_way_turnover": 0.15034484745762713,
+      "overrides": {
+        "portfolio.turnover_cap": "1"
+      },
+      "total_cost_paise": 709334621,
+      "total_return": 1.0160367414000002,
+      "tracking_error": 0.06563150967980727
+    },
+    "universe_wide_zscores": {
+      "active_total_return": 0.27531977163942956,
+      "annualised_return": 0.16248154804695725,
+      "annualised_volatility": 0.16958519290631546,
+      "information_ratio": 0.38196898308678556,
+      "max_drawdown": -0.28556306672669185,
+      "mean_one_way_turnover": 0.1287197627118644,
+      "overrides": {
+        "ranking.neutralization": "universe"
+      },
+      "total_cost_paise": 592316489,
+      "total_return": 1.1089980916000002,
+      "tracking_error": 0.06640868110837266
+    }
+  },
+  "summary": {
+    "benchmark_total_return": 0.8336783199605706,
+    "final_nav_inr": "195689368.03",
+    "initial_capital_inr": "100000000.00",
+    "period": {
+      "end": "2024-12-31",
+      "start": "2020-01-01"
+    },
+    "rebalances": 60,
+    "scenario_checks_passed": 5,
+    "scenario_checks_total": 5,
+    "strategy_net_total_return": 0.9568936803000001
+  },
+  "trading_mode": "fixture",
+  "walk_forward": {
+    "folds": [
+      {
+        "fold": 1,
+        "selected_rank_in_test": 4,
+        "selected_variant": "turnover_uncapped",
+        "test": {
+          "baseline": {
+            "active_return": -0.024156100968294902,
+            "annualised_volatility": 0.16028507490642074,
+            "benchmark_return": 0.04674168117766797,
+            "information_ratio": -0.41040757554065527,
+            "max_drawdown": -0.1412697279166254,
+            "net_return": 0.02258558020937307,
+            "sharpe": 0.22067642564242135,
+            "tracking_error": 0.06446808273259955
+          },
+          "costs_doubled": {
+            "active_return": -0.03180862279617691,
+            "annualised_volatility": 0.16033588285332598,
+            "benchmark_return": 0.04674168117766797,
+            "information_ratio": -0.5289826537250374,
+            "max_drawdown": -0.14246284985885171,
+            "net_return": 0.01493305838149106,
+            "sharpe": 0.17324140450990813,
+            "tracking_error": 0.06437359177957336
+          },
+          "equal_weighted": {
+            "active_return": 0.02569107708849705,
+            "annualised_volatility": 0.16399487067065452,
+            "benchmark_return": 0.04674168117766797,
+            "information_ratio": 0.37337991943573146,
+            "max_drawdown": -0.1346901707806708,
+            "net_return": 0.07243275826616502,
+            "sharpe": 0.5131196149585615,
+            "tracking_error": 0.05977733880070079
+          },
+          "no_retention_buffer": {
+            "active_return": -0.00205060054969719,
+            "annualised_volatility": 0.16185755146841418,
+            "benchmark_return": 0.04674168117766797,
+            "information_ratio": -0.07272962316997049,
+            "max_drawdown": -0.13935551896396414,
+            "net_return": 0.04469108062797078,
+            "sharpe": 0.35382338679701675,
+            "tracking_error": 0.06270264728765196
+          },
+          "no_winsorisation": {
+            "active_return": 0.003167284097677525,
+            "annualised_volatility": 0.16120145070596337,
+            "benchmark_return": 0.04674168117766797,
+            "information_ratio": 0.006036830654034851,
+            "max_drawdown": -0.14044848613754524,
+            "net_return": 0.049908965275345496,
+            "sharpe": 0.3858942331727209,
+            "tracking_error": 0.06251347435734825
+          },
+          "top_15": {
+            "active_return": 0.009085647450420398,
+            "annualised_volatility": 0.16319674800608835,
+            "benchmark_return": 0.04674168117766797,
+            "information_ratio": 0.09480556156699313,
+            "max_drawdown": -0.13242279494798115,
+            "net_return": 0.05582732862808837,
+            "sharpe": 0.4180457002491831,
+            "tracking_error": 0.06744722297603739
+          },
+          "top_30": {
+            "active_return": 0.010400708850566653,
+            "annualised_volatility": 0.16503721493238632,
+            "benchmark_return": 0.04674168117766797,
+            "information_ratio": 0.13656522192212656,
+            "max_drawdown": -0.13701319310406057,
+            "net_return": 0.057142390028234624,
+            "sharpe": 0.42281391414880337,
+            "tracking_error": 0.058219096821708186
+          },
+          "turnover_cap_10pct": {
+            "active_return": -0.03537650877278553,
+            "annualised_volatility": 0.16076215509284808,
+            "benchmark_return": 0.04674168117766797,
+            "information_ratio": -0.5761431467428106,
+            "max_drawdown": -0.14386468326600266,
+            "net_return": 0.01136517240488244,
+            "sharpe": 0.15104699805446486,
+            "tracking_error": 0.06516902306821508
+          },
+          "turnover_uncapped": {
+            "active_return": 0.011073584207010656,
+            "annualised_volatility": 0.16258255867047525,
+            "benchmark_return": 0.04674168117766797,
+            "information_ratio": 0.12852968152140717,
+            "max_drawdown": -0.14086514376050718,
+            "net_return": 0.05781526538467863,
+            "sharpe": 0.43070352036257586,
+            "tracking_error": 0.06376389736363328
+          },
+          "universe_wide_zscores": {
+            "active_return": 0.014617655579397093,
+            "annualised_volatility": 0.1658393682827943,
+            "benchmark_return": 0.04674168117766797,
+            "information_ratio": 0.1834214767426319,
+            "max_drawdown": -0.14392032599996052,
+            "net_return": 0.061359336757065064,
+            "sharpe": 0.4458555433515959,
+            "tracking_error": 0.06602866208294184
+          }
+        },
+        "test_window": {
+          "end": "2022-12-30",
+          "start": "2022-01-03"
+        },
+        "train": {
+          "baseline": {
+            "active_return": 0.1956468617761713,
+            "annualised_volatility": 0.19199810239260118,
+            "benchmark_return": 0.2767710567238286,
+            "information_ratio": 1.0603941615644183,
+            "max_drawdown": -0.2853552440212078,
+            "net_return": 0.4724179184999999,
+            "sharpe": 1.1081006222626393,
+            "tracking_error": 0.0647134707117075
+          },
+          "costs_doubled": {
+            "active_return": 0.17104728347617137,
+            "annualised_volatility": 0.19196344859321998,
+            "benchmark_return": 0.2767710567238286,
+            "information_ratio": 0.9258623935689844,
+            "max_drawdown": -0.2858143573970039,
+            "net_return": 0.4478183402,
+            "sharpe": 1.0641733287194395,
+            "tracking_error": 0.06496748575435629
+          },
+          "equal_weighted": {
+            "active_return": 0.1828853560761714,
+            "annualised_volatility": 0.1970882810397672,
+            "benchmark_return": 0.2767710567238286,
+            "information_ratio": 1.0698936234395127,
+            "max_drawdown": -0.30134265065866983,
+            "net_return": 0.4596564128,
+            "sharpe": 1.0623456741879198,
+            "tracking_error": 0.06098218659230623
+          },
+          "no_retention_buffer": {
+            "active_return": 0.17354418267617144,
+            "annualised_volatility": 0.18987682253493451,
+            "benchmark_return": 0.2767710567238286,
+            "information_ratio": 0.9405186425171511,
+            "max_drawdown": -0.28789578685491546,
+            "net_return": 0.45031523940000007,
+            "sharpe": 1.0783471489286216,
+            "tracking_error": 0.0644556070134934
+          },
+          "no_winsorisation": {
+            "active_return": 0.16350259157617142,
+            "annualised_volatility": 0.19145389939356403,
+            "benchmark_return": 0.2767710567238286,
+            "information_ratio": 0.8782738214006975,
+            "max_drawdown": -0.2878904493932549,
+            "net_return": 0.44027364830000004,
+            "sharpe": 1.0527813843159666,
+            "tracking_error": 0.06538697797850339
+          },
+          "top_15": {
+            "active_return": 0.16503873747617148,
+            "annualised_volatility": 0.19073898625141347,
+            "benchmark_return": 0.2767710567238286,
+            "information_ratio": 0.8321502550758965,
+            "max_drawdown": -0.28172392669122515,
+            "net_return": 0.4418097942000001,
+            "sharpe": 1.0588372420957843,
+            "tracking_error": 0.06949479567256188
+          },
+          "top_30": {
+            "active_return": 0.15192691617617138,
+            "annualised_volatility": 0.18985396724736459,
+            "benchmark_return": 0.2767710567238286,
+            "information_ratio": 0.9083724112020429,
+            "max_drawdown": -0.2945655666477499,
+            "net_return": 0.4286979729,
+            "sharpe": 1.0387247918098457,
+            "tracking_error": 0.05842823024076226
+          },
+          "turnover_cap_10pct": {
+            "active_return": 0.19572950057617144,
+            "annualised_volatility": 0.1917011498559495,
+            "benchmark_return": 0.2767710567238286,
+            "information_ratio": 1.072104851318267,
+            "max_drawdown": -0.2852459937231975,
+            "net_return": 0.47250055730000007,
+            "sharpe": 1.1096660752052463,
+            "tracking_error": 0.06397959329390158
+          },
+          "turnover_uncapped": {
+            "active_return": 0.21153533307617134,
+            "annualised_volatility": 0.1920564703997593,
+            "benchmark_return": 0.2767710567238286,
+            "information_ratio": 1.1353899498415623,
+            "max_drawdown": -0.2853552440212078,
+            "net_return": 0.48830638979999996,
+            "sharpe": 1.1358984943680623,
+            "tracking_error": 0.06519806288036817
+          },
+          "universe_wide_zscores": {
+            "active_return": 0.13806135327617142,
+            "annualised_volatility": 0.1899154456762502,
+            "benchmark_return": 0.2767710567238286,
+            "information_ratio": 0.7315248188852949,
+            "max_drawdown": -0.28556306672669185,
+            "net_return": 0.41483241000000004,
+            "sharpe": 1.0126270025626956,
+            "tracking_error": 0.0658652680461305
+          }
+        },
+        "train_window": {
+          "end": "2021-12-31",
+          "start": "2020-01-01"
+        },
+        "variants_compared": 10
+      },
+      {
+        "fold": 2,
+        "selected_rank_in_test": 2,
+        "selected_variant": "equal_weighted",
+        "test": {
+          "baseline": {
+            "active_return": -0.15804589225352927,
+            "annualised_volatility": 0.14072023103321404,
+            "benchmark_return": 0.33278359630643517,
+            "information_ratio": -2.0705659229928086,
+            "max_drawdown": -0.10929057340605652,
+            "net_return": 0.1747377040529059,
+            "sharpe": 1.2333058594500692,
+            "tracking_error": 0.06381466613732081
+          },
+          "costs_doubled": {
+            "active_return": -0.1678222060423531,
+            "annualised_volatility": 0.14079952624845013,
+            "benchmark_return": 0.33278359630643517,
+            "information_ratio": -2.2002405969814736,
+            "max_drawdown": -0.10987931062063705,
+            "net_return": 0.16496139026408208,
+            "sharpe": 1.1723431523419225,
+            "tracking_error": 0.06391037339738562
+          },
+          "equal_weighted": {
+            "active_return": -0.10619657010426065,
+            "annualised_volatility": 0.140328567470794,
+            "benchmark_return": 0.33278359630643517,
+            "information_ratio": -1.3981205829377232,
+            "max_drawdown": -0.10232368784351709,
+            "net_return": 0.22658702620217452,
+            "sharpe": 1.5493179061995386,
+            "tracking_error": 0.06313475197412963
+          },
+          "no_retention_buffer": {
+            "active_return": -0.16373800422383322,
+            "annualised_volatility": 0.13974819681424422,
+            "benchmark_return": 0.33278359630643517,
+            "information_ratio": -2.188447240852919,
+            "max_drawdown": -0.10759826160703323,
+            "net_return": 0.16904559208260195,
+            "sharpe": 1.2055742164750707,
+            "tracking_error": 0.0626959303053241
+          },
+          "no_winsorisation": {
+            "active_return": -0.130794806981247,
+            "annualised_volatility": 0.1402080050520562,
+            "benchmark_return": 0.33278359630643517,
+            "information_ratio": -1.688163578978271,
+            "max_drawdown": -0.10663018257816959,
+            "net_return": 0.20198878932518816,
+            "sharpe": 1.4036179401368896,
+            "tracking_error": 0.06449913307071868
+          },
+          "top_15": {
+            "active_return": -0.1535013528227922,
+            "annualised_volatility": 0.14071276182264766,
+            "benchmark_return": 0.33278359630643517,
+            "information_ratio": -1.9849996811093964,
+            "max_drawdown": -0.11642901801490257,
+            "net_return": 0.17928224348364297,
+            "sharpe": 1.261262402657377,
+            "tracking_error": 0.06458834413257337
+          },
+          "top_30": {
+            "active_return": -0.1281327104592851,
+            "annualised_volatility": 0.13993366858207396,
+            "benchmark_return": 0.33278359630643517,
+            "information_ratio": -1.8414716319873135,
+            "max_drawdown": -0.10399685891237087,
+            "net_return": 0.20465088584715008,
+            "sharpe": 1.4221606838368235,
+            "tracking_error": 0.05792942715600148
+          },
+          "turnover_cap_10pct": {
+            "active_return": -0.13773181081951913,
+            "annualised_volatility": 0.13986757627624968,
+            "benchmark_return": 0.33278359630643517,
+            "information_ratio": -1.7977546714140638,
+            "max_drawdown": -0.10474100587314017,
+            "net_return": 0.19505178548691604,
+            "sharpe": 1.3646032379594604,
+            "tracking_error": 0.06386845375576398
+          },
+          "turnover_uncapped": {
+            "active_return": -0.17224483778774613,
+            "annualised_volatility": 0.13862670914398798,
+            "benchmark_return": 0.33278359630643517,
+            "information_ratio": -2.25343737824496,
+            "max_drawdown": -0.10477483017887002,
+            "net_return": 0.16053875851868904,
+            "sharpe": 1.160648798561669,
+            "tracking_error": 0.06425145715110409
+          },
+          "universe_wide_zscores": {
+            "active_return": -0.08027013656972537,
+            "annualised_volatility": 0.14280184246592004,
+            "benchmark_return": 0.33278359630643517,
+            "information_ratio": -1.0290115576367949,
+            "max_drawdown": -0.10258155073883202,
+            "net_return": 0.2525134597367098,
+            "sharpe": 1.6738875555074901,
+            "tracking_error": 0.06477024583995022
+          }
+        },
+        "test_window": {
+          "end": "2023-12-29",
+          "start": "2023-01-02"
+        },
+        "train": {
+          "baseline": {
+            "active_return": 0.019917778097242156,
+            "annualised_volatility": 0.15720389360717674,
+            "benchmark_return": 0.17105219732850685,
+            "information_ratio": 0.1010389799141143,
+            "max_drawdown": -0.1412697279166254,
+            "net_return": 0.190969975425749,
+            "sharpe": 0.6387265468018696,
+            "tracking_error": 0.06416840449747929
+          },
+          "costs_doubled": {
+            "active_return": 0.001966309547239309,
+            "annualised_volatility": 0.15730217564222945,
+            "benchmark_return": 0.17105219732850685,
+            "information_ratio": -0.01801773172623492,
+            "max_drawdown": -0.14246284985885171,
+            "net_return": 0.17301850687574616,
+            "sharpe": 0.5897488475831433,
+            "tracking_error": 0.06427075198188051
+          },
+          "equal_weighted": {
+            "active_return": 0.11183599359720509,
+            "annualised_volatility": 0.15999704168964612,
+            "benchmark_return": 0.17105219732850685,
+            "information_ratio": 0.7359127024670938,
+            "max_drawdown": -0.1346901707806708,
+            "net_return": 0.28288819092571194,
+            "sharpe": 0.8646420856791828,
+            "tracking_error": 0.06035143258944059
+          },
+          "no_retention_buffer": {
+            "active_return": 0.04403961692995351,
+            "annualised_volatility": 0.157766705076226,
+            "benchmark_return": 0.17105219732850685,
+            "information_ratio": 0.26458878765044136,
+            "max_drawdown": -0.13935551896396414,
+            "net_return": 0.21509181425846036,
+            "sharpe": 0.7010816979790899,
+            "tracking_error": 0.06304333472764265
+          },
+          "no_winsorisation": {
+            "active_return": 0.047708452658626666,
+            "annualised_volatility": 0.1577501149167578,
+            "benchmark_return": 0.17105219732850685,
+            "information_ratio": 0.2904906961970249,
+            "max_drawdown": -0.14044848613754524,
+            "net_return": 0.21876064998713352,
+            "sharpe": 0.710776329876073,
+            "tracking_error": 0.06264661134393097
+          },
+          "top_15": {
+            "active_return": 0.027397413421467176,
+            "annualised_volatility": 0.15828769805320325,
+            "benchmark_return": 0.17105219732850685,
+            "information_ratio": 0.14390640072661331,
+            "max_drawdown": -0.13242279494798115,
+            "net_return": 0.19844961074997403,
+            "sharpe": 0.6553876621651631,
+            "tracking_error": 0.06819025667147009
+          },
+          "top_30": {
+            "active_return": 0.0763025763457661,
+            "annualised_volatility": 0.15847180915001297,
+            "benchmark_return": 0.17105219732850685,
+            "information_ratio": 0.516818569923799,
+            "max_drawdown": -0.13701319310406057,
+            "net_return": 0.24735477367427294,
+            "sharpe": 0.7820506373378109,
+            "tracking_error": 0.05805942572049765
+          },
+          "turnover_cap_10pct": {
+            "active_return": 0.007533654672302159,
+            "annualised_volatility": 0.1568122963957347,
+            "benchmark_return": 0.17105219732850685,
+            "information_ratio": 0.018004160539028046,
+            "max_drawdown": -0.14386468326600266,
+            "net_return": 0.178585852000809,
+            "sharpe": 0.6063325668266543,
+            "tracking_error": 0.06407475687235152
+          },
+          "turnover_uncapped": {
+            "active_return": 0.07358894842257979,
+            "annualised_volatility": 0.15835124489286428,
+            "benchmark_return": 0.17105219732850685,
+            "information_ratio": 0.4499569901107939,
+            "max_drawdown": -0.14086514376050718,
+            "net_return": 0.24464114575108664,
+            "sharpe": 0.7755887471264076,
+            "tracking_error": 0.06420314450692571
+          },
+          "universe_wide_zscores": {
+            "active_return": 0.06464294995087028,
+            "annualised_volatility": 0.15891162527767289,
+            "benchmark_return": 0.17105219732850685,
+            "information_ratio": 0.3865628017949962,
+            "max_drawdown": -0.14392032599996052,
+            "net_return": 0.23569514727937713,
+            "sharpe": 0.7505105891103558,
+            "tracking_error": 0.065547091990214
+          }
+        },
+        "train_window": {
+          "end": "2022-12-30",
+          "start": "2021-01-01"
+        },
+        "variants_compared": 10
+      },
+      {
+        "fold": 3,
+        "selected_rank_in_test": 2,
+        "selected_variant": "universe_wide_zscores",
+        "test": {
+          "baseline": {
+            "active_return": 0.07689417806512266,
+            "annualised_volatility": 0.15478490936816275,
+            "benchmark_return": 0.029463526279777774,
+            "information_ratio": 1.0388047076310591,
+            "max_drawdown": -0.08251561494784776,
+            "net_return": 0.10635770434490044,
+            "sharpe": 0.7352217426682727,
+            "tracking_error": 0.067900777490443
+          },
+          "costs_doubled": {
+            "active_return": 0.06734105860598127,
+            "annualised_volatility": 0.15478865626662394,
+            "benchmark_return": 0.029463526279777774,
+            "information_ratio": 0.9071724435117386,
+            "max_drawdown": -0.08580691476927949,
+            "net_return": 0.09680458488575905,
+            "sharpe": 0.6787147895665526,
+            "tracking_error": 0.06811468669678739
+          },
+          "equal_weighted": {
+            "active_return": 0.08027001655334098,
+            "annualised_volatility": 0.15455675332653301,
+            "benchmark_return": 0.029463526279777774,
+            "information_ratio": 1.1229950221612597,
+            "max_drawdown": -0.10423447514910811,
+            "net_return": 0.10973354283311876,
+            "sharpe": 0.755928748894729,
+            "tracking_error": 0.06551080657351581
+          },
+          "no_retention_buffer": {
+            "active_return": 0.08861327985095024,
+            "annualised_volatility": 0.15193292050675505,
+            "benchmark_return": 0.029463526279777774,
+            "information_ratio": 1.217366904688775,
+            "max_drawdown": -0.07640167281179167,
+            "net_return": 0.11807680613072802,
+            "sharpe": 0.8160870659277386,
+            "tracking_error": 0.06631107475301191
+          },
+          "no_winsorisation": {
+            "active_return": 0.0885709209719101,
+            "annualised_volatility": 0.15596641916777362,
+            "benchmark_return": 0.029463526279777774,
+            "information_ratio": 1.20081008751704,
+            "max_drawdown": -0.08503392116119479,
+            "net_return": 0.11803444725168788,
+            "sharpe": 0.7986831089235836,
+            "tracking_error": 0.06770609432602101
+          },
+          "top_15": {
+            "active_return": 0.08709157630406761,
+            "annualised_volatility": 0.15621876663559942,
+            "benchmark_return": 0.029463526279777774,
+            "information_ratio": 1.1421381352678204,
+            "max_drawdown": -0.0903538266824836,
+            "net_return": 0.11655510258384538,
+            "sharpe": 0.7891125067092277,
+            "tracking_error": 0.07005159583481597
+          },
+          "top_30": {
+            "active_return": 0.06407852211361464,
+            "annualised_volatility": 0.15171781281356617,
+            "benchmark_return": 0.029463526279777774,
+            "information_ratio": 0.9739225102258283,
+            "max_drawdown": -0.09565360600261219,
+            "net_return": 0.09354204839339242,
+            "sharpe": 0.6695555063926145,
+            "tracking_error": 0.05987941841298516
+          },
+          "turnover_cap_10pct": {
+            "active_return": 0.07085800299361034,
+            "annualised_volatility": 0.15482770703869322,
+            "benchmark_return": 0.029463526279777774,
+            "information_ratio": 1.0044071989102628,
+            "max_drawdown": -0.08786352492915661,
+            "net_return": 0.10032152927338811,
+            "sharpe": 0.6994132524899477,
+            "tracking_error": 0.06473765493766892
+          },
+          "turnover_uncapped": {
+            "active_return": 0.07394571545163875,
+            "annualised_volatility": 0.15520485626626795,
+            "benchmark_return": 0.029463526279777774,
+            "information_ratio": 0.9851443265397346,
+            "max_drawdown": -0.08223753292690106,
+            "net_return": 0.10340924173141652,
+            "sharpe": 0.7163147509124497,
+            "tracking_error": 0.0689340055378223
+          },
+          "universe_wide_zscores": {
+            "active_return": 0.091848140084686,
+            "annualised_volatility": 0.15454728689386457,
+            "benchmark_return": 0.029463526279777774,
+            "information_ratio": 1.2104939369962022,
+            "max_drawdown": -0.09715378676311315,
+            "net_return": 0.12131166636446378,
+            "sharpe": 0.8236850811243432,
+            "tracking_error": 0.06942018334739798
+          }
+        },
+        "test_window": {
+          "end": "2024-12-31",
+          "start": "2024-01-01"
+        },
+        "train": {
+          "baseline": {
+            "active_return": -0.19381030555104872,
+            "annualised_volatility": 0.15075079053444349,
+            "benchmark_return": 0.3950801422438164,
+            "information_ratio": -1.2341517599861607,
+            "max_drawdown": -0.1412697279166254,
+            "net_return": 0.20126983669276766,
+            "sharpe": 0.6920169177435407,
+            "tracking_error": 0.06416473380628816
+          },
+          "costs_doubled": {
+            "active_return": -0.2127223155267377,
+            "annualised_volatility": 0.1508138533997857,
+            "benchmark_return": 0.3950801422438164,
+            "information_ratio": -1.3594095470239584,
+            "max_drawdown": -0.14246284985885171,
+            "net_return": 0.18235782671707867,
+            "sharpe": 0.638422582366857,
+            "tracking_error": 0.06416620143347916
+          },
+          "equal_weighted": {
+            "active_return": -0.07964803448032565,
+            "annualised_volatility": 0.15254889166533592,
+            "benchmark_return": 0.3950801422438164,
+            "information_ratio": -0.5342641699989308,
+            "max_drawdown": -0.1346901707806708,
+            "net_return": 0.31543210776349073,
+            "sharpe": 0.9875339176693065,
+            "tracking_error": 0.06151247602250345
+          },
+          "no_retention_buffer": {
+            "active_return": -0.17378863934767708,
+            "annualised_volatility": 0.15111794184302746,
+            "benchmark_return": 0.3950801422438164,
+            "information_ratio": -1.1270330572005676,
+            "max_drawdown": -0.13935551896396414,
+            "net_return": 0.2212915028961393,
+            "sharpe": 0.7461789412491424,
+            "tracking_error": 0.06277552399099802
+          },
+          "no_winsorisation": {
+            "active_return": -0.13310133617084263,
+            "annualised_volatility": 0.1509982446546351,
+            "benchmark_return": 0.3950801422438164,
+            "information_ratio": -0.8521040522628465,
+            "max_drawdown": -0.14044848613754524,
+            "net_return": 0.26197880607297375,
+            "sharpe": 0.8567462941965096,
+            "tracking_error": 0.06354145352002571
+          },
+          "top_15": {
+            "active_return": -0.14996172140794273,
+            "annualised_volatility": 0.15227795483759338,
+            "benchmark_return": 0.3950801422438164,
+            "information_ratio": -0.9193024632437714,
+            "max_drawdown": -0.13242279494798115,
+            "net_return": 0.24511842083587365,
+            "sharpe": 0.8060247202197818,
+            "tracking_error": 0.06610590426471559
+          },
+          "top_30": {
+            "active_return": -0.12159262562973017,
+            "annualised_volatility": 0.15292638415463028,
+            "benchmark_return": 0.3950801422438164,
+            "information_ratio": -0.8472079721633488,
+            "max_drawdown": -0.13701319310406057,
+            "net_return": 0.2734875166140862,
+            "sharpe": 0.8779654921959807,
+            "tracking_error": 0.05812861782839186
+          },
+          "turnover_cap_10pct": {
+            "active_return": -0.18644638718207895,
+            "annualised_volatility": 0.1506381349987073,
+            "benchmark_return": 0.3950801422438164,
+            "information_ratio": -1.1798521021902104,
+            "max_drawdown": -0.14386468326600266,
+            "net_return": 0.20863375506173742,
+            "sharpe": 0.7130040980290009,
+            "tracking_error": 0.06450427884505154
+          },
+          "turnover_uncapped": {
+            "active_return": -0.16744452741216387,
+            "annualised_volatility": 0.15097910591688007,
+            "benchmark_return": 0.3950801422438164,
+            "information_ratio": -1.062641722603537,
+            "max_drawdown": -0.14086514376050718,
+            "net_return": 0.2276356148316525,
+            "sharpe": 0.7641420355860188,
+            "tracking_error": 0.06412475041530341
+          },
+          "universe_wide_zscores": {
+            "active_return": -0.06571328733836501,
+            "annualised_volatility": 0.15470459450246918,
+            "benchmark_return": 0.3950801422438164,
+            "information_ratio": -0.41584323404656254,
+            "max_drawdown": -0.14392032599996052,
+            "net_return": 0.32936685490545137,
+            "sharpe": 1.010449783125057,
+            "tracking_error": 0.06538495851205171
+          }
+        },
+        "train_window": {
+          "end": "2023-12-29",
+          "start": "2022-01-03"
+        },
+        "variants_compared": 10
+      }
+    ],
+    "limitations": [
+      "Variants are continuous simulations; a test window inherits positions built earlier.",
+      "Stitched returns ignore the cost of switching variants between folds.",
+      "Results describe a synthetic dataset with planted factor premia."
+    ],
+    "selection_metric": "information_ratio",
+    "step_months": 12,
+    "stitched_out_of_sample_return": {
+      "baseline": 0.3290341388221838,
+      "benchmark": 0.4361841226772132,
+      "selected": 0.45490466867785506
+    },
+    "test_months": 12,
+    "train_months": 24
+  }
+}

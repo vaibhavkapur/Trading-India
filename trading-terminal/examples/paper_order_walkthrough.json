@@ -1,0 +1,55 @@
+{
+  "schema_version": "v1",
+  "description": "Exact fixture-explained paper order preview, approval seal, mutation rejection, and submission example (all synthetic values).",
+  "fixture_clock_utc": "2026-11-27T04:45:00Z",
+  "ist_session": "OPEN (2026-11-27 10:15:00 IST)",
+  "request_preview": {
+    "schema_version": "v1",
+    "account_id": "acc-zerodha-01",
+    "instrument_id": "NSE:CASH:FIXCO",
+    "side": "BUY",
+    "order_type": "LIMIT",
+    "product": "CNC",
+    "quantity": 20,
+    "limit_price_paise": 12550,
+    "execution_mode": "paper"
+  },
+  "exact_paise_derivation": {
+    "gross_value_paise": 251000,
+    "gross_value_explanation": "20 shares * 12550 paise (INR 125.50) = 251,000 paise (INR 2,510.00)",
+    "brokerage_paise": 0,
+    "stt_paise": 251,
+    "stt_explanation": "round(251000 * 10 / 10000) = 251 paise (0.10% CNC STT)",
+    "exchange_txn_paise": 8,
+    "exchange_txn_explanation": "round(251000 * 30 / 1000000) = 8 paise (0.0030% NSE txn)",
+    "sebi_charges_paise": 0,
+    "stamp_duty_paise": 38,
+    "stamp_duty_explanation": "round(251000 * 150 / 1000000) = 38 paise (0.015% CNC buy stamp duty)",
+    "gst_paise": 1,
+    "gst_explanation": "round((0 + 8 + 0) * 18 / 100) = 1 paise (18% GST on brokerage + exchange + SEBI)",
+    "total_charges_paise": 298,
+    "margin_required_paise": 251000,
+    "available_margin_before_paise": 25000000,
+    "post_trade_margin_paise": 24748702
+  },
+  "failure_scenario_examples": [
+    {
+      "scenario": "Stale quote paper action blocked",
+      "instrument_id": "NSE:CASH:STALECO",
+      "quote_as_of": "2026-11-27T04:42:10Z",
+      "age_ms": 170000,
+      "expected_freshness": "STALE",
+      "expected_error_code": "STALE_INPUT"
+    },
+    {
+      "scenario": "Post-approval term mutation rejected",
+      "mutated_field": "quantity (20 -> 25)",
+      "expected_error_code": "PREVIEW_TERMS_MUTATED"
+    },
+    {
+      "scenario": "Live write permanently blocked",
+      "execution_mode": "live",
+      "expected_error_code": "LIVE_WRITE_UNAVAILABLE"
+    }
+  ]
+}

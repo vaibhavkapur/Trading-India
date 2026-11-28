@@ -1,0 +1,23 @@
+name: Options backtesting fixture checks
+on:
+  push:
+    paths: ['options-backtesting-engine/**', '.github/workflows/options-backtesting-engine.yml']
+  pull_request:
+    paths: ['options-backtesting-engine/**', '.github/workflows/options-backtesting-engine.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: options-backtesting-engine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Provision hash-locked wheels
+        run: docker run --rm -v "$PWD:/work" -w /work python:3.12 python -m pip download --only-binary=:all: --require-hashes -r requirements.lock -d build/wheels
+      - name: Install, scan, test and replay offline
+        run: docker run --rm --network none -e PIP_NO_INDEX=1 -v "$PWD:/work" -w /work python:3.12 make setup WHEELHOUSE=build/wheels ci

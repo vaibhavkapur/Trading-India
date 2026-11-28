@@ -1,0 +1,2 @@
+trade_id,order_id,exchange_order_id,broker,account_ref,exchange,segment,symbol,isin,side,quantity,instrument_unit,currency,price,brokerage,stt,exchange_txn_fee,sebi_charge,stamp_duty,gst,total_charges,trade_date,trade_time_utc
+TRD-REDACT-001,ORD-R1,EXORD-R1,UPSTOX,REDACTED_USER_01,NSE,EQ,INFY,INE009A01021,BUY,10,SHARES,INR,1845.0000,20.0000,18.4500,0.6000,0.0200,2.7700,3.7100,45.5500,2026-11-25,2026-11-25T06:00:00Z

@@ -1,0 +1,25 @@
+name: Portfolio Intelligence Agent CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portfolio-intelligence-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv and dependencies
+        run: |
+          python -m pip install uv
+          make setup
+      - name: Run full offline verification suite
+        env:
+          TRADING_MODE: fixture
+        run: make check

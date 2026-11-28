@@ -1,0 +1,29 @@
+{
+  "schema_version": "cbpr.risk_config.v1",
+  "config_id": "fixture-default-v1",
+  "base_currency": "INR",
+  "valuation": {
+    "quote_stale_after_seconds": 120,
+    "snapshot_stale_after_seconds": 300,
+    "risk_free_rate": "0.065",
+    "expiry_time_ist": "15:30:00"
+  },
+  "limits": {
+    "max_gross_notional": "15000000",
+    "max_abs_net_delta_exposure": "2500000",
+    "max_underlying_share": "0.30",
+    "max_sector_share": "0.40",
+    "max_stress_loss": "250000"
+  },
+  "historical": {
+    "enabled": true,
+    "lookback_observations": 250,
+    "confidence_levels": ["0.95", "0.99"],
+    "max_history_age_days": 5,
+    "trading_days_per_year": 252
+  },
+  "input_bounds": {
+    "max_positions_per_snapshot": 5000,
+    "max_input_file_bytes": 5000000
+  }
+}

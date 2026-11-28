@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "workload": "one 50-unit short and both orderings of a 50-unit vertical",
+  "seed": null,
+  "generation": "fixed grid and fixed synthetic snapshots; no randomness",
+  "environment": {
+    "python": "3.12.14",
+    "os": "Darwin",
+    "arch": "arm64"
+  },
+  "unit": "INR paise",
+  "max_absolute_error_paise": 0,
+  "checks": [
+    {
+      "metric": "naked_final",
+      "expected_paise": 6500000,
+      "observed_paise": 6500000
+    },
+    {
+      "metric": "spread_final",
+      "expected_paise": 1475000,
+      "observed_paise": 1475000
+    },
+    {
+      "metric": "short_first_peak",
+      "expected_paise": 6500000,
+      "observed_paise": 6500000
+    },
+    {
+      "metric": "long_first_peak",
+      "expected_paise": 1475000,
+      "observed_paise": 1475000
+    },
+    {
+      "metric": "ranked_spread",
+      "expected_paise": 1475000,
+      "observed_paise": 1475000
+    },
+    {
+      "metric": "preview_minus_model",
+      "expected_paise": 125000,
+      "observed_paise": 125000
+    },
+    {
+      "metric": "reported_addon_difference",
+      "expected_paise": 125000,
+      "observed_paise": 125000
+    }
+  ],
+  "missing_preview_observed": true,
+  "live_broker_checks": "unverified",
+  "model_validation": "numerical fixture agreement only"
+}

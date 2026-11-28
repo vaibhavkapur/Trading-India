@@ -1,0 +1,124 @@
+{
+  "schema_version": "v1",
+  "source": "synthetic_instrument_master",
+  "effective_from": "2026-11-01",
+  "effective_until": "2026-11-30",
+  "observed_at": "2026-11-27T03:45:00Z",
+  "max_order_quantity": 1000,
+  "instruments": [
+    {
+      "instrument_id": "NSE:CASH:FIXCO",
+      "symbol": "FIXCO",
+      "name": "Fixture Industries Ltd (Synthetic)",
+      "exchange": "NSE",
+      "segment": "NSE_EQ",
+      "isin": "INE000F01001",
+      "lot_size": 1,
+      "tick_size_paise": 5,
+      "allowed_products": ["CNC", "MIS"],
+      "lower_circuit_paise": 11250,
+      "upper_circuit_paise": 13750,
+      "tokens": {
+        "zerodha": "NSE:FIXCO",
+        "groww": "NSE-FIXCO",
+        "upstox": "NSE_EQ|INE000F01001",
+        "dhan": "900001"
+      }
+    },
+    {
+      "instrument_id": "BSE:CASH:FIXCO",
+      "symbol": "FIXCO",
+      "name": "Fixture Industries Ltd BSE (Synthetic)",
+      "exchange": "BSE",
+      "segment": "BSE_EQ",
+      "isin": "INE000F01001",
+      "lot_size": 5,
+      "tick_size_paise": 10,
+      "allowed_products": ["CNC"],
+      "lower_circuit_paise": 11250,
+      "upper_circuit_paise": 13750,
+      "tokens": {
+        "zerodha": "BSE:FIXCO",
+        "groww": "BSE-FIXCO",
+        "upstox": "BSE_EQ|INE000F01001",
+        "dhan": "990001"
+      }
+    },
+    {
+      "instrument_id": "NSE:CASH:SYNTHBANK",
+      "symbol": "SYNTHBANK",
+      "name": "Synthetic Bharat Bank Ltd",
+      "exchange": "NSE",
+      "segment": "NSE_EQ",
+      "isin": "INE000S01002",
+      "lot_size": 1,
+      "tick_size_paise": 5,
+      "allowed_products": ["CNC", "MIS"],
+      "lower_circuit_paise": 135000,
+      "upper_circuit_paise": 165000,
+      "tokens": {
+        "zerodha": "NSE:SYNTHBANK",
+        "groww": "NSE-SYNTHBANK",
+        "upstox": "NSE_EQ|INE000S01002",
+        "dhan": "900002"
+      }
+    },
+    {
+      "instrument_id": "NSE:CASH:INDTECH",
+      "symbol": "INDTECH",
+      "name": "Indus Synthetic Technologies Ltd",
+      "exchange": "NSE",
+      "segment": "NSE_EQ",
+      "isin": "INE000I01003",
+      "lot_size": 2,
+      "tick_size_paise": 5,
+      "allowed_products": ["CNC", "MIS"],
+      "lower_circuit_paise": 297000,
+      "upper_circuit_paise": 363000,
+      "tokens": {
+        "zerodha": "NSE:INDTECH",
+        "groww": "NSE-INDTECH",
+        "upstox": "NSE_EQ|INE000I01003",
+        "dhan": "900003"
+      }
+    },
+    {
+      "instrument_id": "NSE:CASH:STALECO",
+      "symbol": "STALECO",
+      "name": "Stale Feed Corp (Synthetic Test)",
+      "exchange": "NSE",
+      "segment": "NSE_EQ",
+      "isin": "INE000T01004",
+      "lot_size": 1,
+      "tick_size_paise": 5,
+      "allowed_products": ["CNC", "MIS"],
+      "lower_circuit_paise": 45000,
+      "upper_circuit_paise": 55000,
+      "tokens": {
+        "zerodha": "NSE:STALECO",
+        "groww": "NSE-STALECO",
+        "upstox": "NSE_EQ|INE000T01004",
+        "dhan": "900004"
+      }
+    },
+    {
+      "instrument_id": "BSE:CASH:NOQUOTE",
+      "symbol": "NOQUOTE",
+      "name": "Unpriced Illiquid Ltd (Synthetic Test)",
+      "exchange": "BSE",
+      "segment": "BSE_EQ",
+      "isin": "INE000U01005",
+      "lot_size": 10,
+      "tick_size_paise": 25,
+      "allowed_products": ["CNC"],
+      "lower_circuit_paise": 8000,
+      "upper_circuit_paise": 12000,
+      "tokens": {
+        "zerodha": "BSE:NOQUOTE",
+        "groww": "BSE-NOQUOTE",
+        "upstox": "BSE_EQ|INE000U01005",
+        "dhan": "990005"
+      }
+    }
+  ]
+}

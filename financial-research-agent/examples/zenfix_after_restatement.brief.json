@@ -1,0 +1,1875 @@
+{
+  "schema_version": 1,
+  "brief_id": "brf_94c5a9e2438b39e033579ceb",
+  "mode": "fixture",
+  "request": {
+    "issuer_id": "iss-zenfix",
+    "as_of": "2025-06-30T12:30:00Z",
+    "periods": [
+      {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      {
+        "kind": "year",
+        "end": "2025-03-31",
+        "key": "year:2025-03-31",
+        "label": "FY2024-25"
+      }
+    ],
+    "basis": "consolidated",
+    "metrics": [
+      "revenue_from_operations",
+      "total_income",
+      "profit_before_tax",
+      "net_profit",
+      "eps_basic",
+      "eps_diluted"
+    ],
+    "topics": []
+  },
+  "issuer": {
+    "issuer_id": "iss-zenfix",
+    "name": "Zentara Fixture Industries Limited",
+    "instruments": [
+      {
+        "exchange": "BSE",
+        "symbol": "599001",
+        "series": "A",
+        "isin": "ZZSYN0000011"
+      },
+      {
+        "exchange": "NSE",
+        "symbol": "ZENFIX",
+        "series": "EQ",
+        "isin": "ZZSYN0000011"
+      }
+    ]
+  },
+  "claims": [
+    {
+      "schema_version": 1,
+      "claim_id": "clm_d0c4ef8b8be93c80df7c",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Revenue from operations (consolidated, Q4 FY2024-25): ₹13,22,10,85,000 (reported as 1,32,210.85 in ₹ lakh)",
+      "label": "Revenue from operations",
+      "metric": "revenue_from_operations",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "13221085000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_3d460a41ec5c2c1f4cf9"
+      ],
+      "observations": [
+        {
+          "value": "13221085000",
+          "unit": "INR",
+          "reported_text": "1,32,210.85",
+          "reported_scale": "lakh",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_3d460a41ec5c2c1f4cf9",
+          "evidence_id": "ev_3d460a41ec5c2c1f4cf9"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_78667f35b3f9414d73d4",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Total income (consolidated, Q4 FY2024-25): ₹13,40,36,03,000 (reported as 1,34,036.03 in ₹ lakh)",
+      "label": "Total income",
+      "metric": "total_income",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "13403603000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_a1c29c8deceeffa49770"
+      ],
+      "observations": [
+        {
+          "value": "13403603000",
+          "unit": "INR",
+          "reported_text": "1,34,036.03",
+          "reported_scale": "lakh",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_a1c29c8deceeffa49770",
+          "evidence_id": "ev_a1c29c8deceeffa49770"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_af22d78fb59ec5d78384",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Profit before tax (consolidated, Q4 FY2024-25): ₹1,87,33,11,000 (reported as 18,733.11 in ₹ lakh)",
+      "label": "Profit before tax",
+      "metric": "profit_before_tax",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "1873311000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_ba25a26fdaa7c3a5b882"
+      ],
+      "observations": [
+        {
+          "value": "1873311000",
+          "unit": "INR",
+          "reported_text": "18,733.11",
+          "reported_scale": "lakh",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_ba25a26fdaa7c3a5b882",
+          "evidence_id": "ev_ba25a26fdaa7c3a5b882"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_13abb075de46b00c844a",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Net profit (consolidated, Q4 FY2024-25): ₹1,40,17,99,000 (reported as 14,017.99 in ₹ lakh)",
+      "label": "Net profit",
+      "metric": "net_profit",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "1401799000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_00c66620b664d23a8e54"
+      ],
+      "observations": [
+        {
+          "value": "1401799000",
+          "unit": "INR",
+          "reported_text": "14,017.99",
+          "reported_scale": "lakh",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_00c66620b664d23a8e54",
+          "evidence_id": "ev_00c66620b664d23a8e54"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_9fce38186463b8aa91f2",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Basic EPS (consolidated, Q4 FY2024-25): ₹11.68 per share (reported as 11.68)",
+      "label": "Basic EPS",
+      "metric": "eps_basic",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "11.68",
+      "unit": "INR_per_share",
+      "evidence_ids": [
+        "ev_04f96762dba4c2866272"
+      ],
+      "observations": [
+        {
+          "value": "11.68",
+          "unit": "INR_per_share",
+          "reported_text": "11.68",
+          "reported_scale": "unit",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_04f96762dba4c2866272",
+          "evidence_id": "ev_04f96762dba4c2866272"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_0ac65da0e7689d67e1ca",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Diluted EPS (consolidated, Q4 FY2024-25): ₹11.54 per share (reported as 11.54)",
+      "label": "Diluted EPS",
+      "metric": "eps_diluted",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "11.54",
+      "unit": "INR_per_share",
+      "evidence_ids": [
+        "ev_081cbe9b4f0594bf1297"
+      ],
+      "observations": [
+        {
+          "value": "11.54",
+          "unit": "INR_per_share",
+          "reported_text": "11.54",
+          "reported_scale": "unit",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_081cbe9b4f0594bf1297",
+          "evidence_id": "ev_081cbe9b4f0594bf1297"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_fbcdf27328a6f7954a9a",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Revenue from operations (consolidated, FY2024-25): ₹51,16,08,03,000 (reported as 5,11,608.03 in ₹ lakh)",
+      "label": "Revenue from operations",
+      "metric": "revenue_from_operations",
+      "basis": "consolidated",
+      "period": {
+        "kind": "year",
+        "end": "2025-03-31",
+        "key": "year:2025-03-31",
+        "label": "FY2024-25"
+      },
+      "value": "51160803000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_c79384c6d1b1eae706be",
+        "ev_7bcb1ba9a3bf05370b7a"
+      ],
+      "observations": [
+        {
+          "value": "51160803000",
+          "unit": "INR",
+          "reported_text": "5,11,608.03",
+          "reported_scale": "lakh",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_c79384c6d1b1eae706be",
+          "evidence_id": "ev_c79384c6d1b1eae706be"
+        },
+        {
+          "value": "51161000000",
+          "unit": "INR",
+          "reported_text": "5,116.1",
+          "reported_scale": "crore",
+          "version_id": "zenfix-presentation-fy2025-q4@1",
+          "fact_id": "fact_7bcb1ba9a3bf05370b7a",
+          "evidence_id": "ev_7bcb1ba9a3bf05370b7a"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_2e74b4b6898d68aaac32",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Total income (consolidated, FY2024-25): ₹51,88,78,42,000 (reported as 5,18,878.42 in ₹ lakh)",
+      "label": "Total income",
+      "metric": "total_income",
+      "basis": "consolidated",
+      "period": {
+        "kind": "year",
+        "end": "2025-03-31",
+        "key": "year:2025-03-31",
+        "label": "FY2024-25"
+      },
+      "value": "51887842000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_d730684ee6de12ee9831",
+        "ev_7f4af4e4d12f99753c2a"
+      ],
+      "observations": [
+        {
+          "value": "51887842000",
+          "unit": "INR",
+          "reported_text": "5,18,878.42",
+          "reported_scale": "lakh",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_d730684ee6de12ee9831",
+          "evidence_id": "ev_d730684ee6de12ee9831"
+        },
+        {
+          "value": "51888000000",
+          "unit": "INR",
+          "reported_text": "5,188.8",
+          "reported_scale": "crore",
+          "version_id": "zenfix-presentation-fy2025-q4@1",
+          "fact_id": "fact_7f4af4e4d12f99753c2a",
+          "evidence_id": "ev_7f4af4e4d12f99753c2a"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_1e8649852c6629cdc4fc",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Profit before tax (consolidated, FY2024-25): ₹7,11,78,30,000 (reported as 71,178.30 in ₹ lakh)",
+      "label": "Profit before tax",
+      "metric": "profit_before_tax",
+      "basis": "consolidated",
+      "period": {
+        "kind": "year",
+        "end": "2025-03-31",
+        "key": "year:2025-03-31",
+        "label": "FY2024-25"
+      },
+      "value": "7117830000",
+      "unit": "INR",
+      "evidence_ids": [
+        "ev_eb02a9ec04d5bc872e27",
+        "ev_46e7fce839dda14264b3"
+      ],
+      "observations": [
+        {
+          "value": "7117830000",
+          "unit": "INR",
+          "reported_text": "71,178.30",
+          "reported_scale": "lakh",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_eb02a9ec04d5bc872e27",
+          "evidence_id": "ev_eb02a9ec04d5bc872e27"
+        },
+        {
+          "value": "7118000000",
+          "unit": "INR",
+          "reported_text": "711.8",
+          "reported_scale": "crore",
+          "version_id": "zenfix-presentation-fy2025-q4@1",
+          "fact_id": "fact_46e7fce839dda14264b3",
+          "evidence_id": "ev_46e7fce839dda14264b3"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_77e16d398a0bbf15d4dc",
+      "kind": "reported",
+      "status": "contradiction",
+      "statement": "Net profit (consolidated, FY2024-25): sources disagree (₹5,32,62,74,000 vs ₹5,36,80,00,000)",
+      "label": "Net profit",
+      "metric": "net_profit",
+      "basis": "consolidated",
+      "period": {
+        "kind": "year",
+        "end": "2025-03-31",
+        "key": "year:2025-03-31",
+        "label": "FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [
+        "ev_c2ea7b1f0095d5a478ac",
+        "ev_5706be410e17c3ee0b2b"
+      ],
+      "observations": [
+        {
+          "value": "5326274000",
+          "unit": "INR",
+          "reported_text": "53,262.74",
+          "reported_scale": "lakh",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_c2ea7b1f0095d5a478ac",
+          "evidence_id": "ev_c2ea7b1f0095d5a478ac"
+        },
+        {
+          "value": "5368000000",
+          "unit": "INR",
+          "reported_text": "536.8",
+          "reported_scale": "crore",
+          "version_id": "zenfix-presentation-fy2025-q4@1",
+          "fact_id": "fact_5706be410e17c3ee0b2b",
+          "evidence_id": "ev_5706be410e17c3ee0b2b"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": "sources_disagree"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_a488eff0fea7d1e98784",
+      "kind": "reported",
+      "status": "contradiction",
+      "statement": "Basic EPS (consolidated, FY2024-25): sources disagree (₹44.73 per share vs ₹44.39 per share)",
+      "label": "Basic EPS",
+      "metric": "eps_basic",
+      "basis": "consolidated",
+      "period": {
+        "kind": "year",
+        "end": "2025-03-31",
+        "key": "year:2025-03-31",
+        "label": "FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [
+        "ev_2164f1012f2861cbcd93",
+        "ev_096ef3c577c6edc9085c"
+      ],
+      "observations": [
+        {
+          "value": "44.73",
+          "unit": "INR_per_share",
+          "reported_text": "44.73",
+          "reported_scale": "unit",
+          "version_id": "zenfix-presentation-fy2025-q4@1",
+          "fact_id": "fact_2164f1012f2861cbcd93",
+          "evidence_id": "ev_2164f1012f2861cbcd93"
+        },
+        {
+          "value": "44.39",
+          "unit": "INR_per_share",
+          "reported_text": "44.39",
+          "reported_scale": "unit",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_096ef3c577c6edc9085c",
+          "evidence_id": "ev_096ef3c577c6edc9085c"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": "sources_disagree"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_bc1d55ce072b388e1d2d",
+      "kind": "reported",
+      "status": "supported",
+      "statement": "Diluted EPS (consolidated, FY2024-25): ₹43.84 per share (reported as 43.84)",
+      "label": "Diluted EPS",
+      "metric": "eps_diluted",
+      "basis": "consolidated",
+      "period": {
+        "kind": "year",
+        "end": "2025-03-31",
+        "key": "year:2025-03-31",
+        "label": "FY2024-25"
+      },
+      "value": "43.84",
+      "unit": "INR_per_share",
+      "evidence_ids": [
+        "ev_30fb1cff3f20fa241999"
+      ],
+      "observations": [
+        {
+          "value": "43.84",
+          "unit": "INR_per_share",
+          "reported_text": "43.84",
+          "reported_scale": "unit",
+          "version_id": "zenfix-results-fy2025-q4@2",
+          "fact_id": "fact_30fb1cff3f20fa241999",
+          "evidence_id": "ev_30fb1cff3f20fa241999"
+        }
+      ],
+      "inputs": [],
+      "formula": null,
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_0dae6d18e0bda148d116",
+      "kind": "derived",
+      "status": "supported",
+      "statement": "Year-on-year growth in revenue from operations (consolidated, Q4 FY2024-25): 10.04%",
+      "label": "Year-on-year growth in revenue from operations",
+      "metric": "yoy_growth:revenue_from_operations",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "10.04",
+      "unit": "percent",
+      "evidence_ids": [
+        "ev_3d460a41ec5c2c1f4cf9",
+        "ev_27c28326fc43a6133d24",
+        "ev_c52250383e46f0fe0f90",
+        "ev_2421c5dc137ad85e2582"
+      ],
+      "observations": [],
+      "inputs": [
+        {
+          "metric": "revenue_from_operations",
+          "period": {
+            "kind": "quarter",
+            "end": "2025-03-31",
+            "key": "quarter:2025-03-31",
+            "label": "Q4 FY2024-25"
+          },
+          "value": "13221085000",
+          "evidence_ids": [
+            "ev_3d460a41ec5c2c1f4cf9"
+          ]
+        },
+        {
+          "metric": "revenue_from_operations",
+          "period": {
+            "kind": "quarter",
+            "end": "2024-03-31",
+            "key": "quarter:2024-03-31",
+            "label": "Q4 FY2023-24"
+          },
+          "value": "12014665000",
+          "evidence_ids": [
+            "ev_27c28326fc43a6133d24",
+            "ev_c52250383e46f0fe0f90",
+            "ev_2421c5dc137ad85e2582"
+          ]
+        }
+      ],
+      "formula": "(current - prior year) / prior year x 100, rounded half-even to 2 decimal places",
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_9cf0cf58398aa949ba3b",
+      "kind": "derived",
+      "status": "supported",
+      "statement": "Year-on-year growth in net profit (consolidated, Q4 FY2024-25): 4.95%",
+      "label": "Year-on-year growth in net profit",
+      "metric": "yoy_growth:net_profit",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "4.95",
+      "unit": "percent",
+      "evidence_ids": [
+        "ev_00c66620b664d23a8e54",
+        "ev_93ae9a4c04aacef7e285",
+        "ev_65265145e4c9dd2b01ef",
+        "ev_1a0ac8ac74c268a6f6e8"
+      ],
+      "observations": [],
+      "inputs": [
+        {
+          "metric": "net_profit",
+          "period": {
+            "kind": "quarter",
+            "end": "2025-03-31",
+            "key": "quarter:2025-03-31",
+            "label": "Q4 FY2024-25"
+          },
+          "value": "1401799000",
+          "evidence_ids": [
+            "ev_00c66620b664d23a8e54"
+          ]
+        },
+        {
+          "metric": "net_profit",
+          "period": {
+            "kind": "quarter",
+            "end": "2024-03-31",
+            "key": "quarter:2024-03-31",
+            "label": "Q4 FY2023-24"
+          },
+          "value": "1335691000",
+          "evidence_ids": [
+            "ev_93ae9a4c04aacef7e285",
+            "ev_65265145e4c9dd2b01ef",
+            "ev_1a0ac8ac74c268a6f6e8"
+          ]
+        }
+      ],
+      "formula": "(current - prior year) / prior year x 100, rounded half-even to 2 decimal places",
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_29687496455943b76df6",
+      "kind": "derived",
+      "status": "supported",
+      "statement": "Net profit margin on revenue from operations (consolidated, Q4 FY2024-25): 10.60%",
+      "label": "Net profit margin on revenue from operations",
+      "metric": "net_profit_margin",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": "10.6",
+      "unit": "percent",
+      "evidence_ids": [
+        "ev_00c66620b664d23a8e54",
+        "ev_3d460a41ec5c2c1f4cf9"
+      ],
+      "observations": [],
+      "inputs": [
+        {
+          "metric": "net_profit",
+          "period": {
+            "kind": "quarter",
+            "end": "2025-03-31",
+            "key": "quarter:2025-03-31",
+            "label": "Q4 FY2024-25"
+          },
+          "value": "1401799000",
+          "evidence_ids": [
+            "ev_00c66620b664d23a8e54"
+          ]
+        },
+        {
+          "metric": "revenue_from_operations",
+          "period": {
+            "kind": "quarter",
+            "end": "2025-03-31",
+            "key": "quarter:2025-03-31",
+            "label": "Q4 FY2024-25"
+          },
+          "value": "13221085000",
+          "evidence_ids": [
+            "ev_3d460a41ec5c2c1f4cf9"
+          ]
+        }
+      ],
+      "formula": "net profit / revenue from operations x 100, rounded half-even to 2 decimal places",
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_5de8f116c851b214e535",
+      "kind": "derived",
+      "status": "supported",
+      "statement": "Year-on-year growth in revenue from operations (consolidated, FY2024-25): 10.02%",
+      "label": "Year-on-year growth in revenue from operations",
+      "metric": "yoy_growth:revenue_from_operations",
+      "basis": "consolidated",
+      "period": {
+        "kind": "year",
+        "end": "2025-03-31",
+        "key": "year:2025-03-31",
+        "label": "FY2024-25"
+      },
+      "value": "10.02",
+      "unit": "percent",
+      "evidence_ids": [
+        "ev_c79384c6d1b1eae706be",
+        "ev_7bcb1ba9a3bf05370b7a",
+        "ev_eaab7a2dfe9e9148576e",
+        "ev_b017ca263b556b2bb758",
+        "ev_11aa8e15a3a8ec01cfff",
+        "ev_818ea99b6183f5623058"
+      ],
+      "observations": [],
+      "inputs": [
+        {
+          "metric": "revenue_from_operations",
+          "period": {
+            "kind": "year",
+            "end": "2025-03-31",
+            "key": "year:2025-03-31",
+            "label": "FY2024-25"
+          },
+          "value": "51160803000",
+          "evidence_ids": [
+            "ev_c79384c6d1b1eae706be",
+            "ev_7bcb1ba9a3bf05370b7a"
+          ]
+        },
+        {
+          "metric": "revenue_from_operations",
+          "period": {
+            "kind": "year",
+            "end": "2024-03-31",
+            "key": "year:2024-03-31",
+            "label": "FY2023-24"
+          },
+          "value": "46499971000",
+          "evidence_ids": [
+            "ev_eaab7a2dfe9e9148576e",
+            "ev_b017ca263b556b2bb758",
+            "ev_11aa8e15a3a8ec01cfff",
+            "ev_818ea99b6183f5623058"
+          ]
+        }
+      ],
+      "formula": "(current - prior year) / prior year x 100, rounded half-even to 2 decimal places",
+      "reason": null
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_ef514e95141edf13ba06",
+      "kind": "derived",
+      "status": "missing",
+      "statement": "Year-on-year growth in net profit (consolidated, FY2024-25): not computed (input_unavailable:net_profit@year:2025-03-31:contradiction)",
+      "label": "Year-on-year growth in net profit",
+      "metric": "yoy_growth:net_profit",
+      "basis": "consolidated",
+      "period": {
+        "kind": "year",
+        "end": "2025-03-31",
+        "key": "year:2025-03-31",
+        "label": "FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": "(current - prior year) / prior year x 100, rounded half-even to 2 decimal places",
+      "reason": "input_unavailable:net_profit@year:2025-03-31:contradiction"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_8ef7d76c24c5a922741c",
+      "kind": "derived",
+      "status": "missing",
+      "statement": "Net profit margin on revenue from operations (consolidated, FY2024-25): not computed (input_unavailable:net_profit@year:2025-03-31:contradiction)",
+      "label": "Net profit margin on revenue from operations",
+      "metric": "net_profit_margin",
+      "basis": "consolidated",
+      "period": {
+        "kind": "year",
+        "end": "2025-03-31",
+        "key": "year:2025-03-31",
+        "label": "FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": "net profit / revenue from operations x 100, rounded half-even to 2 decimal places",
+      "reason": "input_unavailable:net_profit@year:2025-03-31:contradiction"
+    }
+  ],
+  "flags": [
+    {
+      "code": "contradiction",
+      "severity": "critical",
+      "message": "Basic EPS (consolidated, FY2024-25): current documents disagree (₹44.73 per share in zenfix-presentation-fy2025-q4@1; ₹44.39 per share in zenfix-results-fy2025-q4@2). No single value is asserted.",
+      "metric": "eps_basic",
+      "period": "year:2025-03-31",
+      "version_ids": [
+        "zenfix-presentation-fy2025-q4@1",
+        "zenfix-results-fy2025-q4@2"
+      ],
+      "evidence_ids": [
+        "ev_2164f1012f2861cbcd93",
+        "ev_096ef3c577c6edc9085c"
+      ]
+    },
+    {
+      "code": "contradiction",
+      "severity": "critical",
+      "message": "Net profit (consolidated, FY2024-25): current documents disagree (₹5,32,62,74,000 in zenfix-results-fy2025-q4@2; ₹5,36,80,00,000 in zenfix-presentation-fy2025-q4@1). No single value is asserted.",
+      "metric": "net_profit",
+      "period": "year:2025-03-31",
+      "version_ids": [
+        "zenfix-results-fy2025-q4@2",
+        "zenfix-presentation-fy2025-q4@1"
+      ],
+      "evidence_ids": [
+        "ev_c2ea7b1f0095d5a478ac",
+        "ev_5706be410e17c3ee0b2b"
+      ]
+    },
+    {
+      "code": "restatement",
+      "severity": "warning",
+      "message": "Basic EPS (consolidated, Q4 FY2024-25) was restated from ₹12.03 per share in zenfix-results-fy2025-q4@1 to ₹11.68 per share in zenfix-results-fy2025-q4@2. The earlier revision is preserved and still answers queries dated before the restatement.",
+      "metric": "eps_basic",
+      "period": "quarter:2025-03-31",
+      "version_ids": [
+        "zenfix-results-fy2025-q4@1",
+        "zenfix-results-fy2025-q4@2"
+      ],
+      "evidence_ids": [
+        "ev_998c26d84b384153290d",
+        "ev_04f96762dba4c2866272"
+      ]
+    },
+    {
+      "code": "restatement",
+      "severity": "warning",
+      "message": "Diluted EPS (consolidated, Q4 FY2024-25) was restated from ₹11.88 per share in zenfix-results-fy2025-q4@1 to ₹11.54 per share in zenfix-results-fy2025-q4@2. The earlier revision is preserved and still answers queries dated before the restatement.",
+      "metric": "eps_diluted",
+      "period": "quarter:2025-03-31",
+      "version_ids": [
+        "zenfix-results-fy2025-q4@1",
+        "zenfix-results-fy2025-q4@2"
+      ],
+      "evidence_ids": [
+        "ev_9da84127a8f0c6c8eae1",
+        "ev_081cbe9b4f0594bf1297"
+      ]
+    },
+    {
+      "code": "restatement",
+      "severity": "warning",
+      "message": "Net profit (consolidated, Q4 FY2024-25) was restated from ₹1,44,30,59,000 in zenfix-results-fy2025-q4@1 to ₹1,40,17,99,000 in zenfix-results-fy2025-q4@2. The earlier revision is preserved and still answers queries dated before the restatement.",
+      "metric": "net_profit",
+      "period": "quarter:2025-03-31",
+      "version_ids": [
+        "zenfix-results-fy2025-q4@1",
+        "zenfix-results-fy2025-q4@2"
+      ],
+      "evidence_ids": [
+        "ev_022483534b94791d27db",
+        "ev_00c66620b664d23a8e54"
+      ]
+    },
+    {
+      "code": "restatement",
+      "severity": "warning",
+      "message": "Basic EPS (consolidated, FY2024-25) was restated from ₹44.73 per share in zenfix-results-fy2025-q4@1 to ₹44.39 per share in zenfix-results-fy2025-q4@2. The earlier revision is preserved and still answers queries dated before the restatement.",
+      "metric": "eps_basic",
+      "period": "year:2025-03-31",
+      "version_ids": [
+        "zenfix-results-fy2025-q4@1",
+        "zenfix-results-fy2025-q4@2"
+      ],
+      "evidence_ids": [
+        "ev_9f98bc08cd40134d7766",
+        "ev_096ef3c577c6edc9085c"
+      ]
+    },
+    {
+      "code": "restatement",
+      "severity": "warning",
+      "message": "Diluted EPS (consolidated, FY2024-25) was restated from ₹44.18 per share in zenfix-results-fy2025-q4@1 to ₹43.84 per share in zenfix-results-fy2025-q4@2. The earlier revision is preserved and still answers queries dated before the restatement.",
+      "metric": "eps_diluted",
+      "period": "year:2025-03-31",
+      "version_ids": [
+        "zenfix-results-fy2025-q4@1",
+        "zenfix-results-fy2025-q4@2"
+      ],
+      "evidence_ids": [
+        "ev_bd92a09f2ee04705403c",
+        "ev_30fb1cff3f20fa241999"
+      ]
+    },
+    {
+      "code": "restatement",
+      "severity": "warning",
+      "message": "Net profit (consolidated, FY2024-25) was restated from ₹5,36,75,34,000 in zenfix-results-fy2025-q4@1 to ₹5,32,62,74,000 in zenfix-results-fy2025-q4@2. The earlier revision is preserved and still answers queries dated before the restatement.",
+      "metric": "net_profit",
+      "period": "year:2025-03-31",
+      "version_ids": [
+        "zenfix-results-fy2025-q4@1",
+        "zenfix-results-fy2025-q4@2"
+      ],
+      "evidence_ids": [
+        "ev_211fa339aa6127f81f4c",
+        "ev_c2ea7b1f0095d5a478ac"
+      ]
+    },
+    {
+      "code": "missing_data",
+      "severity": "info",
+      "message": "Net profit margin on revenue from operations (consolidated, FY2024-25): not computed (input_unavailable:net_profit@year:2025-03-31:contradiction)",
+      "metric": "net_profit_margin",
+      "period": "year:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "info",
+      "message": "Year-on-year growth in net profit (consolidated, FY2024-25): not computed (input_unavailable:net_profit@year:2025-03-31:contradiction)",
+      "metric": "yoy_growth:net_profit",
+      "period": "year:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    }
+  ],
+  "evidence": {
+    "ev_00c66620b664d23a8e54": {
+      "schema_version": 1,
+      "evidence_id": "ev_00c66620b664d23a8e54",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 1243,
+      "end": 1341,
+      "quote": "| 7. Net profit for the period (5-6) | 14,017.99 | 12,461.63 | 13,356.91 | 53,262.74 | 49,851.79 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 1,
+        "row_label": "7. Net profit for the period (5-6)",
+        "column_label": "Quarter ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_022483534b94791d27db": {
+      "schema_version": 1,
+      "evidence_id": "ev_022483534b94791d27db",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@1",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-05-21T12:10:00Z",
+      "hash": "sha256:5086a67f8c65a27bc770d569e3f11c920e98a1b258fcce8bc08ca53d1f2aa3a5",
+      "start": 1243,
+      "end": 1341,
+      "quote": "| 7. Net profit for the period (5-6) | 14,430.59 | 12,461.63 | 13,356.91 | 53,675.34 | 49,851.79 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 1,
+        "row_label": "7. Net profit for the period (5-6)",
+        "column_label": "Quarter ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_04f96762dba4c2866272": {
+      "schema_version": 1,
+      "evidence_id": "ev_04f96762dba4c2866272",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 1518,
+      "end": 1575,
+      "quote": "| (a) Basic (₹) | 11.68 | 10.38 | 11.13 | 44.39 | 41.54 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 9,
+        "column_index": 1,
+        "row_label": "(a) Basic (₹)",
+        "column_label": "Quarter ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_0727e303da6d8fd6acc8": {
+      "schema_version": 1,
+      "evidence_id": "ev_0727e303da6d8fd6acc8",
+      "kind": "table_cell",
+      "version_id": "zenfix-presentation-fy2025-q4@1",
+      "document_id": "zenfix-presentation-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-company-ir",
+      "source_url": "https://ir.zentara-fixture.example/presentations/fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Investor Presentation FY2024-25",
+      "published_at": "2025-05-21T13:00:00Z",
+      "hash": "sha256:0f5f337dbb11b87597e56fb9e610211f4fd6f77e7f0ae8f11e643e43da00a369",
+      "start": 750,
+      "end": 786,
+      "quote": "| Profit after tax | 536.8 | 498.5 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 3,
+        "column_index": 2,
+        "row_label": "Profit after tax",
+        "column_label": "Year ended 31.03.2024",
+        "caption": "Consolidated financial highlights (₹ Crore)"
+      }
+    },
+    "ev_081cbe9b4f0594bf1297": {
+      "schema_version": 1,
+      "evidence_id": "ev_081cbe9b4f0594bf1297",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 1576,
+      "end": 1635,
+      "quote": "| (b) Diluted (₹) | 11.54 | 10.26 | 10.99 | 43.84 | 41.03 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 10,
+        "column_index": 1,
+        "row_label": "(b) Diluted (₹)",
+        "column_label": "Quarter ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_096ef3c577c6edc9085c": {
+      "schema_version": 1,
+      "evidence_id": "ev_096ef3c577c6edc9085c",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 1518,
+      "end": 1575,
+      "quote": "| (a) Basic (₹) | 11.68 | 10.38 | 11.13 | 44.39 | 41.54 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 9,
+        "column_index": 4,
+        "row_label": "(a) Basic (₹)",
+        "column_label": "Year ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_11aa8e15a3a8ec01cfff": {
+      "schema_version": 1,
+      "evidence_id": "ev_11aa8e15a3a8ec01cfff",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 712,
+      "end": 812,
+      "quote": "| 1. Revenue from operations | 1,32,210.85 | 1,30,399.48 | 1,20,146.65 | 5,11,608.03 | 4,64,999.71 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 5,
+        "row_label": "1. Revenue from operations",
+        "column_label": "Year ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_1a0ac8ac74c268a6f6e8": {
+      "schema_version": 1,
+      "evidence_id": "ev_1a0ac8ac74c268a6f6e8",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 1243,
+      "end": 1341,
+      "quote": "| 7. Net profit for the period (5-6) | 14,017.99 | 12,461.63 | 13,356.91 | 53,262.74 | 49,851.79 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 3,
+        "row_label": "7. Net profit for the period (5-6)",
+        "column_label": "Quarter ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_1d793168a1ef0d30fac1": {
+      "schema_version": 1,
+      "evidence_id": "ev_1d793168a1ef0d30fac1",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 1243,
+      "end": 1341,
+      "quote": "| 7. Net profit for the period (5-6) | 14,017.99 | 12,461.63 | 13,356.91 | 53,262.74 | 49,851.79 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 5,
+        "row_label": "7. Net profit for the period (5-6)",
+        "column_label": "Year ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_211fa339aa6127f81f4c": {
+      "schema_version": 1,
+      "evidence_id": "ev_211fa339aa6127f81f4c",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@1",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-05-21T12:10:00Z",
+      "hash": "sha256:5086a67f8c65a27bc770d569e3f11c920e98a1b258fcce8bc08ca53d1f2aa3a5",
+      "start": 1243,
+      "end": 1341,
+      "quote": "| 7. Net profit for the period (5-6) | 14,430.59 | 12,461.63 | 13,356.91 | 53,675.34 | 49,851.79 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 4,
+        "row_label": "7. Net profit for the period (5-6)",
+        "column_label": "Year ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_2164f1012f2861cbcd93": {
+      "schema_version": 1,
+      "evidence_id": "ev_2164f1012f2861cbcd93",
+      "kind": "table_cell",
+      "version_id": "zenfix-presentation-fy2025-q4@1",
+      "document_id": "zenfix-presentation-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-company-ir",
+      "source_url": "https://ir.zentara-fixture.example/presentations/fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Investor Presentation FY2024-25",
+      "published_at": "2025-05-21T13:00:00Z",
+      "hash": "sha256:0f5f337dbb11b87597e56fb9e610211f4fd6f77e7f0ae8f11e643e43da00a369",
+      "start": 787,
+      "end": 820,
+      "quote": "| Basic EPS (₹) | 44.73 | 41.54 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 4,
+        "column_index": 1,
+        "row_label": "Basic EPS (₹)",
+        "column_label": "Year ended 31.03.2025",
+        "caption": "Consolidated financial highlights (₹ Crore)"
+      }
+    },
+    "ev_2421c5dc137ad85e2582": {
+      "schema_version": 1,
+      "evidence_id": "ev_2421c5dc137ad85e2582",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 712,
+      "end": 812,
+      "quote": "| 1. Revenue from operations | 1,32,210.85 | 1,30,399.48 | 1,20,146.65 | 5,11,608.03 | 4,64,999.71 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 3,
+        "row_label": "1. Revenue from operations",
+        "column_label": "Quarter ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_27c28326fc43a6133d24": {
+      "schema_version": 1,
+      "evidence_id": "ev_27c28326fc43a6133d24",
+      "kind": "table_cell",
+      "version_id": "zenfix-bse-results-fy2024-q4@1",
+      "document_id": "zenfix-bse-results-fy2024-q4",
+      "revision": 1,
+      "source_id": "fixture-bse-filings",
+      "source_url": "https://bse-filings.example/corporate/599001/results-fy2024-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2024",
+      "published_at": "2024-05-22T12:41:00Z",
+      "hash": "sha256:106b652977283dece2d0243dd3599321e817babbfd69c24b1f0bbcfe5e65e837",
+      "start": 712,
+      "end": 812,
+      "quote": "| 1. Revenue from operations | 1,20,146.65 | 1,18,767.45 | 1,09,534.34 | 4,64,999.71 | 4,14,170.36 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 1,
+        "row_label": "1. Revenue from operations",
+        "column_label": "Quarter ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2024 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_30fb1cff3f20fa241999": {
+      "schema_version": 1,
+      "evidence_id": "ev_30fb1cff3f20fa241999",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 1576,
+      "end": 1635,
+      "quote": "| (b) Diluted (₹) | 11.54 | 10.26 | 10.99 | 43.84 | 41.03 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 10,
+        "column_index": 4,
+        "row_label": "(b) Diluted (₹)",
+        "column_label": "Year ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_3d460a41ec5c2c1f4cf9": {
+      "schema_version": 1,
+      "evidence_id": "ev_3d460a41ec5c2c1f4cf9",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 712,
+      "end": 812,
+      "quote": "| 1. Revenue from operations | 1,32,210.85 | 1,30,399.48 | 1,20,146.65 | 5,11,608.03 | 4,64,999.71 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 1,
+        "row_label": "1. Revenue from operations",
+        "column_label": "Quarter ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_46e7fce839dda14264b3": {
+      "schema_version": 1,
+      "evidence_id": "ev_46e7fce839dda14264b3",
+      "kind": "table_cell",
+      "version_id": "zenfix-presentation-fy2025-q4@1",
+      "document_id": "zenfix-presentation-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-company-ir",
+      "source_url": "https://ir.zentara-fixture.example/presentations/fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Investor Presentation FY2024-25",
+      "published_at": "2025-05-21T13:00:00Z",
+      "hash": "sha256:0f5f337dbb11b87597e56fb9e610211f4fd6f77e7f0ae8f11e643e43da00a369",
+      "start": 712,
+      "end": 749,
+      "quote": "| Profit before tax | 711.8 | 666.2 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 2,
+        "column_index": 1,
+        "row_label": "Profit before tax",
+        "column_label": "Year ended 31.03.2025",
+        "caption": "Consolidated financial highlights (₹ Crore)"
+      }
+    },
+    "ev_5706be410e17c3ee0b2b": {
+      "schema_version": 1,
+      "evidence_id": "ev_5706be410e17c3ee0b2b",
+      "kind": "table_cell",
+      "version_id": "zenfix-presentation-fy2025-q4@1",
+      "document_id": "zenfix-presentation-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-company-ir",
+      "source_url": "https://ir.zentara-fixture.example/presentations/fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Investor Presentation FY2024-25",
+      "published_at": "2025-05-21T13:00:00Z",
+      "hash": "sha256:0f5f337dbb11b87597e56fb9e610211f4fd6f77e7f0ae8f11e643e43da00a369",
+      "start": 750,
+      "end": 786,
+      "quote": "| Profit after tax | 536.8 | 498.5 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 3,
+        "column_index": 1,
+        "row_label": "Profit after tax",
+        "column_label": "Year ended 31.03.2025",
+        "caption": "Consolidated financial highlights (₹ Crore)"
+      }
+    },
+    "ev_65265145e4c9dd2b01ef": {
+      "schema_version": 1,
+      "evidence_id": "ev_65265145e4c9dd2b01ef",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2024-q4@1",
+      "document_id": "zenfix-results-fy2024-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2024-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2024",
+      "published_at": "2024-05-22T12:35:00Z",
+      "hash": "sha256:106b652977283dece2d0243dd3599321e817babbfd69c24b1f0bbcfe5e65e837",
+      "start": 1241,
+      "end": 1339,
+      "quote": "| 7. Net profit for the period (5-6) | 13,356.91 | 12,222.75 | 10,338.63 | 49,851.79 | 43,766.65 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 1,
+        "row_label": "7. Net profit for the period (5-6)",
+        "column_label": "Quarter ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2024 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_7bcb1ba9a3bf05370b7a": {
+      "schema_version": 1,
+      "evidence_id": "ev_7bcb1ba9a3bf05370b7a",
+      "kind": "table_cell",
+      "version_id": "zenfix-presentation-fy2025-q4@1",
+      "document_id": "zenfix-presentation-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-company-ir",
+      "source_url": "https://ir.zentara-fixture.example/presentations/fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Investor Presentation FY2024-25",
+      "published_at": "2025-05-21T13:00:00Z",
+      "hash": "sha256:0f5f337dbb11b87597e56fb9e610211f4fd6f77e7f0ae8f11e643e43da00a369",
+      "start": 627,
+      "end": 674,
+      "quote": "| Revenue from operations | 5,116.1 | 4,650.0 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 1,
+        "row_label": "Revenue from operations",
+        "column_label": "Year ended 31.03.2025",
+        "caption": "Consolidated financial highlights (₹ Crore)"
+      }
+    },
+    "ev_7f4af4e4d12f99753c2a": {
+      "schema_version": 1,
+      "evidence_id": "ev_7f4af4e4d12f99753c2a",
+      "kind": "table_cell",
+      "version_id": "zenfix-presentation-fy2025-q4@1",
+      "document_id": "zenfix-presentation-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-company-ir",
+      "source_url": "https://ir.zentara-fixture.example/presentations/fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Investor Presentation FY2024-25",
+      "published_at": "2025-05-21T13:00:00Z",
+      "hash": "sha256:0f5f337dbb11b87597e56fb9e610211f4fd6f77e7f0ae8f11e643e43da00a369",
+      "start": 675,
+      "end": 711,
+      "quote": "| Total income | 5,188.8 | 4,717.9 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 1,
+        "column_index": 1,
+        "row_label": "Total income",
+        "column_label": "Year ended 31.03.2025",
+        "caption": "Consolidated financial highlights (₹ Crore)"
+      }
+    },
+    "ev_818ea99b6183f5623058": {
+      "schema_version": 1,
+      "evidence_id": "ev_818ea99b6183f5623058",
+      "kind": "table_cell",
+      "version_id": "zenfix-presentation-fy2025-q4@1",
+      "document_id": "zenfix-presentation-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-company-ir",
+      "source_url": "https://ir.zentara-fixture.example/presentations/fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Investor Presentation FY2024-25",
+      "published_at": "2025-05-21T13:00:00Z",
+      "hash": "sha256:0f5f337dbb11b87597e56fb9e610211f4fd6f77e7f0ae8f11e643e43da00a369",
+      "start": 627,
+      "end": 674,
+      "quote": "| Revenue from operations | 5,116.1 | 4,650.0 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 2,
+        "row_label": "Revenue from operations",
+        "column_label": "Year ended 31.03.2024",
+        "caption": "Consolidated financial highlights (₹ Crore)"
+      }
+    },
+    "ev_93ae9a4c04aacef7e285": {
+      "schema_version": 1,
+      "evidence_id": "ev_93ae9a4c04aacef7e285",
+      "kind": "table_cell",
+      "version_id": "zenfix-bse-results-fy2024-q4@1",
+      "document_id": "zenfix-bse-results-fy2024-q4",
+      "revision": 1,
+      "source_id": "fixture-bse-filings",
+      "source_url": "https://bse-filings.example/corporate/599001/results-fy2024-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2024",
+      "published_at": "2024-05-22T12:41:00Z",
+      "hash": "sha256:106b652977283dece2d0243dd3599321e817babbfd69c24b1f0bbcfe5e65e837",
+      "start": 1241,
+      "end": 1339,
+      "quote": "| 7. Net profit for the period (5-6) | 13,356.91 | 12,222.75 | 10,338.63 | 49,851.79 | 43,766.65 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 1,
+        "row_label": "7. Net profit for the period (5-6)",
+        "column_label": "Quarter ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2024 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_998c26d84b384153290d": {
+      "schema_version": 1,
+      "evidence_id": "ev_998c26d84b384153290d",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@1",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-05-21T12:10:00Z",
+      "hash": "sha256:5086a67f8c65a27bc770d569e3f11c920e98a1b258fcce8bc08ca53d1f2aa3a5",
+      "start": 1518,
+      "end": 1575,
+      "quote": "| (a) Basic (₹) | 12.03 | 10.38 | 11.13 | 44.73 | 41.54 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 9,
+        "column_index": 1,
+        "row_label": "(a) Basic (₹)",
+        "column_label": "Quarter ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_9da84127a8f0c6c8eae1": {
+      "schema_version": 1,
+      "evidence_id": "ev_9da84127a8f0c6c8eae1",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@1",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-05-21T12:10:00Z",
+      "hash": "sha256:5086a67f8c65a27bc770d569e3f11c920e98a1b258fcce8bc08ca53d1f2aa3a5",
+      "start": 1576,
+      "end": 1635,
+      "quote": "| (b) Diluted (₹) | 11.88 | 10.26 | 10.99 | 44.18 | 41.03 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 10,
+        "column_index": 1,
+        "row_label": "(b) Diluted (₹)",
+        "column_label": "Quarter ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_9f98bc08cd40134d7766": {
+      "schema_version": 1,
+      "evidence_id": "ev_9f98bc08cd40134d7766",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@1",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-05-21T12:10:00Z",
+      "hash": "sha256:5086a67f8c65a27bc770d569e3f11c920e98a1b258fcce8bc08ca53d1f2aa3a5",
+      "start": 1518,
+      "end": 1575,
+      "quote": "| (a) Basic (₹) | 12.03 | 10.38 | 11.13 | 44.73 | 41.54 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 9,
+        "column_index": 4,
+        "row_label": "(a) Basic (₹)",
+        "column_label": "Year ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_a1c29c8deceeffa49770": {
+      "schema_version": 1,
+      "evidence_id": "ev_a1c29c8deceeffa49770",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 888,
+      "end": 983,
+      "quote": "| 3. Total income (1+2) | 1,34,036.03 | 1,32,288.20 | 1,21,671.41 | 5,18,878.42 | 4,71,785.29 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 2,
+        "column_index": 1,
+        "row_label": "3. Total income (1+2)",
+        "column_label": "Quarter ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_a904c4f5962bcd9acbcf": {
+      "schema_version": 1,
+      "evidence_id": "ev_a904c4f5962bcd9acbcf",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2024-q4@1",
+      "document_id": "zenfix-results-fy2024-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2024-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2024",
+      "published_at": "2024-05-22T12:35:00Z",
+      "hash": "sha256:106b652977283dece2d0243dd3599321e817babbfd69c24b1f0bbcfe5e65e837",
+      "start": 1241,
+      "end": 1339,
+      "quote": "| 7. Net profit for the period (5-6) | 13,356.91 | 12,222.75 | 10,338.63 | 49,851.79 | 43,766.65 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 4,
+        "row_label": "7. Net profit for the period (5-6)",
+        "column_label": "Year ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2024 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_b017ca263b556b2bb758": {
+      "schema_version": 1,
+      "evidence_id": "ev_b017ca263b556b2bb758",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2024-q4@1",
+      "document_id": "zenfix-results-fy2024-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2024-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2024",
+      "published_at": "2024-05-22T12:35:00Z",
+      "hash": "sha256:106b652977283dece2d0243dd3599321e817babbfd69c24b1f0bbcfe5e65e837",
+      "start": 712,
+      "end": 812,
+      "quote": "| 1. Revenue from operations | 1,20,146.65 | 1,18,767.45 | 1,09,534.34 | 4,64,999.71 | 4,14,170.36 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 4,
+        "row_label": "1. Revenue from operations",
+        "column_label": "Year ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2024 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_ba25a26fdaa7c3a5b882": {
+      "schema_version": 1,
+      "evidence_id": "ev_ba25a26fdaa7c3a5b882",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 1076,
+      "end": 1166,
+      "quote": "| 5. Profit before tax (3-4) | 18,733.11 | 16,653.25 | 17,849.66 | 71,178.30 | 66,620.03 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 4,
+        "column_index": 1,
+        "row_label": "5. Profit before tax (3-4)",
+        "column_label": "Quarter ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_bd92a09f2ee04705403c": {
+      "schema_version": 1,
+      "evidence_id": "ev_bd92a09f2ee04705403c",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@1",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-05-21T12:10:00Z",
+      "hash": "sha256:5086a67f8c65a27bc770d569e3f11c920e98a1b258fcce8bc08ca53d1f2aa3a5",
+      "start": 1576,
+      "end": 1635,
+      "quote": "| (b) Diluted (₹) | 11.88 | 10.26 | 10.99 | 44.18 | 41.03 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 10,
+        "column_index": 4,
+        "row_label": "(b) Diluted (₹)",
+        "column_label": "Year ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_c2ea7b1f0095d5a478ac": {
+      "schema_version": 1,
+      "evidence_id": "ev_c2ea7b1f0095d5a478ac",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 1243,
+      "end": 1341,
+      "quote": "| 7. Net profit for the period (5-6) | 14,017.99 | 12,461.63 | 13,356.91 | 53,262.74 | 49,851.79 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 4,
+        "row_label": "7. Net profit for the period (5-6)",
+        "column_label": "Year ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_c52250383e46f0fe0f90": {
+      "schema_version": 1,
+      "evidence_id": "ev_c52250383e46f0fe0f90",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2024-q4@1",
+      "document_id": "zenfix-results-fy2024-q4",
+      "revision": 1,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2024-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2024",
+      "published_at": "2024-05-22T12:35:00Z",
+      "hash": "sha256:106b652977283dece2d0243dd3599321e817babbfd69c24b1f0bbcfe5e65e837",
+      "start": 712,
+      "end": 812,
+      "quote": "| 1. Revenue from operations | 1,20,146.65 | 1,18,767.45 | 1,09,534.34 | 4,64,999.71 | 4,14,170.36 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 1,
+        "row_label": "1. Revenue from operations",
+        "column_label": "Quarter ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2024 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_c79384c6d1b1eae706be": {
+      "schema_version": 1,
+      "evidence_id": "ev_c79384c6d1b1eae706be",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 712,
+      "end": 812,
+      "quote": "| 1. Revenue from operations | 1,32,210.85 | 1,30,399.48 | 1,20,146.65 | 5,11,608.03 | 4,64,999.71 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 4,
+        "row_label": "1. Revenue from operations",
+        "column_label": "Year ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_d730684ee6de12ee9831": {
+      "schema_version": 1,
+      "evidence_id": "ev_d730684ee6de12ee9831",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 888,
+      "end": 983,
+      "quote": "| 3. Total income (1+2) | 1,34,036.03 | 1,32,288.20 | 1,21,671.41 | 5,18,878.42 | 4,71,785.29 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 2,
+        "column_index": 4,
+        "row_label": "3. Total income (1+2)",
+        "column_label": "Year ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_da98eb2493379a300ecc": {
+      "schema_version": 1,
+      "evidence_id": "ev_da98eb2493379a300ecc",
+      "kind": "table_cell",
+      "version_id": "zenfix-bse-results-fy2024-q4@1",
+      "document_id": "zenfix-bse-results-fy2024-q4",
+      "revision": 1,
+      "source_id": "fixture-bse-filings",
+      "source_url": "https://bse-filings.example/corporate/599001/results-fy2024-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2024",
+      "published_at": "2024-05-22T12:41:00Z",
+      "hash": "sha256:106b652977283dece2d0243dd3599321e817babbfd69c24b1f0bbcfe5e65e837",
+      "start": 1241,
+      "end": 1339,
+      "quote": "| 7. Net profit for the period (5-6) | 13,356.91 | 12,222.75 | 10,338.63 | 49,851.79 | 43,766.65 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 6,
+        "column_index": 4,
+        "row_label": "7. Net profit for the period (5-6)",
+        "column_label": "Year ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2024 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_eaab7a2dfe9e9148576e": {
+      "schema_version": 1,
+      "evidence_id": "ev_eaab7a2dfe9e9148576e",
+      "kind": "table_cell",
+      "version_id": "zenfix-bse-results-fy2024-q4@1",
+      "document_id": "zenfix-bse-results-fy2024-q4",
+      "revision": 1,
+      "source_id": "fixture-bse-filings",
+      "source_url": "https://bse-filings.example/corporate/599001/results-fy2024-q4.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2024",
+      "published_at": "2024-05-22T12:41:00Z",
+      "hash": "sha256:106b652977283dece2d0243dd3599321e817babbfd69c24b1f0bbcfe5e65e837",
+      "start": 712,
+      "end": 812,
+      "quote": "| 1. Revenue from operations | 1,20,146.65 | 1,18,767.45 | 1,09,534.34 | 4,64,999.71 | 4,14,170.36 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 0,
+        "column_index": 4,
+        "row_label": "1. Revenue from operations",
+        "column_label": "Year ended 31.03.2024 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2024 (₹ in Lakhs, except per share data)"
+      }
+    },
+    "ev_eb02a9ec04d5bc872e27": {
+      "schema_version": 1,
+      "evidence_id": "ev_eb02a9ec04d5bc872e27",
+      "kind": "table_cell",
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "document_id": "zenfix-results-fy2025-q4",
+      "revision": 2,
+      "source_id": "fixture-nse-filings",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa",
+      "start": 1076,
+      "end": 1166,
+      "quote": "| 5. Profit before tax (3-4) | 18,733.11 | 16,653.25 | 17,849.66 | 71,178.30 | 66,620.03 |",
+      "locator": {
+        "table_index": 1,
+        "row_index": 4,
+        "column_index": 4,
+        "row_label": "5. Profit before tax (3-4)",
+        "column_label": "Year ended 31.03.2025 (Audited)",
+        "caption": "Statement of Consolidated Audited Financial Results for the Quarter and Year ended 31 March 2025 (₹ in Lakhs, except per share data)"
+      }
+    }
+  },
+  "documents": [
+    {
+      "version_id": "zenfix-bse-results-fy2024-q4@1",
+      "role": "current",
+      "kind": "financial_results",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2024",
+      "source_url": "https://bse-filings.example/corporate/599001/results-fy2024-q4.html",
+      "published_at": "2024-05-22T12:41:00Z",
+      "hash": "sha256:106b652977283dece2d0243dd3599321e817babbfd69c24b1f0bbcfe5e65e837"
+    },
+    {
+      "version_id": "zenfix-presentation-fy2025-q4@1",
+      "role": "current",
+      "kind": "investor_presentation",
+      "title": "Zentara Fixture Industries Limited: Investor Presentation FY2024-25",
+      "source_url": "https://ir.zentara-fixture.example/presentations/fy2025-q4.html",
+      "published_at": "2025-05-21T13:00:00Z",
+      "hash": "sha256:0f5f337dbb11b87597e56fb9e610211f4fd6f77e7f0ae8f11e643e43da00a369"
+    },
+    {
+      "version_id": "zenfix-results-fy2024-q4@1",
+      "role": "current",
+      "kind": "financial_results",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2024",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2024-q4.html",
+      "published_at": "2024-05-22T12:35:00Z",
+      "hash": "sha256:106b652977283dece2d0243dd3599321e817babbfd69c24b1f0bbcfe5e65e837"
+    },
+    {
+      "version_id": "zenfix-results-fy2025-q4@2",
+      "role": "current",
+      "kind": "financial_results",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4-revised.html",
+      "published_at": "2025-06-10T13:45:00Z",
+      "hash": "sha256:3b36596dcdab0e3d01ece0bfacc71a6db9464d7faa3409204295333c70ac90aa"
+    },
+    {
+      "version_id": "zenfix-results-fy2025-q4@1",
+      "role": "superseded",
+      "kind": "financial_results",
+      "title": "Zentara Fixture Industries Limited: Audited Financial Results for the Quarter and Year ended 31 March 2025",
+      "source_url": "https://nse-filings.example/corporate/ZENFIX/results-fy2025-q4.html",
+      "published_at": "2025-05-21T12:10:00Z",
+      "hash": "sha256:5086a67f8c65a27bc770d569e3f11c920e98a1b258fcce8bc08ca53d1f2aa3a5"
+    }
+  ],
+  "disclaimer": "Built in fixture mode from synthetic documents. Research output only: not investment advice, not a recommendation to trade, and not evidence about any real company."
+}

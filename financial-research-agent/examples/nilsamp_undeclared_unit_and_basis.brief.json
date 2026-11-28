@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "brief_id": "brf_f06e03ceb7aa7baf2d047653",
+  "mode": "fixture",
+  "request": {
+    "issuer_id": "iss-nilsamp",
+    "as_of": "2025-06-30T12:30:00Z",
+    "periods": [
+      {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      }
+    ],
+    "basis": "consolidated",
+    "metrics": [
+      "revenue_from_operations",
+      "total_income",
+      "profit_before_tax",
+      "net_profit",
+      "eps_basic",
+      "eps_diluted"
+    ],
+    "topics": []
+  },
+  "issuer": {
+    "issuer_id": "iss-nilsamp",
+    "name": "Nilgiri Sample Finance Limited",
+    "instruments": [
+      {
+        "exchange": "NSE",
+        "symbol": "NILSAMP",
+        "series": "EQ",
+        "isin": "ZZSYN0000037"
+      }
+    ]
+  },
+  "claims": [
+    {
+      "schema_version": 1,
+      "claim_id": "clm_d0c4ef8b8be93c80df7c",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Revenue from operations (consolidated, Q4 FY2024-25): not available (only_reported_on_other_basis:standalone,unknown)",
+      "label": "Revenue from operations",
+      "metric": "revenue_from_operations",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "only_reported_on_other_basis:standalone,unknown"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_78667f35b3f9414d73d4",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Total income (consolidated, Q4 FY2024-25): not available (no_evidence)",
+      "label": "Total income",
+      "metric": "total_income",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "no_evidence"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_af22d78fb59ec5d78384",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Profit before tax (consolidated, Q4 FY2024-25): not available (no_evidence)",
+      "label": "Profit before tax",
+      "metric": "profit_before_tax",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "no_evidence"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_13abb075de46b00c844a",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Net profit (consolidated, Q4 FY2024-25): not available (only_reported_on_other_basis:standalone,unknown)",
+      "label": "Net profit",
+      "metric": "net_profit",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "only_reported_on_other_basis:standalone,unknown"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_9fce38186463b8aa91f2",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Basic EPS (consolidated, Q4 FY2024-25): not available (no_evidence)",
+      "label": "Basic EPS",
+      "metric": "eps_basic",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "no_evidence"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_0ac65da0e7689d67e1ca",
+      "kind": "reported",
+      "status": "missing",
+      "statement": "Diluted EPS (consolidated, Q4 FY2024-25): not available (no_evidence)",
+      "label": "Diluted EPS",
+      "metric": "eps_diluted",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": null,
+      "reason": "no_evidence"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_0dae6d18e0bda148d116",
+      "kind": "derived",
+      "status": "missing",
+      "statement": "Year-on-year growth in revenue from operations (consolidated, Q4 FY2024-25): not computed (input_unavailable:revenue_from_operations@quarter:2025-03-31:missing,revenue_from_operations@quarter:2024-03-31:missing)",
+      "label": "Year-on-year growth in revenue from operations",
+      "metric": "yoy_growth:revenue_from_operations",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": "(current - prior year) / prior year x 100, rounded half-even to 2 decimal places",
+      "reason": "input_unavailable:revenue_from_operations@quarter:2025-03-31:missing,revenue_from_operations@quarter:2024-03-31:missing"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_9cf0cf58398aa949ba3b",
+      "kind": "derived",
+      "status": "missing",
+      "statement": "Year-on-year growth in net profit (consolidated, Q4 FY2024-25): not computed (input_unavailable:net_profit@quarter:2025-03-31:missing,net_profit@quarter:2024-03-31:missing)",
+      "label": "Year-on-year growth in net profit",
+      "metric": "yoy_growth:net_profit",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": "(current - prior year) / prior year x 100, rounded half-even to 2 decimal places",
+      "reason": "input_unavailable:net_profit@quarter:2025-03-31:missing,net_profit@quarter:2024-03-31:missing"
+    },
+    {
+      "schema_version": 1,
+      "claim_id": "clm_29687496455943b76df6",
+      "kind": "derived",
+      "status": "missing",
+      "statement": "Net profit margin on revenue from operations (consolidated, Q4 FY2024-25): not computed (input_unavailable:net_profit@quarter:2025-03-31:missing,revenue_from_operations@quarter:2025-03-31:missing)",
+      "label": "Net profit margin on revenue from operations",
+      "metric": "net_profit_margin",
+      "basis": "consolidated",
+      "period": {
+        "kind": "quarter",
+        "end": "2025-03-31",
+        "key": "quarter:2025-03-31",
+        "label": "Q4 FY2024-25"
+      },
+      "value": null,
+      "unit": null,
+      "evidence_ids": [],
+      "observations": [],
+      "inputs": [],
+      "formula": "net profit / revenue from operations x 100, rounded half-even to 2 decimal places",
+      "reason": "input_unavailable:net_profit@quarter:2025-03-31:missing,revenue_from_operations@quarter:2025-03-31:missing"
+    }
+  ],
+  "flags": [
+    {
+      "code": "basis_unknown",
+      "severity": "warning",
+      "message": "nilsamp-results-fy2025-q4@1: table 2 does not say whether it is standalone or consolidated",
+      "metric": null,
+      "period": null,
+      "version_ids": [
+        "nilsamp-results-fy2025-q4@1"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Basic EPS (consolidated, Q4 FY2024-25): not available (no_evidence)",
+      "metric": "eps_basic",
+      "period": "quarter:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Diluted EPS (consolidated, Q4 FY2024-25): not available (no_evidence)",
+      "metric": "eps_diluted",
+      "period": "quarter:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Net profit (consolidated, Q4 FY2024-25): not available (only_reported_on_other_basis:standalone,unknown)",
+      "metric": "net_profit",
+      "period": "quarter:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Profit before tax (consolidated, Q4 FY2024-25): not available (no_evidence)",
+      "metric": "profit_before_tax",
+      "period": "quarter:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Revenue from operations (consolidated, Q4 FY2024-25): not available (only_reported_on_other_basis:standalone,unknown)",
+      "metric": "revenue_from_operations",
+      "period": "quarter:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "warning",
+      "message": "Total income (consolidated, Q4 FY2024-25): not available (no_evidence)",
+      "metric": "total_income",
+      "period": "quarter:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "number_unparseable",
+      "severity": "warning",
+      "message": "nilsamp-results-fy2025-q4@1: table 3 row 'Total income' has a cell that is not a recognisable number",
+      "metric": null,
+      "period": null,
+      "version_ids": [
+        "nilsamp-results-fy2025-q4@1"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "code": "unit_unknown",
+      "severity": "warning",
+      "message": "nilsamp-results-fy2025-q4@1: table 1 does not declare a usable INR unit; no values were extracted",
+      "metric": null,
+      "period": null,
+      "version_ids": [
+        "nilsamp-results-fy2025-q4@1"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "info",
+      "message": "Net profit margin on revenue from operations (consolidated, Q4 FY2024-25): not computed (input_unavailable:net_profit@quarter:2025-03-31:missing,revenue_from_operations@quarter:2025-03-31:missing)",
+      "metric": "net_profit_margin",
+      "period": "quarter:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "info",
+      "message": "Year-on-year growth in net profit (consolidated, Q4 FY2024-25): not computed (input_unavailable:net_profit@quarter:2025-03-31:missing,net_profit@quarter:2024-03-31:missing)",
+      "metric": "yoy_growth:net_profit",
+      "period": "quarter:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    },
+    {
+      "code": "missing_data",
+      "severity": "info",
+      "message": "Year-on-year growth in revenue from operations (consolidated, Q4 FY2024-25): not computed (input_unavailable:revenue_from_operations@quarter:2025-03-31:missing,revenue_from_operations@quarter:2024-03-31:missing)",
+      "metric": "yoy_growth:revenue_from_operations",
+      "period": "quarter:2025-03-31",
+      "version_ids": [],
+      "evidence_ids": []
+    }
+  ],
+  "evidence": {},
+  "documents": [
+    {
+      "version_id": "nilsamp-results-fy2025-q4@1",
+      "role": "current",
+      "kind": "financial_results",
+      "title": "Nilgiri Sample Finance Limited: Results for the Quarter and Year ended 31 March 2025",
+      "source_url": "https://ir.nilgiri-sample.example/results/fy2025-q4.txt",
+      "published_at": "2025-05-30T09:30:00Z",
+      "hash": "sha256:74702cdb32e79ce359b77fa05ca79465262a89ac08c21bdeeb9b6cc4e9c1293d"
+    }
+  ],
+  "disclaimer": "Built in fixture mode from synthetic documents. Research output only: not investment advice, not a recommendation to trade, and not evidence about any real company."
+}

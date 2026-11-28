@@ -1,0 +1,355 @@
+{
+  "schema_version": "ptp.scenario/v1",
+  "name": "indian-cash-equity-and-fo-mvp-v1",
+  "seed": 20261127,
+  "mode": "fixture",
+  "max_stale_ms": 5000,
+  "fill_model": {
+    "schema_version": "ptp.fill_model/v1",
+    "version": "fill-model/v1.0",
+    "latency_ms": 50,
+    "max_participation_pct": 50,
+    "slippage_bps": 0,
+    "partial_fill_enabled": true,
+    "price_improvement": true,
+    "fee_schedule_version": "in-charges/2026-11-v1",
+    "session_rule_version": "nse-bse-ist/2026-v1"
+  },
+  "instruments": [
+    {
+      "schema_version": "ptp.instrument/v1",
+      "id": "NSE:CASH:SYNTH_ALPHA",
+      "exchange": "NSE",
+      "segment": "CASH",
+      "symbol": "SYNTH_ALPHA",
+      "isin": "INE000A01001",
+      "series": "EQ",
+      "tick_size_paise": 5,
+      "lot_size": 1,
+      "effective_date": "2026-11-27",
+      "source": "synthetic_fixture_v1"
+    },
+    {
+      "schema_version": "ptp.instrument/v1",
+      "id": "BSE:CASH:SYNTH_ALPHA",
+      "exchange": "BSE",
+      "segment": "CASH",
+      "symbol": "SYNTH_ALPHA",
+      "isin": "INE000A01001",
+      "series": "A",
+      "tick_size_paise": 5,
+      "lot_size": 1,
+      "effective_date": "2026-11-27",
+      "source": "synthetic_fixture_v1"
+    },
+    {
+      "schema_version": "ptp.instrument/v1",
+      "id": "NSE:FO:SYNTH_IDX_FUT",
+      "exchange": "NSE",
+      "segment": "FO",
+      "symbol": "SYNTH_IDX_26NOVFUT",
+      "series": "FUTIDX",
+      "tick_size_paise": 5,
+      "lot_size": 75,
+      "effective_date": "2026-11-27",
+      "source": "synthetic_fixture_v1"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "PAPER-001",
+      "name": "Primary Equity Delivery Paper Account",
+      "initial_cash_paise": 50000000
+    },
+    {
+      "id": "PAPER-002",
+      "name": "Intraday Strategy Comparison Account",
+      "initial_cash_paise": 50000000
+    }
+  ],
+  "events": [
+    {
+      "step": 1,
+      "kind": "ORDER",
+      "clock_utc": "2026-11-27T03:20:00Z",
+      "description": "Reject order submitted before 09:00 IST (08:50 IST closed session)",
+      "expect_error": "MARKET_CLOSED",
+      "order": {
+        "client_order_id": "CLI-PRE-01",
+        "account_id": "PAPER-001",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "side": "BUY",
+        "order_type": "LIMIT",
+        "product": "CNC",
+        "quantity": 10,
+        "limit_price_paise": 250000,
+        "correlation_id": "corr-step-01"
+      }
+    },
+    {
+      "step": 2,
+      "kind": "QUOTE",
+      "clock_utc": "2026-11-27T03:45:00Z",
+      "description": "Opening continuous-session quote for NSE:CASH:SYNTH_ALPHA (09:15:00 IST)",
+      "quote": {
+        "schema_version": "ptp.quote/v1",
+        "id": "Q-001",
+        "mode": "fixture",
+        "source": "synthetic_nse_v1",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "effective_date": "2026-11-27",
+        "observed_at_utc": "2026-11-27T03:45:00Z",
+        "ingested_at_utc": "2026-11-27T03:45:00.01Z",
+        "bid_paise": 249950,
+        "ask_paise": 250000,
+        "last_paise": 250000,
+        "bid_size": 100,
+        "ask_size": 80,
+        "volume_delta": 180
+      }
+    },
+    {
+      "step": 3,
+      "kind": "ORDER",
+      "clock_utc": "2026-11-27T03:45:01Z",
+      "description": "Reject F&O order with non-lot-multiple quantity (50 vs lot size 75)",
+      "expect_error": "INVALID_LOT_SIZE",
+      "order": {
+        "client_order_id": "CLI-LOT-01",
+        "account_id": "PAPER-001",
+        "instrument_id": "NSE:FO:SYNTH_IDX_FUT",
+        "side": "BUY",
+        "order_type": "LIMIT",
+        "product": "MIS",
+        "quantity": 50,
+        "limit_price_paise": 2400000,
+        "correlation_id": "corr-step-03"
+      }
+    },
+    {
+      "step": 4,
+      "kind": "ORDER",
+      "clock_utc": "2026-11-27T03:45:01.100Z",
+      "description": "Reject BUY order exceeding available buying power (₹5,00,000)",
+      "expect_error": "INSUFFICIENT_BUYING_POWER",
+      "order": {
+        "client_order_id": "CLI-BP-01",
+        "account_id": "PAPER-001",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "side": "BUY",
+        "order_type": "LIMIT",
+        "product": "CNC",
+        "quantity": 300,
+        "limit_price_paise": 250000,
+        "correlation_id": "corr-step-04"
+      }
+    },
+    {
+      "step": 5,
+      "kind": "ORDER",
+      "clock_utc": "2026-11-27T03:45:02Z",
+      "description": "Submit CNC LIMIT BUY 100 NSE:CASH:SYNTH_ALPHA @ ₹2,505.00 (50ms latency)",
+      "order": {
+        "client_order_id": "CLI-BUY-01",
+        "account_id": "PAPER-001",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "side": "BUY",
+        "order_type": "LIMIT",
+        "product": "CNC",
+        "quantity": 100,
+        "limit_price_paise": 250500,
+        "correlation_id": "corr-step-05"
+      }
+    },
+    {
+      "step": 6,
+      "kind": "QUOTE",
+      "clock_utc": "2026-11-27T03:45:02.020Z",
+      "description": "Quote arrives within 50ms latency window -> order NOT yet eligible to fill",
+      "quote": {
+        "schema_version": "ptp.quote/v1",
+        "id": "Q-002",
+        "mode": "fixture",
+        "source": "synthetic_nse_v1",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "effective_date": "2026-11-27",
+        "observed_at_utc": "2026-11-27T03:45:02.020Z",
+        "ingested_at_utc": "2026-11-27T03:45:02.025Z",
+        "bid_paise": 249950,
+        "ask_paise": 250000,
+        "last_paise": 250000,
+        "bid_size": 100,
+        "ask_size": 80,
+        "volume_delta": 80
+      }
+    },
+    {
+      "step": 7,
+      "kind": "QUOTE",
+      "clock_utc": "2026-11-27T03:45:02.100Z",
+      "description": "Quote after 50ms latency with AskSize=80 (50% participation -> partial fill 40 shares)",
+      "quote": {
+        "schema_version": "ptp.quote/v1",
+        "id": "Q-003",
+        "mode": "fixture",
+        "source": "synthetic_nse_v1",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "effective_date": "2026-11-27",
+        "observed_at_utc": "2026-11-27T03:45:02.100Z",
+        "ingested_at_utc": "2026-11-27T03:45:02.105Z",
+        "bid_paise": 249950,
+        "ask_paise": 250000,
+        "last_paise": 250000,
+        "bid_size": 100,
+        "ask_size": 80,
+        "volume_delta": 120
+      }
+    },
+    {
+      "step": 8,
+      "kind": "QUOTE",
+      "clock_utc": "2026-11-27T03:45:03.000Z",
+      "description": "Second partial fill with AskSize=120 (50% participation -> remaining 60 shares filled)",
+      "quote": {
+        "schema_version": "ptp.quote/v1",
+        "id": "Q-004",
+        "mode": "fixture",
+        "source": "synthetic_nse_v1",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "effective_date": "2026-11-27",
+        "observed_at_utc": "2026-11-27T03:45:03.000Z",
+        "ingested_at_utc": "2026-11-27T03:45:03.005Z",
+        "bid_paise": 250150,
+        "ask_paise": 250200,
+        "last_paise": 250200,
+        "bid_size": 120,
+        "ask_size": 120,
+        "volume_delta": 200
+      }
+    },
+    {
+      "step": 9,
+      "kind": "ORDER",
+      "clock_utc": "2026-11-27T03:45:04.000Z",
+      "description": "Resting LIMIT BUY 20 @ ₹2,480.00 to test stale-feed pause and subsequent cancellation",
+      "order": {
+        "client_order_id": "CLI-BUY-RESTING",
+        "account_id": "PAPER-001",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "side": "BUY",
+        "order_type": "LIMIT",
+        "product": "CNC",
+        "quantity": 20,
+        "limit_price_paise": 248000,
+        "correlation_id": "corr-step-09"
+      }
+    },
+    {
+      "step": 10,
+      "kind": "QUOTE",
+      "clock_utc": "2026-11-27T03:45:12.000Z",
+      "description": "Stale quote (observed 9s ago > 5s threshold) with marketable Ask ₹2,475 -> matching PAUSED",
+      "quote": {
+        "schema_version": "ptp.quote/v1",
+        "id": "Q-005-STALE",
+        "mode": "fixture",
+        "source": "synthetic_nse_v1",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "effective_date": "2026-11-27",
+        "observed_at_utc": "2026-11-27T03:45:03.000Z",
+        "ingested_at_utc": "2026-11-27T03:45:12.000Z",
+        "bid_paise": 247450,
+        "ask_paise": 247500,
+        "last_paise": 247500,
+        "bid_size": 200,
+        "ask_size": 200,
+        "volume_delta": 50
+      }
+    },
+    {
+      "step": 11,
+      "kind": "CANCEL",
+      "clock_utc": "2026-11-27T03:45:13.000Z",
+      "description": "Cancel resting BUY order and release reserved cash back to buying power",
+      "account_id": "PAPER-001",
+      "cancel_order_client_id": "CLI-BUY-RESTING"
+    },
+    {
+      "step": 12,
+      "kind": "QUOTE",
+      "clock_utc": "2026-11-27T03:45:14.000Z",
+      "description": "Fresh quote resumes feed at ₹2,540.00 bid / ₹2,540.50 ask",
+      "quote": {
+        "schema_version": "ptp.quote/v1",
+        "id": "Q-006-FRESH",
+        "mode": "fixture",
+        "source": "synthetic_nse_v1",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "effective_date": "2026-11-27",
+        "observed_at_utc": "2026-11-27T03:45:13.950Z",
+        "ingested_at_utc": "2026-11-27T03:45:14.000Z",
+        "bid_paise": 254000,
+        "ask_paise": 254050,
+        "last_paise": 254000,
+        "bid_size": 200,
+        "ask_size": 200,
+        "volume_delta": 150
+      }
+    },
+    {
+      "step": 13,
+      "kind": "ORDER",
+      "clock_utc": "2026-11-27T03:45:14.100Z",
+      "description": "Submit CNC MARKET SELL 50 NSE:CASH:SYNTH_ALPHA to realize partial profit",
+      "order": {
+        "client_order_id": "CLI-SELL-01",
+        "account_id": "PAPER-001",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "side": "SELL",
+        "order_type": "MARKET",
+        "product": "CNC",
+        "quantity": 50,
+        "correlation_id": "corr-step-13"
+      }
+    },
+    {
+      "step": 14,
+      "kind": "ORDER",
+      "clock_utc": "2026-11-27T03:45:14.150Z",
+      "description": "Second account MIS BUY 40 NSE:CASH:SYNTH_ALPHA for strategy comparison",
+      "order": {
+        "client_order_id": "CLI-ACC2-BUY-01",
+        "account_id": "PAPER-002",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "side": "BUY",
+        "order_type": "LIMIT",
+        "product": "MIS",
+        "quantity": 40,
+        "limit_price_paise": 254100,
+        "correlation_id": "corr-step-14"
+      }
+    },
+    {
+      "step": 15,
+      "kind": "QUOTE",
+      "clock_utc": "2026-11-27T03:45:15.000Z",
+      "description": "Final fresh quote fills PAPER-001 sell (50) and PAPER-002 buy (40) and marks remaining inventory",
+      "quote": {
+        "schema_version": "ptp.quote/v1",
+        "id": "Q-007",
+        "mode": "fixture",
+        "source": "synthetic_nse_v1",
+        "instrument_id": "NSE:CASH:SYNTH_ALPHA",
+        "effective_date": "2026-11-27",
+        "observed_at_utc": "2026-11-27T03:45:14.980Z",
+        "ingested_at_utc": "2026-11-27T03:45:15.000Z",
+        "bid_paise": 254000,
+        "ask_paise": 254050,
+        "last_paise": 254000,
+        "bid_size": 200,
+        "ask_size": 200,
+        "volume_delta": 260
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "pia.account_snapshot.v1",
+  "snapshot_id": "snap-dhan-dh-demo-unavail-20261127T0929Z",
+  "broker": "dhan",
+  "account_alias": "dh-demo",
+  "available": false,
+  "status": "UNAVAILABLE",
+  "error_code": "BROKER_UNAVAILABLE",
+  "error_detail": "Synthetic timeout while querying DhanHQ read-only holdings endpoint.",
+  "source": "fixture:multi-broker-mcp-gateway",
+  "effective_date": "2026-11-27",
+  "as_of": null,
+  "observed_at": "2026-11-27T09:29:15Z",
+  "execution_mode": "fixture",
+  "holdings": [],
+  "positions": [],
+  "cash": null
+}
