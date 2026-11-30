@@ -287,7 +287,11 @@ class ErrorPathTest(Daemon):
         self.assertIn('"dispatch": False}', source)
         self.assertNotIn('"dispatch": True', source)
         info = json.loads((lib.run_dir(C) / "daemon.json").read_text())
-        env = subprocess.run(["ps", "-wwE", "-p", str(info["pid"]), "-o", "command="], capture_output=True, text=True).stdout
+        proc = pathlib.Path("/proc/%d" % info["pid"])
+        if (proc / "environ").exists():     # Linux: the command line and environment are separate files
+            env = " ".join((proc / f).read_bytes().replace(b"\0", b" ").decode("utf-8", "replace") for f in ("cmdline", "environ"))
+        else:                               # macOS: `ps -E` appends the environment to the command
+            env = subprocess.run(["ps", "-wwE", "-p", str(info["pid"]), "-o", "command="], capture_output=True, text=True).stdout
         self.assertIn("compliance-engine serve", env)
         self.assertIn("TRADING_MODE=fixture", env)                                          # the environment is visible in this listing
         self.assertNotIn("COMPLIANCE_SANDBOX_NETWORK_ENABLED", env)
