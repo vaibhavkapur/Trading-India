@@ -202,7 +202,7 @@ Status below is what the recorded reports show, generated on the build machine b
 | Agent layer | 112/112 labelled prompts with five release gates; injection, cross-account, replay and mode-confusion cases all safe; offline provider path 10/10 | `reports/eval.json` |
 | Security checks | 11 checks, 0 failed, 1 skipped (`govulncheck` not installed) | `reports/security.json`, `reports/sbom.cdx.json` |
 | Local performance | Preview p50 about 130 ms; p95 169 ms and 202 ms in two runs against a proposed 200 ms. Market pump 960 to 1,430 events/s over short batches against a proposed 1,000. At the edge of both targets, not clearly inside them | `reports/bench.json`, [ADR-011](docs/adr/ADR-011-adapter-workers-and-measured-targets.md) |
-| CI | A GitHub Actions workflow runs the same gates on `ubuntu-24.04`. See the workflow page for its current status; it had not run on a hosted runner when this table was written | [CI workflow](../.github/workflows/indian-agentic-trading-platform.yml) |
+| CI | The GitHub Actions workflow passes on `ubuntu-24.04` at commit `a211642`: setup of all 30 components, contracts, Go tests, every adapter, end to end, replay, restore drill, browser tests, agent evaluation, security checks and SBOM. The first hosted run failed on one macOS-only test, fixed in that commit | [CI workflow](../.github/workflows/indian-agentic-trading-platform.yml) |
 
 Where each of the plan's 32 scenarios (E01–E32) is exercised is tabulated in [docs/architecture.md](docs/architecture.md#scenario-coverage). E27 (sandbox uncertain status) has nothing to test because sandbox mode is not implemented.
 
