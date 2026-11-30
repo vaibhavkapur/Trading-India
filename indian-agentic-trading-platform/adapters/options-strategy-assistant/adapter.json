@@ -1,0 +1,24 @@
+{
+  "name": "options-strategy-assistant",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "CPython 3.12 (pydantic 2.14.4, fastapi 0.165.0 from the component's requirements.lock)", "environment": "isolated venv .build/options-strategy-assistant/venv installed offline from the component's own .wheelhouse; source copied to .build/options-strategy-assistant/src"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "strategy_assistant.service.analyze(ScenarioRequest, Snapshot) and strategy_assistant.language.parse(text), called by adapters/options-strategy-assistant/driver.py",
+    "native_schemas": ["options-strategy-assistant schema_version 1.0 (Snapshot, ScenarioRequest, ScenarioResult)"],
+    "scenario_input": "options_chain.json is projected to one native Snapshot (run_dir/input/snapshot.json): instrument_id = contract_id, premium_paise = (bid+ask)/2 of the chain row, lot_units = the row's lot_size, iv_bps as given, annual_rate_bps = risk_free_bps."
+  },
+  "disabled_native_paths": [],
+  "known_gaps": [
+    "Entry premium is always the snapshot premium (projected as the chain mid); the component has no bid/ask and the caller cannot enter at the ask.",
+    "The scenario has no option fee schedule: fee_paise_per_lot is projected as 0 (the component refuses to analyse with a null fee), so fees_paise is always 0 and is not a cost estimate.",
+    "short_margin_bps (1200) is not in the scenario; it is the component's bundled-fixture parameter for its fixture-gross-v1 proxy and is recorded as an adapter assumption in projection.json. The proxy is not an exchange margin.",
+    "Dividend yield (120 bps in the chain) is ignored: native Black-Scholes Greeks use q=0.",
+    "Crossed and stale chain rows are projected with a null premium and null IV (native SOURCE_UNAVAILABLE when used); freshness is snapshot-level natively, so a per-row stale flag cannot be represented.",
+    "All legs must share one expiry; legs resolve by exact (expiry, strike, right) only; NIFTY only; at most 12 legs.",
+    "Payoff grid is the native sparse grid (0, five spot shocks, each leg strike), not a dense curve.",
+    "The native early_exit projection and HTML report are not exposed.",
+    "analyze takes typed legs only; the native text grammar is reachable only through parse_text, which returns typed legs and never analyses."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "analyze", "parse_text"]
+}

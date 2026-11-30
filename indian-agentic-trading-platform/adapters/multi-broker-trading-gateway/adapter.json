@@ -1,0 +1,32 @@
+{
+  "name": "multi-broker-trading-gateway",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.26.0 (vendored modules)", "environment": "binary built from a copied source tree into .build/multi-broker-trading-gateway/bin/gateway; daemon `gateway serve` in its offline synthetic mode (TRADING_MODE fixture or paper) on the registered loopback port with a file journal under the run dir"},
+  "interface": {
+    "transport": "http",
+    "entry_point": "gateway serve (POST /v1/orders, POST /v1/orders/{id}/cancel, POST /v1/fixture/reports, GET /v1/orders/{id}, GET /v1/events?after=N, GET /v1/capabilities, GET /health)",
+    "native_schemas": ["mbtg event version 1", "mbtg intent version 1", "mbtg report version 1", "mbtg catalog version 1"],
+    "scenario_input": "None at run time: the offline catalog (NSE:CASH:FIXCO, BSE:CASH:FIXCO, account alias demo, max quantity 1000) is compiled in. `project` verifies lot, tick and effective window against the scenario execution catalog and records the listing-id mapping."
+  },
+  "disabled_native_paths": [
+    "TRADING_MODE=sandbox and TRADING_MODE=live_read_only (remote broker adapters; need BROKER_ACCESS_CONFIRMED, never set)",
+    "SANDBOX_CATALOG / UPSTOX_SANDBOX_TOKEN / READ_ONLY_BROKERS / <BROKER>_READ_TOKEN",
+    "POST /v1/orders/{id}/modify",
+    "POST /v1/orders/{id}/reconcile",
+    "GET /v1/stream (WebSocket)",
+    "GATEWAY_DATABASE_URL (PostgreSQL journal)",
+    "gateway demo"
+  ],
+  "known_gaps": [
+    "Receipt evidence only: the synthetic broker adapter acknowledges every dispatch immediately (ACCEPTED) and never fills. Execution reports carry a cumulative filled quantity and a state but no price and no execution id, so fills reach the OMS through the coordinator, not through this component.",
+    "A cancel is acknowledged CANCELLED synchronously by the synthetic adapter; any later report for that order is ignored (accepted=false).",
+    "A report the gateway ignores (stale timestamp, duplicate, regressing quantity, terminal order) is answered with HTTP 200 and the unchanged event; the adapter reports accepted=false from the cursor not advancing.",
+    "Report timestamps are compared with the host wall clock: as_of is translated with a per-order ClockMap anchored at the order's first report (recorded in evidence.clock_translation and clock_anchors.json). Event timestamps are host wall clock and are exposed as wall_observed_at / wall_ingested_at, not as scenario time.",
+    "Every dispatch and cancel emits two events: an intent_journal row (state UNKNOWN, error UNKNOWN_OUTCOME) written before the synthetic dispatch, then the acknowledgement.",
+    "The gateway order_id is derived (sha256 of mode, account, client_id) and cannot be chosen; client_id must match ^[A-Za-z0-9_-]{1,40}$ and is one namespace for dispatch and cancel.",
+    "Orders carry the single compiled-in account alias demo; the platform account is not a gateway dimension. Limit orders only, product DELIVERY, quantity <= 1000.",
+    "An idempotent replay of dispatch returns the originally recorded acknowledgement event, not the order's current state; use get_order for the latest state.",
+    "fixture and paper are both offline and keep separate journals; the daemon runs in the platform mode it was started with."
+  ],
+  "ops": ["build", "project", "start", "stop", "reset", "health", "capabilities", "selftest", "dispatch", "report", "cancel", "events", "get_order"]
+}

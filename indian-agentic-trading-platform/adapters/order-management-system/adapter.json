@@ -1,0 +1,33 @@
+{
+  "name": "order-management-system",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.25.0 (vendored modules, CGO for mattn/go-sqlite3)", "environment": "binary built from a copied source tree into .build/order-management-system/bin/oms; daemon `oms serve` on the registered loopback port with a private SQLite file under the run dir"},
+  "interface": {
+    "transport": "http",
+    "entry_point": "oms serve (POST /api/v1/commands, POST /api/v1/evidence, GET /api/v1/orders, /orders/{id}/events, /outbox, /health); oms verify",
+    "native_schemas": ["oms schema_version 1", "oms command version 1", "oms evidence version 1", "oms catalog version 1"],
+    "scenario_input": "None at run time: the instrument catalog (NSE:CASH:FIXCO, BSE:CASH:FIXCO) and the session day 2026-11-27 are compiled in. `project` verifies lot, tick and effective window against the scenario execution catalog and records the listing-id mapping."
+  },
+  "disabled_native_paths": [
+    "POST /api/v1/baskets (multi-leg placement)",
+    "POST /api/v1/sandbox-receipts (Upstox sandbox acknowledgement)",
+    "command action `amend`",
+    "oms demo / report / serve-demo (scripted self-dispatching lifecycle)",
+    "OMS_POSTGRES_URL storage backend"
+  ],
+  "known_gaps": [
+    "The in-process dispatch worker of `oms serve` cannot be disabled: about 350 ms after a place it fabricates an OPEN acknowledgement itself, and after a cancel it declares the order CANCELED on its own authority (cumulative = last confirmed quantity). No broker or gateway is consulted. Such events are labelled broker_evidence.kind = oms.internal_fixture_worker_ack; the coordinator must cancel at the paper matcher and flush its fills before sending the OMS cancel.",
+    "`place` and `cancel` wait up to wait_ms (default 1500) for that worker and return the state actually observed (normally SUBMITTED / CANCELLED; QUEUED with a pending request when the worker has not run yet).",
+    "A partial fill reported after the worker's CANCELED moves the order to UNKNOWN (conflicting_broker_evidence); only a FILLED snapshot is accepted after CANCELED.",
+    "The outbox is list-only: there is no native claim/ack endpoint, so `outbox` shows pending work but cannot be consumed by the gateway.",
+    "Evidence sequence n is sent as native sequence 16*n so that the worker's own acknowledgements (broker_sequence+1) cannot collide with coordinator evidence; the native value is returned as native.native_sequence.",
+    "Native cumulative_qty is null while PENDING or UNKNOWN; OrderEvent.cumulative_quantity then carries the native confirmed_qty (last confirmed), and remaining_quantity is quantity minus that.",
+    "OrderEvent.occurred_at is the evidence observed_at for coordinator evidence, and the OMS wall-clock ingested_at for commands and worker acknowledgements (commands carry no virtual time; the worker stamps a fabricated fixture constant).",
+    "Orders have no account dimension, no order type (limit only), product DELIVERY only, quantity <= 1000, and only brokers zerodha and upstox; groww and dhan are rejected natively.",
+    "The OMS has a single mode, fixture: it is started with TRADING_MODE=fixture and its documents say mode=fixture even when the platform runs in paper mode.",
+    "Identifiers must satisfy the native pattern ^[A-Za-z0-9_-]{1,64}$ (no dots, at most 64 characters).",
+    "Evidence must be stamped with the literal source fixture_gateway (the only value the OMS accepts) and observed_at must fall on IST 2026-11-27.",
+    "The compiled-in broker tokens use ISIN INE000F01001 while the scenario's FIXCO ISIN is INE000F01003; the adapter maps by listing id and never exposes the native token as an ISIN."
+  ],
+  "ops": ["build", "project", "start", "stop", "reset", "health", "capabilities", "selftest", "place", "cancel", "evidence", "get_order", "outbox", "verify"]
+}

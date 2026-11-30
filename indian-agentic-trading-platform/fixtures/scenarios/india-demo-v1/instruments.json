@@ -1,0 +1,605 @@
+{
+ "schema_version": "scenario.instruments/v1",
+ "namespace": "fixture",
+ "note": "FIXCO is the only security in the OMS/gateway execution catalog; the others are research and portfolio only. FIXCO's upstox instrument key embeds the string INE000F01001, which is an opaque broker token and not a valid ISIN; the canonical ISIN carries a correct check digit.",
+ "securities": [
+  {
+   "symbol": "FIXCO",
+   "isin": "INE000F01003",
+   "name": "Fixture Industries Ltd (Synthetic)",
+   "sector": "Industrials",
+   "reference_price_paise": 12345,
+   "execution_catalog": true
+  },
+  {
+   "symbol": "DEMOBANK",
+   "isin": "INE0DMB01017",
+   "name": "Demo Bharat Bank Ltd (Synthetic)",
+   "sector": "Financials",
+   "reference_price_paise": 84200,
+   "execution_catalog": false
+  },
+  {
+   "symbol": "DEMOSTEEL",
+   "isin": "INE0DMS01011",
+   "name": "Demo Steel Works Ltd (Synthetic)",
+   "sector": "Materials",
+   "reference_price_paise": 15600,
+   "execution_catalog": false
+  },
+  {
+   "symbol": "DEMOTECH",
+   "isin": "INE0DMT01019",
+   "name": "Demo Tech Systems Ltd (Synthetic)",
+   "sector": "Technology",
+   "reference_price_paise": 231000,
+   "execution_catalog": false
+  },
+  {
+   "symbol": "OLDDEMO",
+   "isin": "INE0DMO01010",
+   "name": "Old Demo Holdings Ltd (Synthetic, delisted)",
+   "sector": "Technology",
+   "reference_price_paise": 4300,
+   "execution_catalog": false,
+   "delisted_on": "2026-11-19"
+  }
+ ],
+ "snapshots": [
+  {
+   "effective_date": "2026-11-02",
+   "listings": [
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+     "isin": "INE000F01003",
+     "exchange": "NSE",
+     "segment": "CASH",
+     "series": "EQ",
+     "symbol": "FIXCO",
+     "name": "Fixture Industries Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": null,
+     "tick_paise": 5,
+     "lot_size": 1,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "NSE:FIXCO",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "NSE-FIXCO",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "NSE_EQ|INE000F01001",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "900001",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    },
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:BSE:CASH:A:FIXCO",
+     "isin": "INE000F01003",
+     "exchange": "BSE",
+     "segment": "CASH",
+     "series": "A",
+     "symbol": "FIXCO",
+     "name": "Fixture Industries Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": null,
+     "tick_paise": 10,
+     "lot_size": 5,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "BSE:FIXCO",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "BSE-FIXCO",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "BSE_EQ|INE000F01001",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "990001",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    },
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:NSE:CASH:EQ:DEMOBANK",
+     "isin": "INE0DMB01017",
+     "exchange": "NSE",
+     "segment": "CASH",
+     "series": "EQ",
+     "symbol": "DEMOBANK",
+     "name": "Demo Bharat Bank Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": null,
+     "tick_paise": 5,
+     "lot_size": 1,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "NSE:DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "NSE-DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "NSE_EQ|DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "900002",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    },
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:BSE:CASH:A:DEMOBANK",
+     "isin": "INE0DMB01017",
+     "exchange": "BSE",
+     "segment": "CASH",
+     "series": "A",
+     "symbol": "DEMOBANK",
+     "name": "Demo Bharat Bank Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": null,
+     "tick_paise": 5,
+     "lot_size": 1,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "BSE:DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "BSE-DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "BSE_EQ|DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "990002",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    },
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:NSE:CASH:EQ:DEMOSTEEL",
+     "isin": "INE0DMS01011",
+     "exchange": "NSE",
+     "segment": "CASH",
+     "series": "EQ",
+     "symbol": "DEMOSTEEL",
+     "name": "Demo Steel Works Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": null,
+     "tick_paise": 5,
+     "lot_size": 1,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "NSE:DEMOSTEEL",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "NSE-DEMOSTEEL",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "NSE_EQ|DEMOSTEEL",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "900003",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    },
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:NSE:CASH:EQ:OLDDEMO",
+     "isin": "INE0DMO01010",
+     "exchange": "NSE",
+     "segment": "CASH",
+     "series": "EQ",
+     "symbol": "OLDDEMO",
+     "name": "Old Demo Holdings Ltd (Synthetic, delisted)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": "2026-11-19",
+     "tick_paise": 5,
+     "lot_size": 1,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "NSE:7001",
+       "valid_from": "2026-11-02",
+       "valid_to": "2026-11-19"
+      },
+      {
+       "broker": "groww",
+       "token": "NSE-OLDDEMO",
+       "valid_from": "2026-11-02",
+       "valid_to": "2026-11-19"
+      },
+      {
+       "broker": "upstox",
+       "token": "NSE_EQ|OLDDEMO",
+       "valid_from": "2026-11-02",
+       "valid_to": "2026-11-19"
+      },
+      {
+       "broker": "dhan",
+       "token": "900005",
+       "valid_from": "2026-11-02",
+       "valid_to": "2026-11-19"
+      }
+     ],
+     "derivative": null
+    }
+   ]
+  },
+  {
+   "effective_date": "2026-11-20",
+   "listings": [
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+     "isin": "INE000F01003",
+     "exchange": "NSE",
+     "segment": "CASH",
+     "series": "EQ",
+     "symbol": "FIXCO",
+     "name": "Fixture Industries Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": null,
+     "tick_paise": 5,
+     "lot_size": 1,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "NSE:FIXCO",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "NSE-FIXCO",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "NSE_EQ|INE000F01001",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "900001",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    },
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:BSE:CASH:A:FIXCO",
+     "isin": "INE000F01003",
+     "exchange": "BSE",
+     "segment": "CASH",
+     "series": "A",
+     "symbol": "FIXCO",
+     "name": "Fixture Industries Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": null,
+     "tick_paise": 10,
+     "lot_size": 5,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "BSE:FIXCO",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "BSE-FIXCO",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "BSE_EQ|INE000F01001",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "990001",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    },
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:NSE:CASH:EQ:DEMOBANK",
+     "isin": "INE0DMB01017",
+     "exchange": "NSE",
+     "segment": "CASH",
+     "series": "EQ",
+     "symbol": "DEMOBANK",
+     "name": "Demo Bharat Bank Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": null,
+     "tick_paise": 5,
+     "lot_size": 1,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "NSE:DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "NSE-DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "NSE_EQ|DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "900002",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    },
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:BSE:CASH:A:DEMOBANK",
+     "isin": "INE0DMB01017",
+     "exchange": "BSE",
+     "segment": "CASH",
+     "series": "A",
+     "symbol": "DEMOBANK",
+     "name": "Demo Bharat Bank Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": null,
+     "tick_paise": 5,
+     "lot_size": 1,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "BSE:DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "BSE-DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "BSE_EQ|DEMOBANK",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "990002",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    },
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:NSE:CASH:EQ:DEMOSTEEL",
+     "isin": "INE0DMS01011",
+     "exchange": "NSE",
+     "segment": "CASH",
+     "series": "EQ",
+     "symbol": "DEMOSTEEL",
+     "name": "Demo Steel Works Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-02",
+     "valid_to": null,
+     "tick_paise": 5,
+     "lot_size": 1,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "NSE:DEMOSTEEL",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "NSE-DEMOSTEEL",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "NSE_EQ|DEMOSTEEL",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "900003",
+       "valid_from": "2026-11-02",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    },
+    {
+     "schema_version": "platform.instrument_ref/v1",
+     "listing_id": "fixture:NSE:CASH:EQ:DEMOTECH",
+     "isin": "INE0DMT01019",
+     "exchange": "NSE",
+     "segment": "CASH",
+     "series": "EQ",
+     "symbol": "DEMOTECH",
+     "name": "Demo Tech Systems Ltd (Synthetic)",
+     "revision": 1,
+     "valid_from": "2026-11-20",
+     "valid_to": null,
+     "tick_paise": 5,
+     "lot_size": 1,
+     "broker_tokens": [
+      {
+       "broker": "zerodha",
+       "token": "NSE:7001",
+       "valid_from": "2026-11-20",
+       "valid_to": null
+      },
+      {
+       "broker": "groww",
+       "token": "NSE-DEMOTECH",
+       "valid_from": "2026-11-20",
+       "valid_to": null
+      },
+      {
+       "broker": "upstox",
+       "token": "NSE_EQ|DEMOTECH",
+       "valid_from": "2026-11-20",
+       "valid_to": null
+      },
+      {
+       "broker": "dhan",
+       "token": "900004",
+       "valid_from": "2026-11-20",
+       "valid_to": null
+      }
+     ],
+     "derivative": null
+    }
+   ]
+  }
+ ],
+ "circuit_limits": [
+  {
+   "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+   "lower_paise": 11250,
+   "upper_paise": 13750
+  },
+  {
+   "listing_id": "fixture:BSE:CASH:A:FIXCO",
+   "lower_paise": 11250,
+   "upper_paise": 13750
+  }
+ ],
+ "corporate_actions": [
+  {
+   "action_id": "ca_demosteel_split_2026",
+   "isin": "INE0DMS01011",
+   "symbol": "DEMOSTEEL",
+   "kind": "split",
+   "ratio_new": 2,
+   "ratio_old": 1,
+   "ex_date": "2026-10-15",
+   "announced_at": "2026-09-28T11:30:00Z"
+  },
+  {
+   "action_id": "ca_demobank_div_2026",
+   "isin": "INE0DMB01017",
+   "symbol": "DEMOBANK",
+   "kind": "cash_dividend",
+   "amount_paise_per_share": 650,
+   "ex_date": "2026-08-20",
+   "announced_at": "2026-08-01T10:00:00Z"
+  },
+  {
+   "action_id": "ca_olddemo_delist_2026",
+   "isin": "INE0DMO01010",
+   "symbol": "OLDDEMO",
+   "kind": "delisting",
+   "last_session": "2026-11-19",
+   "announced_at": "2026-10-30T12:00:00Z"
+  }
+ ]
+}

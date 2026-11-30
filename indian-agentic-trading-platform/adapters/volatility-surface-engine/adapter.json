@@ -1,0 +1,25 @@
+{
+  "name": "volatility-surface-engine",
+  "license": "none (no license file in component); its git-pinned dependency volatility-surface-engine (Trading-Derivatives @ dac17f72) declares MIT",
+  "runtime": {"language": "python", "version_pin": "CPython >=3.9; numpy 2.0.2, scipy 1.13.1, pydantic 2.13.5, plotly 6.9.0 from requirements.lock; volatility-surface-engine @ git+https://github.com/vaibhavkapur/Trading-Derivatives.git@dac17f72fd2a6f8a6cc7e79eac04f8f4e782ef23#subdirectory=volatility-surface-engine", "environment": "isolated venv .build/volatility-surface-engine/venv (network install of the pinned wheels and the git-pinned package; nothing vendored); source copied to .build/volatility-surface-engine/src"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "india_vol_surface.services.engine.SurfaceEngineService(EngineSettings(fixture)).build_from_snapshot(ChainSnapshot, preferred_model, enforce_freshness=True, require_tick_alignment=False), called by adapters/volatility-surface-engine/driver.py",
+    "native_schemas": ["vse.india/v1"],
+    "scenario_input": "options_chain.json is projected to one native ChainSnapshot (run_dir/input/snapshot.json): one quote per live chain row with quote_id = instrument_id = contract_id, rupee decimal strings from integer paise, per-quote observation/ingestion times, the chain rates as defaults, no supplied forward. Crossed and stale rows are passed through so that the component rejects them itself."
+  },
+  "disabled_native_paths": [
+    "TRADING_MODE=sandbox|live_read_only provider adapters (api.upstox.com, api.kite.trade, api.dhan.co, api.groww.in) — the driver constructs EngineSettings with ExecutionMode.FIXTURE only",
+    "python -m india_vol_surface serve / demo / build (HTTP server and CWD-relative report writers; not used)"
+  ],
+  "known_gaps": [
+    "Plot HTML is not produced: the component's HTML loads plotly from a CDN (cdn.plot.ly), which is not available offline. result.plots is null.",
+    "The surface keeps only the out-of-the-money side per strike (the in-the-money quote is rejected natively as itm_wing_superseded), so there is no call IV and put IV at the same strike to compare; parity consistency is the component's own put_call_parity diagnostic in price space.",
+    "IV is solved natively from bid/ask (Black-76 on a parity-estimated forward); the chain's iv_bps is not an input. The synthetic premium formula is not a pricing model, so fitted vols do not reproduce iv_bps, native butterfly/monotonicity/parity diagnostics fire, and an SVI slice may report converged=false; all of this is returned as is.",
+    "No lot size, OI delta or depth in the native model: lot_size (including the 65-unit revision), prev_oi, bid_lots and ask_lots are dropped. No instrument master is supplied, so there is no native tick-alignment or instrument cross-check (require_tick_alignment=false).",
+    "Expired chain rows carry no quote and are not part of the snapshot.",
+    "The surface store is per process: only the build is exposed; the native query-by-strike endpoint is not.",
+    "correlation_id is random natively; the adapter passes a fixed one and leaves it out of the result. runtime_metadata (python/numpy/scipy versions, platform) is machine-specific and is part of the hashed result."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "surface"]
+}

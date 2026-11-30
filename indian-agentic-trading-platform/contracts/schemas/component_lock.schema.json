@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/component_lock.schema.json",
+  "title": "ComponentLock/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_repository",
+    "source_revision",
+    "components"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.component_lock/v1"
+    },
+    "source_repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "name",
+          "phase",
+          "path",
+          "tree_hash",
+          "license",
+          "runtime",
+          "interface",
+          "disabled_native_paths",
+          "known_gaps",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "phase": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tree_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "runtime": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "language",
+              "version_pin",
+              "environment"
+            ],
+            "properties": {
+              "language": {
+                "enum": [
+                  "go",
+                  "python"
+                ]
+              },
+              "version_pin": {
+                "type": "string",
+                "minLength": 1
+              },
+              "environment": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "interface": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "transport",
+              "entry_point",
+              "native_schemas",
+              "scenario_input"
+            ],
+            "properties": {
+              "transport": {
+                "enum": [
+                  "subprocess_json",
+                  "http",
+                  "mcp_stdio",
+                  "python_subprocess",
+                  "file_artifact"
+                ]
+              },
+              "entry_point": {
+                "type": "string",
+                "minLength": 1
+              },
+              "native_schemas": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "scenario_input": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "disabled_native_paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "known_gaps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "status": {
+            "enum": [
+              "INTEGRATED",
+              "MOCK_ONLY",
+              "BLOCKED",
+              "NOT_STARTED"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "contract_test",
+              "scenario_test",
+              "error_path_test",
+              "audited_at"
+            ],
+            "properties": {
+              "contract_test": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "scenario_test": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "error_path_test": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "audited_at": {
+                "$ref": "common.schema.json#/$defs/date"
+              }
+            }
+          }
+        }
+      },
+      "minItems": 30,
+      "maxItems": 30
+    }
+  }
+}

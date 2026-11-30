@@ -1,0 +1,27 @@
+{
+  "name": "cross-broker-portfolio-risk",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "CPython >= 3.9 (built on 3.9.6); numpy 2.0.2, polars 1.36.1, pydantic 2.13.5 and the other runtime pins from requirements.lock; stress-testing-platform from git commit 3d3be7c0 (github.com/vaibhavkapur/Trading-Risk)", "environment": "isolated venv at .build/cross-broker-portfolio-risk/venv; component source copied to .build/cross-broker-portfolio-risk/src and put on PYTHONPATH; one cbpr_driver.py subprocess per call (pre and post reports in the same process)"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "venv/bin/python adapters/cross-broker-portfolio-risk/cbpr_driver.py  ->  load_settings(); build_engine(settings); engine.run(provider.load('pre-trade' | 'post-trade'))",
+    "native_schemas": ["cbpr.risk_report.v1", "cbpr.scenario_manifest.v1", "cbpr.broker_snapshot.v1", "cbpr.instrument_master.v1", "cbpr.quote_set.v1", "cbpr.sector_map.v1", "cbpr.risk_config.v1", "cbpr.stress_library.v1"],
+    "scenario_input": "project writes a flagship risk config derived from policy.json (max_underlying_share from max_single_name_concentration_bps, quote staleness from max_quote_age_ms) plus the component's stress library. Each assess call writes a fixture root under .run/<scenario>/cross-broker-portfolio-risk/calls/<request-hash>: one cbpr.broker_snapshot.v1 per PortfolioSnapshot/v1, an instrument master, a quote set, a sector map and pre-trade / post-trade manifests."
+  },
+  "disabled_native_paths": [],
+  "known_gaps": [
+    "No hypothetical-order input: the adapter adds the order to the target account's snapshot as a cash position line (BUY positive, SELL negative) and runs the engine twice. The order is valued at the supplied last price, never at its limit price, and needs a price for its listing.",
+    "Only max_single_name_concentration_bps is expressible as a native limit (max_underlying_share, a share of net exposure across all supplied accounts, not per account). max_account_gross_exposure_paise has no native equivalent (native gross limit is portfolio-wide): per-account gross is returned in by_account for the coordinator to compare. max_order_notional, max_daily_turnover, max_open_orders, max_order_quantity, limit_price_band, short_selling and leverage are not risk-engine concepts here.",
+    "The expected account set is not part of the contract request. Unless expected_account_refs is supplied, the adapter expects every scenario account in the supplied portfolios' workspaces whose grant is not revoked at as_of (joined from accounts.json); an expected account without a snapshot makes the result PARTIAL.",
+    "With the unmodified scenario the result is always PARTIAL: acct_dhan_main has no positions coverage, so every limit that is not breached is INDETERMINATE.",
+    "A stale price or stale portfolio snapshot is flagged (freshness.stale_price_positions / stale_snapshots) but does not make limits INDETERMINATE in the engine; the coordinator must read freshness. snapshot_stale_after_seconds is the component default (300) because policy.json has no such threshold.",
+    "No cost basis, cash, margin or P&L in the engine. holdings_cost_basis_paise is computed by the adapter from the request holdings and is null whenever any holding of that ISIN has no cost basis (never zero). Cash in the portfolio snapshot is not used.",
+    "Pledged quantity is represented natively as PLEDGED_COLLATERAL positions and counts toward gross and net exposure like free holdings; it is reported per security (pledged_units, pledged_exposure_paise) and in total. A holding whose quantity is not free + pledged is refused (UNSUPPORTED).",
+    "Equity instruments must have native lot_size 1 (it is a valuation multiplier), so the BSE market lot of 5 is not represented; lot checks belong to the instrument master / compliance engine.",
+    "CASH listings only: F&O positions are refused (UNSUPPORTED) rather than mapped. Intraday and delivery positions on one listing are netted into one line (the engine allows one line per instrument).",
+    "An ISIN is taken from the request holdings, else joined from the scenario listing; a listing with neither is left out of the instrument master and the engine rejects the position (UNKNOWN_INSTRUMENT, result PARTIAL).",
+    "Stress results are computed by the engine with its own fixture stress library and returned only under native (no policy threshold exists for them); historical VaR is disabled because no price history is supplied per call.",
+    "Each call leaves its small fixture root under the run dir (calls/<request-hash>); about 0.3-0.7 s per call (interpreter start plus numpy/polars import)."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "assess", "selftest"]
+}

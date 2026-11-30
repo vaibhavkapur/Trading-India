@@ -1,0 +1,32 @@
+{
+  "name": "tick-data-replay-engine",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.27", "environment": "stock replay binary and the adapter-owned iatpshim binary, both built from a copied source tree into .build/tick-data-replay-engine/bin"},
+  "interface": {
+    "transport": "subprocess_json",
+    "entry_point": "replay verify|run|health --manifest <manifest.json> (stock); iatpshim record|stream (adapter shim over the component's storage and engine packages)",
+    "native_schemas": ["trec.event/v1", "trec.manifest/v1", "trec.cursor/v1", "trec.gap/v1", "trec.fault_plan/v1", "trec.health/v1"],
+    "scenario_input": "Every line of quotes.jsonl becomes one trec.event/v1 (ordinal = 1-based line number): quote.observed as a quote event with integer paise and share quantities (unknown sides omitted), quote.gap as a recorded source_disconnect gap marker. The shim seals them with the component's own writer into recording/segment-001.jsonl + manifest.json, and the stock replay verify checks the result."
+  },
+  "disabled_native_paths": [
+    "replay run --clock real / --speed N (wall-clock replay; the shim has no clock or speed flag and always uses the virtual clock at speed 0)",
+    "--allow-private (licensed private captures; never passed, the shim has no such flag)",
+    "replay gen-fixtures, replay demo, replay report (write files or use the built-in synthetic recording; no adapter op invokes them)"
+  ],
+  "known_gaps": [
+    "The stock CLI cannot record custom ticks and replay run discards every delivered item, so recording and item delivery go through an adapter-owned Go shim (adapters/tick-data-replay-engine/shim/main.go, copied to cmd/iatpshim in the private source copy). It calls the component's storage and engine packages unchanged; project checks that the shim's running stream hash equals the one the stock replay run reports, on both axes.",
+    "Native event ids are content hashes, so the scenario event_id cannot be recorded; it is restored from the native id via projection.json, and a recorded gap is matched back by its native gap_id. A recorded gap is delivered natively as a gap only (no event), so such items have event=null and gap.event_id set.",
+    "The duplicated zerodha line is recorded (ordinal 247) but the engine delivers a repeated event once: a full replay returns 2100 quote events and 6 gaps with duplicates_skipped=1.",
+    "Fault ordinals are recording ordinals (1-based line number in quotes.jsonl), not delivery positions. The engine applies no fault to a recorded gap marker or to a deduplicated duplicate; the adapter refuses such a fault (UNSUPPORTED) instead of letting it be silently ignored. A drop is always injected with emit_gap so it is visible as a fault_injected_drop gap.",
+    "Replay is stateless per call: resume needs the returned cursor and the same faults again. pause_after counts schedule entries processed in that call (including a skipped duplicate), not delivered items. A cursor is bound to the manifest checksum, so it is rejected after the recording is re-made from a changed scenario.",
+    "After an injected delay the virtual clock stays ahead until the schedule time next advances; resuming exactly inside that window resets it to the schedule (native behaviour).",
+    "Order within one timestamp is the engine's canonical tie-break (other timestamp, source, instrument, ordinal), which differs from the event_id order of quotes.jsonl for events received in the same millisecond.",
+    "The native time-gap detector runs with its default 5000 ms threshold; the scenario stream has no such gap on either axis. Sequence-gap detection is inactive because the scenario has no exchange sequence numbers.",
+    "metrics.wall_elapsed_ns (wall clock), metrics.queue_high_watermark (depends on goroutine scheduling, observed 1023 vs 1025 on identical runs) and the native health checked_at_utc are reported in evidence, not in the result; everything in the result, including stream_sha256 and the cursor, is byte-identical across runs.",
+    "Native health reads the manifest only; a tampered segment is detected by verify and replay (CHECKSUM_MISMATCH), not by health.",
+    "TRADING_MODE is not read by the component (it is hardcoded to fixture); the mode gate is the adapter's.",
+    "Native instrument ids are EXCHANGE:CASH:SYMBOL with no series; listing ids are restored from the projection mapping. workspace_id and scenario_id are joined from the scenario.",
+    "replay validates a result of more than 48 events by sampling 48 of them per call; project validates every event of a full replay."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "verify", "replay"]
+}

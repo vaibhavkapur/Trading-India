@@ -1,0 +1,29 @@
+{
+  "name": "broker-authentication-gateway",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.24 (.go-version 1.27.1), no third-party modules", "environment": "binary built from a copied source tree into .build/broker-authentication-gateway/bin/authgateway; private daemon on 127.0.0.1:18101 with a file store under the run dir"},
+  "interface": {
+    "transport": "http",
+    "entry_point": "authgateway serve (admin API: /v1/accounts, /v1/accounts/{id}/handles, /v1/handles/{id}/check, /v1/accounts/{id}/revoke, /v1/accounts/{id}/capabilities)",
+    "native_schemas": ["bag.broker_account_ref/v1", "bag.token_metadata/v1", "bag.scoped_handle/v1", "bag.capability_snapshot/v1", "bag.health_report/v1"],
+    "scenario_input": "accounts.json: one native account per scenario account (native label = account_ref), a session from the component's built-in synthetic broker (redirect flow; key approval for groww), and one handle for consumer flagship.read whose scopes are derived from the scenario grant (portfolio.read, marketdata.read). The revoked scenario grant is granted and then revoked natively."
+  },
+  "disabled_native_paths": [
+    "POST /v1/accounts/{id}/handles with scope orders.write (grantable natively in fixture mode; the adapter derives scopes from read capabilities only and has no op that takes a scope)",
+    "gateway.Client brokered requests (Go in-process only; the adapter asks for decisions, it never makes a broker call)",
+    "POST /v1/accounts/{id}/token-import (arbitrary token custody; sessions come from the built-in fixture broker only)",
+    "POST /v1/accounts/{id}/static-ip-attestation",
+    "TRADING_MODE=sandbox|live_read_only and AUTHGW_STORE=postgres"
+  ],
+  "known_gaps": [
+    "Native scopes are coarser than platform capabilities: holdings.read, positions.read and funds.read all map to portfolio.read, so the native check alone cannot deny dhan positions.read. check_access denies it from the scenario AccountGrant (code CAPABILITY_NOT_GRANTED, denied_by adapter.scenario_grant) and reports the native decision next to it.",
+    "The component has no workspace or owner concept. Workspace isolation (code WORKSPACE_MISMATCH) is enforced by the adapter from the scenario grant; the native account is never consulted for a foreign workspace.",
+    "Wall clock only: sessions and handles are minted at the wall-clock time of `project`, not at scenario time, and native sessions expire at the synthetic broker's daily cut-off. A later `project` renews an expired session of a still-active handle. The scenario grant window (issued_at/expires_at) is enforced by the adapter only when check_access is given as_of.",
+    "/v1/handles/{id}/check is an admin endpoint: there is no separate consumer credential, and the consumer name and mode in a check are self-declared. The admin bearer token therefore stays inside the adapter (run dir, 0600).",
+    "No HTTP data plane: a handle cannot be exchanged for data or a token. The component carries no holdings, funds or quotes; check_access is a decision only.",
+    "The check classifies a representative broker endpoint per capability (recorded in native.checked); it does not prove every endpoint of that capability.",
+    "A native revocation is permanent for the handle. `project` keeps it revoked; only `project {reset: true}` rebuilds the native state (new handle ids) from the scenario.",
+    "inventory reports the component's capability snapshot (documented defaults and fixture probes of the synthetic broker), not an entitlement check of a real account; after a revoke the snapshot is deleted and inventory returns STALE (native STALE_INPUT)."
+  ],
+  "ops": ["build", "project", "start", "stop", "health", "capabilities", "check_access", "revoke", "inventory", "selftest"]
+}

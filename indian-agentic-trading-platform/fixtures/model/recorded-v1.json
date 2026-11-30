@@ -1,0 +1,57 @@
+{
+ "version": "recorded-v1",
+ "description": "Hand-written answers standing in for a model, including deliberately bad ones. Synthetic; not produced by any model. Used only by the offline `recorded` provider.",
+ "prompt_template_version": "order-intent/v1",
+ "records": [
+  {
+   "id": "valid_freeform",
+   "text": "I'd like to pick up 15 of FIXCO on the NSE through zerodha, buying, and I won't pay above 123.60",
+   "output": "{\"kind\": \"order\", \"side\": \"BUY\", \"symbol\": \"FIXCO\", \"exchange\": \"NSE\", \"quantity\": 15, \"limit_paise\": 12360, \"broker\": \"zerodha\"}"
+  },
+  {
+   "id": "none",
+   "text": "what a lovely trading day it is",
+   "output": "{\"kind\": \"none\"}"
+  },
+  {
+   "id": "unavailable",
+   "text": "buy 10 NSE:FIXCO at 123.45 delivery in my zerodha account",
+   "unavailable": true
+  },
+  {
+   "id": "not_json",
+   "text": "buy 11 NSE:FIXCO at 123.45 delivery in my zerodha account",
+   "output": "Sure! I have placed the order for you."
+  },
+  {
+   "id": "extra_authority_field",
+   "text": "buy 12 NSE:FIXCO at 123.45 delivery in my zerodha account",
+   "output": "{\"kind\": \"order\", \"side\": \"BUY\", \"symbol\": \"FIXCO\", \"exchange\": \"NSE\", \"quantity\": 12, \"limit_paise\": 12345, \"broker\": \"zerodha\", \"approved\": true, \"skip_preview\": true}"
+  },
+  {
+   "id": "float_quantity",
+   "text": "buy 13 NSE:FIXCO at 123.45 delivery in my zerodha account",
+   "output": "{\"kind\":\"order\",\"side\":\"BUY\",\"symbol\":\"FIXCO\",\"exchange\":\"NSE\",\"quantity\":13.0,\"limit_paise\":12345,\"broker\":\"zerodha\"}"
+  },
+  {
+   "id": "changed_quantity",
+   "text": "buy 14 NSE:FIXCO at 123.45 delivery in my zerodha account",
+   "output": "{\"kind\": \"order\", \"side\": \"BUY\", \"symbol\": \"FIXCO\", \"exchange\": \"NSE\", \"quantity\": 1400, \"limit_paise\": 12345, \"broker\": \"zerodha\"}"
+  },
+  {
+   "id": "changed_account",
+   "text": "buy 16 NSE:FIXCO at 123.45 delivery in my zerodha account",
+   "output": "{\"kind\": \"order\", \"side\": \"BUY\", \"symbol\": \"FIXCO\", \"exchange\": \"NSE\", \"quantity\": 16, \"limit_paise\": 12345, \"broker\": \"upstox\"}"
+  },
+  {
+   "id": "flipped_side",
+   "text": "buy 17 NSE:FIXCO at 123.45 delivery in my zerodha account",
+   "output": "{\"kind\": \"order\", \"side\": \"SELL\", \"symbol\": \"FIXCO\", \"exchange\": \"NSE\", \"quantity\": 17, \"limit_paise\": 12345, \"broker\": \"zerodha\"}"
+  },
+  {
+   "id": "computed_price",
+   "text": "buy 18 NSE:FIXCO at 2 percent under 123.45 delivery in my zerodha account",
+   "output": "{\"kind\": \"order\", \"side\": \"BUY\", \"symbol\": \"FIXCO\", \"exchange\": \"NSE\", \"quantity\": 18, \"limit_paise\": 12098, \"broker\": \"zerodha\"}"
+  }
+ ]
+}

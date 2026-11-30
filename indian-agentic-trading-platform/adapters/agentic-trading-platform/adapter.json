@@ -1,0 +1,41 @@
+{
+  "name": "agentic-trading-platform",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "planner: Python >= 3.12 with pydantic pinned from the component's uv.lock; gate: go 1.24 (gate/go.mod, standard library only)", "environment": "source copied to .build/agentic-trading-platform/src; policy-gate built into .build/agentic-trading-platform/bin; planner library run from an isolated venv in .build/agentic-trading-platform/venv by planner_driver.py"},
+  "interface": {
+    "transport": "http",
+    "entry_point": "policy-gate (HTTP, one process per paper-execution account on 127.0.0.1:<registered port> and <registered port + 20>); atp_india.agent.Agent + RuleBasedPlanner as a library in a driver subprocess",
+    "native_schemas": ["atp-india schema_version 1.0", "atp-india.terms.v1", "atp-india.approval.v1", "atp-india.audit.v1", "rule-based-v1"],
+    "scenario_input": "Per paper-execution account a GATE_FIXTURES_DIR (instruments.json, quotes.json, portfolio.json) is generated from instruments.json, the account's broker quotes at the scenario clock start and accounts.json; the gate runs with FIXTURE_CLOCK=frozen at the scenario clock start and a private GATE_DATA_DIR."
+  },
+  "disabled_native_paths": [
+    "POST /v1/executions (the only route that places an order on the gate's built-in paper venue)",
+    "GET /v1/executions/{id}",
+    "POST /v1/kill-switch",
+    "POST /fixture/v1/faults",
+    "POST /fixture/v1/reset",
+    "python -m atp_india.api (agent HTTP API: every intent would register a proposal with the gate)",
+    "ATP_PLANNER=llm (atp_india.planner.llm is never imported)"
+  ],
+  "known_gaps": [
+    "The planner's HTTP API is not used. plan runs the component's Agent orchestrator and RuleBasedPlanner as a library over two in-memory ports: instrument search follows the matching rules of the component's own test double (tests/fakes.py), and the gate port stops at register(), so a fully parsed request is reported as PROPOSED without anything being registered or audited at the Go gate.",
+    "The planner does not read an account from text ('in my zerodha paper account' is ignored). TradeIntent.account_ref is null and listed in unresolved_fields unless the caller passes selections.account_ref; workspace_id comes from that account or the request, defaulting to the scenario's first workspace.",
+    "Natively a request without a price is priced at the touch (ask for BUY, bid for SELL) of the clock-start fixture quote. The adapter leaves limit_paise null (and a rupee-amount quantity sized at that touch price null) and lists them in unresolved_fields; the native touch price is reported under native only.",
+    "Planner grammar is narrow: one LIMIT/DAY cash order per request; market orders, lots, 'all', fractions, percentages, short selling, stop-loss, GTT, AMO, number words and multi-order requests come back as NEEDS_CLARIFICATION. Only instrument and product can be answered structurally (selections); other clarifications need revised text.",
+    "PROPOSED only means the native pipeline had every term it needs; unresolved_fields can still be non-empty (account_ref, limit_paise) and must be checked by the caller.",
+    "One gate process serves one account and one owner, so two gates run (registered port and registered port + 20). gate_approve finds the gate by asking each for the proposal id unless account_ref is passed.",
+    "The gate identifies the approver by credential, not by name: approver_id equal to the account owner is sent with the approver credential; any other approver_id is sent with the agent credential and is refused natively (SCOPE_DENIED). The gate's APPROVER_MISMATCH code cannot occur with one owner per process.",
+    "The gate uses its own policy file (config/policy.v1.json), not the flagship policy.json. The differences are listed by the capabilities op and in projection.json (policy_disagreements); notably LIMIT_NEAR_MARKET is 300 bps against the flagship's 500 bps band, and quantity, notional and TTL limits are looser than the flagship's.",
+    "Frozen clock: the gate clock only moves when gate_propose / gate_approve pass an as_of ahead of it (whole seconds, forward only, through the admin clock route). An as_of behind the gate clock is sent as is and judged by the gate.",
+    "Rate caps (ORDER_RATE_PER_SECOND, ORDER_RATE_PER_MINUTE) and MAX_DAILY_NOTIONAL count orders executed on the gate's own venue. /v1/executions is never called, so they always observe 0 and never trip, whatever the clock does.",
+    "NO_DUPLICATE_PROPOSAL: an identical live proposal (same owner, instrument, side, product, quantity and price) registered within 60 s of gate time is denied even when the flagship terms differ in other fields.",
+    "Single use is enforced by the gate only at /v1/executions, which is never called. What the gate guarantees here is one decision per proposal (second decision: ALREADY_DECIDED); the coordinator must enforce single use of the approval itself, keyed on approval_id.",
+    "The one-time approval token is hashed and discarded; it cannot be redeemed or re-derived later.",
+    "Gate quotes exist only for listings that have scenario circuit limits (FIXCO on NSE and BSE). Other listings have no gate quote and are marked not tradable (execution_catalog=false), so proposals for them are denied natively.",
+    "Gate quotes are static at the scenario clock start and are re-stamped at the gate clock on every read (quote_age_ms=0), so QUOTE_FRESH and REFERENCE_PRICE_DRIFT are vacuous. prev_close_paise is filled with the scenario reference_price_paise and is never returned.",
+    "Gate holdings are keyed by ISIN across exchanges and carry the scenario free (unpledged) quantity. An unknown cost basis has no native representation: avg_price_paise is written as 0 in the gate fixture and is never read back.",
+    "A listing that is not in the scenario is sent to the gate with an instrument block derived from the listing id (lot 1, tick 1, no ISIN) and the limit price as reference quote, only so that the gate records its own denial (INSTRUMENT_KNOWN, QUOTE_AVAILABLE). The evidence field adapter_synthesized names what was derived.",
+    "TradeIntent.intent_id and the native proposal id are derived from hashes of the request so that repeated calls are deterministic; they are not the component's random uuid ids."
+  ],
+  "ops": ["build", "project", "start", "stop", "health", "capabilities", "plan", "gate_propose", "gate_approve", "gate_proposal", "gate_orders", "gate_audit_verify", "selftest"]
+}

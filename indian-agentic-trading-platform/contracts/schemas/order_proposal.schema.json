@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/order_proposal.schema.json",
+  "title": "OrderProposal/v1",
+  "description": "Immutable exact terms plus the deterministic evidence that supports them. terms_hash covers the whole terms object.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "proposal_id",
+    "intent_id",
+    "created_at",
+    "status",
+    "terms",
+    "terms_hash",
+    "canonicalization",
+    "fee_estimate",
+    "notional_paise",
+    "market_snapshot_ref",
+    "decisions",
+    "rejection_reasons",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.order_proposal/v1"
+    },
+    "proposal_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "intent_id": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "status": {
+      "enum": [
+        "AWAITING_APPROVAL",
+        "REJECTED",
+        "EXPIRED",
+        "APPROVED",
+        "CONSUMED"
+      ]
+    },
+    "terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "workspace_id",
+        "account_ref",
+        "broker",
+        "listing_id",
+        "side",
+        "quantity",
+        "order_type",
+        "limit_paise",
+        "product",
+        "tif",
+        "route",
+        "fee_ceiling_paise",
+        "policy_revision",
+        "fee_schedule_revision",
+        "expires_at"
+      ],
+      "properties": {
+        "mode": {
+          "$ref": "common.schema.json#/$defs/mode"
+        },
+        "workspace_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "account_ref": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "broker": {
+          "$ref": "common.schema.json#/$defs/broker"
+        },
+        "listing_id": {
+          "$ref": "common.schema.json#/$defs/listing_id"
+        },
+        "side": {
+          "$ref": "common.schema.json#/$defs/side"
+        },
+        "quantity": {
+          "$ref": "common.schema.json#/$defs/units_pos"
+        },
+        "order_type": {
+          "const": "LIMIT"
+        },
+        "limit_paise": {
+          "$ref": "common.schema.json#/$defs/paise_pos"
+        },
+        "product": {
+          "const": "DELIVERY"
+        },
+        "tif": {
+          "const": "DAY"
+        },
+        "route": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "broker",
+            "exchange"
+          ],
+          "properties": {
+            "broker": {
+              "$ref": "common.schema.json#/$defs/broker"
+            },
+            "exchange": {
+              "$ref": "common.schema.json#/$defs/exchange"
+            }
+          }
+        },
+        "fee_ceiling_paise": {
+          "$ref": "common.schema.json#/$defs/paise_nonneg"
+        },
+        "policy_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fee_schedule_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expires_at": {
+          "$ref": "common.schema.json#/$defs/utc"
+        }
+      }
+    },
+    "terms_hash": {
+      "$ref": "common.schema.json#/$defs/hash"
+    },
+    "canonicalization": {
+      "const": "platform.canon/v1"
+    },
+    "fee_estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_paise",
+        "components",
+        "is_estimate"
+      ],
+      "properties": {
+        "total_paise": {
+          "$ref": "common.schema.json#/$defs/paise_nonneg"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "amount_micro_inr"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "amount_micro_inr": {
+                "$ref": "common.schema.json#/$defs/micro_inr"
+              }
+            }
+          }
+        },
+        "is_estimate": {
+          "const": true
+        }
+      }
+    },
+    "notional_paise": {
+      "$ref": "common.schema.json#/$defs/paise_pos"
+    },
+    "market_snapshot_ref": {
+      "$ref": "common.schema.json#/$defs/evidence_ref"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "outcome",
+          "reasons",
+          "evidence"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "instrument",
+              "quote",
+              "fee",
+              "route",
+              "risk",
+              "compliance",
+              "grant"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "deny",
+              "unavailable"
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence": {
+            "$ref": "common.schema.json#/$defs/evidence_ref"
+          }
+        }
+      }
+    },
+    "rejection_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

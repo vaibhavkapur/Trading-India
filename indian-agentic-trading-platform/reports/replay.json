@@ -1,0 +1,179 @@
+{
+ "identical": true,
+ "first_hash": "sha256:13aadd0bcccf4b624a2f1f524f6f08ff075a4d0a555e20a173f1e8541390d416",
+ "second_hash": "sha256:13aadd0bcccf4b624a2f1f524f6f08ff075a4d0a555e20a173f1e8541390d416",
+ "differing_fields": [],
+ "excluded": [
+  "identifiers",
+  "wall-clock timestamps",
+  "runtime timings"
+ ],
+ "economic_result": {
+  "scenario_hash": "sha256:09490c3618c0ec20a7dd3f041d26e2d3ca2ab1c10e3553ea25e1be0f3f185e34",
+  "terms": {
+   "mode": "fixture",
+   "workspace_id": "ws_demo",
+   "account_ref": "acct_zerodha_main",
+   "broker": "zerodha",
+   "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+   "side": "BUY",
+   "quantity": 60,
+   "order_type": "LIMIT",
+   "limit_paise": 12380,
+   "product": "DELIVERY",
+   "tif": "DAY",
+   "route": {
+    "broker": "zerodha",
+    "exchange": "NSE"
+   },
+   "fee_ceiling_paise": 1006,
+   "policy_revision": "risk-fixture-2026-11-01",
+   "fee_schedule_revision": "fees-fixture-2026-11-01",
+   "expires_at": "2026-11-27T03:47:59.000Z"
+  },
+  "terms_hash": "sha256:20edb1a9b8f3ebc83795c7e37c385a483ce05356d5dc4ef4e4dcc6670b37e93b",
+  "fee_estimate": {
+   "components": [
+    {
+     "amount_micro_inr": "0.0000",
+     "name": "brokerage"
+    },
+    {
+     "amount_micro_inr": "7.0000",
+     "name": "stt"
+    },
+    {
+     "amount_micro_inr": "0.2200",
+     "name": "exchange_txn"
+    },
+    {
+     "amount_micro_inr": "0.0100",
+     "name": "sebi_fee"
+    },
+    {
+     "amount_micro_inr": "1.1100",
+     "name": "stamp_duty"
+    },
+    {
+     "amount_micro_inr": "0.0400",
+     "name": "gst"
+    }
+   ],
+   "is_estimate": true,
+   "total_paise": 838
+  },
+  "notional_paise": 742800,
+  "decisions": [
+   [
+    "instrument",
+    "pass"
+   ],
+   [
+    "grant",
+    "pass"
+   ],
+   [
+    "quote",
+    "pass"
+   ],
+   [
+    "fee",
+    "pass"
+   ],
+   [
+    "risk",
+    "pass"
+   ],
+   [
+    "route",
+    "pass"
+   ],
+   [
+    "risk",
+    "pass"
+   ],
+   [
+    "risk",
+    "unavailable"
+   ],
+   [
+    "compliance",
+    "pass"
+   ],
+   [
+    "risk",
+    "pass"
+   ]
+  ],
+  "lifecycle": [
+   [
+    "QUEUED",
+    0
+   ],
+   [
+    "SUBMITTED",
+    0
+   ],
+   [
+    "PARTIALLY_FILLED",
+    15
+   ],
+   [
+    "PARTIALLY_FILLED",
+    30
+   ],
+   [
+    "PARTIALLY_FILLED",
+    45
+   ],
+   [
+    "FILLED",
+    60
+   ]
+  ],
+  "fills": [
+   [
+    15,
+    12270,
+    "2026-11-27T03:46:00.054Z"
+   ],
+   [
+    15,
+    12275,
+    "2026-11-27T03:46:01.039Z"
+   ],
+   [
+    15,
+    12265,
+    "2026-11-27T03:46:02.039Z"
+   ],
+   [
+    15,
+    12270,
+    "2026-11-27T03:46:03.039Z"
+   ]
+  ],
+  "cash_available_paise": 24262928,
+  "positions": [
+   [
+    "fixture:NSE:CASH:EQ:FIXCO",
+    60
+   ]
+  ],
+  "ledger": {
+   "transactions": 8,
+   "entries": 24,
+   "debit_paise": 46387762,
+   "credit_paise": 46387762,
+   "imbalance_paise": 0
+  },
+  "reconciliation": {
+   "trades": 4,
+   "matched": 4,
+   "case_categories": [
+    "FEE_ROUNDING_DIFF"
+   ]
+  },
+  "virtual_now": "2026-11-27T03:46:04.000Z"
+ }
+}

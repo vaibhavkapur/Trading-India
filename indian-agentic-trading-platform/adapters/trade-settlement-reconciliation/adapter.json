@@ -1,0 +1,34 @@
+{
+  "name": "trade-settlement-reconciliation",
+  "license": "none (no license file in component; web/vendor carries React licences only)",
+  "runtime": {"language": "go", "version_pin": "go 1.25.0 (standard library only)", "environment": "binary built from a copied source tree into .build/trade-settlement-reconciliation/bin/recon"},
+  "interface": {
+    "transport": "subprocess_json",
+    "entry_point": "recon ingest-trades|ingest-contract-note --format csv|ingest-cash-ledger --file F; recon run --as-of DATE; recon health (all with --data-dir <fresh dir> --store file --calendar <projected calendar> --mode fixture)",
+    "native_schemas": ["trade-settlement-reconciliation schema_version v1.0.0 (ReconciliationRun, ReconciliationBreak, MatchRecord, SettlementObligation, SourceArtifact)", "settlement calendar JSON v1.0.0"],
+    "scenario_input": "project writes a native settlement calendar from the scenario calendar.json (synthetic holidays; the component's shipped T+1 segment rules) and records the listing_id -> (exchange, EQ, symbol, isin) and account_ref -> SYNTH_<account_ref> mappings. Trades, contract notes and the cash ledger arrive in the reconcile request and are written as the component's CSV inputs into a fresh data dir per (broker, account)."
+  },
+  "disabled_native_paths": [
+    "recon review / POST /api/v1/breaks/{id} (appends review evidence to the store): not exposed; cases are returned with an empty review_history",
+    "recon serve (unauthenticated HTTP API and dashboard, default 127.0.0.1:8087): never started; the registered port 18112 is unused",
+    "--store postgres (shells out to psql): the adapter always passes --store file",
+    "recon ingest-redacted (personal statement import) and the pdf_text contract-note format: not exposed",
+    "--mode sandbox | live_read_only (a label the component would stamp on the run): only fixture or paper is ever passed",
+    "/api/v1/balancing-trade and trade mutation routes (natively always UNSAFE_WRITE_BLOCKED / IMMUTABLE_RECORD): unreachable, no HTTP server runs"
+  ],
+  "known_gaps": [
+    "The native engine groups by broker and never by account. The adapter therefore runs one native store and run per (broker, account_ref); result.native.runs lists each run id. Cross-account netting or a consolidated broker cash balance is not produced.",
+    "Contract-note lines carry no trade id natively. The request's trade_id is written to the native exchange_order_id column on both sides so the first matching pass can use the caller's link; a line without trade_id is matched by quantity and price within the same broker, exchange, symbol, side and trade date.",
+    "Fees are compared natively on total charges only. Per-charge lists are attached to the case evidence verbatim; the component does not identify which charge differs. Charge names without a native column (for example dp_charges) are included in total_charges only.",
+    "ReconciliationCase.workspace_id is not known to the component: it is joined from the scenario accounts by account_ref, or taken from an optional workspace_id request field for an account outside the scenario.",
+    "ReconciliationCase.cutoff and opened_at are not native: cutoff defaults to the end of as_of_date in Asia/Kolkata (or the optional cutoff request field) and opened_at is set to cutoff, because the native created_at_utc is the wall clock.",
+    "Native severities are five-valued; mapping is INFO->info, LOW and MEDIUM->warning, HIGH and CRITICAL->critical, with the native value kept in evidence.native_severity.",
+    "Settlement cycles (T+1) come from the component's shipped fixture calendar; the scenario calendar supplies holidays only, covers 2021-11-15 to 2026-12-31, and a trade date outside it is refused natively (STALE_INPUT).",
+    "listing_id is resolved against the scenario's cash listings only (segment EQ); F&O, non-INR and fractional quantities are not supported.",
+    "A contract note past its due date with no cash-ledger entry whose reference_id equals the contract_note_no is a native CASH_LEDGER_MISMATCH even when trades and notes agree.",
+    "Native account references are stored as SYNTH_<account_ref> because the component hashes any other value; strict PII redaction stays on, so free text that looks like a PAN, phone number, e-mail or credential is refused (REDACTION_VIOLATION).",
+    "Wall-clock native fields are dropped from the result: run.correlation_id, started_at_utc, completed_at_utc, duration_ms, breaks[].correlation_id, breaks[].created_at_utc and the ingest artifact observation times.",
+    "The cash_ledger entry shape is defined by this adapter ({entry_id, broker, account_ref, posting_date, value_date, category, debit_micro_inr | credit_micro_inr, running_balance_micro_inr?, reference_id?, description?}); the coordinator contract left it open."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "reconcile"]
+}

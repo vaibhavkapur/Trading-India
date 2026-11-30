@@ -1,0 +1,23 @@
+{
+ "go_modules": 17,
+ "npm_packages": 115,
+ "npm_runtime": 5,
+ "sibling_components": 30,
+ "sibling_python_packages": 139,
+ "sibling_python_envs": [
+  "agentic-trading-platform",
+  "cross-broker-portfolio-risk",
+  "equity-backtesting-platform",
+  "factor-investing-engine",
+  "financial-research-agent",
+  "fo-margin-optimization",
+  "market-intelligence-agent",
+  "multi-broker-mcp-gateway",
+  "options-backtesting-engine",
+  "options-strategy-assistant",
+  "portfolio-intelligence-agent",
+  "statistical-arbitrage-engine",
+  "trading-tax-cost-engine",
+  "volatility-surface-engine"
+ ]
+}

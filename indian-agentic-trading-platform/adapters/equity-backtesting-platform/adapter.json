@@ -1,0 +1,34 @@
+{
+  "name": "equity-backtesting-platform",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "requires-python >=3.9; requirements.lock runtime pins duckdb 1.4.5, polars 1.36.1, polars-runtime-32 1.36.1", "environment": "isolated venv at .build/equity-backtesting-platform/venv built from the lock's runtime section; source copied to .build/equity-backtesting-platform/src and used via PYTHONPATH"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "python -m equity_backtest validate <dataset dir> | run --config <run.json> --out <fresh dir>; adapters/equity-backtesting-platform/ebp_tables.py <run dir> reads the run's parquet tables inside the same environment",
+    "native_schemas": ["equity_backtest schema_version 1.0.0 (dataset manifest, calendar, instruments, corporate_actions, fee_schedules, bars.csv, benchmark, run manifest, metrics, report)", "equity_backtest engine 0.1.0 fill_model_version 1"],
+    "scenario_input": "generated/bars.csv becomes one native bar file per symbol (rupee strings, revision 0, available at the session close); generated/universe.csv becomes the instrument master (instrument_id = <namespace>:<exchange>:CASH:<series>:<symbol>); calendar.json becomes the native calendar (weekends implicit, synthetic holidays listed); instruments.json corporate_actions become SPLIT, DIVIDEND and DELISTING actions; policy.json fees.schedules become one native fee_schedules file per broker; generated/index.csv becomes the benchmark. Each backtest call assembles the requested symbols into a fresh dataset directory."
+  },
+  "disabled_native_paths": [
+    "walk-forward, verify, pit-query, gen-fixtures, show: not exposed (only validate and run are called)",
+    "default output locations (./runs, EBP_RUNS_DIR) and the component's own data/ and runs/ directories: never used; every run writes to a throwaway directory under .run that is deleted after the call",
+    "TRADING_MODE other than fixture: refused natively (PERMISSION_DENIED) and the child is pinned to fixture",
+    "custom Strategy classes through the library API: not reachable; only the two registered strategy names are accepted"
+  ],
+  "known_gaps": [
+    "Native fee schedule format versus policy.json: rate_ppm maps to rate_bps = ppm/100 for brokerage, stt, exchange_txn, sebi_fee (native name sebi) and stamp_duty; cap_paise maps to cap; gst rate_ppm maps to rate_pct = ppm/10000. Not representable natively and therefore dropped: the flat dp_charges on sells (and its share of the GST base) and per-component rounding (the scenario rounds STT to the rupee; the component rounds every component half-up to one paisa). Charges therefore differ from the scenario schedule by the depository charge on sells and by STT rounding.",
+    "The scenario fee schedules are effective from 2026-11-01; the component refuses a run on a date without a schedule, so the adapter applies the same fixture rates from the first session of the history (stated in the schedule source and in limitations).",
+    "The native schedule book is keyed by exchange, segment and product, not by broker, so one run uses one broker's schedule: zerodha by default (first scenario broker), selectable with the optional fee_broker request field.",
+    "Only the two registered strategies exist (equal_weight_hold, momentum_rotation) and they run with the component's default parameters; there is no strategy parameter, walk-forward or out-of-sample split in this op, so manifest.temporal_splits reports a single in-sample window.",
+    "The delisting in the scenario states no terminal value. The run uses the component's default rule (unknown_terminal_value = freeze): the holding leaves the positions on the first non-trading date and is carried at its last mark as frozen value (resolution FROZEN_AT_LAST_MARK), with caveat UNRESOLVED_DELISTING; it is neither written off nor paid out.",
+    "native delisted_on is the first date an instrument no longer trades, so the scenario's last_session 2026-11-19 is projected as delisted_on 2026-11-20.",
+    "The scenario dividend has no pay date; the component then credits it on the ex-date.",
+    "Bars carry no publication time or restatement in the scenario; they are projected as available at the session close (15:30 IST), revision 0.",
+    "The component keeps stepping through calendar sessions that have no bars; the adapter therefore rejects a window that starts before the first or ends after the last session with bars (2026-11-26) instead of calling it.",
+    "Tick size and lot size exist in the scenario only for the five named securities; the 56 synthetic universe members get tick 0.01 (the price resolution of the bars) and lot 1. The engine moves every fill price to the tick against the order (a buy at an open of 316.86 with a 0.05 tick fills at 316.90) and reports the difference as slippage, so named securities carry tick slippage and the synthetic members none.",
+    "Daily bars, market orders at the next open, one long-only portfolio; no intraday data, limit orders, shorting, F&O or per-account simulation.",
+    "The seed is passed and recorded but only drives slippage jitter, which is off by default; results are identical for any seed.",
+    "Native floats (returns, ratios, benchmark statistics) are carried as decimal strings exactly as printed; money is converted from native integers of 0.0001 INR to micro_inr strings.",
+    "The native result_hash and run_id are reported under result.native and manifest; runtime.json and status/run.json (wall-clock timings, paths) are not exported."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "backtest"]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "financial-research-agent",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "requires-python >=3.9; requirements.lock runtime pins (pydantic 2.13.5, fastapi 0.128.8, uvicorn 0.39.0)", "environment": "isolated venv at .build/financial-research-agent/venv built from the lock's runtime section; source copied to .build/financial-research-agent/src and used via PYTHONPATH"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "python -m research_agent ingest --strict | brief --issuer X --as-of TS --period P --basis consolidated [--topic T] --format json | health (FRA_DB_PATH, FRA_MANIFEST, FRA_INSTRUMENT_MASTER, FRA_SOURCE_REGISTRY point into .run/<scenario>/financial-research-agent)",
+    "native_schemas": ["research_agent research_brief schema_version 1", "research_agent manifest schema_version 1", "research_agent instrument-master.cash-equity.v1", "research_agent source_registry schema_version 1", "research_agent ingestion_report schema_version 1"],
+    "scenario_input": "Each research.json filing revision becomes one markdown document (title, the scenario passages verbatim as paragraphs and, for results filings, a table of the scenario's structured facts in plain rupees) listed in a native manifest with its sha256 and supersedes link; the instrument master is projected from the scenario securities and cash listings; a one-source registry allow-lists the synthetic corpus. project ingests the corpus into a private SQLite store."
+  },
+  "disabled_native_paths": [
+    "python -m research_agent serve (unauthenticated FastAPI server, default port 8710): never started",
+    "demo / report / evaluate (write examples and reports into the project directory by default): not exposed",
+    "reset (deletes the store): not exposed; project rebuilds the private store instead",
+    "TRADING_MODE other than fixture: the component implements fixture only and the child is pinned to it"
+  ],
+  "known_gaps": [
+    "The component has no hostile-text or prompt-injection detection, so the artifact carries no warning for the scenario's injected passage. The adapter's only protection is structural: filing prose is returned solely inside source_passage and passage claims never repeat the quote.",
+    "Only the ten tabular metrics of the shipped catalog are extracted (revenue_from_operations, other_income, total_income, total_expenses, profit_before_tax, tax_expense, net_profit, paid_up_equity_capital, eps_basic, eps_diluted). Scenario facts guided_revenue_growth_bps, new_capacity_units, net_interest_income_paise and gross_npa_bps have no native metric and are reachable only as quoted passages through a topic.",
+    "The extractor reads tables, not prose. The projection therefore appends a clearly labelled table built from each results filing's structured facts (exact rupees) to the document; the passages themselves are not parsed for numbers.",
+    "Scenario data inconsistency carried through unchanged: research.json facts are ten times smaller than the figures written in the passages (for example net_profit_paise 28400000000 is INR 28.40 crore while the passage says INR 284.00 crore). Claims carry the structured fact values; a quoted passage shows the prose figure.",
+    "The scenario states no reporting basis and no audit status; the table is labelled consolidated by assumption (listed in artifact.assumptions) and audit status is unknown natively.",
+    "A restated revision is reported natively as a restatement flag, not as a contradiction: the artifact carries it as a warning plus a claim for each superseded figure classified hypothetical. A native contradiction (two current documents that disagree) is emitted as one hypothetical claim per competing observation. ResearchArtifact has no dedicated contradiction class.",
+    "No year-on-year growth for the scenario: the prior-year quarter is not in the corpus, so both growth metrics are listed unsupported.",
+    "Issuer resolution uses the scenario listing validity dates (from 2026-11-02); an as_of before that is NOT_FOUND even if a filing was already published.",
+    "observed_at is not in the scenario and is set to published_at in the native manifest; native document ids replace underscores with hyphens (mapping recorded in projection.json and reversed in source_revision).",
+    "Default period is the most recent fiscal quarter that ended before as_of; one period and one topic per call (the component accepts up to 8 and 5).",
+    "Flags other than contradiction and restatement are reduced to code, severity, metric, period and revisions; their native free-text message is not copied because it can embed document titles."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "brief"]
+}

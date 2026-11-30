@@ -1,0 +1,72 @@
+{
+ "recorded": true,
+ "runner": "node --test + playwright-core (installed Chrome, headless)",
+ "browser": "Chrome 158.0.8127.37",
+ "total": 15,
+ "passed": 15,
+ "failed": 0,
+ "skipped": 0,
+ "tests": [
+  {
+   "name": "sign-in gate: a wrong code is refused, the right one opens a clearly labelled fixture session",
+   "passed": true
+  },
+  {
+   "name": "overview: integration status from evidence, virtual accounts, and a clock that moves only on request",
+   "passed": true
+  },
+  {
+   "name": "market watch and portfolio: quotes per source, broker snapshot and consolidated risk with disclosed coverage",
+   "passed": true
+  },
+  {
+   "name": "agent workspace: a research-and-trade request yields cited evidence and a typed draft, never an order",
+   "passed": true
+  },
+  {
+   "name": "approval ticket: preview shows the exact terms and checks; approve and submit are separate, explicit steps",
+   "passed": true
+  },
+  {
+   "name": "orders: the simulated order fills as the clock advances, every fill is shown, and the ledger stays balanced",
+   "passed": true
+  },
+  {
+   "name": "a preview that fails a check is shown as rejected with reasons and cannot be approved",
+   "passed": true
+  },
+  {
+   "name": "amendment is cancel-and-replace: the remainder gets new terms that need their own approval",
+   "passed": true
+  },
+  {
+   "name": "research: an allowlisted tick-replay job with injected faults runs to a stored, research-only result",
+   "passed": true
+  },
+  {
+   "name": "operations: reconciliation records a break, and the kill switch blocks new risk until it is cleared",
+   "passed": true
+  },
+  {
+   "name": "connections: four synthetic broker accounts with their grants",
+   "passed": true
+  },
+  {
+   "name": "uncertain acknowledgement: with the matcher down the order is UNKNOWN, keeps its reservation and is not resent blindly",
+   "passed": true
+  },
+  {
+   "name": "every form control has an accessible name and the current view is announced",
+   "passed": true
+  },
+  {
+   "name": "a viewer can look but cannot create a proposal",
+   "passed": true
+  },
+  {
+   "name": "the page raised no script errors",
+   "passed": true
+  }
+ ],
+ "stack": "real fixture stack, reset before the run"
+}

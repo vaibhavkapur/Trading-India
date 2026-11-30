@@ -1,0 +1,109 @@
+{
+ "checks": [
+  {
+   "check": "no secrets, tokens or private keys in the tree",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "check": "generated secrets stay out of the repository",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "check": "flagship code names no external host",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "check": "no adapter enables a sandbox, live or networked component mode",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "check": "public API and agent tool registry expose no live or write-to-broker path",
+   "status": "PASS",
+   "detail": {
+    "routes": 29,
+    "agent_tools": [
+     "resolve_instrument",
+     "get_quotes",
+     "list_connections",
+     "get_portfolio",
+     "get_holdings",
+     "get_funds",
+     "get_positions",
+     "company_brief",
+     "market_brief"
+    ]
+   }
+  },
+  {
+   "check": "no adapter calls a disabled native execute/approve/submit path",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "check": "go vet",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "check": "dependency inventory",
+   "status": "PASS",
+   "detail": {
+    "go_modules": [
+     "github.com/vaibhavkapur/Trading-India/indian-agentic-trading-platform",
+     "github.com/davecgh/go-spew v1.1.1",
+     "github.com/dlclark/regexp2 v1.11.0",
+     "github.com/jackc/pgpassfile v1.0.0",
+     "github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761",
+     "github.com/jackc/pgx/v5 v5.13.0",
+     "github.com/jackc/puddle/v2 v2.2.3",
+     "github.com/kr/pretty v0.3.0",
+     "github.com/pmezard/go-difflib v1.0.0",
+     "github.com/santhosh-tekuri/jsonschema/v6 v6.0.3",
+     "github.com/stretchr/objx v0.1.0",
+     "github.com/stretchr/testify v1.11.1",
+     "golang.org/x/mod v0.38.0",
+     "golang.org/x/sync v0.22.0",
+     "golang.org/x/text v0.41.0",
+     "golang.org/x/tools v0.48.0",
+     "gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c",
+     "gopkg.in/yaml.v3 v3.0.1"
+    ],
+    "npm_packages": 115,
+    "python_runtime_dependencies_of_flagship_code": "none (standard library only)",
+    "sibling_components_without_a_licence_file": 30
+   }
+  },
+  {
+   "check": "sibling components carry a licence",
+   "status": "FINDING",
+   "detail": {
+    "count": 30,
+    "note": "None of these sibling projects ships a LICENSE file. They are the same owner's repository and are built from source, never redistributed by the flagship; add licences before publishing."
+   }
+  },
+  {
+   "check": "govulncheck",
+   "status": "SKIPPED",
+   "detail": "govulncheck is not installed (go install golang.org/x/vuln/cmd/govulncheck@latest)"
+  },
+  {
+   "check": "npm audit (runtime dependencies)",
+   "status": "PASS",
+   "detail": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+   }
+  }
+ ],
+ "failed": 0,
+ "skipped": 1,
+ "findings": 1
+}

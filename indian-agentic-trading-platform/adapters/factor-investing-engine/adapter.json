@@ -1,0 +1,28 @@
+{
+  "name": "factor-investing-engine",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "python >= 3.9; requirements-runtime.lock: duckdb==1.4.5 numpy==2.0.2 polars==1.36.1 polars-runtime-32==1.36.1 tomli==2.5.0", "environment": "isolated venv at .build/factor-investing-engine/venv installed from the component's requirements-runtime.lock; source copied to .build/factor-investing-engine/src and used with PYTHONPATH=src by adapters/factor-investing-engine/driver.py"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "driver.py run <job.json> -> writes config.toml (component baseline.toml + overrides) and runs the stock `python -m factor_engine report --config --fixtures-dir --output-dir --deadline-seconds`; health uses the stock `factor_engine health`",
+    "native_schemas": ["factor_engine report schema_version 1.0.0", "factor_engine input_schema_version 1.0.0", "factor_engine config_version 1"],
+    "scenario_input": "driver.py project builds instruments, sessions, prices, fundamentals and benchmarks from generated/universe.csv, bars.csv, fundamentals.csv and index.csv and writes them with the component's own write_dataset (manifest with content hashes); cost_schedule.json is replaced by rates projected from the policy.json schedule fee-zerodha-nse-delivery and its hash re-pinned in the manifest."
+  },
+  "disabled_native_paths": ["TRADING_MODE paper / sandbox / live_read_only (the component itself answers MISSING_CAPABILITY; the adapter always sets fixture)", "generate-fixtures (the component's own generated dataset is never used for results)", "sensitivity variants of baseline.toml (dropped: each job runs the baseline and its gross-of-costs twin only)"],
+  "known_gaps": [
+    "Every job is a full backtest of the scenario history (48 monthly rebalances from 2022-11-30); signal_date selects which rebalance's rankings, weights, trades and factor observations are returned. There is no native 'one date only' mode.",
+    "signal_date must be a month-end session with a following execution session and after the 252-session warm-up (2022-11-30 .. 2026-10-30); 2026-11-26 is not a rebalance because no execution session follows it.",
+    "The scenario fundamentals have no debt figure: total_debt_paise is null, so low_leverage is MISSING (NULL_INPUT) for every name.",
+    "Scenario bars are not tick-aligned, so tick_size_paise is 1 in the native instruments table; lot_size is 1; listing_date is the first bar date (no scenario source), which makes the first year ineligible by the native 252-session listing rule.",
+    "Only the DEMOSTEEL 2:1 split is back-adjusted (pre-split close halved, half-up to a paisa; volume doubled). Dividends are not adjusted; the scenario keeps shares_outstanding unchanged across the split, so market cap is on the post-split basis throughout.",
+    "ingested_at_utc is set to published_at (no scenario ingest time). All scenario rows carry a publish time, so the native fallback-lag path is not exercised.",
+    "Costs: proportional rates of one policy.json schedule applied from the first session (the policy is effective 2026-11-01; there is no fee history); flat dp_charges are not representable; slippage 0.001 is the component default.",
+    "The benchmark is the scenario index named SCENARIO_INDEX; the manifest text written by write_dataset is corrected for it.",
+    "top_n overrides also set buffer_rank = top_n * 3 / 2 (the component default ratio 20 -> 30); weighting stays rank_linear.",
+    "INFEASIBLE_CONSTRAINTS (native exit code 18) and CONFIG_INVALID (12) are returned as INVALID_INPUT with the native code and exit code under error.native; no partial or empty portfolio is returned.",
+    "run_metadata.json carries run_id, started_at, duration and stage timers; those are omitted from the manifest copy. report_sha256 is the stable native fingerprint and is verified against report.json.",
+    "Native trade rows use side BUY/SELL; they are returned as direction with simulated: true. They are backtest fills at the next session's close, not orders.",
+    "Walk-forward folds are evaluation windows of the single baseline configuration (variants_compared 1); the component has no validation window."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "factor_portfolio"]
+}

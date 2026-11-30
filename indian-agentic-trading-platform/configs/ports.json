@@ -1,0 +1,25 @@
+{
+  "schema_version": "platform.ports/v1",
+  "note": "Single registry of loopback ports. Several sibling components default to 8080/8000/8787; the flagship never uses a component default.",
+  "bind_host": "127.0.0.1",
+  "exposed": {"web": 5173, "bff": 8080},
+  "internal": {
+    "coordinator": 8081,
+    "orchestrator": 8000,
+    "postgres": 55432
+  },
+  "components": {
+    "broker-authentication-gateway": 18101,
+    "instrument-master-service": 18102,
+    "market-data-aggregator": 18103,
+    "tick-data-replay-engine": 18104,
+    "order-management-system": 18105,
+    "multi-broker-trading-gateway": 18106,
+    "paper-trading-platform": 18107,
+    "smart-order-router": 18108,
+    "sebi-algo-compliance-engine": 18109,
+    "agentic-trading-platform": 18110,
+    "trading-terminal": 18111,
+    "trade-settlement-reconciliation": 18112
+  }
+}

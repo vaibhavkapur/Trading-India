@@ -1,0 +1,24 @@
+{
+  "name": "smart-order-router",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.25.0 (module has no third-party dependencies)", "environment": "binary built from a copied source tree into .build/smart-order-router/bin/sor; one private short-lived `sor serve` per route call on an ephemeral loopback port"},
+  "interface": {
+    "transport": "http",
+    "entry_point": "sor serve (SOR_FIXTURES_DIR, SOR_JOURNAL_PATH, SOR_BIND_ADDR); GET /healthz; POST /v1/route",
+    "native_schemas": ["sor.v1", "sor.accounts.v1", "sor.health.v1", "sor.quotes.v1", "sor.fees.v1"],
+    "scenario_input": "project writes fees.json (from policy.json fees.schedules) and health.json (the component's own fixture) once; each route call writes accounts.json and quotes.json from the request's funds and MarketSnapshot/v1 documents into .run/<scenario>/smart-order-router/calls/<request-hash>/fixtures and routes with evaluation_time_utc = as_of."
+  },
+  "disabled_native_paths": ["POST /v1/execute (routes and dispatches to the native paper gateway; cannot be disabled by configuration, so the adapter never addresses it and the private server lives only for the duration of one /v1/route call)", "sor demo (paper-executes its corpus in memory)"],
+  "known_gaps": [
+    "No per-request market input: quotes, funds, fees and health are loaded once at process start, so every route call starts and stops a private server (about 70-90 ms per call in total).",
+    "Fee model is the router's own flat calculator, not the trading-tax-cost-engine: every component is rounded half-up to the paise (policy.json rounds STT half-up to the whole rupee), and GST is charged on brokerage + exchange_txn + sebi only (policy.json also includes dp_charges in the GST base, which changes SELL totals). score_evidence.estimated_fees_paise is therefore ranking evidence only; the authoritative estimate is trading-tax-cost-engine.",
+    "Broker health (success rate, p95 latency, status) is the component's shipped fixture/health.json, copied unchanged. It is not measured for this scenario; score_evidence.broker_health.basis says so. min_health_score_bps is sent as 0 so fixture health influences the score but never gates a candidate.",
+    "The native request carries one lot size and one tick for all venues, while FIXCO is lot 1 / tick 5 on NSE and lot 5 / tick 10 on BSE. The adapter removes a venue whose own lot or tick the order violates before calling the router (reasons carry origin=adapter, codes LOT_SIZE_INVALID / PRICE_TICK_INVALID) and sends the common multiple for the remaining venues.",
+    "Account eligibility flags the router requires (status ACTIVE, entitlement_verified, static_ip_configured) are set true by the adapter for every account_ref it is given; account authority is decided by the authentication gateway and compliance engine, not here.",
+    "Rate-limit counters in the router are static snapshot numbers that it never increments. The adapter sends current_count 0 with the policy per-second limit and no entity window; rate gating belongs to sebi-algo-compliance-engine.",
+    "Quotes are joined per broker source: an account is only eligible on a venue when the snapshot holds a quote from that account's own broker. A quote without source_time is rejected by the router as ERR_INVALID_INPUT (invalid exchange_time_utc) for that candidate; a missing side is ERR_UNKNOWN_VALUE.",
+    "LIMIT / DELIVERY (native CNC) cash-equity orders only; funds are compared against 100% of notional plus the router's fee estimate for BUY and 20% for SELL (native rule).",
+    "Every route appends one decision record to a per-call journal under the run dir (calls/<request-hash>/journal.jsonl); repeated identical requests append again."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "route", "selftest"]
+}

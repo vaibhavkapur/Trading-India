@@ -1,0 +1,33 @@
+{
+  "name": "portfolio-intelligence-agent",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "requires-python >=3.12,<3.14 (run on CPython 3.12); the component ships no lockfile, so the adapter pins pydantic 2.14.4, polars 1.44.2, httpx 0.29.0 and their transitive packages", "environment": "isolated Python 3.12 venv at .build/portfolio-intelligence-agent/venv; source copied to .build/portfolio-intelligence-agent/src and used via PYTHONPATH; fastapi and uvicorn are deliberately not installed"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "<venv>/bin/python adapters/portfolio-intelligence-agent/pia_driver.py analyze flagship | health (PIA_FIXTURE_DIR = a fresh per-call fixture directory; the driver calls PortfolioIntelligenceService.generate_report and returns the component's typed error codes)",
+    "native_schemas": ["pia.portfolio_report.v1", "pia.exposure_breakdown.v1", "pia.valuation.v1", "pia.account_snapshot.v1", "pia.quote_bundle.v1", "pia.instrument_master.v1"],
+    "scenario_input": "project writes a pia.instrument_master.v1 from the scenario's cash listings (native ids <EXCHANGE>:EQ:<SYMBOL>, sector from the scenario securities). Each analyze call translates the request's PortfolioSnapshot/v1 documents into pia.account_snapshot.v1 files and its prices into a pia.quote_bundle.v1, with reference_now = as_of."
+  },
+  "disabled_native_paths": [
+    "uvicorn portfolio_intel.services.api (unauthenticated HTTP API incl. POST /api/v1/tools/execute and /api/v1/portfolio/shock): never started; fastapi/uvicorn are not installed in the adapter environment",
+    "TRADING_MODE=live_read_only with PIA_LIVE_CONSENT_GRANTED and broker API tokens (httpx reads of broker hosts): the child environment is clean and pinned to fixture",
+    "CLI shock / demo and analyze --output: not exposed",
+    "write operations (place_order, modify_order, cancel_order, place_gtt, transfer_funds): denied natively (WRITE_OPERATION_DENIED) and not reachable, the tool dispatcher is never called"
+  ],
+  "known_gaps": [
+    "One price per ISIN: the component values every lot at the NSE quote when one is supplied and uses the BSE quote only otherwise, so BSE-held quantity is not valued at its own venue price.",
+    "The per-share weighted average cost is rounded by the component to two decimals of a rupee (weighted_avg_cost_paise is that rounded value); total_cost_basis_paise is exact.",
+    "The component's overall coverage_status stays COMPLETE when an individual account is only PARTIAL because its snapshot is stale; the adapter keeps the native label under coverage.status and sets coverage.complete=false with an entry in coverage.missing.",
+    "PortfolioSnapshot coverage (for example a grant without positions) has no native counterpart: it is carried through by the adapter into coverage.accounts[].input_missing and coverage.missing, not evaluated by the component.",
+    "Cash-segment positions in a snapshot are not sent to the component, which models derivative positions only; they are reported as an adapter data gap POSITIONS_NOT_ANALYSED.",
+    "cash.reserved_paise is sent as the native utilized_margin_inr (closest field); collateral credit is unknown. An account whose available cash is null is sent without a cash record.",
+    "totals.unrealized_pnl_paise is null whenever any holding lacks a cost basis or a valuation; the component only computes the P&L of the known-cost subset (totals.known_unrealized_pnl_paise).",
+    "Staleness limits are the component defaults (quotes 900 s, snapshots 3600 s), not the scenario's 5 s order-quote limit.",
+    "Portfolios from more than one workspace are refused by the adapter (DENIED); the component has no workspace concept.",
+    "Native floats (polars_sector_summary, observability) and the templated explanation text are not exported; percentages are decimal strings.",
+    "Wall-clock fields are dropped: generated_at, generated_at_ist, observability.processing_duration_ms, explanation.generated_at; the driver pins correlation_id.",
+    "Risk signals are the component's built-in concentration heuristics (25 percent single stock, 40 percent sector), not the scenario policy limits.",
+    "A snapshot or price dated after as_of is rejected by the adapter; the component itself would accept it."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "analyze"]
+}

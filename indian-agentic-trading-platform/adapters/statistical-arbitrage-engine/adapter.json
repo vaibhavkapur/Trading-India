@@ -1,0 +1,27 @@
+{
+  "name": "statistical-arbitrage-engine",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "python >= 3.9; numpy==2.0.2 scipy==1.13.1 pandas==2.3.3 patsy==1.0.3 statsmodels==0.14.6 polars==1.36.1 duckdb==1.4.5 (the component has no lockfile: these are the versions of its own working environment)", "environment": "isolated venv at .build/statistical-arbitrage-engine/venv; source copied to .build/statistical-arbitrage-engine/src and imported with PYTHONPATH=src by adapters/statistical-arbitrage-engine/driver.py"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "driver.py run <job.json> -> stat_arb.services.robustness.run_walk_forward_pipeline(DuckDBFixtureAdapter x3, RunConfig); health uses the stock `python -m stat_arb health`",
+    "native_schemas": ["stat_arb schema_version 1.0.0"],
+    "scenario_input": "driver.py project writes instruments.parquet, bars.parquet and borrow.parquet (all-string native schema) plus manifest.json from generated/universe.csv, bars.csv and borrow.csv; instrument ids are <EXCHANGE>_EQ:<ISIN>; cost rates come from the policy.json schedule fee-zerodha-nse-delivery; a job with symbols runs on a filtered copy of that fixture."
+  },
+  "disabled_native_paths": ["ReadOnlyBrokerStub (place_order / fetch_*): never imported by the driver", "TRADING_MODE sandbox / paper / live_read_only: the driver always builds RunConfig(mode=fixture)", "report --duckdb-path ledger (persist_run_to_duckdb): not called, no ledger file is written", "generate-fixtures: scenario data only"],
+  "known_gaps": [
+    "The component has no validation window: a fold is train, a one-session purge, then test. walk_forward.validation must be 0 or omitted (anything else is UNSUPPORTED) and every temporal split reports validation: null.",
+    "Borrow is not point-in-time in the scenario (one snapshot, as_of 2026-11-26). It is projected with effective_date = first session so that every fold sees it; this is a look-ahead in the borrow assumption and is stated in limitations.",
+    "A borrow_available=false row with no fee would be classified by the component as a missing assumption and become a tradable hypothetical short under flag_hypothetical. The projection therefore writes borrow_fee_bps_annual \"0\" for those rows so the component reaches INFEASIBLE_BORROW_UNAVAILABLE; such pairs stay blocked under both policies and the sentinel never prices a trade. The result reports the scenario value (null) for that leg.",
+    "Only names with no borrow row become HYPOTHETICAL_SHORT_UNVERIFIED under flag_hypothetical; the component prices their borrow at its default 450 bps a year.",
+    "slbm_eligible, max_short_qty and recall_risk have no scenario source and are projected as null / null / UNKNOWN.",
+    "Costs: proportional rates from one policy.json schedule (fee-zerodha-nse-delivery) mapped to the component's bps fields; flat dp_charges cannot be represented; slippage is the component default 5 bps; delivery rates are applied to a strategy that shorts.",
+    "universe.csv has no tick or lot size: 0.05 / 1 are written for names without a listing record (the pipeline never reads them). listing_date is the first bar date.",
+    "bars.csv is not split-adjusted; adj_close_inr back-adjusts the DEMOSTEEL 2:1 split from instruments.json. Dividends are not adjusted. turnover_inr is close x volume.",
+    "The native report has no per-trade records, no content-addressed id and embeds wall-clock fields (generated_at_utc, report_id, observability correlation id / timings); the driver takes trades and fits from the library result and the adapter drops the wall-clock fields before hashing.",
+    "seed drives only the block bootstrap; pair selection and paper P&L are deterministic functions of the data and parameters.",
+    "Universe, cointegration and backtest parameters other than borrow_policy and the walk-forward windows are the component defaults (same-sector pairs, ADV >= INR 5 crore, capital INR 1 crore, entry z 2.0).",
+    "Native trade direction (+1/-1) is reported as long_Y_short_X / short_Y_long_X; trades are in-memory paper simulations and are marked paper_simulation: true."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "pairs"]
+}

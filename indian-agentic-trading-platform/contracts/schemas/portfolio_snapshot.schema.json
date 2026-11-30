@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/portfolio_snapshot.schema.json",
+  "title": "PortfolioSnapshot/v1",
+  "description": "One account's holdings, positions and cash as of an instant, with coverage. Unknown cost basis is null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "mode",
+    "workspace_id",
+    "account_ref",
+    "broker",
+    "as_of",
+    "cash",
+    "holdings",
+    "positions",
+    "coverage",
+    "source",
+    "data_rights"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.portfolio_snapshot/v1"
+    },
+    "snapshot_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "mode": {
+      "$ref": "common.schema.json#/$defs/mode"
+    },
+    "workspace_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "account_ref": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "broker": {
+      "$ref": "common.schema.json#/$defs/broker"
+    },
+    "as_of": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "cash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available_paise",
+        "reserved_paise"
+      ],
+      "properties": {
+        "available_paise": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/paise"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserved_paise": {
+          "$ref": "common.schema.json#/$defs/paise_nonneg"
+        }
+      }
+    },
+    "holdings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "listing_id",
+          "isin",
+          "quantity",
+          "free_quantity",
+          "pledged_quantity",
+          "avg_cost_paise",
+          "cost_basis_available"
+        ],
+        "properties": {
+          "listing_id": {
+            "$ref": "common.schema.json#/$defs/listing_id"
+          },
+          "isin": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/isin"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quantity": {
+            "$ref": "common.schema.json#/$defs/units"
+          },
+          "free_quantity": {
+            "$ref": "common.schema.json#/$defs/units"
+          },
+          "pledged_quantity": {
+            "$ref": "common.schema.json#/$defs/units"
+          },
+          "avg_cost_paise": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/paise_pos"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost_basis_available": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "listing_id",
+          "net_quantity",
+          "product"
+        ],
+        "properties": {
+          "listing_id": {
+            "$ref": "common.schema.json#/$defs/listing_id"
+          },
+          "net_quantity": {
+            "type": "integer"
+          },
+          "product": {
+            "$ref": "common.schema.json#/$defs/product"
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete",
+        "missing"
+      ],
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/source"
+    },
+    "data_rights": {
+      "$ref": "common.schema.json#/$defs/data_rights"
+    }
+  }
+}

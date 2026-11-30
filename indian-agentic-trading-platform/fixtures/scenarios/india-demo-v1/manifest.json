@@ -1,0 +1,123 @@
+{
+ "schema_version": "scenario.manifest/v1",
+ "scenario_id": "india-demo-v1",
+ "mode": "fixture",
+ "data_rights": "synthetic",
+ "seed": 20261127,
+ "generator": "scripts/build_scenario.py",
+ "canonicalization": "platform.canon/v1",
+ "timezone": "Asia/Kolkata",
+ "market_date": "2026-11-27",
+ "virtual_clock": {
+  "start": "2026-11-27T03:45:00Z",
+  "session_open": "2026-11-27T03:45:00Z",
+  "session_close": "2026-11-27T10:00:00Z"
+ },
+ "research_datasets": {
+  "equity_history": {
+   "first_session": "2021-11-15",
+   "last_session": "2026-11-26",
+   "sessions": 1300
+  },
+  "options_chain": {
+   "as_of": "2026-11-23T04:30:02Z"
+  }
+ },
+ "brokers": [
+  "zerodha",
+  "groww",
+  "upstox",
+  "dhan"
+ ],
+ "workspaces": [
+  "ws_demo",
+  "ws_other"
+ ],
+ "revisions": {
+  "calendar": "cal-fixture-2026-11-01",
+  "risk": "risk-fixture-2026-11-01",
+  "fees": "fees-fixture-2026-11-01",
+  "rate_limits": "rate-fixture-2026-11-01"
+ },
+ "files": [
+  {
+   "path": "accounts.json",
+   "sha256": "dcfe3c46d8ce47a05b29531440dec7a57090117280b852e5306f994f9c0e7731",
+   "bytes": 7264,
+   "committed": true
+  },
+  {
+   "path": "calendar.json",
+   "sha256": "32a0870ec9b26688bf771fb0609d452bdc45431a6260161a4b4d21ce9f92d9d2",
+   "bytes": 21345,
+   "committed": true
+  },
+  {
+   "path": "faults.json",
+   "sha256": "575fad1827721db982a66253abe5d56ada5f9c1d3cce78d118e8c2ca85aaea54",
+   "bytes": 2199,
+   "committed": true
+  },
+  {
+   "path": "generated/bars.csv",
+   "sha256": "b4aa4548caa40b0428fbff2c6b1a925efd621626a1348bf005f8a5b684d5ba3d",
+   "bytes": 5057080,
+   "committed": false
+  },
+  {
+   "path": "generated/borrow.csv",
+   "sha256": "7705651b9daaafa495ad6d1f9283206f32370b272aed28e598c934ce6cfaa3f1",
+   "bytes": 2134,
+   "committed": false
+  },
+  {
+   "path": "generated/fundamentals.csv",
+   "sha256": "bb8c525ad9f7046670de0234d340c979537ca5c108f7ef4893448238fd4ed253",
+   "bytes": 169015,
+   "committed": false
+  },
+  {
+   "path": "generated/index.csv",
+   "sha256": "5e4c02640d0eb6fca947b56c01d6db3a1f151ce7c3e09bc9a50bebb533e4e15a",
+   "bytes": 24726,
+   "committed": false
+  },
+  {
+   "path": "generated/universe.csv",
+   "sha256": "e864e1a26f1921afb0ff8b3d1c5390354a87db33e1528d8d7f4174c9dd76ab10",
+   "bytes": 2395,
+   "committed": false
+  },
+  {
+   "path": "instruments.json",
+   "sha256": "9139cbc67bb0524833dc80bc61736a56754b0ac86defa1291eaadd06738756ec",
+   "bytes": 14505,
+   "committed": true
+  },
+  {
+   "path": "options_chain.json",
+   "sha256": "887c6b09393cf8608713ee29b0212d6875ee9c3d32f8911be204b32288a19f78",
+   "bytes": 97438,
+   "committed": true
+  },
+  {
+   "path": "policy.json",
+   "sha256": "87c2c96bb7b92c5572559dbbb43c8e9c1935a44045de4f641c2d7427483f9994",
+   "bytes": 12540,
+   "committed": true
+  },
+  {
+   "path": "quotes.jsonl",
+   "sha256": "dd20fd7f2b27ea55067d40f55dcf39ca180c47261a724c52d0678c477fd89830",
+   "bytes": 1205078,
+   "committed": true
+  },
+  {
+   "path": "research.json",
+   "sha256": "b824e2e6ad2975a7eadbc2431c86a195f49696a1c3c72b1a71868bb8ee80c721",
+   "bytes": 4325,
+   "committed": true
+  }
+ ],
+ "manifest_hash": "sha256:09490c3618c0ec20a7dd3f041d26e2d3ca2ab1c10e3553ea25e1be0f3f185e34"
+}

@@ -1,0 +1,85 @@
+name: Indian Agentic Trading Platform
+
+# The flagship integrates all 30 sibling projects and pins each one by its git tree hash, so a change to any
+# sibling directory re-runs the integration gates.
+# Offline by construction: no broker, exchange or model credentials are configured anywhere. Dependencies are
+# downloaded in `make setup` only.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "indian-agentic-trading-platform/**"
+      - "*/**"
+      - "!*/README.md"
+      - "!*/docs/**"
+      - ".github/workflows/indian-agentic-trading-platform.yml"
+  pull_request:
+    paths:
+      - "indian-agentic-trading-platform/**"
+      - "*/**"
+      - "!*/README.md"
+      - "!*/docs/**"
+      - ".github/workflows/indian-agentic-trading-platform.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flagship-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLAGSHIP: indian-agentic-trading-platform
+  TRADING_MODE: fixture
+
+jobs:
+  verify:
+    name: Offline fixture verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: indian-agentic-trading-platform
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the component lock records the last commit that touched the 30 project directories
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.12
+            3.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build private copies of the 30 components, the flagship binaries and the UI
+        run: IATP_PYTHON="$(command -v python3.12)" PY=python3.9 make setup
+      - name: Contracts, unit and invariant tests (real PostgreSQL)
+        run: PY=python3.9 make contracts test
+      - name: Every adapter against its real component
+        run: PY=python3.9 make integration-test
+      - name: End to end, deterministic replay and restore drill on the real stack
+        run: PY=python3.9 make e2e replay-check restore-drill
+      - name: Browser tests (the runner's installed Chrome; no browser is downloaded)
+        run: PY=python3.9 make ui-e2e
+      - name: Agent evaluation gates
+        run: PY=python3.9 make eval
+      - name: Security checks and SBOM
+        run: PY=python3.9 make security sbom
+      - name: Evidence report
+        if: always()
+        run: PY=python3.9 make report
+      - name: Sibling trees are untouched
+        working-directory: .
+        run: test -z "$(git status --porcelain -- . ':!indian-agentic-trading-platform')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flagship-validation
+          path: |
+            indian-agentic-trading-platform/reports/
+            indian-agentic-trading-platform/component-lock.json
+            indian-agentic-trading-platform/docs/integration_inventory.md

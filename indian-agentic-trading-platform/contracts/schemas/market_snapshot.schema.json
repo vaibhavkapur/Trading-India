@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/market_snapshot.schema.json",
+  "title": "MarketSnapshot/v1",
+  "description": "Per-source quotes for one listing as of an instant. Missing sides are null, never zero.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "mode",
+    "listing_id",
+    "as_of",
+    "quotes",
+    "data_rights",
+    "source_checksum"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.market_snapshot/v1"
+    },
+    "snapshot_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "mode": {
+      "$ref": "common.schema.json#/$defs/mode"
+    },
+    "listing_id": {
+      "$ref": "common.schema.json#/$defs/listing_id"
+    },
+    "as_of": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "bid_paise",
+          "ask_paise",
+          "bid_qty",
+          "ask_qty",
+          "last_paise",
+          "source_time",
+          "received_at",
+          "exchange_sequence",
+          "age_ms",
+          "quality"
+        ],
+        "properties": {
+          "source": {
+            "$ref": "common.schema.json#/$defs/source"
+          },
+          "bid_paise": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/paise_pos"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ask_paise": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/paise_pos"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bid_qty": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/units"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ask_qty": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/units"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_paise": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/paise_pos"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_time": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/utc"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "received_at": {
+            "$ref": "common.schema.json#/$defs/utc"
+          },
+          "exchange_sequence": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "age_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quality": {
+            "enum": [
+              "fresh",
+              "stale",
+              "missing_side",
+              "gap",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "data_rights": {
+      "$ref": "common.schema.json#/$defs/data_rights"
+    },
+    "source_checksum": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/hash"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+ "measured_at": "2026-11-30T07:47:56Z",
+ "mode": "fixture",
+ "scenario_hash": "sha256:09490c3618c0ec20a7dd3f041d26e2d3ca2ab1c10e3553ea25e1be0f3f185e34",
+ "data": "synthetic fixture",
+ "llm_calls": 0,
+ "environment": {
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu_count": 10,
+  "python": "3.9.6",
+  "go": "go version go1.27.1 darwin/arm64",
+  "postgres": "postgres:16-alpine (docker, local volume)",
+  "topology": "all processes on one host, loopback; adapters are subprocess calls into sibling components"
+ },
+ "caveats": [
+  "Single run, no repetition across cold starts.",
+  "The coordinator keeps long-lived adapter workers (ADR-011); the first call to each component after start-up pays an interpreter start and is excluded by the warm-up only for the components the warm-up touches.",
+  "The scenario stream holds 2,062 events, so pump throughput is measured over three 300-event batches with no working order, not sustained for 60 s. With a working order every quote is offered to the paper matcher one at a time and throughput is far lower.",
+  "No real broker performance is measured or implied."
+ ],
+ "reads": {
+  "status": {
+   "samples": 60,
+   "errors": 0,
+   "p50_ms": 6.6,
+   "p95_ms": 9.7,
+   "p99_ms": 23.9,
+   "max_ms": 26.9,
+   "mean_ms": 7.4
+  },
+  "quotes_one_listing": {
+   "samples": 60,
+   "errors": 0,
+   "p50_ms": 5.4,
+   "p95_ms": 8.0,
+   "p99_ms": 50.5,
+   "max_ms": 107.0,
+   "mean_ms": 7.2
+  }
+ },
+ "pump": {
+  "batches": [
+   {
+    "events": 300,
+    "wall_ms": 230.9,
+    "events_per_second": 1299.4
+   },
+   {
+    "events": 300,
+    "wall_ms": 304.5,
+    "events_per_second": 985.2
+   },
+   {
+    "events": 300,
+    "wall_ms": 312.7,
+    "events_per_second": 959.3
+   }
+  ],
+  "target": "p95 quote-to-read-model <= 250 ms at 1,000 events/s (proposed, plan section 11)",
+  "per_event_ms": 0.94,
+  "throughput_target_met_over_batches": false
+ },
+ "preview": {
+  "samples": 20,
+  "errors": 0,
+  "p50_ms": 128.5,
+  "p95_ms": 201.7,
+  "p99_ms": 696.4,
+  "max_ms": 820.0,
+  "mean_ms": 164.6,
+  "target": "p95 <= 200 ms with warm local dependencies, LLM excluded (proposed)",
+  "adapter_calls_per_preview": 9,
+  "adapter_mean_ms": {
+   "agentic-trading-platform.gate_propose": 43.4,
+   "cross-broker-portfolio-risk.assess": 72.7,
+   "instrument-master-service.resolve": 27.7,
+   "sebi-algo-compliance-engine.evaluate": 11.9,
+   "smart-order-router.route": 23.6,
+   "trading-tax-cost-engine.estimate": 14.8,
+   "trading-terminal.preview": 6.0
+  }
+ },
+ "concurrency": {
+  "attempts": 8,
+  "accepted": 5,
+  "denied": {
+   "RISK_DENIED": 3
+  },
+  "cash_before_paise": 25000000,
+  "reserved_by_accepted_paise": 2204572,
+  "cash_available_after_paise": 22795428,
+  "overspend": false,
+  "submit_latency": {
+   "samples": 8,
+   "errors": 0,
+   "p50_ms": 155.8,
+   "p95_ms": 178.2,
+   "p99_ms": 179.1,
+   "max_ms": 179.4,
+   "mean_ms": 150.9
+  },
+  "target": "100 concurrent submit attempts against a constrained virtual account with zero overspend (proposed)",
+  "max_accepted_allowed_by_policy": 5,
+  "note": "8 simultaneous submits on one account. The scenario allows 5 open orders and 5 orders per second, so at most 5 may be accepted. The cash-constrained 100-way race is exercised in internal/coordinator TestE12_ParallelSubmissionsCannotOverspend."
+ },
+ "ledger_imbalance_paise": 0,
+ "summary_lines": [
+  "Preview (deterministic, 9 component calls, no LLM): p50 128.5 ms, p95 201.7 ms over 20 samples (proposed target p95 <= 200 ms: NOT met).",
+  "Market pump: 0.94 ms per event applied to the read model (1299.4, 985.2, 959.3 events/s over 300-event batches, no working order; proposed target 1,000 events/s: NOT met; not sustained for 60 s, the stream is too short).",
+  "Reads: GET /status p95 9.7 ms; GET /quotes p95 8.0 ms.",
+  "Concurrent submit: 8 attempts at once, 5 accepted (policy allows at most 5), denied {\"RISK_DENIED\": 3}, overspend: False; ledger imbalance 0 paise.",
+  "Environment: macOS-26.5.1-arm64-arm-64bit, 10 CPUs, single host, loopback. Synthetic fixture; no real broker performance is implied."
+ ]
+}

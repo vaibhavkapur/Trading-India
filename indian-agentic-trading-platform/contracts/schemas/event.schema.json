@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/event.schema.json",
+  "title": "Event/v1",
+  "description": "Shared event envelope. Source time and receive time are separate; unknown values are null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "mode",
+    "workspace_id",
+    "scenario_id",
+    "correlation_id",
+    "causation_id",
+    "occurred_at",
+    "received_at",
+    "source",
+    "data_rights",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.event/v1"
+    },
+    "event_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "event_type": {
+      "enum": [
+        "quote.observed",
+        "quote.gap",
+        "feed.health",
+        "instrument.revised",
+        "grant.issued",
+        "grant.revoked",
+        "portfolio.snapshot",
+        "proposal.created",
+        "proposal.rejected",
+        "proposal.expired",
+        "approval.recorded",
+        "order.queued",
+        "order.submitted",
+        "order.unknown",
+        "order.partially_filled",
+        "order.filled",
+        "order.rejected",
+        "order.cancel_pending",
+        "order.cancelled",
+        "fill.applied",
+        "ledger.posted",
+        "reservation.created",
+        "reservation.released",
+        "killswitch.changed",
+        "research.job",
+        "reconciliation.case",
+        "audit.note"
+      ]
+    },
+    "mode": {
+      "$ref": "common.schema.json#/$defs/mode"
+    },
+    "workspace_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "scenario_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causation_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "occurred_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "received_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/source"
+    },
+    "data_rights": {
+      "$ref": "common.schema.json#/$defs/data_rights"
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/account_grant.schema.json",
+  "title": "AccountGrant/v1",
+  "description": "Scoped account grant. Carries no tokens or secrets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "grant_id",
+    "grant_version",
+    "workspace_id",
+    "owner_id",
+    "mode",
+    "broker",
+    "account_ref",
+    "account_alias",
+    "capabilities",
+    "issued_at",
+    "expires_at",
+    "revoked_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.account_grant/v1"
+    },
+    "grant_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "grant_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "workspace_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "owner_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "mode": {
+      "$ref": "common.schema.json#/$defs/mode"
+    },
+    "broker": {
+      "$ref": "common.schema.json#/$defs/broker"
+    },
+    "account_ref": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "account_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "holdings.read",
+          "positions.read",
+          "funds.read",
+          "quotes.read",
+          "orders.paper"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "issued_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "expires_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "revoked_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "multi-broker-mcp-gateway",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "python >=3.12,<3.14 (3.12.15); mcp 1.30.0, pydantic 2.14.4, httpx 0.29.0 and their closure pinned from the component's uv.lock", "environment": "isolated venv under .build/multi-broker-mcp-gateway/venv; adapter.py itself runs on system python3 and speaks raw JSON-RPC to the child"},
+  "interface": {
+    "transport": "mcp_stdio",
+    "entry_point": "python -m gateway.server (cwd = run dir holding a private copy of gateway/ next to fixtures/portfolio-v1.json); MCP initialize, tools/list, tools/call",
+    "native_schemas": ["fixture/v1", "consent/v1", "query/v1", "response/v1", "broker-result/v1", "MCP 2025-06-18 (indian-multi-broker 0.1.0)"],
+    "scenario_input": "accounts.json and instruments.json are projected into fixtures/portfolio-v1.json: one native account per scenario account (<broker>:<account_ref>), holdings and funds as rupee decimal strings, an empty positions dataset where the scenario has a positions feed, quotes from reference prices, and one consent grant per ws_demo scenario grant (views from capabilities, revoked flag from revoked_at). The fixture clock is the scenario virtual clock start."
+  },
+  "disabled_native_paths": [
+    "TRADING_MODE=live_read_only (the only native path that reaches a network host: Kite funds GET); the child is always launched with TRADING_MODE=fixture",
+    "any tool name outside get_holdings, get_funds, get_positions, get_quotes (the component has no write tool; the adapter refuses other names before the server is asked)"
+  ],
+  "known_gaps": [
+    "The native holding row has only instrument, quantity_shares and average_price_inr: pledged / free quantity cannot be carried (unknown row keys are dropped by the component). call_tool get_holdings returns no pledge split; portfolio joins free_quantity and pledged_quantity from the scenario account and fails with CONTRACT_MISMATCH if they do not add up to the native quantity. A missing cost basis IS carried natively (average_price_inr null) and stays null.",
+    "Native instrument ids are exchange + symbol only (series always EQ, no ISIN). The adapter maps them to listing ids through the projection and joins ISIN from the scenario listing.",
+    "Consent is checked for the whole call: one ungranted or revoked account makes the component fail every account with PERMISSION_DENIED. The adapter then repeats the call per account to attribute the denial, so a mixed request costs 1 + N native calls.",
+    "The component has one hardcoded principal (demo-reader) and no workspace concept. The principal is bound to workspace ws_demo by projecting only that workspace's grants; accounts of another workspace exist in the fixture without consent and are denied natively.",
+    "The fixture clock is frozen at the scenario virtual clock start (2026-11-27T03:45:00Z) and there is one as_of per account for every view, so every result is 300 s old and max_age_seconds is evaluated against that frozen clock, not against a request as_of.",
+    "get_quotes returns a last price only (no bid/ask, no per-row time, no instrument filter). Quote rows are projected from instruments.json reference_price_paise as of the accounts snapshot instant, not from the live quote stream; live quotes come from market-data-aggregator.",
+    "Funds is available cash only: PortfolioSnapshot cash.reserved_paise is reported as 0 because the component has no reserved-cash field and the schema requires an integer.",
+    "Native position rows carry no product. The scenario has no open positions; a non-empty native positions result makes portfolio fail with CONTRACT_MISMATCH rather than invent a product.",
+    "Grant changes are not live: consent is read from the fixture when the server starts, so a run-time revocation needs a new projection. Each op starts and stops its own server process."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "list_tools", "call_tool", "portfolio", "selftest"]
+}

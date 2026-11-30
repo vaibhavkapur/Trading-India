@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/strategy_run.schema.json",
+  "title": "StrategyRun/v1",
+  "description": "A bounded, allowlisted research job and its reproducibility manifest. Research-only; never an order trigger.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "mode",
+    "workspace_id",
+    "template_id",
+    "parameters",
+    "status",
+    "submitted_at",
+    "finished_at",
+    "error",
+    "manifest",
+    "result",
+    "limitations",
+    "research_only"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.strategy_run/v1"
+    },
+    "run_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "mode": {
+      "$ref": "common.schema.json#/$defs/mode"
+    },
+    "workspace_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "template_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "submitted_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "manifest": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "component",
+            "component_revision",
+            "data_manifest_hash",
+            "seed",
+            "fee_schedule_revision",
+            "calendar_revision",
+            "temporal_splits",
+            "result_hash",
+            "native_schema"
+          ],
+          "properties": {
+            "component": {
+              "type": "string",
+              "minLength": 1
+            },
+            "component_revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data_manifest_hash": {
+              "$ref": "common.schema.json#/$defs/hash"
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fee_schedule_revision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "calendar_revision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "temporal_splits": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "result_hash": {
+              "$ref": "common.schema.json#/$defs/hash"
+            },
+            "native_schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "research_only": {
+      "const": true
+    }
+  }
+}

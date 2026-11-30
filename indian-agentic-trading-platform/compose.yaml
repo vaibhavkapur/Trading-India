@@ -1,0 +1,21 @@
+# Flagship-owned infrastructure only. Sibling components run as local
+# processes built into .build/ (see scripts/setup.sh); none is exposed here.
+name: iatp
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: iatp
+      POSTGRES_PASSWORD: ${IATP_PG_PASSWORD:?set IATP_PG_PASSWORD (make up generates one for the fixture profile)}
+      POSTGRES_DB: iatp_fixture
+    ports:
+      - "127.0.0.1:${IATP_PG_PORT:-55432}:5432"
+    volumes:
+      - iatp-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iatp -d iatp_fixture"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+volumes:
+  iatp-pg:

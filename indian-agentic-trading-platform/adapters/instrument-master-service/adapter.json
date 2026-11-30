@@ -1,0 +1,20 @@
+{
+  "name": "instrument-master-service",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.25.0 (toolchain go1.27.4)", "environment": "binary built from a copied source tree into .build/instrument-master-service/bin/imaster"},
+  "interface": {
+    "transport": "subprocess_json",
+    "entry_point": "imaster apply <manifest.json>; imaster request '<path?query>'",
+    "native_schemas": ["instrument-master schema_version 1", "im1 instrument id scheme"],
+    "scenario_input": "Per effective date, four broker-native files (zerodha.csv, groww.csv, dhan.csv, upstox.json) and a sha256 manifest are generated from instruments.json and applied to a private journal."
+  },
+  "disabled_native_paths": [],
+  "known_gaps": [
+    "No tick/lot validation endpoint: the component returns contract_spec only, so price-tick and lot checks are done by the coordinator from the resolved spec.",
+    "BSE series is EQ in the native id (zerodha rows force EQ); the adapter maps it to the canonical listing series recorded in the projection.",
+    "Derivatives are limited to the built-in FIXINDEX underlying, so option contracts are not resolved through this component.",
+    "Snapshot effective dates cannot be later than the wall clock; scenario dates are in the past.",
+    "Native results carry no security name; InstrumentRef.name is joined from the scenario reference data by ISIN."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "resolve", "selftest"]
+}

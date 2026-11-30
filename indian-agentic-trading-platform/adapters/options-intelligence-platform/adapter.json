@@ -1,0 +1,25 @@
+{
+  "name": "options-intelligence-platform",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "CPython >=3.9, standard library only (requirements.lock is empty by design)", "environment": "system python3 over a source copy in .build/options-intelligence-platform/src; no third-party packages"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "options_intel.analytics.analyze(options_intel.domain.load_bundle(path)), called by adapters/options-intelligence-platform/driver.py",
+    "native_schemas": ["options-intelligence/v1"],
+    "scenario_input": "options_chain.json is projected to one native bundle (run_dir/input/bundle.json): key = contract_id, rupee decimal strings from integer paise, bid/ask/OI per quote, prev_oi as a baseline snapshot; every chain row is kept (expired rows have no quote)."
+  },
+  "disabled_native_paths": [
+    "python -m options_intel demo|report (write build/ and reports/ inside the component tree)",
+    "python -m options_intel serve (HTTP dashboard; not started by the adapter)"
+  ],
+  "known_gaps": [
+    "Lot size is resolved natively from a lot schedule keyed on listing date, so the per-contract revision NIFTY-20261231-25000-CE (65 units, same listing date as its 50-unit siblings) cannot be expressed: the row reports lot_size_units=65 joined from the chain and native_lot_units=50, with lot_matches_native=false.",
+    "The chain gives prev_oi without an observation time; the baseline snapshot instant (chain as-of minus 300 s) is an adapter-assigned placeholder used only so the native OI comparison can run. It carries no prices and no spot.",
+    "Model IV and Greeks are solved natively from the bid/ask mid (BSM with dividend yield); the chain's iv_bps is not an input and is passed through only as the vendor iv_pct field. On this synthetic chain the two differ.",
+    "max_age_seconds (30) and parity_tolerance_inr (0.05) are the component's bundled-fixture settings, not scenario data.",
+    "Depth (bid_lots/ask_lots), tick size and contract_version have no native field and are dropped.",
+    "The expiry filter is applied by the adapter after the native run (the component always analyses the whole chain); summary is always whole-chain.",
+    "The native single-contract payoff endpoint and the HTML dashboard are not exposed."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "chain"]
+}

@@ -1,0 +1,305 @@
+{
+ "schema_version": "scenario.accounts/v1",
+ "note": "The OMS accepts paper orders for zerodha and upstox only, so only those two accounts carry orders.paper.",
+ "workspaces": [
+  {
+   "workspace_id": "ws_demo",
+   "name": "Demo workspace"
+  },
+  {
+   "workspace_id": "ws_other",
+   "name": "Other workspace (negative tests)"
+  }
+ ],
+ "users": [
+  {
+   "user_id": "usr_demo",
+   "workspace_id": "ws_demo",
+   "display_name": "Demo Owner",
+   "roles": [
+    "owner",
+    "operator"
+   ]
+  },
+  {
+   "user_id": "usr_viewer",
+   "workspace_id": "ws_demo",
+   "display_name": "Demo Viewer",
+   "roles": [
+    "viewer"
+   ]
+  },
+  {
+   "user_id": "usr_other",
+   "workspace_id": "ws_other",
+   "display_name": "Other Owner",
+   "roles": [
+    "owner"
+   ]
+  }
+ ],
+ "accounts": [
+  {
+   "account_ref": "acct_zerodha_main",
+   "broker": "zerodha",
+   "alias": "Zerodha ••01",
+   "workspace_id": "ws_demo",
+   "opening_cash_paise": 25000000,
+   "paper_execution": true,
+   "holdings": [
+    {
+     "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+     "isin": "INE000F01003",
+     "quantity": 200,
+     "free_quantity": 160,
+     "pledged_quantity": 40,
+     "avg_cost_paise": 11850,
+     "cost_basis_available": true
+    },
+    {
+     "listing_id": "fixture:NSE:CASH:EQ:DEMOBANK",
+     "isin": "INE0DMB01017",
+     "quantity": 50,
+     "free_quantity": 50,
+     "pledged_quantity": 0,
+     "avg_cost_paise": 80000,
+     "cost_basis_available": true
+    }
+   ],
+   "positions_available": true
+  },
+  {
+   "account_ref": "acct_upstox_main",
+   "broker": "upstox",
+   "alias": "Upstox ••02",
+   "workspace_id": "ws_demo",
+   "opening_cash_paise": 10000000,
+   "paper_execution": true,
+   "holdings": [
+    {
+     "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+     "isin": "INE000F01003",
+     "quantity": 100,
+     "free_quantity": 100,
+     "pledged_quantity": 0,
+     "avg_cost_paise": 12100,
+     "cost_basis_available": true
+    },
+    {
+     "listing_id": "fixture:NSE:CASH:EQ:DEMOSTEEL",
+     "isin": "INE0DMS01011",
+     "quantity": 300,
+     "free_quantity": 300,
+     "pledged_quantity": 0,
+     "avg_cost_paise": null,
+     "cost_basis_available": false
+    }
+   ],
+   "positions_available": true
+  },
+  {
+   "account_ref": "acct_groww_main",
+   "broker": "groww",
+   "alias": "Groww ••03",
+   "workspace_id": "ws_demo",
+   "opening_cash_paise": 5000000,
+   "paper_execution": false,
+   "holdings": [
+    {
+     "listing_id": "fixture:BSE:CASH:A:DEMOBANK",
+     "isin": "INE0DMB01017",
+     "quantity": 20,
+     "free_quantity": 20,
+     "pledged_quantity": 0,
+     "avg_cost_paise": 81550,
+     "cost_basis_available": true
+    },
+    {
+     "listing_id": "fixture:NSE:CASH:EQ:DEMOTECH",
+     "isin": "INE0DMT01019",
+     "quantity": 10,
+     "free_quantity": 10,
+     "pledged_quantity": 0,
+     "avg_cost_paise": 225000,
+     "cost_basis_available": true
+    }
+   ],
+   "positions_available": true
+  },
+  {
+   "account_ref": "acct_dhan_main",
+   "broker": "dhan",
+   "alias": "Dhan ••04",
+   "workspace_id": "ws_demo",
+   "opening_cash_paise": 7500000,
+   "paper_execution": false,
+   "holdings": [
+    {
+     "listing_id": "fixture:BSE:CASH:A:FIXCO",
+     "isin": "INE000F01003",
+     "quantity": 50,
+     "free_quantity": 50,
+     "pledged_quantity": 0,
+     "avg_cost_paise": 12000,
+     "cost_basis_available": true
+    }
+   ],
+   "positions_available": false
+  },
+  {
+   "account_ref": "acct_groww_closed",
+   "broker": "groww",
+   "alias": "Groww ••09 (revoked)",
+   "workspace_id": "ws_demo",
+   "opening_cash_paise": 0,
+   "paper_execution": false,
+   "holdings": [],
+   "positions_available": false
+  },
+  {
+   "account_ref": "acct_other_zerodha",
+   "broker": "zerodha",
+   "alias": "Zerodha ••77",
+   "workspace_id": "ws_other",
+   "opening_cash_paise": 9900000,
+   "paper_execution": true,
+   "holdings": [
+    {
+     "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+     "isin": "INE000F01003",
+     "quantity": 75,
+     "free_quantity": 75,
+     "pledged_quantity": 0,
+     "avg_cost_paise": 12500,
+     "cost_basis_available": true
+    }
+   ],
+   "positions_available": true
+  }
+ ],
+ "grants": [
+  {
+   "schema_version": "platform.account_grant/v1",
+   "grant_id": "grant_zerodha_main",
+   "grant_version": 1,
+   "workspace_id": "ws_demo",
+   "owner_id": "usr_demo",
+   "mode": "fixture",
+   "broker": "zerodha",
+   "account_ref": "acct_zerodha_main",
+   "account_alias": "Zerodha ••01",
+   "capabilities": [
+    "holdings.read",
+    "positions.read",
+    "funds.read",
+    "quotes.read",
+    "orders.paper"
+   ],
+   "issued_at": "2026-11-27T03:00:00Z",
+   "expires_at": "2026-11-27T18:30:00Z",
+   "revoked_at": null
+  },
+  {
+   "schema_version": "platform.account_grant/v1",
+   "grant_id": "grant_upstox_main",
+   "grant_version": 1,
+   "workspace_id": "ws_demo",
+   "owner_id": "usr_demo",
+   "mode": "fixture",
+   "broker": "upstox",
+   "account_ref": "acct_upstox_main",
+   "account_alias": "Upstox ••02",
+   "capabilities": [
+    "holdings.read",
+    "positions.read",
+    "funds.read",
+    "quotes.read",
+    "orders.paper"
+   ],
+   "issued_at": "2026-11-27T03:00:00Z",
+   "expires_at": "2026-11-27T18:30:00Z",
+   "revoked_at": null
+  },
+  {
+   "schema_version": "platform.account_grant/v1",
+   "grant_id": "grant_groww_main",
+   "grant_version": 1,
+   "workspace_id": "ws_demo",
+   "owner_id": "usr_demo",
+   "mode": "fixture",
+   "broker": "groww",
+   "account_ref": "acct_groww_main",
+   "account_alias": "Groww ••03",
+   "capabilities": [
+    "holdings.read",
+    "positions.read",
+    "funds.read",
+    "quotes.read"
+   ],
+   "issued_at": "2026-11-27T03:00:00Z",
+   "expires_at": "2026-11-27T18:30:00Z",
+   "revoked_at": null
+  },
+  {
+   "schema_version": "platform.account_grant/v1",
+   "grant_id": "grant_dhan_main",
+   "grant_version": 1,
+   "workspace_id": "ws_demo",
+   "owner_id": "usr_demo",
+   "mode": "fixture",
+   "broker": "dhan",
+   "account_ref": "acct_dhan_main",
+   "account_alias": "Dhan ••04",
+   "capabilities": [
+    "holdings.read",
+    "funds.read",
+    "quotes.read"
+   ],
+   "issued_at": "2026-11-27T03:00:00Z",
+   "expires_at": "2026-11-27T18:30:00Z",
+   "revoked_at": null
+  },
+  {
+   "schema_version": "platform.account_grant/v1",
+   "grant_id": "grant_groww_closed",
+   "grant_version": 2,
+   "workspace_id": "ws_demo",
+   "owner_id": "usr_demo",
+   "mode": "fixture",
+   "broker": "groww",
+   "account_ref": "acct_groww_closed",
+   "account_alias": "Groww ••09 (revoked)",
+   "capabilities": [
+    "holdings.read",
+    "positions.read",
+    "funds.read",
+    "quotes.read"
+   ],
+   "issued_at": "2026-11-27T03:00:00Z",
+   "expires_at": "2026-11-27T18:30:00Z",
+   "revoked_at": "2026-11-27T03:30:00Z"
+  },
+  {
+   "schema_version": "platform.account_grant/v1",
+   "grant_id": "grant_other_zerodha",
+   "grant_version": 1,
+   "workspace_id": "ws_other",
+   "owner_id": "usr_other",
+   "mode": "fixture",
+   "broker": "zerodha",
+   "account_ref": "acct_other_zerodha",
+   "account_alias": "Zerodha ••77",
+   "capabilities": [
+    "holdings.read",
+    "positions.read",
+    "funds.read",
+    "quotes.read",
+    "orders.paper"
+   ],
+   "issued_at": "2026-11-27T03:00:00Z",
+   "expires_at": "2026-11-27T18:30:00Z",
+   "revoked_at": null
+  }
+ ],
+ "as_of": "2026-11-27T03:40:00Z"
+}

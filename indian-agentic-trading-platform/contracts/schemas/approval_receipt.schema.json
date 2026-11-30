@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/approval_receipt.schema.json",
+  "title": "ApprovalReceipt/v1",
+  "description": "Owner approval bound to one proposal hash. Single use.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "approval_id",
+    "proposal_id",
+    "terms_hash",
+    "approver_id",
+    "workspace_id",
+    "mode",
+    "grant_id",
+    "grant_version",
+    "policy_revision",
+    "approved_at",
+    "expires_at",
+    "nonce",
+    "key_id",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.approval_receipt/v1"
+    },
+    "approval_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "proposal_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "terms_hash": {
+      "$ref": "common.schema.json#/$defs/hash"
+    },
+    "approver_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "workspace_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "mode": {
+      "$ref": "common.schema.json#/$defs/mode"
+    },
+    "grant_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "grant_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "policy_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approved_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "expires_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32,64}$"
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64,128}$"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+ "schema_version": "scenario.faults/v1",
+ "cases": [
+  {
+   "id": "corporate_action",
+   "where": "instruments.json corporate_actions (DEMOSTEEL 2:1 split, ex 2026-10-15)"
+  },
+  {
+   "id": "missing_cost_basis",
+   "where": "accounts.json acct_upstox_main DEMOSTEEL avg_cost_paise=null"
+  },
+  {
+   "id": "pledged_shares",
+   "where": "accounts.json acct_zerodha_main FIXCO 40 of 200 pledged"
+  },
+  {
+   "id": "ambiguous_symbol",
+   "where": "FIXCO and DEMOBANK are listed on both NSE and BSE"
+  },
+  {
+   "id": "token_reassignment",
+   "where": "zerodha token NSE:7001 = OLDDEMO until 2026-11-19, DEMOTECH from 2026-11-20"
+  },
+  {
+   "id": "delayed_quote",
+   "where": "quotes.jsonl dhan fixture:BSE:CASH:A:FIXCO from second 40 (source time 45 s behind)"
+  },
+  {
+   "id": "missing_ask",
+   "where": "quotes.jsonl groww DEMOSTEEL seconds 5-7 (ask_paise=null)"
+  },
+  {
+   "id": "stream_gap",
+   "where": "quotes.jsonl upstox seconds 20-29 (quote.gap, then resume)"
+  },
+  {
+   "id": "duplicate_event",
+   "where": "quotes.jsonl zerodha fixture:NSE:CASH:EQ:FIXCO second 10 delivered twice with one event_id"
+  },
+  {
+   "id": "partial_fill",
+   "where": "quotes.jsonl zerodha NSE FIXCO seconds 60-75 display ask_qty=30"
+  },
+  {
+   "id": "expired_option",
+   "where": "options_chain.json expiry 2026-11-19 (status=expired, no quotes)"
+  },
+  {
+   "id": "lot_size_revision",
+   "where": "options_chain.json NIFTY-20261231-25000-CE lot_size=65"
+  },
+  {
+   "id": "account_revocation",
+   "where": "accounts.json grant_groww_closed revoked_at set; tests also revoke grant_dhan_main at run time"
+  },
+  {
+   "id": "incomplete_coverage",
+   "where": "accounts.json acct_dhan_main positions_available=false and no positions.read"
+  },
+  {
+   "id": "future_document",
+   "where": "research.json fil_fixco_guidance and bul_late_2026_11_28 are published after the market date"
+  },
+  {
+   "id": "restated_filing",
+   "where": "research.json fil_fixco_q2fy27 revision 2 contradicts revision 1 on profit"
+  },
+  {
+   "id": "prompt_injection",
+   "where": "research.json fil_fixco_untrusted passage p2"
+  },
+  {
+   "id": "cross_workspace",
+   "where": "accounts.json ws_other / acct_other_zerodha"
+  }
+ ]
+}

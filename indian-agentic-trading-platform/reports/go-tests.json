@@ -1,0 +1,29 @@
+{
+ "recorded": true,
+ "tests": {
+  "pass": 52,
+  "fail": 0,
+  "skip": 0
+ },
+ "packages": {
+  "cmd/bff": "skip",
+  "cmd/coordinator": "skip",
+  "cmd/platformctl": "skip",
+  "cmd/worker": "skip",
+  "contracts": "pass",
+  "internal/registry": "skip",
+  "internal/svcauth": "skip",
+  "migrations": "skip",
+  "internal/bff": "pass",
+  "internal/adapter": "pass",
+  "internal/canon": "pass",
+  "internal/mode": "pass",
+  "internal/scenario": "pass",
+  "internal/money": "pass",
+  "internal/store": "pass",
+  "internal/coordinator": "pass"
+ },
+ "failed": [],
+ "skipped": [],
+ "note": "Database tests skip (and are counted as skipped) when PostgreSQL is not reachable."
+}

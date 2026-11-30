@@ -1,0 +1,28 @@
+{
+  "name": "broker-api-benchmark",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.27.4 (.go-version 1.27.4, resolved with GOTOOLCHAIN=auto)", "environment": "binary built from a copied source tree into .build/broker-api-benchmark/bin/brokerbench"},
+  "interface": {
+    "transport": "subprocess_json",
+    "entry_point": "brokerbench validate --config FILE; brokerbench run --config FILE --out DIR --overwrite --log-level error (reads DIR/<run_id>/summary.json); brokerbench capabilities; brokerbench version",
+    "native_schemas": ["run_config/v1", "probe_plan/v1", "fault_script/v1", "instrument_master/v1", "auth_sessions/v1", "benchmark_report/v1", "run_metadata/v1", "percentile_summary/v1", "capability_matrix/v1"],
+    "scenario_input": "An instrument_master/v1 file for the scenario's fixture:NSE:CASH:EQ:FIXCO listing (broker keys from the scenario broker tokens), an auth_sessions/v1 file for the scenario brokers, and one run_config/v1 per shipped native fault script (the component's own probe plans) with the scenario brokers, seed and virtual clock start."
+  },
+  "disabled_native_paths": [
+    "mode live_read_only (real HTTPS requests to broker hosts; needs TRADING_MODE=live_read_only, BROKERBENCH_LIVE_CONSENT and BROKERBENCH_<BROKER>_* credentials): never configured, the child is pinned to TRADING_MODE=fixture with a clean environment",
+    "fixture.transport loopback (real-time TLS listeners on 127.0.0.1): not selectable through the adapter, runs are always simulated virtual time",
+    "run --metrics-addr (Prometheus listener): never passed",
+    "brokerbench verify / compare: not exposed"
+  ],
+  "known_gaps": [
+    "The component benchmarks only its own scripted mock broker endpoints; it cannot measure another flagship component or a real broker in fixture mode. broker_health is therefore scripted evidence (source fixture_benchmark), not an observation of the scenario's quote feeds.",
+    "The latency/fault profile comes from the component's shipped fault scripts (baseline, delay-100ms, faults, missing-timestamps, ws-reconnect); the flagship scenario's own feed faults (faults.json) are not projected into it.",
+    "Exactly one instrument per run and its identity is cosmetic: the NSE FIXCO listing is projected, the BSE listing is not measured.",
+    "groww and dhan broker keys are composed from listing fields (exchange/segment/symbol; exchange_segment <exchange>_EQ) and upstox response_key is <exchange>_EQ:<symbol>, because the scenario carries one opaque token per broker.",
+    "Raw samples are never persisted by the component; only percentile summaries are available, so broker_health cannot recompute a quantile or a different window.",
+    "Baseline has no stream outage, so recovery metrics are unknown there; they are only measured (with very few samples, hence still unknown for health) under ws-reconnect.",
+    "Native floats (coverage_ratio, error_rate, confidence_level) are carried as decimal strings; error-rate confidence intervals and Prometheus histograms are not exported.",
+    "TRADING_MODE=paper is refused natively (config mode must equal the environment); the adapter pins the child to fixture, so results are fixture results in either flagship mode."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "measure", "broker_health"]
+}
