@@ -1,0 +1,27 @@
+{
+  "name": "market-intelligence-agent",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "requires-python >=3.9; no runtime dependencies (requirements.lock is empty)", "environment": "empty isolated venv at .build/market-intelligence-agent/venv; source copied to .build/market-intelligence-agent/src and used via PYTHONPATH"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "python -m market_intelligence --config <sources.json> --feeds <feeds dir> --db <fresh sqlite> brief --as-of TS [--watch=TOKEN]... --format json",
+    "native_schemas": ["market_intelligence brief schema_version 1", "market_intelligence source registry schema_version 1", "market_intelligence feed schema_version 1"],
+    "scenario_input": "research.json bulletins: each distinct bulletin source becomes a registry source (api-json feed, freshness = the 24 h window) and each bulletin one feed event whose evidence title is the headline and whose quote is the passage (sha256 of the passage); event, observed and ingested times are the bulletin's published_at; each publication instant is also the source's health check."
+  },
+  "disabled_native_paths": [
+    "tick (publishes today's edition from the wall clock) and replay (date-range editions): not exposed; only brief at an explicit as_of is called",
+    "the default store <project>/build/briefs.sqlite3: never used, every call gets a fresh throwaway --db under .run",
+    "TRADING_MODE other than fixture: the component implements fixture only and the child is pinned to it"
+  ],
+  "known_gaps": [
+    "No contradiction detection: two bulletins that disagree are returned as two independent claims and nothing flags them. The artifact never carries a contradiction warning from this component.",
+    "No symbol, ISIN or issuer resolution: watch is a plain match on lower-case instrument tokens. Scenario bulletins carry no instrument tags, so any watch list returns no claims and each watched token is listed in unsupported_fields.",
+    "The component does not decide fact versus opinion: the kind is an input field of each feed event. Scenario bulletins have no such label and are projected as fact (stated in artifact.assumptions); a bulletin that carries a kind (fact, opinion, unverified) is projected with it, and unverified maps to classification hypothetical.",
+    "The scenario has no source health probes. Publication instants are projected as health checks, so the native coverage logic reports stale_input for a source with no bulletin in the 24 h window and source_unavailable for a source with no bulletin at or before as_of.",
+    "Look-back window is fixed at 24 hours and a brief holds at most 12 claims (native limits); older bulletins never appear.",
+    "event_time, observed_at and ingested_at are all set to the bulletin's published_at; the scenario has no separate observation or ingestion time and no embargo.",
+    "Only the primary citation of a story is mapped to the claim; the count of collapsed citations is under result.native.claims[].citations.",
+    "Native floats (confidence, age_seconds) are carried as decimal strings; category is the component's four-bucket keyword match and is unknown for most scenario bulletins."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "brief"]
+}

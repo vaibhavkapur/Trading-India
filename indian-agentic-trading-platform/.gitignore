@@ -1,0 +1,11 @@
+.build/
+.run/
+node_modules/
+web/dist/
+__pycache__/
+*.pyc
+.venv/
+reports/*.tmp
+*.db
+*.sqlite
+.DS_Store

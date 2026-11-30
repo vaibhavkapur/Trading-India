@@ -1,0 +1,24 @@
+{
+  "name": "trading-tax-cost-engine",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "CPython >= 3.11 (built on 3.12.15); fastapi 0.165.0, pydantic 2.14.4, pydantic-core 2.50.5, uvicorn 0.54.0 from requirements.lock; typing-inspection 0.4.5 (lock correction)", "environment": "isolated venv at .build/trading-tax-cost-engine/venv; component source copied to .build/trading-tax-cost-engine/src and put on PYTHONPATH; one ttce_driver.py subprocess per call"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "venv/bin/python adapters/trading-tax-cost-engine/ttce_driver.py  ->  TaxCostEngineService(EngineConfig.from_env(), persist=False).calculate_charges([TradeExecution], strict=True, persist_results=False)",
+    "native_schemas": ["tax_cost_engine schema_version 1.0.0", "fee_schedules.v1"],
+    "scenario_input": "project writes fee_schedules.v1.json with 16 native schedules (8 policy.json broker x exchange delivery schedules x BUY/SELL, because the engine keys schedules by side) plus the component's own source_register.v1.json and instruments.v1.json into .run/<scenario>/trading-tax-cost-engine/fixtures."
+  },
+  "disabled_native_paths": ["tax-cost-engine serve (FastAPI service constructed with persist=True: every POST /v1/charges/calculate upserts into sqlite and the HTTP API has no flag to skip it)", "tax-cost-engine demo (persists to sqlite)", "POST /v1/pnl/realize, /v1/reconcile, /v1/reports/fy (ledger, reconciliation and FY-report paths; not part of an order preview)"],
+  "known_gaps": [
+    "requirements.lock is not installable as written: it pins typing-inspection==0.4.2 while pydantic==2.14.4 in the same lock requires >=0.4.4 (pip refuses; forced, pydantic fails at import with AttributeError DEPRECATED_ALIASES_IDS). The adapter installs every other runtime pin from the lock and typing-inspection==0.4.5. Dev-only pins (pytest, ruff, httpx, ...) are not installed.",
+    "Schedules are selected per side, so each policy.json schedule becomes two native schedules (<schedule_id>-buy / -sell); the result reports the policy schedule_id and keeps the native id under native.schedule_id.",
+    "The engine has no schedule revision number. Identity is schedule_id + schedule_effective_date + fee_schedules_sha256 (sha256 of the projected file, re-checked on every call); fees_revision is joined from policy.json.",
+    "The engine always computes an IPFT line; policy.json has no IPFT component, so it is projected with rate 0 and is not listed in components (the adapter fails with CONTRACT_MISMATCH if a component the policy does not apply on that side is non-zero).",
+    "The engine prices executions, not orders: the adapter supplies synthetic trade/order ids, account_ref 'estimate', instrument_id 'flagship:estimate' and an executed_at of 09:15 IST on trade_date. None of these affect the charge; DP charges are applied once per call (the native per-scrip-per-day de-duplication only spans one request).",
+    "CASH / DELIVERY (native EQ_DELIVERY / CNC) only. Intraday and F&O schedules are not projected because policy.json has none.",
+    "policy.json does not say whether the GST base uses rounded or unrounded components, nor whether the brokerage cap applies before or after rounding. The engine uses rounded components for the GST base and rounds min(turnover x rate, cap); for whole-paise caps both brokerage orders give the same result.",
+    "The source register and instrument list required at engine start-up are the component's shipped fixture files; they describe the component's own synthetic sources, not the scenario policy, and are not consulted when calculating charges.",
+    "A sub-paise or float price cannot reach the engine: price_paise must be an integer, and floats are refused by the adapter envelope (canonical JSON) before the engine's own float rejection is exercised."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "estimate", "selftest"]
+}

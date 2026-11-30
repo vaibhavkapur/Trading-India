@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/fill.schema.json",
+  "title": "Fill/v1",
+  "description": "One simulated execution, applied exactly once by execution_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "execution_id",
+    "order_id",
+    "listing_id",
+    "account_ref",
+    "mode",
+    "side",
+    "quantity",
+    "price_paise",
+    "executed_at",
+    "fee_breakdown_ref",
+    "simulated",
+    "source"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.fill/v1"
+    },
+    "execution_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "order_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "listing_id": {
+      "$ref": "common.schema.json#/$defs/listing_id"
+    },
+    "account_ref": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "mode": {
+      "$ref": "common.schema.json#/$defs/mode"
+    },
+    "side": {
+      "$ref": "common.schema.json#/$defs/side"
+    },
+    "quantity": {
+      "$ref": "common.schema.json#/$defs/units_pos"
+    },
+    "price_paise": {
+      "$ref": "common.schema.json#/$defs/paise_pos"
+    },
+    "executed_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "fee_breakdown_ref": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/evidence_ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "simulated": {
+      "const": true
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/source"
+    }
+  }
+}

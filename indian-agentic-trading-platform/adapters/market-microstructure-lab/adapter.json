@@ -1,0 +1,23 @@
+{
+  "name": "market-microstructure-lab",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "python >= 3.9, standard library only (requirements.lock is empty)", "environment": "source copied to .build/market-microstructure-lab/src and run with PYTHONPATH; no third-party packages, so no venv is needed"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "python -m microstructure analyze <book.json> --output <features.json> [--require <capability>]",
+    "native_schemas": ["microstructure.v1"],
+    "scenario_input": "quotes.jsonl is projected into one microstructure.v1 order-book document per (listing, broker source): one bid and one ask level per snapshot (top of book), integer-microsecond receive/source times, tick from instruments.json, stale_us and silence_us from policy.json risk.max_quote_age_ms. Each features job re-windows that document to [from, to)."
+  },
+  "disabled_native_paths": ["TRADING_MODE=private_read_only (--confirm-private-rights): the adapter always runs the component in fixture mode", "experiment and benchmark subcommands (seeded synthetic data and wall-clock timings, not scenario data)"],
+  "known_gaps": [
+    "Top-of-book only: the scenario stream has one displayed level per side, so imbalance_ppm is level-1 and no deeper-book feature exists.",
+    "The native schema has no gap record: quote.gap events are not fed to the component. A disconnect is visible natively only as LONG_ARRIVAL_GAP on the first snapshot after it; the scenario gap events inside the window are returned beside the features as gap_events.",
+    "Snapshot ids must be unique natively, so a redelivered event_id (the zerodha NSE FIXCO duplicate) is dropped at projection and listed under duplicate_event_ids_dropped.",
+    "The scenario carries no exchange sequence numbers (sequence is null), so the native SEQUENCE_GAP / NONINCREASING_SEQUENCE checks never fire.",
+    "A snapshot the component marks STALE_INPUT or CROSSED_QUOTE has every book field null, including the share totals; the adapter passes that through unchanged.",
+    "Native errors carry only a code and a field name (no row index), and one malformed snapshot fails the whole document.",
+    "The native report has no run id or input hash; the manifest hashes are computed by the adapter over the projected document and the canonical result.",
+    "One window must lie on a single IST date (native rule); a window crossing midnight IST is rejected by the component."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "features"]
+}

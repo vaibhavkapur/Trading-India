@@ -1,0 +1,35 @@
+{
+  "name": "trading-terminal",
+  "license": "none (no license file in component; vendored React bundles carry their own MIT licenses and are not copied)",
+  "runtime": {"language": "go", "version_pin": "go 1.25.0 (go.mod, standard library only)", "environment": "source copied to .build/trading-terminal/src, scenario fixtures written into its fixtures/v1 (go:embed), binary built into .build/trading-terminal/bin/trading-terminal"},
+  "interface": {
+    "transport": "http",
+    "entry_point": "trading-terminal serve on 127.0.0.1:<registered port>; POST /api/v1/orders/preview, GET /api/v1/accounts/{id}/{quotes,portfolio,blotter,audit}, GET /api/v1/accounts, GET /healthz",
+    "native_schemas": ["trading-terminal schema_version v1"],
+    "scenario_input": "Compiled in: build generates accounts, instruments, watchlists, quotes (zerodha source at the scenario clock start), portfolios and holidays under fixtures/v1 of the private source copy and rebuilds; project verifies the binary against the current scenario. The daemon runs with TERMINAL_FIXED_NOW at the scenario clock start and a generated session token."
+  },
+  "disabled_native_paths": [
+    "POST /api/v1/orders/approve",
+    "POST /api/v1/orders/submit",
+    "POST /api/v1/orders/{order_id}/cancel",
+    "GET /api/v1/ws",
+    "POST /api/v1/auth/session",
+    "execution_mode sandbox / live_read_only (tickets are always sent as paper)",
+    "embedded web UI (/, /static, /vendor)"
+  ],
+  "known_gaps": [
+    "The terminal's world is frozen: its clock is fixed when the daemon starts (scenario clock start by default) and its quotes are the compiled-in clock-start quotes. preview does not evaluate at the request's as_of; it reports the terminal instant as evaluated_at and the difference as as_of_skew_ms. Starting the daemon at a later instant (start {fixed_now}) makes the same quotes age: DELAYED after 5 s, STALE and ineligible after 30 s.",
+    "One quote per listing for every account (the zerodha source at the clock start); the terminal has no per-broker quotes and no way to receive new quotes over HTTP.",
+    "The fee schedule is the terminal's own compiled-in fixtures/v1/fee_schedule.json (in-eq-2026-11-synthetic), not the flagship's per-broker schedules in policy.json: no DP charges on sells, STT rounded to the paisa, one schedule for all brokers. Charges are an independent estimate and can differ from the flagship fee estimate.",
+    "Risk checks are the terminal's own: single-order quantity cap (projected from policy.risk.max_order_quantity), lot, tick, circuit band, product, margin against opening cash, and settled holdings for delivery sells. It has no notional, exposure, concentration, price-band-from-market or rate checks, and a closed session is only a warning.",
+    "Listings without scenario circuit limits (everything except FIXCO) are compiled in with a [0, 0] band because the native field is a required integer, so any limit price on them fails circuit_bounds. The terminal has no execution-catalog concept of its own.",
+    "Holdings carry the scenario free (unpledged) quantity; pledged quantity is not representable. An unknown cost basis is compiled in as 0 (required integer); the portfolio op reports it as null and withholds the per-holding and total unrealized P&L that the terminal would compute from a zero cost.",
+    "The scenario has no positions list, T+1 quantities, used margin, previous close or volume: positions are empty, t1_quantity is 0, and the other fields are null.",
+    "Accounts are the ws_demo accounts with a live grant. The revoked account and the other workspace's account are not compiled in, so the terminal answers NOT_FOUND for them; the terminal has no grant or workspace model of its own.",
+    "preview_id, ticket_id and ticket_hash come from an in-memory store and a per-process counter: ids repeat after a daemon restart and previews do not survive it.",
+    "A preview writes a preview record and a PREVIEW_CREATED audit event in the terminal's memory store. Nothing else is written: no receipt, no order, no blotter entry.",
+    "The INR formatter asset is the formatINRPaise function excerpted verbatim from web/static/terminal.js with a provenance header and an ES export line added; the stylesheet and contracts.ts are byte-for-byte copies.",
+    "Only LIMIT tickets with DELIVERY or INTRADAY product are sent (INTRADAY is then refused natively because only CNC is compiled in as an allowed product); MARGIN has no native equivalent."
+  ],
+  "ops": ["build", "project", "start", "stop", "health", "capabilities", "preview", "quotes", "portfolio", "blotter", "assets", "selftest"]
+}

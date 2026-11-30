@@ -1,0 +1,26 @@
+{
+  "name": "sebi-algo-compliance-engine",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.24 (module has no third-party dependencies)", "environment": "binary built from a copied source tree into .build/sebi-algo-compliance-engine/bin/compliance-engine; long-lived `serve` on 127.0.0.1:18109 with private fixtures and state dirs under .run/<scenario>/sebi-algo-compliance-engine"},
+  "interface": {
+    "transport": "http",
+    "entry_point": "compliance-engine serve -fixtures <run>/fixtures -state <run>/state -addr 127.0.0.1:18109; POST /v1/evaluate {order, dispatch:false}; POST /v1/kill-switch; GET /healthz; GET /v1/audit/verify; GET /v1/policies",
+    "native_schemas": ["sace.order_context/v1", "sace.compliance_decision/v1", "sace.kill_switch_state/v1", "sace.policy_version/v1", "sace.rate_window/v1", "bag.token_metadata/v1", "ims.instrument/v1"],
+    "scenario_input": "project copies the component's source register, auth and instrument fixtures and only the pinned policy file (policy.json compliance.policy_id) into a private fixtures dir. Each evaluate sends the order with inline auth evidence built from the request's AccountGrant/v1 and inline instrument evidence built from the scenario listing; scenario instants are translated to the wall clock with ClockMap(as_of)."
+  },
+  "disabled_native_paths": ["POST /v1/evaluate with dispatch:true (runs the sandbox/paper dispatcher after an ALLOW; no server-side switch disables it, so the adapter hard-codes dispatch:false and rejects a decision that carries sandbox_dispatch)", "COMPLIANCE_SANDBOX_NETWORK_ENABLED / COMPLIANCE_UPSTOX_SANDBOX_TOKEN (real HTTP to api-sandbox.upstox.com; never present in the daemon environment)", "POST /v1/policies/review", "compliance-engine demo / report"],
+  "known_gaps": [
+    "Wall-clock evaluation: the server has no clock option, so every scenario instant (as_of, quote_observed_at, grant issued/expires) is shifted by ClockMap; evaluated_at, rate windows, kill-switch changed_at and audit timestamps are wall-clock values and results are not byte-reproducible.",
+    "Every passing evaluate reserves one operation in each rate window for the account and the investor entity (rate.reserved=true) and there is no dry run or release, so an order preview consumes quota even if the proposal is never approved. Every evaluate, ALLOW or DENY, also appends an audit record.",
+    "Native rate limits come from the pinned policy and cannot be changed without changing the policy digest: retail_ops_1s = 10 ops per account and 10 per entity, with algo registration required above 8 ops (the adapter has no registration id, so the 9th operation in a second is denied with ERR_ALGO_REGISTRATION_REQUIRED); retail_ops_60s = 120 per account and 150 per entity. policy.json rate_limits (5 per second, 30 per minute per account) are NOT enforced by this component.",
+    "Native input freshness bound is 300 s (policy max_input_staleness_seconds); policy.json max_quote_age_ms is 5000. A quote between 5 s and 300 s old is ALLOWed here and must be refused by the coordinator.",
+    "The pinned policy allows MARKET, SL and LIMIT. A MARKET order is denied only because its notional is unknown (ERR_INVALID_INPUT at risk.max_notional: the adapter never estimates a notional); policy.json allowed_order_types / allowed_products / max_order_notional (Rs 1 lakh vs native Rs 2.5 lakh) are coordinator checks.",
+    "The order contract has no side: BUY and SELL are evaluated identically, and there is no position, holding or funds awareness.",
+    "Auth evidence is synthesised from the grant: status active/revoked from revoked_at <= as_of, expiry from expires_at, orders.paper is presented as the native orders.write scope, daily_login_verified is true when the grant was issued on the as_of market date (IST).",
+    "Static-IP evidence (source_ip, registered_static_ip, static_ip_verified) is the component's fixture address for the broker (198.51.100.x documentation range), not a verified network fact; fixture mode has no broker egress. algo_tag is the constant IATP-FLAGSHIP-FIXTURE with category api_retail and no exchange registration id.",
+    "Kill switch over HTTP is global only (no per-account, per-broker or per-algo halt) and unauthenticated; the adapter binds it to loopback. kill_switch.changed_at is the native wall-clock time.",
+    "Policy validity is tied to calendar dates in the component fixture: effective_until 2027-03-31 and source-register freshness (90 days from 2026-11-28) will fail closed on the wall clock regardless of scenario time. COMPLIANCE_POLICY_MAX_STALENESS is widened to 87600h because the published_at staleness guard would otherwise expire the fixture policy on 2026-12-20.",
+    "Unknown listings are not rejected by the adapter: without instrument evidence the engine fails closed (DENY, ERR_SOURCE_UNAVAILABLE at instrument.master_lookup)."
+  ],
+  "ops": ["build", "project", "start", "stop", "health", "capabilities", "evaluate", "kill_switch", "kill_switch_status", "audit_verify", "selftest"]
+}

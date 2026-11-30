@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/instrument_ref.schema.json",
+  "title": "InstrumentRef/v1",
+  "description": "Effective-dated listing identity. Security identity (ISIN) is distinct from the listing and from broker tokens.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "listing_id",
+    "isin",
+    "exchange",
+    "segment",
+    "series",
+    "symbol",
+    "name",
+    "revision",
+    "valid_from",
+    "valid_to",
+    "tick_paise",
+    "lot_size",
+    "broker_tokens",
+    "derivative"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.instrument_ref/v1"
+    },
+    "listing_id": {
+      "$ref": "common.schema.json#/$defs/listing_id"
+    },
+    "isin": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/isin"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "exchange": {
+      "$ref": "common.schema.json#/$defs/exchange"
+    },
+    "segment": {
+      "enum": [
+        "CASH",
+        "FO"
+      ]
+    },
+    "series": {
+      "type": "string",
+      "minLength": 1
+    },
+    "symbol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "valid_from": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tick_paise": {
+      "$ref": "common.schema.json#/$defs/paise_pos"
+    },
+    "lot_size": {
+      "$ref": "common.schema.json#/$defs/units_pos"
+    },
+    "broker_tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "broker",
+          "token",
+          "valid_from",
+          "valid_to"
+        ],
+        "properties": {
+          "broker": {
+            "$ref": "common.schema.json#/$defs/broker"
+          },
+          "token": {
+            "type": "string",
+            "minLength": 1
+          },
+          "valid_from": {
+            "$ref": "common.schema.json#/$defs/date"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "derivative": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "underlying",
+            "expiry",
+            "strike_paise",
+            "right",
+            "multiplier",
+            "contract_version"
+          ],
+          "properties": {
+            "underlying": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expiry": {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            "strike_paise": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/paise_pos"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "right": {
+              "enum": [
+                "CE",
+                "PE",
+                "FUT"
+              ]
+            },
+            "multiplier": {
+              "$ref": "common.schema.json#/$defs/units_pos"
+            },
+            "contract_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Trading India
 
-Thirty projects explore how orders, quotes, positions, and fees move through Indian trading systems. The demos use synthetic NSE and BSE data and model workflows across Zerodha, Groww, Upstox, and Dhan. Each project can be run from its own directory.
+Thirty projects explore how orders, quotes, positions, and fees move through Indian trading systems. The demos use synthetic NSE and BSE data and model workflows across Zerodha, Groww, Upstox, and Dhan. Each project can be run from its own directory. A thirty-first project, the [Indian Agentic Trading Platform](indian-agentic-trading-platform/), integrates all thirty into one offline, approval-gated paper-trading workflow with a web workstation.
 
 ## Getting started
 
@@ -17,6 +17,18 @@ make test integration-test
 In the first continuous-session quote, the best bid is ₹100.00 and the best ask is ₹100.05, giving a five-paise spread. The next quote has no ask, so the spread is reported as `null`. Follow both observations in the [input fixture](market-microstructure-lab/fixtures/hand-book.v1.json) and compare them with the [validation results](market-microstructure-lab/examples/validation.v1.json).
 
 ## Projects
+
+### Flagship integration
+
+- [Indian Agentic Trading Platform](indian-agentic-trading-platform/) — Offline paper-trading workflow that calls the thirty projects below through adapters: multi-broker portfolio reads, cited research, an agent that only drafts, a deterministic preview with fee, route, risk and compliance checks, owner approval of the exact terms, one simulated execution path with partial fills, a double-entry ledger, reconciliation, and a hash-chained audit trail, with a ten-view web workstation.
+
+```bash
+cd Trading-India/indian-agentic-trading-platform
+./scripts/run_demo.sh
+./scripts/run_tests.sh
+```
+
+Unlike the standalone projects, the flagship builds private copies of all thirty components on first run (Go 1.27, Python 3.9 and 3.12, Node 20, and Docker for PostgreSQL). Its integrations are fixture-verified only: real sibling code on one shared synthetic scenario, never broker or exchange connectivity. The [integration inventory](indian-agentic-trading-platform/docs/integration_inventory.md) and [validation summary](indian-agentic-trading-platform/reports/validation.md) record what was and was not verified.
 
 ### Brokerage and execution
 

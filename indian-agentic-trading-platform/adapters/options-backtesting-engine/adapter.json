@@ -1,0 +1,23 @@
+{
+  "name": "options-backtesting-engine",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "CPython >=3.9 with duckdb==1.4.5 (the component's requirements.lock pin)", "environment": "isolated venv .build/options-backtesting-engine/venv (duckdb only); source copied to .build/options-backtesting-engine/src"},
+  "interface": {
+    "transport": "file_artifact",
+    "entry_point": "python -m options_backtest --market M --config C --output R --cache D (report JSON file; status JSON line on stderr)",
+    "native_schemas": ["options-backtesting-engine schema_version 1 (market, config, report), engine_version 1.0.0, price_and_cash_unit INR_paise"],
+    "scenario_input": "options_chain.json is projected to one native market file (run_dir/input/market.json): one contract version per chain row (id = contract_id.contract_version, lot = lot_size), one top-of-book quote per usable live row, and one synthetic settlement fixing for the 2026-11-25 expiry. Each requested intent becomes its own native config and run."
+  },
+  "disabled_native_paths": [],
+  "known_gaps": [
+    "The chain is a single snapshot, not a history: every intent decides at the chain as-of (2026-11-23T04:30:02Z), so this is a one-instant fill-and-settle replay, not a multi-period backtest. Native walk-forward output is meaningless for one episode and is not returned.",
+    "Intents that decide at the same instant overlap by the native rule, so each intent is run as its own native run (capital is reset per trial natively anyway).",
+    "Settlement for the 2026-11-25 expiry uses a synthetic fixing authored by the adapter (spot 25,180.00, id synthetic-settlement-fixing-20261125) and a hypothetical report time of 2026-11-25T10:05:00Z; it is not market data. Later expiries have no fixing, so their net P&L is null (OPEN_POSITION).",
+    "exit=early needs a later quote; with one snapshot the native exit leg is reported as an exit-stage STALE_INPUT issue and the position rides to expiry. exit_at is the adapter convention decision + 2 h.",
+    "Crossed, locked or off-tick chain quotes abort the whole native load, so those rows are projected as contract versions without a quote (native MISSING_QUOTE when used) and recorded in projection.json.",
+    "Fees are zero (no option fee schedule in the scenario); capital (10,00,00,000.00 INR) and short_margin_per_unit (3,000.00 INR, 12 % of spot) are adapter assumptions recorded in projection.json. broker_checks is 'unverified' natively.",
+    "Residual unfilled units per leg are derived by the adapter from native fills (requested lots x lot size minus filled units); the component reports requested vs filled lots and issue codes but no residual-exposure field.",
+    "Contract-version effective time is the chain's listed_on date at 00:00:00Z (the chain gives a date only). IV, OI, rates and the stale flag's cause are not native inputs; the stale quote is handled by the native max_quote_age_seconds=60 rule."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "backtest"]
+}

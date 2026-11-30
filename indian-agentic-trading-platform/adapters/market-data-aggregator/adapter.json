@@ -1,0 +1,28 @@
+{
+  "name": "market-data-aggregator",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.27.4", "environment": "binary rebuilt from a copied source tree with the scenario bundle embedded, into .build/market-data-aggregator/bin/aggregator"},
+  "interface": {
+    "transport": "subprocess_json",
+    "entry_point": "aggregator stream (JSONL mda.market_event/v1); aggregator demo (mda.replay_result/v1)",
+    "native_schemas": ["mda.market_event/v1", "mda.replay_result/v1", "mda.feed_gap/v1", "mda.replay/v1", "mda.instrument_map/v1", "mda.subscription/v1"],
+    "scenario_input": "The component has no runtime input, so build projects quotes.jsonl into its compile-time bundle: one broker-native frame per scenario quote (Kite binary full packet, Dhan binary ticker, Upstox protobuf LTPC, Groww JSON LTP) plus session.json (connect/frame/drain/disconnect steps at the scenario receive offsets), registry.json and gateway.json. project runs the real stream and demo commands once and stores their output; events, snapshot and health read only that output."
+  },
+  "disabled_native_paths": ["aggregator report <path> (writes a validation report file and runs load benchmarks; no adapter op invokes it)"],
+  "known_gaps": [
+    "No runtime input: the scenario is compiled into the binary, so a changed scenario needs build again (project refuses with NOT_BUILT when the embedded bundle no longer matches).",
+    "Only the zerodha (Kite full) wire format carries bid, ask and their sizes. The groww (ltp), upstox (ltpc) and dhan (ticker) formats carry a last price and one timestamp only, so for those three sources bid_paise, ask_paise, bid_qty and ask_qty are always null and their snapshot quality is never fresh (missing_side, or stale/gap). Counts lost per source are in projection.json wire_losses (groww 540 bids / 537 asks, upstox 480 / 480, dhan 540 / 540).",
+    "Because of that, groww's scenario missing ask on DEMOSTEEL (seconds 5-7) is null natively but is not distinguishable from groww's other quotes, whose ask is also null.",
+    "The component drops an update whose source time is not newer than the one it holds (counted out_of_order, not published). The duplicated zerodha event is therefore published once, and 44 of dhan's delayed BSE FIXCO quotes (seconds 40-83) never appear in the stream: the snapshot keeps the second-39 quote, which turns stale by age, until the delayed feed overtakes it at second 84.",
+    "Gaps are native per source, not per listing, and are only reported in the end-of-replay result (capped at 32), not in the event stream: the adapter merges them into the event list by their instant and expands a source-wide gap into one quote.gap per listing that source subscribes to (same native_gap_id, scope=source). The component gives no expected resume time (expected_resume_after_ms is null) and no reconnect event; a source counts as back when its next event is received.",
+    "The component publishes snapshot state and health only for the end of the replay. Point-in-time snapshot quality and health at as_of are computed by the adapter from the native events and gaps using the native fresh_ms (5000, projected from policy.json max_quote_age_ms); at the end-of-replay instant they are checked against the component's own states in tests.",
+    "No cross-broker consolidation: a snapshot is one latest quote per source, there is no native best bid/offer.",
+    "exchange_sequence is always null (the native sequence field is never populated); no volume, OHLC or open interest exists natively.",
+    "Native instrument ids are EXCHANGE:CASH:SYMBOL with no series; listing ids are restored from the projection mapping. Kite tokens must be uint32, so zerodha provider keys are adapter-assigned numbers (701001..) mapped to the scenario tokens in projection.json; groww and dhan keys are EXCHANGE:token.",
+    "Kite and Dhan timestamps are whole seconds (the scenario's are); the Dhan frame's only time field is last-trade time and carries the scenario source time. Last-trade time is otherwise unknown and left unset.",
+    "Native events carry no workspace, scenario or correlation id: workspace_id and scenario_id are joined from the scenario, correlation_id is a constant.",
+    "The session handles in gateway.json are a static projection (consumer market-data-aggregator, scope marketdata.read); the component never calls broker-authentication-gateway.",
+    "events validates a page of more than 48 events by sampling 48 of them per call; every event is validated once in project against the same stored native bytes."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "events", "snapshot"]
+}

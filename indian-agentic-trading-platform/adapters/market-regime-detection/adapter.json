@@ -1,0 +1,25 @@
+{
+  "name": "market-regime-detection",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "python >= 3.9, standard library only (requirements.lock has no runtime packages)", "environment": "source copied to .build/market-regime-detection/src and run with PYTHONPATH=src; no third-party packages, so no venv is needed"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "python -m india_regime run --panel <panel.json> --config <config.json> --output <report.json> --as-of <UTC>",
+    "native_schemas": ["cash-panel.v1", "config.v1", "regime-report.v1", "feature.v1", "probability.v1", "rolling-kmeans.v1", "drift.v1"],
+    "scenario_input": "One cash-panel.v1 on the calendar.json sessions: index_close from generated/index.csv, member closes from generated/bars.csv for the 60 universe names that trade through the end of the history, member ids renamed to the required NSE:SYN-<SYMBOL> form (mapping in projection.json). The model config is the component's default.v1.json with only lookback overridden per request."
+  },
+  "disabled_native_paths": ["--recipe / demo / export-fixture (the component's own generated fixture is used only by health; regime results always come from the scenario panel)"],
+  "known_gaps": [
+    "Member ids must match (NSE|BSE):SYN-[A-Z0-9]{1,12} and the panel source must be the literal synthetic-india-cash, so scenario symbols are renamed NSE:SYN-<SYMBOL>; the mapping is recorded in projection.json.",
+    "The scenario has no index open: index_open is null in every bar, so the component's paper index-proxy returns have zero marks and are left out of the result (they would not be performance evidence anyway).",
+    "Membership is fixed natively: OLDDEMO (delisted 2026-11-19) is excluded from the panel rather than producing missing_breadth for its last sessions; breadth is therefore over 60 surviving names.",
+    "bars.csv is not split-adjusted; the DEMOSTEEL 2:1 split (ex 2026-10-15) is removed by rescaling its closes to one continuous integer series using instruments.json corporate_actions. Dividends are not adjusted.",
+    "The daily history has no observation/ingest timestamps: observed_at = ingested_at = 10:00:00Z (15:30 IST) of the session, so the native stale_input and late-arrival paths are not exercised by scenario data.",
+    "lookback_sessions maps to the native feature lookback (2..60); every other model parameter is the component default (train_sessions 96, refit_every 12, confidence_floor 0.70).",
+    "Probabilities are uncalibrated soft centroid memberships, carried as the decimal strings the component printed.",
+    "The first lookback sessions are unknown/warmup and the next train_sessions are unknown/training_warmup with model_id null: a model id exists only once a model has been fitted.",
+    "The scenario has no session with a missing index value; the missing_index path is exercised through the optional faults request field (drop_index / drop_bar on one session), always echoed as injected_faults.",
+    "The native report embeds the python/platform of the run (environment); it is excluded from the result so result_hash is machine independent. Feature vectors are also left out of the result (they remain in the job directory report)."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "regime"]
+}

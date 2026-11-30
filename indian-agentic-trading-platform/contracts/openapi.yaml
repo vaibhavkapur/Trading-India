@@ -1,0 +1,307 @@
+openapi: 3.1.0
+info:
+  title: Indian Agentic Trading Platform — BFF API
+  version: 1.0.0
+  description: |
+    The only externally reachable API of the flagship. Fixture/paper mode; synthetic data; no live execution.
+    These are flagship contracts. They say nothing about the routes of any sibling component.
+
+    Every endpoint except `POST /api/v1/session` requires the `iatp_session` cookie. Every non-GET request also requires
+    the `X-CSRF-Token` header returned at sign-in. Cross-origin requests are refused. All scoping is by the session's
+    workspace: an object of another workspace is `404`, exactly as if it did not exist.
+
+    `202` means durably accepted into a queue. It never means filled or externally acknowledged.
+servers:
+  - url: http://127.0.0.1:8080
+security:
+  - session: []
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: iatp_session }
+  parameters:
+    Csrf: { name: X-CSRF-Token, in: header, required: true, schema: { type: string } }
+    Idem:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: 8-128 characters. Same key and payload returns the stored response; same key with another payload is 409.
+      schema: { type: string, minLength: 8, maxLength: 128 }
+    Id: { name: id, in: path, required: true, schema: { type: string } }
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string, description: "Stable machine code, e.g. PROPOSAL_REJECTED, APPROVAL_CONSUMED, IDEMPOTENCY_CONFLICT" }
+            message: { type: string }
+            detail: {}
+        result: { description: "Present on 422 PROPOSAL_REJECTED: the stored rejected preview" }
+    Ticket:
+      type: object
+      additionalProperties: false
+      required: [account_ref, side, quantity, order_type, product, tif, limit_paise]
+      description: Exactly one of listing_id or symbol. A symbol listed on more than one venue returns 409 with candidates.
+      properties:
+        account_ref: { type: string }
+        listing_id: { type: string }
+        symbol: { type: string }
+        exchange: { enum: [NSE, BSE] }
+        side: { enum: [BUY, SELL] }
+        quantity: { type: integer, minimum: 1, description: units, never lots }
+        order_type: { type: string, description: only LIMIT is accepted }
+        product: { type: string, description: only DELIVERY is accepted }
+        tif: { type: string, description: only DAY is accepted }
+        limit_paise: { type: integer, minimum: 1 }
+        intent_id: { type: string }
+    Proposal:
+      type: object
+      properties:
+        proposal_id: { type: string }
+        status: { enum: [AWAITING_APPROVAL, REJECTED, EXPIRED, APPROVED, CONSUMED] }
+        terms_hash: { type: [string, "null"] }
+        correlation_id: { type: string }
+        expires_at: { type: [string, "null"], format: date-time }
+        proposal: { description: "OrderProposal/v1 (schemas/order_proposal.schema.json), or platform.rejected_preview/v1 when rejected" }
+        native_gate: { description: approval-gate registration evidence }
+  responses:
+    BadRequest: { description: Invalid shape, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Unauthenticated: { description: No valid session, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Forbidden: { description: "Denied: CSRF missing, wrong role, not the owner, grant invalid, kill switch", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    NotFound: { description: Not found in this workspace, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Conflict: { description: "Conflict: ambiguous instrument, changed version, consumed or expired approval, idempotency conflict", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Rejected: { description: Deterministic checks rejected the request, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    RateLimited: { description: Rate limited, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Unavailable: { description: A mandatory service is unavailable; nothing was dispatched, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+paths:
+  /api/v1/session:
+    post:
+      summary: Sign in (fixture dev profile; the login code is generated per installation)
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [user_id, login_code], properties: { user_id: { type: string }, login_code: { type: string } } } } } }
+      responses:
+        "200": { description: "Sets the session cookie; returns principal, csrf_token and mode" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+    get:
+      summary: Current principal
+      responses: { "200": { description: principal and mode }, "401": { $ref: "#/components/responses/Unauthenticated" } }
+    delete:
+      summary: Sign out
+      parameters: [{ $ref: "#/components/parameters/Csrf" }]
+      responses: { "204": { description: Signed out } }
+  /api/v1/status:
+    get:
+      summary: Mode, scenario clock, kill switch, ledger check, queues, component lock summary
+      responses: { "200": { description: Status }, "401": { $ref: "#/components/responses/Unauthenticated" } }
+  /api/v1/instruments:
+    get:
+      summary: Effective-dated listing resolution
+      parameters:
+        - { name: symbol, in: query, schema: { type: string } }
+        - { name: exchange, in: query, schema: { enum: [NSE, BSE] } }
+        - { name: listing_id, in: query, schema: { type: string } }
+        - { name: broker, in: query, schema: { type: string } }
+        - { name: token, in: query, schema: { type: string } }
+        - { name: as_of, in: query, description: market date (default the scenario market date), schema: { type: string, format: date } }
+      responses:
+        "200": { description: "One InstrumentRef/v1" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: "AMBIGUOUS_INSTRUMENT with candidate listings in error.detail.candidates", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  /api/v1/quotes:
+    get:
+      summary: MarketSnapshot/v1 per listing with per-source provenance, age and quality; missing sides are null
+      parameters: [{ name: listing_id, in: query, schema: { type: string } }]
+      responses: { "200": { description: Snapshots }, "403": { $ref: "#/components/responses/Forbidden" } }
+  /api/v1/connections:
+    get:
+      summary: Accounts by masked alias with grant status and capabilities
+      responses: { "200": { description: Connections } }
+  /api/v1/connections/{account}/revoke:
+    post:
+      summary: Revoke consent for an account (owner); effective immediately
+      parameters: [{ name: account, in: path, required: true, schema: { type: string } }, { $ref: "#/components/parameters/Csrf" }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { reason: { type: string } } } } } }
+      responses: { "200": { description: Revoked }, "403": { $ref: "#/components/responses/Forbidden" }, "404": { $ref: "#/components/responses/NotFound" } }
+  /api/v1/portfolios/refresh:
+    post:
+      summary: Re-read broker snapshots through the auth gateway and the read-only MCP gateway
+      parameters: [{ $ref: "#/components/parameters/Csrf" }]
+      responses: { "200": { description: Per-account outcome (ok, denied, unavailable) } }
+  /api/v1/portfolios/{id}:
+    get:
+      summary: One account (broker-read snapshot and paper book, separate namespaces) or `consolidated` for cross-broker risk
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses: { "200": { description: Portfolio with coverage }, "403": { $ref: "#/components/responses/Forbidden" }, "404": { $ref: "#/components/responses/NotFound" }, "503": { $ref: "#/components/responses/Unavailable" } }
+  /api/v1/agent/sessions:
+    post:
+      summary: Create a workspace-scoped agent conversation (lists the read-only tools; there are no write tools)
+      parameters: [{ $ref: "#/components/parameters/Csrf" }]
+      responses: { "201": { description: Session } }
+  /api/v1/agent/sessions/{id}/messages:
+    post:
+      summary: Run the bounded deterministic planner and read tools. Never creates a proposal, an approval or an order.
+      parameters: [{ $ref: "#/components/parameters/Id" }, { $ref: "#/components/parameters/Csrf" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, properties: { text: { type: string, maxLength: 1000 }, selections: { type: object, additionalProperties: false, properties: { listing_id: { type: string }, account_ref: { type: string }, product: { type: string } } } } } } } }
+      responses:
+        "200": { description: "status, reply, TradeIntent/v1, clarification, typed draft, tool calls, quoted evidence, limitations" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Rejected" }
+        "429": { description: Tool-call or time budget exhausted, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+  /api/v1/proposals:
+    post:
+      summary: Deterministic preview. Stores a proposal (approvable or rejected). Dispatches nothing.
+      parameters: [{ $ref: "#/components/parameters/Csrf" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Ticket" } } } }
+      responses:
+        "201": { description: Proposal awaiting approval, content: { application/json: { schema: { $ref: "#/components/schemas/Proposal" } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Rejected" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+    get:
+      summary: Recent proposals
+      responses: { "200": { description: Proposals } }
+  /api/v1/proposals/{id}:
+    get:
+      summary: Exact terms and evidence (moves to EXPIRED when its deadline has passed)
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses: { "200": { description: Proposal, content: { application/json: { schema: { $ref: "#/components/schemas/Proposal" } } } }, "404": { $ref: "#/components/responses/NotFound" } }
+  /api/v1/proposals/{id}/approve:
+    post:
+      summary: Owner approves the exact terms identified by terms_hash; returns a signed single-use ApprovalReceipt/v1
+      parameters: [{ $ref: "#/components/parameters/Id" }, { $ref: "#/components/parameters/Csrf" }, { $ref: "#/components/parameters/Idem" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, required: [terms_hash], properties: { terms_hash: { type: string } } } } } }
+      responses:
+        "200": { description: Approval }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Rejected" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  /api/v1/orders:
+    post:
+      summary: Submit an approved proposal. Approval consumption, reservation and the outbox job are one transaction.
+      parameters: [{ $ref: "#/components/parameters/Csrf" }, { $ref: "#/components/parameters/Idem" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, required: [proposal_id, approval_id], properties: { proposal_id: { type: string }, approval_id: { type: string } } } } } }
+      responses:
+        "202": { description: "Durably queued (order, AuthorizedCommand/v1). Not a fill, not an acknowledgement." }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Rejected" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+    get:
+      summary: Blotter of simulated orders
+      responses: { "200": { description: Orders } }
+  /api/v1/orders/{id}:
+    get:
+      summary: Order, lifecycle events (OrderEvent/v1), fills (Fill/v1) and reservation
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses: { "200": { description: Order detail }, "404": { $ref: "#/components/responses/NotFound" } }
+  /api/v1/orders/{id}/cancel:
+    post:
+      summary: Request cancellation of the unfilled remainder. Closes only on the matcher's evidence; an UNKNOWN order cannot be cancelled.
+      parameters: [{ $ref: "#/components/parameters/Id" }, { $ref: "#/components/parameters/Csrf" }, { $ref: "#/components/parameters/Idem" }]
+      responses: { "202": { description: Cancel accepted }, "403": { $ref: "#/components/responses/Forbidden" }, "404": { $ref: "#/components/responses/NotFound" }, "409": { $ref: "#/components/responses/Conflict" } }
+  /api/v1/orders/{id}/replace:
+    post:
+      summary: Cancel-and-replace amendment. Creates a replacement proposal for the unfilled remainder of a closed order; it needs its own preview and approval.
+      description: |
+        A working order is never modified in place. Cancel it, wait for its final state, then call this with the order
+        version you saw. `VERSION_CONFLICT` means the order changed (for example a late fill) since you read it.
+      parameters: [{ $ref: "#/components/parameters/Id" }, { $ref: "#/components/parameters/Csrf" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expected_version, limit_paise]
+              properties:
+                expected_version: { type: integer, minimum: 1 }
+                limit_paise: { type: integer, minimum: 1 }
+                quantity: { type: integer, minimum: 1, description: Defaults to the unfilled remainder. }
+      responses:
+        "201": { description: Replacement proposal awaiting approval (OrderProposal/v1 with replaces_order_id) }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Rejected" }
+  /api/v1/events:
+    get:
+      summary: Resumable server-sent events for the workspace (platform.event/v1)
+      description: |
+        `id:` is the workspace's monotone cursor. Reconnect with `Last-Event-ID` or `?after=`. If the cursor is older than
+        what is retained, an `event: resnapshot` tells the client to reload state. The stream re-authorises continuously and
+        ends with `event: unauthenticated` when the session is no longer valid.
+      parameters:
+        - { name: after, in: query, schema: { type: integer, minimum: 0 } }
+        - { name: Last-Event-ID, in: header, schema: { type: string } }
+      responses: { "200": { description: Event stream, content: { text/event-stream: {} } }, "401": { $ref: "#/components/responses/Unauthenticated" } }
+  /api/v1/research/templates:
+    get:
+      summary: The research allowlist with accepted parameters and time budgets
+      responses: { "200": { description: Templates } }
+  /api/v1/research/runs:
+    post:
+      summary: Queue an allowlisted research job. Unknown templates and unknown parameters are refused. No code is executed.
+      parameters: [{ $ref: "#/components/parameters/Csrf" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, required: [template_id], properties: { template_id: { type: string }, parameters: { type: object } } } } } }
+      responses: { "202": { description: Queued }, "400": { $ref: "#/components/responses/BadRequest" }, "422": { $ref: "#/components/responses/Rejected" }, "429": { $ref: "#/components/responses/RateLimited" } }
+    get:
+      summary: Recent jobs
+      responses: { "200": { description: Jobs } }
+  /api/v1/research/runs/{id}:
+    get:
+      summary: Job status; on success a StrategyRun/v1 with manifest, result and limitations. A failed job has an error and no result.
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses: { "200": { description: Job }, "404": { $ref: "#/components/responses/NotFound" } }
+  /api/v1/research/runs/{id}/cancel:
+    post:
+      summary: Cancel a queued or running job
+      parameters: [{ $ref: "#/components/parameters/Id" }, { $ref: "#/components/parameters/Csrf" }]
+      responses: { "200": { description: Job }, "404": { $ref: "#/components/responses/NotFound" }, "409": { $ref: "#/components/responses/Conflict" } }
+  /api/v1/reconciliation/cases:
+    get:
+      summary: Exception queue (ReconciliationCase/v1)
+      responses: { "200": { description: Cases } }
+  /api/v1/reconciliation/cases/{id}/review:
+    post:
+      summary: Append review evidence. Nothing in a case is edited or removed.
+      parameters: [{ $ref: "#/components/parameters/Id" }, { $ref: "#/components/parameters/Csrf" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, required: [note, disposition], properties: { note: { type: string }, disposition: { type: string } } } } } }
+      responses: { "200": { description: Updated case }, "400": { $ref: "#/components/responses/BadRequest" }, "403": { $ref: "#/components/responses/Forbidden" }, "404": { $ref: "#/components/responses/NotFound" } }
+  /api/v1/reconciliation/runs:
+    post:
+      summary: Match simulated fills against a synthetic contract note (optionally perturbed, and labelled as such)
+      parameters: [{ $ref: "#/components/parameters/Csrf" }]
+      requestBody: { content: { application/json: { schema: { type: object, additionalProperties: false, properties: { perturb_charge_paise: { type: integer }, omit_last_trade: { type: boolean } } } } } }
+      responses: { "200": { description: Matched trades and cases }, "403": { $ref: "#/components/responses/Forbidden" }, "422": { $ref: "#/components/responses/Rejected" }, "503": { $ref: "#/components/responses/Unavailable" } }
+  /api/v1/audit/{correlation_id}:
+    get:
+      summary: Redacted audit trace for one correlation id, with hash-chain verification
+      parameters: [{ name: correlation_id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: Trace }, "404": { $ref: "#/components/responses/NotFound" } }
+  /api/v1/controls/kill-switch:
+    post:
+      summary: Operator changes the persistent kill switch (reason required, audited)
+      parameters: [{ $ref: "#/components/parameters/Csrf" }, { $ref: "#/components/parameters/Idem" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, required: [active, reason], properties: { active: { type: boolean }, reason: { type: string } } } } } }
+      responses: { "200": { description: New state }, "400": { $ref: "#/components/responses/BadRequest" }, "403": { $ref: "#/components/responses/Forbidden" }, "503": { $ref: "#/components/responses/Unavailable" } }
+  /api/v1/fixture/advance:
+    post:
+      summary: Fixture mode only — advance the scenario clock by market events or by seconds (operator)
+      parameters: [{ $ref: "#/components/parameters/Csrf" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, additionalProperties: false, properties: { events: { type: integer, minimum: 1, maximum: 5000 }, seconds: { type: integer, minimum: 1, maximum: 3600 } } } } } }
+      responses: { "200": { description: Events applied, fills, cursor, clock }, "400": { $ref: "#/components/responses/BadRequest" }, "403": { $ref: "#/components/responses/Forbidden" } }

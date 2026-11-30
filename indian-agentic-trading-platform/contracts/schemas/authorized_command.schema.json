@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/authorized_command.schema.json",
+  "title": "AuthorizedCommand/v1",
+  "description": "The only message that may enter the OMS outbox.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "command_id",
+    "proposal_id",
+    "terms_hash",
+    "approval_id",
+    "reservation_id",
+    "idempotency_key",
+    "payload_hash",
+    "mode",
+    "deadline",
+    "issuer",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.authorized_command/v1"
+    },
+    "command_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "proposal_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "terms_hash": {
+      "$ref": "common.schema.json#/$defs/hash"
+    },
+    "approval_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "reservation_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "payload_hash": {
+      "$ref": "common.schema.json#/$defs/hash"
+    },
+    "mode": {
+      "$ref": "common.schema.json#/$defs/mode"
+    },
+    "deadline": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64,128}$"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "component": "agentic-trading-platform",
+ "tree_hash": "6f5a3ce88d561563dcf531bdda8fc0cf2105884b",
+ "scenario_manifest_hash": "sha256:09490c3618c0ec20a7dd3f041d26e2d3ca2ab1c10e3553ea25e1be0f3f185e34",
+ "ran_at": "2026-11-30T08:20:14Z",
+ "mode": "fixture",
+ "tests": {
+  "contract": {
+   "status": "pass",
+   "ran": 4,
+   "skipped": 0
+  },
+  "scenario": {
+   "status": "pass",
+   "ran": 10,
+   "skipped": 0
+  },
+  "error_path": {
+   "status": "pass",
+   "ran": 9,
+   "skipped": 0
+  }
+ }
+}

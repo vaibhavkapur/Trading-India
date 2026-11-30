@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/reconciliation_case.schema.json",
+  "title": "ReconciliationCase/v1",
+  "description": "A mismatch between two evidence sources. Never corrected destructively.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "mode",
+    "workspace_id",
+    "cutoff",
+    "category",
+    "severity",
+    "status",
+    "sources",
+    "evidence",
+    "review_history",
+    "opened_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.reconciliation_case/v1"
+    },
+    "case_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "mode": {
+      "$ref": "common.schema.json#/$defs/mode"
+    },
+    "workspace_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "cutoff": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "warning",
+        "critical"
+      ]
+    },
+    "status": {
+      "enum": [
+        "open",
+        "reviewed",
+        "resolved_by_compensation"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "minItems": 1
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "review_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reviewer_id",
+          "reviewed_at",
+          "note",
+          "disposition"
+        ],
+        "properties": {
+          "reviewer_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "reviewed_at": {
+            "$ref": "common.schema.json#/$defs/utc"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disposition": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "opened_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    }
+  }
+}

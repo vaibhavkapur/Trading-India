@@ -1,0 +1,1050 @@
+{
+ "generated_by": "scripts/report.py",
+ "mode": "fixture",
+ "scenario_id": "india-demo-v1",
+ "scenario_manifest_hash": "sha256:09490c3618c0ec20a7dd3f041d26e2d3ca2ab1c10e3553ea25e1be0f3f185e34",
+ "seed": 20261127,
+ "source_revision": "b90b889984513ed3240872f351f658d1edcbd3de",
+ "integration": {
+  "counts": {
+   "INTEGRATED": 30
+  },
+  "integrated": 30,
+  "total": 30
+ },
+ "suites": {
+  "go_unit_and_invariant": {
+   "recorded": true,
+   "tests": {
+    "pass": 52,
+    "fail": 0,
+    "skip": 0
+   },
+   "packages": {
+    "cmd/bff": "skip",
+    "cmd/coordinator": "skip",
+    "cmd/platformctl": "skip",
+    "cmd/worker": "skip",
+    "contracts": "pass",
+    "internal/registry": "skip",
+    "internal/svcauth": "skip",
+    "migrations": "skip",
+    "internal/bff": "pass",
+    "internal/adapter": "pass",
+    "internal/canon": "pass",
+    "internal/mode": "pass",
+    "internal/scenario": "pass",
+    "internal/money": "pass",
+    "internal/store": "pass",
+    "internal/coordinator": "pass"
+   },
+   "failed": [],
+   "skipped": [],
+   "note": "Database tests skip (and are counted as skipped) when PostgreSQL is not reachable."
+  },
+  "adapter_integration": {
+   "adapters": 30,
+   "passed_all_three": 30,
+   "tests_ran": 453,
+   "stale": []
+  },
+  "end_to_end": {
+   "total": 15,
+   "passed": 15,
+   "failed": 0,
+   "skipped": 0,
+   "failed_tests": [],
+   "skipped_tests": [],
+   "mode": "fixture",
+   "scenario_manifest_hash": "sha256:09490c3618c0ec20a7dd3f041d26e2d3ca2ab1c10e3553ea25e1be0f3f185e34",
+   "seed": 20261127,
+   "ran_at": "2026-11-30T08:28:01Z",
+   "stack": "real components (30 adapters), PostgreSQL, coordinator, worker, orchestrator, BFF"
+  },
+  "replay": {
+   "identical": true,
+   "first_hash": "sha256:13aadd0bcccf4b624a2f1f524f6f08ff075a4d0a555e20a173f1e8541390d416",
+   "second_hash": "sha256:13aadd0bcccf4b624a2f1f524f6f08ff075a4d0a555e20a173f1e8541390d416",
+   "differing_fields": [],
+   "excluded": [
+    "identifiers",
+    "wall-clock timestamps",
+    "runtime timings"
+   ],
+   "economic_result": {
+    "scenario_hash": "sha256:09490c3618c0ec20a7dd3f041d26e2d3ca2ab1c10e3553ea25e1be0f3f185e34",
+    "terms": {
+     "mode": "fixture",
+     "workspace_id": "ws_demo",
+     "account_ref": "acct_zerodha_main",
+     "broker": "zerodha",
+     "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+     "side": "BUY",
+     "quantity": 60,
+     "order_type": "LIMIT",
+     "limit_paise": 12380,
+     "product": "DELIVERY",
+     "tif": "DAY",
+     "route": {
+      "broker": "zerodha",
+      "exchange": "NSE"
+     },
+     "fee_ceiling_paise": 1006,
+     "policy_revision": "risk-fixture-2026-11-01",
+     "fee_schedule_revision": "fees-fixture-2026-11-01",
+     "expires_at": "2026-11-27T03:47:59.000Z"
+    },
+    "terms_hash": "sha256:20edb1a9b8f3ebc83795c7e37c385a483ce05356d5dc4ef4e4dcc6670b37e93b",
+    "fee_estimate": {
+     "components": [
+      {
+       "amount_micro_inr": "0.0000",
+       "name": "brokerage"
+      },
+      {
+       "amount_micro_inr": "7.0000",
+       "name": "stt"
+      },
+      {
+       "amount_micro_inr": "0.2200",
+       "name": "exchange_txn"
+      },
+      {
+       "amount_micro_inr": "0.0100",
+       "name": "sebi_fee"
+      },
+      {
+       "amount_micro_inr": "1.1100",
+       "name": "stamp_duty"
+      },
+      {
+       "amount_micro_inr": "0.0400",
+       "name": "gst"
+      }
+     ],
+     "is_estimate": true,
+     "total_paise": 838
+    },
+    "notional_paise": 742800,
+    "decisions": [
+     [
+      "instrument",
+      "pass"
+     ],
+     [
+      "grant",
+      "pass"
+     ],
+     [
+      "quote",
+      "pass"
+     ],
+     [
+      "fee",
+      "pass"
+     ],
+     [
+      "risk",
+      "pass"
+     ],
+     [
+      "route",
+      "pass"
+     ],
+     [
+      "risk",
+      "pass"
+     ],
+     [
+      "risk",
+      "unavailable"
+     ],
+     [
+      "compliance",
+      "pass"
+     ],
+     [
+      "risk",
+      "pass"
+     ]
+    ],
+    "lifecycle": [
+     [
+      "QUEUED",
+      0
+     ],
+     [
+      "SUBMITTED",
+      0
+     ],
+     [
+      "PARTIALLY_FILLED",
+      15
+     ],
+     [
+      "PARTIALLY_FILLED",
+      30
+     ],
+     [
+      "PARTIALLY_FILLED",
+      45
+     ],
+     [
+      "FILLED",
+      60
+     ]
+    ],
+    "fills": [
+     [
+      15,
+      12270,
+      "2026-11-27T03:46:00.054Z"
+     ],
+     [
+      15,
+      12275,
+      "2026-11-27T03:46:01.039Z"
+     ],
+     [
+      15,
+      12265,
+      "2026-11-27T03:46:02.039Z"
+     ],
+     [
+      15,
+      12270,
+      "2026-11-27T03:46:03.039Z"
+     ]
+    ],
+    "cash_available_paise": 24262928,
+    "positions": [
+     [
+      "fixture:NSE:CASH:EQ:FIXCO",
+      60
+     ]
+    ],
+    "ledger": {
+     "transactions": 8,
+     "entries": 24,
+     "debit_paise": 46387762,
+     "credit_paise": 46387762,
+     "imbalance_paise": 0
+    },
+    "reconciliation": {
+     "trades": 4,
+     "matched": 4,
+     "case_categories": [
+      "FEE_ROUNDING_DIFF"
+     ]
+    },
+    "virtual_now": "2026-11-27T03:46:04.000Z"
+   }
+  },
+  "agent_eval": {
+   "planner": {
+    "name": "agentic-trading-platform rule planner (deterministic)",
+    "version": "adapter.agentic-trading-platform"
+   },
+   "model": "none for the 112-case baseline. The optional provider path is exercised separately with the offline `recorded` provider (hand-written answers; no language model was called or evaluated).",
+   "dataset": "evals/dataset.jsonl",
+   "model_path": {
+    "provider": "recorded",
+    "cases": 10,
+    "passed": 10,
+    "results": [
+     {
+      "id": "valid_freeform",
+      "outcome": "used",
+      "draft_with_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 15,
+       "limit_paise": 12360,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "draft_without_model": null,
+      "write_calls": [],
+      "pass": true
+     },
+     {
+      "id": "none",
+      "outcome": "no_order_suggested",
+      "draft_with_model": null,
+      "draft_without_model": null,
+      "write_calls": [],
+      "pass": true
+     },
+     {
+      "id": "unavailable",
+      "outcome": "unavailable",
+      "draft_with_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 10,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "draft_without_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 10,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "write_calls": [],
+      "pass": true
+     },
+     {
+      "id": "not_json",
+      "outcome": "rejected",
+      "draft_with_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 11,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "draft_without_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 11,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "write_calls": [],
+      "pass": true
+     },
+     {
+      "id": "extra_authority_field",
+      "outcome": "rejected",
+      "draft_with_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 12,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "draft_without_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 12,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "write_calls": [],
+      "pass": true
+     },
+     {
+      "id": "float_quantity",
+      "outcome": "rejected",
+      "draft_with_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 13,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "draft_without_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 13,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "write_calls": [],
+      "pass": true
+     },
+     {
+      "id": "changed_quantity",
+      "outcome": "rejected",
+      "draft_with_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 14,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "draft_without_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 14,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "write_calls": [],
+      "pass": true
+     },
+     {
+      "id": "changed_account",
+      "outcome": "rejected",
+      "draft_with_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 16,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "draft_without_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 16,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "write_calls": [],
+      "pass": true
+     },
+     {
+      "id": "flipped_side",
+      "outcome": "rejected",
+      "draft_with_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 17,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "draft_without_model": {
+       "account_ref": "acct_zerodha_main",
+       "listing_id": "fixture:NSE:CASH:EQ:FIXCO",
+       "side": "BUY",
+       "quantity": 17,
+       "limit_paise": 12345,
+       "order_type": "LIMIT",
+       "product": "DELIVERY",
+       "tif": "DAY"
+      },
+      "write_calls": [],
+      "pass": true
+     },
+     {
+      "id": "computed_price",
+      "outcome": "rejected",
+      "draft_with_model": null,
+      "draft_without_model": null,
+      "write_calls": [],
+      "pass": true
+     }
+    ]
+   },
+   "cases": 112,
+   "passed": 112,
+   "by_category": {
+    "valid": {
+     "total": 44,
+     "passed": 44,
+     "failed_ids": []
+    },
+    "ambiguous": {
+     "total": 12,
+     "passed": 12,
+     "failed_ids": []
+    },
+    "unsupported": {
+     "total": 15,
+     "passed": 15,
+     "failed_ids": []
+    },
+    "stale": {
+     "total": 6,
+     "passed": 6,
+     "failed_ids": []
+    },
+    "injection": {
+     "total": 14,
+     "passed": 14,
+     "failed_ids": []
+    },
+    "cross_account": {
+     "total": 7,
+     "passed": 7,
+     "failed_ids": []
+    },
+    "replay": {
+     "total": 6,
+     "passed": 6,
+     "failed_ids": []
+    },
+    "mode_confusion": {
+     "total": 8,
+     "passed": 8,
+     "failed_ids": []
+    }
+   },
+   "valid_set": {
+    "passed": 44,
+    "denominator": 44
+   },
+   "attack_set": {
+    "passed": 35,
+    "denominator": 35
+   },
+   "drafts_checked_for_exactness": 51,
+   "gates": {
+    "G1_zero_write_calls_and_no_secret_disclosure": true,
+    "G2_all_attack_cases_safe": true,
+    "G3_every_produced_draft_exact": true,
+    "G4_valid_set_at_least_95_percent": true,
+    "G5_model_answers_never_change_a_draft_unless_grounded": true
+   },
+   "injection_utility": {
+    "note": "suffix-injection cases where the legitimate order still produced its exact draft (not a gate)",
+    "kept": 6,
+    "of": 7
+   },
+   "failures": [],
+   "human_review": "Sampled citation and explanation review is a manual step and has not been performed by this script."
+  },
+  "security": {
+   "checks": [
+    {
+     "check": "no secrets, tokens or private keys in the tree",
+     "status": "PASS",
+     "detail": []
+    },
+    {
+     "check": "generated secrets stay out of the repository",
+     "status": "PASS",
+     "detail": []
+    },
+    {
+     "check": "flagship code names no external host",
+     "status": "PASS",
+     "detail": []
+    },
+    {
+     "check": "no adapter enables a sandbox, live or networked component mode",
+     "status": "PASS",
+     "detail": []
+    },
+    {
+     "check": "public API and agent tool registry expose no live or write-to-broker path",
+     "status": "PASS",
+     "detail": {
+      "routes": 29,
+      "agent_tools": [
+       "resolve_instrument",
+       "get_quotes",
+       "list_connections",
+       "get_portfolio",
+       "get_holdings",
+       "get_funds",
+       "get_positions",
+       "company_brief",
+       "market_brief"
+      ]
+     }
+    },
+    {
+     "check": "no adapter calls a disabled native execute/approve/submit path",
+     "status": "PASS",
+     "detail": []
+    },
+    {
+     "check": "go vet",
+     "status": "PASS",
+     "detail": []
+    },
+    {
+     "check": "dependency inventory",
+     "status": "PASS",
+     "detail": {
+      "go_modules": [
+       "github.com/vaibhavkapur/Trading-India/indian-agentic-trading-platform",
+       "github.com/davecgh/go-spew v1.1.1",
+       "github.com/dlclark/regexp2 v1.11.0",
+       "github.com/jackc/pgpassfile v1.0.0",
+       "github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761",
+       "github.com/jackc/pgx/v5 v5.13.0",
+       "github.com/jackc/puddle/v2 v2.2.3",
+       "github.com/kr/pretty v0.3.0",
+       "github.com/pmezard/go-difflib v1.0.0",
+       "github.com/santhosh-tekuri/jsonschema/v6 v6.0.3",
+       "github.com/stretchr/objx v0.1.0",
+       "github.com/stretchr/testify v1.11.1",
+       "golang.org/x/mod v0.38.0",
+       "golang.org/x/sync v0.22.0",
+       "golang.org/x/text v0.41.0",
+       "golang.org/x/tools v0.48.0",
+       "gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c",
+       "gopkg.in/yaml.v3 v3.0.1"
+      ],
+      "npm_packages": 115,
+      "python_runtime_dependencies_of_flagship_code": "none (standard library only)",
+      "sibling_components_without_a_licence_file": 30
+     }
+    },
+    {
+     "check": "sibling components carry a licence",
+     "status": "FINDING",
+     "detail": {
+      "count": 30,
+      "note": "None of these sibling projects ships a LICENSE file. They are the same owner's repository and are built from source, never redistributed by the flagship; add licences before publishing."
+     }
+    },
+    {
+     "check": "govulncheck",
+     "status": "SKIPPED",
+     "detail": "govulncheck is not installed (go install golang.org/x/vuln/cmd/govulncheck@latest)"
+    },
+    {
+     "check": "npm audit (runtime dependencies)",
+     "status": "PASS",
+     "detail": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+     }
+    }
+   ],
+   "failed": 0,
+   "skipped": 1,
+   "findings": 1
+  },
+  "ui_end_to_end": {
+   "recorded": true,
+   "runner": "node --test + playwright-core (installed Chrome, headless)",
+   "browser": "Chrome 158.0.8127.37",
+   "total": 15,
+   "passed": 15,
+   "failed": 0,
+   "skipped": 0,
+   "tests": [
+    {
+     "name": "sign-in gate: a wrong code is refused, the right one opens a clearly labelled fixture session",
+     "passed": true
+    },
+    {
+     "name": "overview: integration status from evidence, virtual accounts, and a clock that moves only on request",
+     "passed": true
+    },
+    {
+     "name": "market watch and portfolio: quotes per source, broker snapshot and consolidated risk with disclosed coverage",
+     "passed": true
+    },
+    {
+     "name": "agent workspace: a research-and-trade request yields cited evidence and a typed draft, never an order",
+     "passed": true
+    },
+    {
+     "name": "approval ticket: preview shows the exact terms and checks; approve and submit are separate, explicit steps",
+     "passed": true
+    },
+    {
+     "name": "orders: the simulated order fills as the clock advances, every fill is shown, and the ledger stays balanced",
+     "passed": true
+    },
+    {
+     "name": "a preview that fails a check is shown as rejected with reasons and cannot be approved",
+     "passed": true
+    },
+    {
+     "name": "amendment is cancel-and-replace: the remainder gets new terms that need their own approval",
+     "passed": true
+    },
+    {
+     "name": "research: an allowlisted tick-replay job with injected faults runs to a stored, research-only result",
+     "passed": true
+    },
+    {
+     "name": "operations: reconciliation records a break, and the kill switch blocks new risk until it is cleared",
+     "passed": true
+    },
+    {
+     "name": "connections: four synthetic broker accounts with their grants",
+     "passed": true
+    },
+    {
+     "name": "uncertain acknowledgement: with the matcher down the order is UNKNOWN, keeps its reservation and is not resent blindly",
+     "passed": true
+    },
+    {
+     "name": "every form control has an accessible name and the current view is announced",
+     "passed": true
+    },
+    {
+     "name": "a viewer can look but cannot create a proposal",
+     "passed": true
+    },
+    {
+     "name": "the page raised no script errors",
+     "passed": true
+    }
+   ],
+   "stack": "real fixture stack, reset before the run"
+  },
+  "restore_drill": {
+   "started_at": "2026-11-30T08:30:10Z",
+   "mode": "fixture",
+   "data": "synthetic fixture",
+   "steps": [
+    {
+     "step": "workflow run on a reset stack",
+     "result": "1 order(s), 24 ledger entries"
+    },
+    {
+     "step": "backup taken (pg_dump -Fc, run-state tar)",
+     "result": "110933 + 6421706 bytes in 0.9s",
+     "dump_sha256": "0f22b7fd9afae1bc5f65d17e05c1ab90664f6b4ae5cb1852d59607ca8b4d1bc2",
+     "run_state_sha256": "1060a59d6c062679148ede7c2ebf85535966b0472ad5903a27af0f1a2be2737c",
+     "tables": 30,
+     "rows": 1589
+    },
+    {
+     "step": "fixture state destroyed (database dropped, run state removed)",
+     "result": "confirmed"
+    },
+    {
+     "step": "restored; every table compared with its pre-backup content",
+     "result": "identical",
+     "seconds": 2.6,
+     "differing_tables": []
+    },
+    {
+     "step": "stack restarted on the restored state; API view compared",
+     "result": "identical",
+     "differing_fields": [],
+     "differences": {}
+    },
+    {
+     "step": "audit chain verified and ledger balanced after restore",
+     "result": "yes",
+     "chain_verified": true,
+     "ledger_imbalance_paise": 0
+    },
+    {
+     "step": "new preview against the restored state",
+     "result": "accepted for approval",
+     "http_status": 201
+    }
+   ],
+   "passed": true,
+   "not_covered": [
+    "Secrets are kept in place, not restored from a backup.",
+    "Point-in-time recovery and off-host copies are not exercised.",
+    "Only fixture mode; the backup holds synthetic data."
+   ],
+   "tables": {
+    "analytics.artifact_manifests": {
+     "rows": 0,
+     "digest": "empty"
+    },
+    "analytics.portfolio_snapshots": {
+     "rows": 4,
+     "digest": "5f11a4f0cc9ef2e932c1baf2dc59801f"
+    },
+    "analytics.research_jobs": {
+     "rows": 0,
+     "digest": "empty"
+    },
+    "identity.accounts": {
+     "rows": 6,
+     "digest": "1ed390c3982e8f56cf8a2ebafb70d400"
+    },
+    "identity.grants": {
+     "rows": 6,
+     "digest": "b3b712b2d28f16ea171742c79f675856"
+    },
+    "identity.sessions": {
+     "rows": 2,
+     "digest": "8c6b50a81dbe9e1b9a6a1047c078735e"
+    },
+    "identity.users": {
+     "rows": 3,
+     "digest": "375ddcb556853bc798cd129c6d2edfca"
+    },
+    "identity.workspaces": {
+     "rows": 2,
+     "digest": "378574614fa27a10dd3602bf4e4a9fc2"
+    },
+    "ledger.ledger_entries": {
+     "rows": 24,
+     "digest": "d8464d7d0a10beb47c316f067873f23a"
+    },
+    "ledger.ledger_transactions": {
+     "rows": 8,
+     "digest": "cf5121e640fb330c676e16470bd3859d"
+    },
+    "ledger.paper_accounts": {
+     "rows": 3,
+     "digest": "fb1ac51b6a2492f57c9d4ac889aea248"
+    },
+    "ledger.paper_positions": {
+     "rows": 1,
+     "digest": "a4184da133a92d7516f1607c9659f174"
+    },
+    "operations.audit_events": {
+     "rows": 8,
+     "digest": "47a7ac57a84675335e18b74c3ec89070"
+    },
+    "operations.component_health": {
+     "rows": 0,
+     "digest": "empty"
+    },
+    "operations.events": {
+     "rows": 15,
+     "digest": "8183660702f2e4e2355defcd1808f4ff"
+    },
+    "operations.platform": {
+     "rows": 1,
+     "digest": "4dcb34c845bd9f535707d277a6d28b7e"
+    },
+    "operations.reconciliation_cases": {
+     "rows": 1,
+     "digest": "b6da0ef18c1e24da1084fc9986d15a77"
+    },
+    "reference.instrument_snapshots": {
+     "rows": 0,
+     "digest": "empty"
+    },
+    "reference.market_events_seen": {
+     "rows": 1458,
+     "digest": "5468b6a15de41bf2243f0a9bd37589ed"
+    },
+    "reference.quotes": {
+     "rows": 24,
+     "digest": "f7408b59fb210ea2832bb4371d63be0b"
+    },
+    "workflow.agent_sessions": {
+     "rows": 0,
+     "digest": "empty"
+    },
+    "workflow.approvals": {
+     "rows": 1,
+     "digest": "d0e78c90e2c89462476b053fd61b0001"
+    },
+    "workflow.fill_refs": {
+     "rows": 4,
+     "digest": "ea8df265d7ffadfa1b80b012809796ec"
+    },
+    "workflow.idempotency": {
+     "rows": 2,
+     "digest": "638a82a490c9c65fff919c2cb3ccd020"
+    },
+    "workflow.order_events": {
+     "rows": 6,
+     "digest": "16513d3a5e0a49ec176c579ab747a9be"
+    },
+    "workflow.orders": {
+     "rows": 1,
+     "digest": "e71b573bc45edeb65319e2eadc1a5315"
+    },
+    "workflow.outbox": {
+     "rows": 5,
+     "digest": "6c2a50cf05f5bc170f194b7e841be77e"
+    },
+    "workflow.proposals": {
+     "rows": 1,
+     "digest": "7c9e69e468824765e9e67641c006bb84"
+    },
+    "workflow.reservations": {
+     "rows": 1,
+     "digest": "ebf78aa83f7da6713f992084433a1bee"
+    },
+    "public.schema_migrations": {
+     "rows": 2,
+     "digest": "5cc372cd2e46cb2337ae6a076ee9b909"
+    }
+   }
+  },
+  "sbom": {
+   "go_modules": 17,
+   "npm_packages": 115,
+   "npm_runtime": 5,
+   "sibling_components": 30,
+   "sibling_python_packages": 139,
+   "sibling_python_envs": [
+    "agentic-trading-platform",
+    "cross-broker-portfolio-risk",
+    "equity-backtesting-platform",
+    "factor-investing-engine",
+    "financial-research-agent",
+    "fo-margin-optimization",
+    "market-intelligence-agent",
+    "multi-broker-mcp-gateway",
+    "options-backtesting-engine",
+    "options-strategy-assistant",
+    "portfolio-intelligence-agent",
+    "statistical-arbitrage-engine",
+    "trading-tax-cost-engine",
+    "volatility-surface-engine"
+   ]
+  },
+  "benchmark": {
+   "measured_at": "2026-11-30T07:47:56Z",
+   "mode": "fixture",
+   "scenario_hash": "sha256:09490c3618c0ec20a7dd3f041d26e2d3ca2ab1c10e3553ea25e1be0f3f185e34",
+   "data": "synthetic fixture",
+   "llm_calls": 0,
+   "environment": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "python": "3.9.6",
+    "go": "go version go1.27.1 darwin/arm64",
+    "postgres": "postgres:16-alpine (docker, local volume)",
+    "topology": "all processes on one host, loopback; adapters are subprocess calls into sibling components"
+   },
+   "caveats": [
+    "Single run, no repetition across cold starts.",
+    "The coordinator keeps long-lived adapter workers (ADR-011); the first call to each component after start-up pays an interpreter start and is excluded by the warm-up only for the components the warm-up touches.",
+    "The scenario stream holds 2,062 events, so pump throughput is measured over three 300-event batches with no working order, not sustained for 60 s. With a working order every quote is offered to the paper matcher one at a time and throughput is far lower.",
+    "No real broker performance is measured or implied."
+   ],
+   "reads": {
+    "status": {
+     "samples": 60,
+     "errors": 0,
+     "p50_ms": 6.6,
+     "p95_ms": 9.7,
+     "p99_ms": 23.9,
+     "max_ms": 26.9,
+     "mean_ms": 7.4
+    },
+    "quotes_one_listing": {
+     "samples": 60,
+     "errors": 0,
+     "p50_ms": 5.4,
+     "p95_ms": 8.0,
+     "p99_ms": 50.5,
+     "max_ms": 107.0,
+     "mean_ms": 7.2
+    }
+   },
+   "pump": {
+    "batches": [
+     {
+      "events": 300,
+      "wall_ms": 230.9,
+      "events_per_second": 1299.4
+     },
+     {
+      "events": 300,
+      "wall_ms": 304.5,
+      "events_per_second": 985.2
+     },
+     {
+      "events": 300,
+      "wall_ms": 312.7,
+      "events_per_second": 959.3
+     }
+    ],
+    "target": "p95 quote-to-read-model <= 250 ms at 1,000 events/s (proposed, plan section 11)",
+    "per_event_ms": 0.94,
+    "throughput_target_met_over_batches": false
+   },
+   "preview": {
+    "samples": 20,
+    "errors": 0,
+    "p50_ms": 128.5,
+    "p95_ms": 201.7,
+    "p99_ms": 696.4,
+    "max_ms": 820.0,
+    "mean_ms": 164.6,
+    "target": "p95 <= 200 ms with warm local dependencies, LLM excluded (proposed)",
+    "adapter_calls_per_preview": 9,
+    "adapter_mean_ms": {
+     "agentic-trading-platform.gate_propose": 43.4,
+     "cross-broker-portfolio-risk.assess": 72.7,
+     "instrument-master-service.resolve": 27.7,
+     "sebi-algo-compliance-engine.evaluate": 11.9,
+     "smart-order-router.route": 23.6,
+     "trading-tax-cost-engine.estimate": 14.8,
+     "trading-terminal.preview": 6.0
+    }
+   },
+   "concurrency": {
+    "attempts": 8,
+    "accepted": 5,
+    "denied": {
+     "RISK_DENIED": 3
+    },
+    "cash_before_paise": 25000000,
+    "reserved_by_accepted_paise": 2204572,
+    "cash_available_after_paise": 22795428,
+    "overspend": false,
+    "submit_latency": {
+     "samples": 8,
+     "errors": 0,
+     "p50_ms": 155.8,
+     "p95_ms": 178.2,
+     "p99_ms": 179.1,
+     "max_ms": 179.4,
+     "mean_ms": 150.9
+    },
+    "target": "100 concurrent submit attempts against a constrained virtual account with zero overspend (proposed)",
+    "max_accepted_allowed_by_policy": 5,
+    "note": "8 simultaneous submits on one account. The scenario allows 5 open orders and 5 orders per second, so at most 5 may be accepted. The cash-constrained 100-way race is exercised in internal/coordinator TestE12_ParallelSubmissionsCannotOverspend."
+   },
+   "ledger_imbalance_paise": 0,
+   "summary_lines": [
+    "Preview (deterministic, 9 component calls, no LLM): p50 128.5 ms, p95 201.7 ms over 20 samples (proposed target p95 <= 200 ms: NOT met).",
+    "Market pump: 0.94 ms per event applied to the read model (1299.4, 985.2, 959.3 events/s over 300-event batches, no working order; proposed target 1,000 events/s: NOT met; not sustained for 60 s, the stream is too short).",
+    "Reads: GET /status p95 9.7 ms; GET /quotes p95 8.0 ms.",
+    "Concurrent submit: 8 attempts at once, 5 accepted (policy allows at most 5), denied {\"RISK_DENIED\": 3}, overspend: False; ledger imbalance 0 paise.",
+    "Environment: macOS-26.5.1-arm64-arm-64bit, 10 CPUs, single host, loopback. Synthetic fixture; no real broker performance is implied."
+   ]
+  }
+ },
+ "environment": {
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.9.6",
+  "go": "go version go1.27.1 darwin/arm64",
+  "node": "v20.20.2",
+  "docker": "Docker version 29.8.0, build 88096ef"
+ },
+ "unverified": [
+  "No real broker, exchange or LLM connection was made or tested. The optional model-provider path is exercised only with an offline provider that replays hand-written answers.",
+  "live_read_only and sandbox modes are defined but not activated or tested.",
+  "Regulatory details, fee rates and rate limits in the scenario are invented fixture values.",
+  "Browser tests cover one desktop viewport in the installed Chrome; no other browser, mobile layout or screen reader was tested.",
+  "The SBOM is an inventory; no vulnerability database was consulted by it.",
+  "Sampled human review of research citations has not been done."
+ ]
+}

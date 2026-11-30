@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trading-india.invalid/contracts/research_artifact.schema.json",
+  "title": "ResearchArtifact/v1",
+  "description": "A dated, evidence-grounded research output. Unsupported fields are listed, never invented.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "mode",
+    "kind",
+    "subject",
+    "as_of",
+    "claims",
+    "assumptions",
+    "unsupported_fields",
+    "warnings",
+    "run_manifest",
+    "data_rights"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "platform.research_artifact/v1"
+    },
+    "artifact_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "mode": {
+      "$ref": "common.schema.json#/$defs/mode"
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "classification",
+          "evidence_id",
+          "published_at",
+          "source_passage",
+          "source_revision"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "classification": {
+            "enum": [
+              "fact",
+              "opinion",
+              "hypothetical",
+              "calculation"
+            ]
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/utc"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_passage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_revision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "unsupported_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "run_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "component_revision",
+        "native_schema",
+        "input_hash",
+        "output_hash"
+      ],
+      "properties": {
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "component_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_schema": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input_hash": {
+          "$ref": "common.schema.json#/$defs/hash"
+        },
+        "output_hash": {
+          "$ref": "common.schema.json#/$defs/hash"
+        }
+      }
+    },
+    "data_rights": {
+      "$ref": "common.schema.json#/$defs/data_rights"
+    }
+  }
+}

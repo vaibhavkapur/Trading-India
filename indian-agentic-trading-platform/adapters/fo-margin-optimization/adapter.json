@@ -1,0 +1,23 @@
+{
+  "name": "fo-margin-optimization",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "python", "version_pin": "CPython 3.12 (pydantic 2.14.4 from the component's requirements.lock)", "environment": "isolated venv .build/fo-margin-optimization/venv installed offline from the component's own .wheelhouse; source copied to .build/fo-margin-optimization/src"},
+  "interface": {
+    "transport": "python_subprocess",
+    "entry_point": "fo_margin.service.Engine({TRADING_MODE: fixture}, fixture_dir).evaluate(MarginRequest), called by adapters/fo-margin-optimization/driver.py",
+    "native_schemas": ["fo-margin-optimization schema_version 1.0 (Market, PreviewBook, MarginRequest, report)"],
+    "scenario_input": "options_chain.json is projected to one native market.v1.json per live expiry (run_dir/input/<expiry>/): instrument_id = contract_id, premium_paise = (bid+ask)/2, lot_units = the row's lot_size. The hand-authored previews.demo.json becomes previews.v1.json for the 2026-12-15 expiry only."
+  },
+  "disabled_native_paths": [
+    "TRADING_MODE=live_read_only (fo_margin.previews.KitePreview: POST https://api.kite.trade/margins/basket) — the driver always constructs the Engine in fixture mode"
+  ],
+  "known_gaps": [
+    "A native market holds at most 64 contracts, so the chain is projected as one market per expiry and a request must keep all legs in one expiry (the model has no cross-expiry relief anyway).",
+    "The broker preview is a hand-authored lookup (adapters/fo-margin-optimization/previews.demo.json, label 'synthetic preview fixture authored by the flagship') for two named 2026-12-15 demo baskets matched by exact ordered legs; every other basket reports the preview as unavailable (native SOURCE_UNAVAILABLE, status partial). available_paise is null: there is no option account in the scenario.",
+    "The model (synthetic-stress-v1) is an expiry-intrinsic stress over five spot shocks plus a fixed 50 INR/unit short add-on and long premium; it ignores IV, time value, bid/ask, depth, OI, rates and fees, and is not an exchange (SPAN) margin.",
+    "Premium is the chain mid; crossed and stale rows have no usable premium and are left out of the native market (requests on them are rejected natively as outside the supplied universe). Expired contracts cannot be listed at all (the native contract needs a premium).",
+    "The evaluation instant is the component's hardcoded replay clock (2026-11-23T04:30:02Z), which equals the chain as-of; the adapter fails with CONTRACT_MISMATCH if they ever differ. No other as_of can be evaluated.",
+    "Hedge search adds exactly one further-out-of-the-money long leg of at most 4 lots in the same expiry and right as a short leg; only flat accounts; at most 8 legs."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "margin"]
+}

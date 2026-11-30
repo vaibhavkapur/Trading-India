@@ -1,0 +1,26 @@
+{
+  "name": "nse-bse-price-monitor",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.27.4 (go.mod; resolved with GOTOOLCHAIN=auto), standard library only", "environment": "binary built from a copied source tree into .build/nse-bse-price-monitor/bin/monitor"},
+  "interface": {
+    "transport": "subprocess_json",
+    "entry_point": "monitor replay -config <config.json> -feed <quotes.jsonl> -out <report.json>",
+    "native_schemas": ["monitor.config/v1", "monitor.cost/v1", "monitor.venue_quote/v1", "monitor.discrepancy/v1", "monitor.report/v1"],
+    "scenario_input": "quotes.jsonl is projected to monitor.venue_quote/v1 rows per (dual-listed listing, broker source) for FIXCO and DEMOBANK. Each job merges one explicitly chosen broker source per venue (default zerodha/zerodha, recorded in the result) for the requested window and writes a one-pair monitor.config/v1 with ticks and series from instruments.json, max_age_ms from policy.json and flat fee bps derived from the policy.json fee schedules."
+  },
+  "disabled_native_paths": [],
+  "known_gaps": [
+    "Fees are a single flat bps for the ask-taking leg and one for the bid-hitting leg (the only cost model the component has). They are derived from policy.json as the ceiling of the larger of the two venue schedules' proportional rates including GST on the proportional base; flat per-trade charges (dp_charges), brokerage caps and statutory rounding rules are not modelled.",
+    "The component accepts one source id per job, so the adapter labels the merged feed nse-<broker>.bse-<broker>; quotes from other brokers for the same venue are not used in that job.",
+    "The scenario has no separate ingest timestamp: native ingest_ts is set to the event received_at.",
+    "Inventory is unknown to the adapter (available_shares null), so every direction carries inventory_unknown and short_sale_unverified.",
+    "max_skew_ms defaults to 1000 (one scenario sampling interval; no policy source) and target_shares to 100; both are echoed under parameters.",
+    "A redelivered event id is fatal natively, so duplicates are dropped at projection and listed (zerodha NSE FIXCO evt_indiademov1_000011).",
+    "The scenario has no null-sided quote for a dual-listed security (the missing-ask fault is on single-listed DEMOSTEEL), so the native null-side diagnostic is exercised through the optional faults request field, which blanks one side of one projected quote and is always echoed as injected_faults.",
+    "A delayed source is rejected natively as out_of_order while its source time is behind that venue's watermark, and as stale_input otherwise; the adapter reports whichever code the component gave.",
+    "quote.gap events have no native representation and are not fed to the component; a gap shows only as fewer aligned pairs and stale_input at join time.",
+    "Native legs are named buy/sell; the adapter renames them ask_leg/bid_leg so that no research result reads as an order instruction. Values are unchanged.",
+    "Only securities listed on both venues with NSE series EQ and BSE series A are supported (native rule); one IST session date per job."
+  ],
+  "ops": ["build", "project", "health", "capabilities", "selftest", "discrepancy"]
+}

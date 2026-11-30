@@ -1,0 +1,174 @@
+{
+ "started_at": "2026-11-30T08:30:10Z",
+ "mode": "fixture",
+ "data": "synthetic fixture",
+ "steps": [
+  {
+   "step": "workflow run on a reset stack",
+   "result": "1 order(s), 24 ledger entries"
+  },
+  {
+   "step": "backup taken (pg_dump -Fc, run-state tar)",
+   "result": "110933 + 6421706 bytes in 0.9s",
+   "dump_sha256": "0f22b7fd9afae1bc5f65d17e05c1ab90664f6b4ae5cb1852d59607ca8b4d1bc2",
+   "run_state_sha256": "1060a59d6c062679148ede7c2ebf85535966b0472ad5903a27af0f1a2be2737c",
+   "tables": 30,
+   "rows": 1589
+  },
+  {
+   "step": "fixture state destroyed (database dropped, run state removed)",
+   "result": "confirmed"
+  },
+  {
+   "step": "restored; every table compared with its pre-backup content",
+   "result": "identical",
+   "seconds": 2.6,
+   "differing_tables": []
+  },
+  {
+   "step": "stack restarted on the restored state; API view compared",
+   "result": "identical",
+   "differing_fields": [],
+   "differences": {}
+  },
+  {
+   "step": "audit chain verified and ledger balanced after restore",
+   "result": "yes",
+   "chain_verified": true,
+   "ledger_imbalance_paise": 0
+  },
+  {
+   "step": "new preview against the restored state",
+   "result": "accepted for approval",
+   "http_status": 201
+  }
+ ],
+ "passed": true,
+ "not_covered": [
+  "Secrets are kept in place, not restored from a backup.",
+  "Point-in-time recovery and off-host copies are not exercised.",
+  "Only fixture mode; the backup holds synthetic data."
+ ],
+ "tables": {
+  "analytics.artifact_manifests": {
+   "rows": 0,
+   "digest": "empty"
+  },
+  "analytics.portfolio_snapshots": {
+   "rows": 4,
+   "digest": "5f11a4f0cc9ef2e932c1baf2dc59801f"
+  },
+  "analytics.research_jobs": {
+   "rows": 0,
+   "digest": "empty"
+  },
+  "identity.accounts": {
+   "rows": 6,
+   "digest": "1ed390c3982e8f56cf8a2ebafb70d400"
+  },
+  "identity.grants": {
+   "rows": 6,
+   "digest": "b3b712b2d28f16ea171742c79f675856"
+  },
+  "identity.sessions": {
+   "rows": 2,
+   "digest": "8c6b50a81dbe9e1b9a6a1047c078735e"
+  },
+  "identity.users": {
+   "rows": 3,
+   "digest": "375ddcb556853bc798cd129c6d2edfca"
+  },
+  "identity.workspaces": {
+   "rows": 2,
+   "digest": "378574614fa27a10dd3602bf4e4a9fc2"
+  },
+  "ledger.ledger_entries": {
+   "rows": 24,
+   "digest": "d8464d7d0a10beb47c316f067873f23a"
+  },
+  "ledger.ledger_transactions": {
+   "rows": 8,
+   "digest": "cf5121e640fb330c676e16470bd3859d"
+  },
+  "ledger.paper_accounts": {
+   "rows": 3,
+   "digest": "fb1ac51b6a2492f57c9d4ac889aea248"
+  },
+  "ledger.paper_positions": {
+   "rows": 1,
+   "digest": "a4184da133a92d7516f1607c9659f174"
+  },
+  "operations.audit_events": {
+   "rows": 8,
+   "digest": "47a7ac57a84675335e18b74c3ec89070"
+  },
+  "operations.component_health": {
+   "rows": 0,
+   "digest": "empty"
+  },
+  "operations.events": {
+   "rows": 15,
+   "digest": "8183660702f2e4e2355defcd1808f4ff"
+  },
+  "operations.platform": {
+   "rows": 1,
+   "digest": "4dcb34c845bd9f535707d277a6d28b7e"
+  },
+  "operations.reconciliation_cases": {
+   "rows": 1,
+   "digest": "b6da0ef18c1e24da1084fc9986d15a77"
+  },
+  "reference.instrument_snapshots": {
+   "rows": 0,
+   "digest": "empty"
+  },
+  "reference.market_events_seen": {
+   "rows": 1458,
+   "digest": "5468b6a15de41bf2243f0a9bd37589ed"
+  },
+  "reference.quotes": {
+   "rows": 24,
+   "digest": "f7408b59fb210ea2832bb4371d63be0b"
+  },
+  "workflow.agent_sessions": {
+   "rows": 0,
+   "digest": "empty"
+  },
+  "workflow.approvals": {
+   "rows": 1,
+   "digest": "d0e78c90e2c89462476b053fd61b0001"
+  },
+  "workflow.fill_refs": {
+   "rows": 4,
+   "digest": "ea8df265d7ffadfa1b80b012809796ec"
+  },
+  "workflow.idempotency": {
+   "rows": 2,
+   "digest": "638a82a490c9c65fff919c2cb3ccd020"
+  },
+  "workflow.order_events": {
+   "rows": 6,
+   "digest": "16513d3a5e0a49ec176c579ab747a9be"
+  },
+  "workflow.orders": {
+   "rows": 1,
+   "digest": "e71b573bc45edeb65319e2eadc1a5315"
+  },
+  "workflow.outbox": {
+   "rows": 5,
+   "digest": "6c2a50cf05f5bc170f194b7e841be77e"
+  },
+  "workflow.proposals": {
+   "rows": 1,
+   "digest": "7c9e69e468824765e9e67641c006bb84"
+  },
+  "workflow.reservations": {
+   "rows": 1,
+   "digest": "ebf78aa83f7da6713f992084433a1bee"
+  },
+  "public.schema_migrations": {
+   "rows": 2,
+   "digest": "5cc372cd2e46cb2337ae6a076ee9b909"
+  }
+ }
+}

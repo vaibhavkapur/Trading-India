@@ -1,0 +1,18 @@
+{
+  "scheme": "platform.canon/v1",
+  "valid": [
+    {"name": "key order and whitespace", "input": "{ \"b\": 1, \"a\": [true, null, \"x\"] }", "canonical": "{\"a\":[true,null,\"x\"],\"b\":1}"},
+    {"name": "nested objects", "input": "{\"z\":{\"b\":2,\"a\":1},\"a\":{}}", "canonical": "{\"a\":{},\"z\":{\"a\":1,\"b\":2}}"},
+    {"name": "negative zero and integers", "input": "[-0, 10005, -42]", "canonical": "[0,10005,-42]"},
+    {"name": "string escapes", "input": "\"a\\u0001\\n\\\"\\\\\\u20b9\"", "canonical": "\"a\\u0001\\n\\\"\\\\₹\""},
+    {"name": "utf16 key order", "input": "{\"\\ud83d\\ude00\":1,\"\\uffff\":2,\"a\":3}", "canonical": "{\"a\":3,\"😀\":1,\"￿\":2}"},
+    {"name": "decimal amounts travel as strings", "input": "{\"amount\":\"100.0250\"}", "canonical": "{\"amount\":\"100.0250\"}"}
+  ],
+  "invalid": [
+    {"name": "fraction", "input": "{\"price\": 100.05}"},
+    {"name": "exponent", "input": "[1e3]"},
+    {"name": "unsafe integer", "input": "[9007199254740992]"},
+    {"name": "duplicate key", "input": "{\"a\":1,\"a\":2}"},
+    {"name": "trailing data", "input": "{} {}"}
+  ]
+}

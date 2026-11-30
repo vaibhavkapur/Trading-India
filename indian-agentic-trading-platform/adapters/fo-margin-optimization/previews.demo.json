@@ -1,0 +1,18 @@
+{
+ "label": "synthetic preview fixture authored by the flagship",
+ "note": "Hand-authored numbers for two named demo baskets only. They are not a broker response and not a computation. Any other basket has no preview.",
+ "chain_as_of": "2026-11-23T04:30:02Z",
+ "expiry": "2026-12-15",
+ "available_paise": null,
+ "baskets": [
+  {"name": "demo-short-call-25000",
+   "legs": [{"contract_id": "NIFTY-20261215-25000-CE", "side": "SELL", "quantity_units": 50}],
+   "initial_paise": 6700000, "required_paise": 6700000,
+   "components": {"stress_loss_paise": 6250000, "short_addon_paise": 450000, "long_premium_paise": 0}},
+  {"name": "demo-bear-call-spread-25000-25200",
+   "legs": [{"contract_id": "NIFTY-20261215-25000-CE", "side": "SELL", "quantity_units": 50},
+            {"contract_id": "NIFTY-20261215-25200-CE", "side": "BUY", "quantity_units": 50}],
+   "initial_paise": 6700000, "required_paise": 3053500,
+   "components": {"stress_loss_paise": 1000000, "short_addon_paise": 375000, "long_premium_paise": 1678500}}
+ ]
+}

@@ -1,0 +1,677 @@
+{
+ "schema_version": "scenario.policy/v1",
+ "disclaimer": "Fixture thresholds and rates are invented examples for a synthetic scenario. They are not advice, not current statutory or broker rates, and not regulatory requirements.",
+ "risk": {
+  "revision": "risk-fixture-2026-11-01",
+  "effective_from": "2026-11-01",
+  "max_order_notional_paise": 10000000,
+  "max_account_gross_exposure_paise": 60000000,
+  "max_daily_turnover_paise": 25000000,
+  "max_single_name_concentration_bps": 6000,
+  "max_quote_age_ms": 5000,
+  "max_open_orders_per_account": 5,
+  "max_order_quantity": 1000,
+  "allowed_order_types": [
+   "LIMIT"
+  ],
+  "allowed_products": [
+   "DELIVERY"
+  ],
+  "allowed_tif": [
+   "DAY"
+  ],
+  "short_selling": false,
+  "leverage": false,
+  "limit_price_band_bps": 500,
+  "proposal_ttl_seconds": 120,
+  "fee_ceiling_buffer_bps": 2000
+ },
+ "rate_limits": {
+  "revision": "rate-fixture-2026-11-01",
+  "orders_per_second_per_account": 5,
+  "orders_per_minute_per_account": 30,
+  "note": "Fixture windows only; never a statement of a current exchange or SEBI limit."
+ },
+ "fees": {
+  "revision": "fees-fixture-2026-11-01",
+  "effective_from": "2026-11-01",
+  "schedules": [
+   {
+    "schedule_id": "fee-zerodha-nse-delivery",
+    "broker": "zerodha",
+    "exchange": "NSE",
+    "segment": "CASH",
+    "product": "DELIVERY",
+    "effective_from": "2026-11-01",
+    "effective_to": null,
+    "components": [
+     {
+      "name": "brokerage",
+      "rate_ppm": 0,
+      "cap_paise": 0,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stt",
+      "rate_ppm": 1000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_rupee"
+     },
+     {
+      "name": "exchange_txn",
+      "rate_ppm": 30,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "sebi_fee",
+      "rate_ppm": 1,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stamp_duty",
+      "rate_ppm": 150,
+      "sides": [
+       "BUY"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "dp_charges",
+      "flat_paise": 1580,
+      "sides": [
+       "SELL"
+      ],
+      "rounding": "none"
+     },
+     {
+      "name": "gst",
+      "rate_ppm": 180000,
+      "base": [
+       "brokerage",
+       "exchange_txn",
+       "sebi_fee",
+       "dp_charges"
+      ],
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     }
+    ]
+   },
+   {
+    "schedule_id": "fee-zerodha-bse-delivery",
+    "broker": "zerodha",
+    "exchange": "BSE",
+    "segment": "CASH",
+    "product": "DELIVERY",
+    "effective_from": "2026-11-01",
+    "effective_to": null,
+    "components": [
+     {
+      "name": "brokerage",
+      "rate_ppm": 0,
+      "cap_paise": 0,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stt",
+      "rate_ppm": 1000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_rupee"
+     },
+     {
+      "name": "exchange_txn",
+      "rate_ppm": 38,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "sebi_fee",
+      "rate_ppm": 1,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stamp_duty",
+      "rate_ppm": 150,
+      "sides": [
+       "BUY"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "dp_charges",
+      "flat_paise": 1580,
+      "sides": [
+       "SELL"
+      ],
+      "rounding": "none"
+     },
+     {
+      "name": "gst",
+      "rate_ppm": 180000,
+      "base": [
+       "brokerage",
+       "exchange_txn",
+       "sebi_fee",
+       "dp_charges"
+      ],
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     }
+    ]
+   },
+   {
+    "schedule_id": "fee-upstox-nse-delivery",
+    "broker": "upstox",
+    "exchange": "NSE",
+    "segment": "CASH",
+    "product": "DELIVERY",
+    "effective_from": "2026-11-01",
+    "effective_to": null,
+    "components": [
+     {
+      "name": "brokerage",
+      "rate_ppm": 1000,
+      "cap_paise": 2000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stt",
+      "rate_ppm": 1000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_rupee"
+     },
+     {
+      "name": "exchange_txn",
+      "rate_ppm": 30,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "sebi_fee",
+      "rate_ppm": 1,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stamp_duty",
+      "rate_ppm": 150,
+      "sides": [
+       "BUY"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "dp_charges",
+      "flat_paise": 1850,
+      "sides": [
+       "SELL"
+      ],
+      "rounding": "none"
+     },
+     {
+      "name": "gst",
+      "rate_ppm": 180000,
+      "base": [
+       "brokerage",
+       "exchange_txn",
+       "sebi_fee",
+       "dp_charges"
+      ],
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     }
+    ]
+   },
+   {
+    "schedule_id": "fee-upstox-bse-delivery",
+    "broker": "upstox",
+    "exchange": "BSE",
+    "segment": "CASH",
+    "product": "DELIVERY",
+    "effective_from": "2026-11-01",
+    "effective_to": null,
+    "components": [
+     {
+      "name": "brokerage",
+      "rate_ppm": 1000,
+      "cap_paise": 2000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stt",
+      "rate_ppm": 1000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_rupee"
+     },
+     {
+      "name": "exchange_txn",
+      "rate_ppm": 38,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "sebi_fee",
+      "rate_ppm": 1,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stamp_duty",
+      "rate_ppm": 150,
+      "sides": [
+       "BUY"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "dp_charges",
+      "flat_paise": 1850,
+      "sides": [
+       "SELL"
+      ],
+      "rounding": "none"
+     },
+     {
+      "name": "gst",
+      "rate_ppm": 180000,
+      "base": [
+       "brokerage",
+       "exchange_txn",
+       "sebi_fee",
+       "dp_charges"
+      ],
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     }
+    ]
+   },
+   {
+    "schedule_id": "fee-groww-nse-delivery",
+    "broker": "groww",
+    "exchange": "NSE",
+    "segment": "CASH",
+    "product": "DELIVERY",
+    "effective_from": "2026-11-01",
+    "effective_to": null,
+    "components": [
+     {
+      "name": "brokerage",
+      "rate_ppm": 1000,
+      "cap_paise": 2000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stt",
+      "rate_ppm": 1000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_rupee"
+     },
+     {
+      "name": "exchange_txn",
+      "rate_ppm": 30,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "sebi_fee",
+      "rate_ppm": 1,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stamp_duty",
+      "rate_ppm": 150,
+      "sides": [
+       "BUY"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "dp_charges",
+      "flat_paise": 1650,
+      "sides": [
+       "SELL"
+      ],
+      "rounding": "none"
+     },
+     {
+      "name": "gst",
+      "rate_ppm": 180000,
+      "base": [
+       "brokerage",
+       "exchange_txn",
+       "sebi_fee",
+       "dp_charges"
+      ],
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     }
+    ]
+   },
+   {
+    "schedule_id": "fee-groww-bse-delivery",
+    "broker": "groww",
+    "exchange": "BSE",
+    "segment": "CASH",
+    "product": "DELIVERY",
+    "effective_from": "2026-11-01",
+    "effective_to": null,
+    "components": [
+     {
+      "name": "brokerage",
+      "rate_ppm": 1000,
+      "cap_paise": 2000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stt",
+      "rate_ppm": 1000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_rupee"
+     },
+     {
+      "name": "exchange_txn",
+      "rate_ppm": 38,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "sebi_fee",
+      "rate_ppm": 1,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stamp_duty",
+      "rate_ppm": 150,
+      "sides": [
+       "BUY"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "dp_charges",
+      "flat_paise": 1650,
+      "sides": [
+       "SELL"
+      ],
+      "rounding": "none"
+     },
+     {
+      "name": "gst",
+      "rate_ppm": 180000,
+      "base": [
+       "brokerage",
+       "exchange_txn",
+       "sebi_fee",
+       "dp_charges"
+      ],
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     }
+    ]
+   },
+   {
+    "schedule_id": "fee-dhan-nse-delivery",
+    "broker": "dhan",
+    "exchange": "NSE",
+    "segment": "CASH",
+    "product": "DELIVERY",
+    "effective_from": "2026-11-01",
+    "effective_to": null,
+    "components": [
+     {
+      "name": "brokerage",
+      "rate_ppm": 0,
+      "cap_paise": 0,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stt",
+      "rate_ppm": 1000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_rupee"
+     },
+     {
+      "name": "exchange_txn",
+      "rate_ppm": 30,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "sebi_fee",
+      "rate_ppm": 1,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stamp_duty",
+      "rate_ppm": 150,
+      "sides": [
+       "BUY"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "dp_charges",
+      "flat_paise": 1475,
+      "sides": [
+       "SELL"
+      ],
+      "rounding": "none"
+     },
+     {
+      "name": "gst",
+      "rate_ppm": 180000,
+      "base": [
+       "brokerage",
+       "exchange_txn",
+       "sebi_fee",
+       "dp_charges"
+      ],
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     }
+    ]
+   },
+   {
+    "schedule_id": "fee-dhan-bse-delivery",
+    "broker": "dhan",
+    "exchange": "BSE",
+    "segment": "CASH",
+    "product": "DELIVERY",
+    "effective_from": "2026-11-01",
+    "effective_to": null,
+    "components": [
+     {
+      "name": "brokerage",
+      "rate_ppm": 0,
+      "cap_paise": 0,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stt",
+      "rate_ppm": 1000,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_rupee"
+     },
+     {
+      "name": "exchange_txn",
+      "rate_ppm": 38,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "sebi_fee",
+      "rate_ppm": 1,
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "stamp_duty",
+      "rate_ppm": 150,
+      "sides": [
+       "BUY"
+      ],
+      "rounding": "half_up_paise"
+     },
+     {
+      "name": "dp_charges",
+      "flat_paise": 1475,
+      "sides": [
+       "SELL"
+      ],
+      "rounding": "none"
+     },
+     {
+      "name": "gst",
+      "rate_ppm": 180000,
+      "base": [
+       "brokerage",
+       "exchange_txn",
+       "sebi_fee",
+       "dp_charges"
+      ],
+      "sides": [
+       "BUY",
+       "SELL"
+      ],
+      "rounding": "half_up_paise"
+     }
+    ]
+   }
+  ]
+ },
+ "compliance": {
+  "policy_id": "pol-sebi-retail-algo-2025-v1",
+  "note": "Pinned so the compliance engine does not auto-select a later candidate policy."
+ }
+}

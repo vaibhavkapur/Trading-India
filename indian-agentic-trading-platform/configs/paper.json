@@ -1,0 +1,7 @@
+{
+  "schema_version": "platform.mode_config/v1",
+  "mode": "paper",
+  "cross_broker_coverage": "required",
+  "cross_broker_coverage_reason": "Outside the fixture demo an unevaluated consolidated limit rejects the proposal.",
+  "autopump": false
+}

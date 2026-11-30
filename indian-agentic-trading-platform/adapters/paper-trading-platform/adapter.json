@@ -1,0 +1,32 @@
+{
+  "name": "paper-trading-platform",
+  "license": "none (no license file in component)",
+  "runtime": {"language": "go", "version_pin": "go 1.27 (standard library only)", "environment": "binary built from a copied source tree into .build/paper-trading-platform/bin/papertrader after `build` replaces the embedded fixtures/v1/scenario.json with a header projected from the shared scenario; daemon `papertrader serve --addr 127.0.0.1:<registered port>` (in-memory engine, rebuilt from the adapter journal on every start)"},
+  "interface": {
+    "transport": "http",
+    "entry_point": "papertrader serve (POST /api/orders, POST /api/quotes, POST /api/orders/{id}/cancel, GET /api/state, GET /api/health); papertrader check-guard",
+    "native_schemas": ["ptp.scenario/v1", "ptp.instrument/v1", "ptp.fill_model/v1", "ptp.paper_account/v1", "ptp.sim_order/v1", "ptp.sim_fill/v1", "ptp.quote/v1", "ptp.ledger_entry/v1"],
+    "scenario_input": "Compiled in by `build`: a ptp.scenario/v1 header with both FIXCO listings (scenario tick and lot), the three paper-execution accounts funded with their opening cash from accounts.json, max_stale_ms from policy.json risk.max_quote_age_ms, the component's own default fill model, and no events. `project` verifies the embedded header against the scenario and records the mapping."
+  },
+  "disabled_native_paths": [
+    "POST /api/replay (wipes the engine and reloads the embedded scenario)",
+    "GET /ws (WebSocket event stream)",
+    "order_type MARKET and product MIS (the adapter only sends LIMIT CNC orders)",
+    "papertrader demo / report / replay <file>",
+    "TRADING_MODE=live_read_only"
+  ],
+  "known_gaps": [
+    "Opening holdings are NOT loaded: the native account format is {id, name, initial_cash_paise} with no opening positions and no notion of pledged or otherwise unavailable shares. Every paper account starts with cash only, so a SELL is accepted only against quantity bought earlier in the same paper ledger; selling scenario holdings (for example acct_zerodha_main 160 free / 40 pledged FIXCO) is rejected natively with INSUFFICIENT_POSITION. The holdings left out are listed in projection.json under opening_holdings_not_loaded.",
+    "The component has no idempotency and no persistence: a re-posted quote fills again, a repeated client_order_id is refused, and `serve` keeps state in memory only. The adapter supplies both with a write-ahead journal under the run dir; `start` replays it and fails if any native response differs from the recorded one.",
+    "Engine-assigned ids (ORD-000001, FILL-000001) restart after `reset`; paper_order_id and execution_id are therefore prefixed with a per-journal epoch (pe<8 hex>-), with the native ids kept as native_order_id / native_fill_id.",
+    "Matching is per instrument, not per broker: a quote for a listing can fill resting orders of every paper account on that listing regardless of the quote's source. The coordinator must feed each listing from the quote source of the routed broker.",
+    "Fill model is the component default fill-model/v1.0: 50 ms latency before an order is eligible, at most 50 percent of the displayed size per quote (shared FIFO across orders), no slippage, fills at the touch. Orders never fill at submit time.",
+    "Charges follow the component's built-in schedule in-charges/2026-11-v1 (per-fill, integer paise, round half up), not the per-broker fee schedules of policy.json; the fee breakdown is returned on every fill for reconciliation.",
+    "The native cancel endpoint takes no clock: the engine stamps its last clock plus 100 ms. The requested as_of is journaled and returned as requested_as_of; cancelled_at is the native instant. After a cancel the native remaining_qty is 0; the unfilled amount is returned as cancelled_quantity.",
+    "A rejected order (lot, tick, session, insufficient cash or position) is still stored by the engine as REJECTED and consumes its client_order_id; a repeat returns the recorded rejection.",
+    "Accounts are funded at the native constant 2026-11-27T03:44:00Z (one minute before the scenario clock start).",
+    "SELL reservations (reserved_sell_quantity) are position flags, not ledger entries; only cash movements are ledgered.",
+    "The engine mode is compiled in with the scenario header: a binary built in fixture mode refuses to start in paper mode until `build` is run again."
+  ],
+  "ops": ["build", "project", "start", "stop", "reset", "health", "capabilities", "selftest", "submit", "quote", "cancel", "state"]
+}

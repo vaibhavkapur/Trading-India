@@ -1,0 +1,8 @@
+{
+  "schema_version": "platform.mode_config/v1",
+  "mode": "fixture",
+  "cross_broker_coverage": "disclose",
+  "cross_broker_coverage_reason": "The shared scenario deliberately leaves one read-only account (acct_dhan_main) without a positions feed, so consolidated cross-broker limits can never be fully evaluated. In the fixture demo the consolidated limit is evaluated over covered accounts only, recorded on every proposal as unavailable (never as passed) and listed under the proposal's limitations. Set this to \"required\" to reject every proposal while coverage is incomplete; that path is covered by tests.",
+  "autopump": false,
+  "autopump_note": "false: the scenario clock moves only when an operator advances it (deterministic). true: the 90-second scenario stream is replayed at wall-clock speed after start."
+}
